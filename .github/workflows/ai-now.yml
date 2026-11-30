@@ -47,6 +47,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore: refresh AI NOW feed"
+          git pull --rebase origin main
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
