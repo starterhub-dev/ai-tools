@@ -106,15 +106,15 @@ jobs:
           import xml.etree.ElementTree as ET
 
           try:
-              sitemap_url = "https://starterhub-dev.github.io/ai-tools/sitemap.xml"
+              sitemap_url = "https://id-share.xyz/sitemap.xml"
               root = ET.fromstring(urllib.request.urlopen(sitemap_url, timeout=30).read())
               ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
               urls = [node.text for node in root.findall("sm:url/sm:loc", ns) if node.text]
 
               payload = json.dumps({
-                  "host": "starterhub-dev.github.io",
+                  "host": "id-share.xyz",
                   "key": "e9f3a6c1d7b24f8aa53e0b6c7d91f402",
-                  "keyLocation": "https://starterhub-dev.github.io/ai-tools/e9f3a6c1d7b24f8aa53e0b6c7d91f402.txt",
+                  "keyLocation": "https://id-share.xyz/e9f3a6c1d7b24f8aa53e0b6c7d91f402.txt",
                   "urlList": urls,
               }).encode("utf-8")
 
