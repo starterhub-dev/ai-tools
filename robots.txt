@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # The account page is marked noindex in HTML and is not included in the sitemap.
-Sitemap: https://starterhub-dev.github.io/ai-tools/sitemap.xml
+Sitemap: https://id-share.xyz/sitemap.xml
