@@ -4,7 +4,7 @@ import path from "node:path";
 import vm from "node:vm";
 
 const ROOT=process.cwd();
-const SITE="https://starterhub-dev.github.io/ai-tools/";
+const SITE="https://id-share.xyz/";
 const APP=fs.readFileSync(path.join(ROOT,"app.js"),"utf8");
 const DATA=fs.readFileSync(path.join(ROOT,"tutorials","tutorial-data.js"),"utf8");
 
