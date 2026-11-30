@@ -81,6 +81,6 @@ jobs:
           if (!newsPage.includes('data-page="ai-news"')) throw new Error("Standalone news page marker is missing");
           if (!newsScript.includes('from("ai_news_favorites")')) throw new Error("Cloud favorites integration is missing");
           if (!newsScript.includes('from("ai_news_likes")')) throw new Error("Cloud likes integration is missing");
-          if (!sitemap.includes("https://starterhub-dev.github.io/ai-tools/news/")) throw new Error("News page is missing from sitemap");
+          if (!sitemap.includes("https://id-share.xyz/news/")) throw new Error("News page is missing from sitemap");
           console.log("AI News Center wiring OK");
           NODE
