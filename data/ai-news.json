@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T10:22:33.557Z",
+  "updatedAt": "2026-11-30T12:27:10.973Z",
   "sourceStatus": {
     "checked": [
       "OpenAI",
@@ -821,18 +821,6 @@
       "source": "OpenAI",
       "url": "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
       "publishedAt": "2026-11-16T17:00:00.000Z",
-      "sourceKind": "official",
-      "region": "United States"
-    },
-    {
-      "id": "news-1do601r",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "Science at the Frontier: How scientists use ChatGPT",
-      "excerpt": "Explore how more than 1,800 scientists use ChatGPT in research. See findings on daily workflows, reported productivity, and expectations for discovery.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/science-at-the-frontier",
-      "publishedAt": "2026-11-16T12:00:00.000Z",
       "sourceKind": "official",
       "region": "United States"
     },
