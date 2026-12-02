@@ -65,8 +65,13 @@ async function checkVideo(video) {
         html.match(/"playabilityStatus"\s*:\s*\{\s*"status"\s*:\s*"([A-Z_]+)"/) ||
         html.match(/"status"\s*:\s*"(OK|UNPLAYABLE|ERROR|LOGIN_REQUIRED|AGE_CHECK_REQUIRED|AGE_VERIFICATION_REQUIRED)"/);
       const status = statusMatch?.[1] || "";
-      if (["UNPLAYABLE", "ERROR", "LOGIN_REQUIRED"].includes(status)) {
+      if (["UNPLAYABLE", "ERROR"].includes(status)) {
         return { ok: false, hard: true, reason: `youtube-playability-${status}` };
+      }
+      if (status === "LOGIN_REQUIRED") {
+        // YouTube intermittently bot-walls datacenter IPs with LOGIN_REQUIRED
+        // even for healthy videos; treat it as transient, not a dead video.
+        return { ok: false, hard: false, reason: "youtube-login-required" };
       }
       if (/This video is unavailable|Video unavailable|This video is private|This video is no longer available/i.test(html)) {
         return { ok: false, hard: true, reason: "youtube-unavailable" };
@@ -142,7 +147,10 @@ const toolsWithoutHealthyVideo = entries
     const ownChecks = checks.filter(item => item.name === name);
     return [name, videos, ownChecks];
   })
-  .filter(([, videos, ownChecks]) => videos.length === 0 || !ownChecks.some(item => item.result.ok));
+  .filter(([, videos, ownChecks]) =>
+    videos.length === 0 ||
+    (!ownChecks.some(item => item.result.ok) && ownChecks.some(item => item.result.hard))
+  );
 
 if (hardFailures.length || toolsWithoutHealthyVideo.length) {
   console.error("");
