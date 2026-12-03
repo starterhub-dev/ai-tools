@@ -164,7 +164,8 @@ const lifecycleRecords={
 "Roomote":{status:"Active",lastVerified:"2026-12-03",officialEvidence:["https://roomote.dev/","https://github.com/RooCodeInc/Roomote"],formerNames:[],alternatives:["OpenHands","Devin Desktop"],defaultRecommended:true,note:"自托管最多 10 名注册用户免费；服务器、沙箱及模型推理费用由使用者承担。"},
 "Continue":{status:"Deprecated",lastVerified:"2026-12-03",officialEvidence:["https://continue.dev/"],formerNames:[],alternatives:["Cursor","GitHub Copilot","Cline"],defaultRecommended:false,note:"Continue 官方宣布团队已加入 Cursor；原开源代码仍可访问，作为历史条目保留。"},
 "Tabnine":{status:"Acquired",lastVerified:"2026-12-03",officialEvidence:["https://www.tabnine.com/platform/","https://www.tabnine.com/blog/category/product-news/"],formerNames:[],alternatives:["GitHub Copilot","Cursor","通义灵码"],defaultRecommended:false,note:"Tabnine 官方网站已公告被 Tricentis 收购；保留 Tabnine 原名，不改名为 Tricentis，暂停新用户默认推荐。"},
-"Devin Desktop":{status:"Renamed",lastVerified:"2026-12-03",officialEvidence:["https://devin.ai/desktop","https://docs.devin.ai/desktop/devin-desktop-faq"],formerNames:["Windsurf","Codeium"],alternatives:["Cursor","GitHub Copilot"],defaultRecommended:true,note:"Windsurf 已更名为 Devin Desktop；原 IDE 能力及设置延续，旧名称保留为搜索别名。"}
+"Devin Desktop":{status:"Renamed",lastVerified:"2026-12-03",officialEvidence:["https://devin.ai/desktop","https://docs.devin.ai/desktop/devin-desktop-faq"],formerNames:["Windsurf","Codeium"],alternatives:["Cursor","GitHub Copilot"],defaultRecommended:true,note:"Windsurf 已更名为 Devin Desktop；原 IDE 能力及设置延续，旧名称保留为搜索别名。"},
+"TTSMaker":{status:"Unverified",lastVerified:"",officialEvidence:["https://ttsmaker.com/"],formerNames:[],alternatives:[],defaultRecommended:true,note:"官方入口保留，等待人工完成文本生成、音频播放与下载测试；免费额度和商用条件需以实测及官方说明为准。"}
 };
 function lifecycleFor(name){return {...lifecycleDefaults,...(lifecycleRecords[name]||{})};}
 window.ASHLifecycle={defaults:lifecycleDefaults,records:lifecycleRecords,get:lifecycleFor};
