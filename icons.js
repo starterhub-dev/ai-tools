@@ -59,7 +59,6 @@
     "Monica":"monica",
     "Freepik AI":"freepik",
     "Pixlr AI":"pixlr",
-    "Windsurf":"windsurf",
     "v0":"v0",
     "Cline":"cline",
     "OpenRouter":"openrouter",
@@ -68,7 +67,7 @@
     "vLLM":"vllm"
   };
 
-  const verifiedSimpleIconSlugs = new Set(["openai","googlegemini","claude","perplexity","notebooklm","githubcopilot","cursor","huggingface","ollama","lmstudio","elevenlabs","suno","deepseek","kimi","poe","huggingface","mistralai","grammarly","deepl","googletranslate","veed","replit","symbolab","metaai","monica","freepik","pixlr","windsurf","v0","cline","openrouter","replicate","modelscope","vllm"]);
+  const verifiedSimpleIconSlugs = new Set(["openai","googlegemini","claude","perplexity","notebooklm","githubcopilot","cursor","huggingface","ollama","lmstudio","elevenlabs","suno","deepseek","kimi","poe","huggingface","mistralai","grammarly","deepl","googletranslate","veed","replit","symbolab","metaai","monica","freepik","pixlr","v0","cline","openrouter","replicate","modelscope","vllm"]);
 
   function svg(name, className = "") {
     const paths = uiPaths[name] || uiPaths.info;
