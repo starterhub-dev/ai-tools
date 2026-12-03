@@ -18,6 +18,15 @@ function parseProfiles(source){
   vm.runInNewContext(source+"\n",sandbox,{timeout:5000});
   return sandbox.window.tutorialProfiles||{};
 }
+function parseLifecycle(source){
+  const start=source.indexOf("const lifecycleDefaults=");
+  const assign=source.indexOf("window.ASHLifecycle=",start);
+  const end=source.indexOf(";",assign);
+  if(start<0||assign<0||end<0) throw new Error("Could not find tool lifecycle metadata in app.js");
+  const sandbox={window:{}};
+  vm.runInNewContext(source.slice(start,end+1),sandbox,{timeout:5000});
+  return sandbox.window.ASHLifecycle?.records||{};
+}
 function slugify(name,internationalNames){
   const seed=internationalNames[name]||name;
   let slug=String(seed).toLowerCase()
@@ -67,6 +76,7 @@ const BUILD_DATE=new Date().toISOString().slice(0,10);
 const tools=parseTools(APP);
 if(!tools.length) throw new Error("No tools found");
 const profiles=parseProfiles(DATA);
+const lifecycleByName=parseLifecycle(APP);
 if(Object.keys(profiles).length!==tools.length) throw new Error("Tool/profile count mismatch: "+tools.length+" tools, "+Object.keys(profiles).length+" profiles");
 const outRoot=path.join(ROOT,"tools");
 fs.rmSync(outRoot,{recursive:true,force:true});
@@ -85,6 +95,7 @@ for(const tool of tools){
   if(used.has(slug)) slug += "-tool";
   used.add(slug);
   const p=getProfile(tool,profiles);
+  const lifecycle=lifecycleByName[title]||{status:"Active",note:"",alternatives:[],defaultRecommended:true};
   const canonical=SITE+"tools/"+slug+"/";
   const videos=Array.isArray(p?.videos)?p.videos:[];
   const getEmbedUrl=v=>{
@@ -97,9 +108,11 @@ for(const tool of tools){
   const videoWatchUrl=video?(video.url||(video.videoId?"https://www.youtube.com/watch?v="+encodeURIComponent(video.videoId):"")):"";
   const related=tools.filter(other=>other!==tool && other[2]===cat).slice(0,5);
   const relatedSection=related.length?'<section><h2>同类工具 / Related tools</h2><div class="seo-related">'+related.map(other=>'<a href="'+attr(SITE+"tools/"+slugify(other[0],internationalNames)+"/")+'"><strong>'+esc(other[0])+'</strong><span>'+esc(other[3])+'</span></a>').join("")+'</div></section>':"";
-  const videoSection=video?'<section><h2>教程视频 / Video tutorials</h2><p>对应教程已直接嵌入本页面，点击播放器中的 ▶ 即可观看，不需要先跳转到视频平台。若视频平台限制第三方播放，再使用下方来源页面。</p><div class="seo-video-frame"><iframe class="seo-video-player" src="'+attr(videoEmbedUrl)+'" title="'+attr(video.title||title+" 教程视频")+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="seo-video-meta"><strong>'+esc(video.title||"教程视频")+'</strong><span>'+esc(video.sourceType||"精选教程")+(video.source?" · "+esc(video.source):"")+'</span></div>'+(videoWatchUrl?'<a class="seo-video-source" href="'+attr(videoWatchUrl)+'" target="_blank" rel="noopener noreferrer">来源页面 ↗</a>':"")+"</section>":'<section><h2>教程视频 / Video tutorials</h2><p>目前尚未找到经过核验的 '+esc(title)+' 专属教程视频。请先查看该工具的官方入口和文档，后续补充视频时再更新本页。</p><a class="seo-video-source" href="'+attr(url)+'" target="_blank" rel="noopener noreferrer">打开官方入口 ↗</a></section>';
+  const videoSection=video?'<section><h2>教程视频 / Video tutorials</h2><p>对应教程已直接嵌入本页面，点击播放器中的 ▶ 即可观看，不需要先跳转到视频平台。若视频平台限制第三方播放，再使用下方来源页面。</p><div class="seo-video-frame"><iframe class="seo-video-player" src="'+attr(videoEmbedUrl)+'" title="'+attr(video.title||title+" 教程视频")+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="seo-video-meta"><strong>'+esc(video.title||"教程视频")+'</strong><span>'+esc(video.sourceType||"精选教程")+(video.source?" · "+esc(video.source):"")+'</span></div>'+(videoWatchUrl?'<a class="seo-video-source" href="'+attr(videoWatchUrl)+'" target="_blank" rel="noopener noreferrer">来源页面 ↗</a>':"")+"</section>":"";
+  const lifecycleAlternatives=Array.isArray(lifecycle.alternatives)?lifecycle.alternatives:[];
+  const lifecycleSection=(lifecycle.note||lifecycleAlternatives.length)?'<section class="seo-lifecycle"><h2>使用状态与额度 / Status & limits</h2><p><strong>'+esc(lifecycle.status||"Active")+'</strong> · '+esc(lifecycle.note||"")+"</p>"+(lifecycleAlternatives.length?'<div class="seo-related"><strong>替代工具 / Alternatives</strong>'+lifecycleAlternatives.map(name=>'<a href="'+attr(SITE+"tools/"+slugify(name,internationalNames)+"/")+'"><strong>'+esc(name)+'</strong><span>查看工具详情</span></a>').join("")+"</div>":"")+"</section>":"";
   const jsonLd=[
-    {"@context":"https://schema.org","@type":"WebPage","name":title+" 新手教程","description":desc+" 提供官方入口、入门步骤、第一次任务、提示词与教程视频。","url":canonical,"inLanguage":["zh-CN","zh-TW","en"],"isPartOf":{"@type":"WebSite","name":"AI 新手导航","url":SITE},"about":{"@type":"SoftwareApplication","name":title,"url":url,"applicationCategory":cat,"operatingSystem":"Web"}},
+    {"@context":"https://schema.org","@type":"WebPage","name":title+" 新手教程","description":desc+" 提供官方入口、入门步骤、第一次任务与提示词。"+(video?" 提供教程视频。":""),"url":canonical,"inLanguage":["zh-CN","zh-TW","en"],"isPartOf":{"@type":"WebSite","name":"AI 新手导航","url":SITE},"about":{"@type":"SoftwareApplication","name":title,"url":url,"applicationCategory":cat,"operatingSystem":"Web"}},
     {"@context":"https://schema.org","@type":"SoftwareApplication","name":title,"description":desc,"url":url,"applicationCategory":cat,"operatingSystem":"Web","publisher":{"@type":"Organization","name":publisher}},
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"AI 新手导航","item":SITE},
@@ -127,6 +140,7 @@ for(const tool of tools){
     '<section><h2>直接复制的第一次提示词 / First prompt</h2><div class="seo-prompt"><code>'+nl2br(p.prompt||"请用零基础能看懂的方式解释这个工具，并给出可执行步骤。")+'</code></div></section>'+
     '<section><h2>新手注意什么？ / Beginner tips</h2><ul class="seo-tips"><li>'+esc(p.tip||"先从小任务开始，逐步增加复杂度。")+'</li><li>重要事实请核对原始来源，不要把 AI 第一版回答直接当作最终事实。</li><li>免费额度、地区限制、模型与界面可能变化，使用前请查看官方页面。</li></ul></section>'+
     relatedSection+
+    lifecycleSection+
     videoSection+
     '<section class="seo-cta"><div><strong>准备开始了？</strong><span>进入官网完成第一次任务，或者打开本站完整交互教程。</span></div><div class="seo-actions"><a class="seo-primary" href="'+attr(url)+'" target="_blank" rel="noopener noreferrer">打开官方入口 ↗</a><a class="seo-secondary" href="../../tutorials/tool.html?tool='+encodeURIComponent(title)+'">完整图文教程 ↗</a></div></section>'+
     '</article></main><footer class="footer feedback-footer"><div class="wrap footer-feedback"><span>帮助我们改进 / Help improve the site</span><a href="https://github.com/starterhub-dev/ai-tools/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">报告问题 / Report a problem ↗</a><a href="https://github.com/starterhub-dev/ai-tools/issues/new?template=tool_request.yml" target="_blank" rel="noopener noreferrer">推荐工具 / Suggest a tool ↗</a></div></footer><script src="../../analytics-config.js?v=20261016-1"></script><script src="../../analytics.js?v=20261016-1"></script><script src="../../i18n.js?v=20261021-1"></script><script src="../../tutorials/tutorial-i18n.js?v=20261007-1"></script><script src="../../icons.js?v=20261004-3"></script><script src="../../tutorials/tutorial-data.js?v=20261203-roomote-1"></script><script>window.ASH_TUTORIAL_BASE="../../";window.ASH_TUTORIAL_TOOL_NAME='+JSON.stringify(title).replace(/</g,"\\u003c")+';</script><script src="../../tutorials/tutorial-runtime.js?v=20261203-lifecycle-1"></script></body></html>';
