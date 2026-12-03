@@ -85,7 +85,9 @@ function toolName(tool){
   return Array.isArray(tool)?String(tool[0]||""):String(tool?.name||"");
 }
 function toolText(tool){
-  return Array.isArray(tool)?tool.join(" "):JSON.stringify(tool);
+  const base=Array.isArray(tool)?tool.join(" "):JSON.stringify(tool);
+  const aliases=window.ASHLifecycle?.get?.(toolName(tool))?.formerNames||[];
+  return base+" "+aliases.join(" ");
 }
 function metaFor(tool){
   return config.toolMeta[toolName(tool)]||{};
@@ -121,6 +123,8 @@ function fuzzyScore(term,target){
 function toolScore(tool,ctx){
   const name=toolName(tool),text=norm(toolText(tool)),cat=norm(categoryOf(tool)),meta=metaFor(tool);
   let score=0;
+  const lifecycle=window.ASHLifecycle?.get?.(name);
+  if(lifecycle?.defaultRecommended===false) score-=180;
   const nameN=compact(name);
 
   if(ctx.cleaned&&nameN===compact(ctx.cleaned))score+=1000;

@@ -4,7 +4,7 @@ const base=window.ASH_TUTORIAL_BASE||"../";const guideHome=base+"tutorials/";
 const params=new URLSearchParams(location.search),name=window.ASH_TUTORIAL_TOOL_NAME||params.get("tool");
 const internationalNames={"豆包":"Doubao","通义千问":"Qwen","文心助手":"ERNIE Assistant","腾讯元宝":"Yuanbao","智谱清言":"ChatGLM","秘塔AI搜索":"Metaso","即梦AI":"Jimeng AI","通义灵码":"Qoder CN"};
 const slugify=name=>{const seed=internationalNames[name]||name;let slug=String(seed).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return slug||"tool-"+encodeURIComponent(name).replace(/%/g,"").toLowerCase()};
-const appText=await fetch(base+"app.js?v=20261004-7").then(r=>r.text());
+const appText=await fetch(base+"app.js?v=20261203-lifecycle-1").then(r=>r.text());
 const body=appText.match(/const tools=\[(.*?)\n\];/s)?.[1];
 const tools=body?Function("return ["+body+"]")():[];
 const tool=tools.find(x=>x[0]===name);

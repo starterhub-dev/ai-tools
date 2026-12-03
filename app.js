@@ -12,7 +12,7 @@ const tools=[
 ["NotebookLM","📚","学习 / 研究","把自己的资料交给 AI 做总结、问答和研究。","免费入口","https://notebook.google.com/","Google"],
 ["Microsoft Copilot","🪟","聊天 / 办公","微软 AI 助手，提供免费聊天与生产力功能。","免费入口","https://copilot.com/","Microsoft"],
 ["GitHub Copilot","⌨️","编程","AI 编程助手，Free 计划提供有限额度。","免费额度","https://github.com/features/copilot","GitHub"],
-["Gemini Code Assist","👨‍💻","编程","Google 的 AI 编程助手，适合 IDE 开发与代码辅助。","免费入口","https://developers.google.com/gemini-code-assist","Google"],
+["Gemini Code Assist","👨‍💻","编程","Google 的 AI 编程助手；个人版及消费者订阅层已停止提供 IDE 扩展和 CLI 服务，历史条目仅供查阅。","个人版已停服","https://developers.google.com/gemini-code-assist","Google"],
 ["Cursor","⚡","编程","AI-first 代码编辑器，提供免费使用额度。","免费额度","https://cursor.com/","Cursor"],
 ["Hugging Face","🤗","模型 / 开源","开源模型、数据集、Spaces 与 AI 社区的大仓库。","免费 / 开源","https://huggingface.co/","Hugging Face"],
 ["Ollama","🦙","本地 AI","本地运行开源大模型，适合不想把数据交出去的人。","免费 / 开源","https://ollama.com/","Ollama"],
@@ -127,15 +127,16 @@ const tools=[
 ["Riverside","🎙️","视频 / 音频","远程录音录像平台，提供 AI 转写、剪辑和内容整理。","免费额度","https://riverside.com/","Riverside"],
 ["Krisp","🎧","视频 / 音频","AI 降噪和通话增强工具，适合会议、录音和在线沟通。","免费入口","https://krisp.ai/","Krisp"],
 ["Adobe Podcast","🎙️","视频 / 音频","Adobe 的在线音频工具，提供语音增强、转录和播客工作流。","免费入口","https://podcast.adobe.com/","Adobe"],
-["Windsurf","🌊","编程 / 开发","AI-first 开发环境，支持代码补全、Agent 和项目级协作。","免费额度","https://windsurf.com/","Windsurf"],
+["Devin Desktop","🌊","编程 / 开发","由 Windsurf 演进而来的 AI 开发环境，保留完整 IDE 能力，并加入管理和协作多个编码 Agent 的工作台。","免费入口","https://devin.ai/desktop","Cognition"],
 ["Bolt.new","⚡","编程 / 开发","浏览器里的 AI 全栈开发工具，可从自然语言快速生成 Web 应用。","免费额度","https://bolt.new/","StackBlitz"],
 ["Lovable","💜","编程 / 开发","用自然语言快速构建 Web 应用和原型的 AI 开发平台。","免费额度","https://lovable.dev/","Lovable"],
 ["v0","🟣","编程 / 开发","Vercel 的 AI 界面与应用生成工具，适合快速制作 Web UI。","免费额度","https://v0.app/","Vercel"],
 ["Amazon Q Developer","☁️","编程 / 开发","AWS 面向开发者的 AI 助手，支持代码、调试和 AWS 工作流。","免费入口","https://aws.amazon.com/q/developer/","Amazon"],
-["Tabnine","⌨️","编程 / 开发","AI 代码补全与开发助手，支持多种 IDE 和企业开发环境。","免费入口","https://www.tabnine.com/","Tabnine"],
-["Continue","🧩","编程 / 开发","开源 AI 编程助手，可在 IDE 中连接不同模型进行开发。","免费 / 开源","https://www.continue.dev/","Continue"],
+["Tabnine","⌨️","编程 / 开发","AI 代码补全与开发助手。Tabnine 已被 Tricentis 收购，产品后续安排需以官方公告为准。","需核验","https://www.tabnine.com/","Tabnine"],
+["Continue","🧩","编程 / 开发","Continue 团队已加入 Cursor；原开源代码仍可查阅，本站保留历史条目，不再作为新手默认推荐。","历史条目","https://www.continue.dev/","Continue"],
 ["Cline","🤖","编程 / 开发","VS Code 中的开源 AI Coding Agent，可读写项目并执行开发任务。","免费 / 开源","https://cline.bot/","Cline"],
-["Roo Code","🦘","编程 / 开发","开源 AI 编程 Agent，支持在编辑器里规划、修改和运行项目任务。","免费 / 开源","https://roocode.com/","Roo Code"],
+["Roo Code","🦘","编程 / 开发","Roo Code 扩展、Cloud 与 Router 已于 2026 年 5 月 15 日停止服务，原 GitHub 仓库已归档；保留历史条目。","已停止服务","https://github.com/RooCodeInc/Roo-Code","Roo Code"],
+["Roomote","☁️","编程 / 开发","可自托管的云端 AI 编程队友，能够分析代码仓库、执行开发任务并提交可审查的 PR。自托管最多 10 名注册用户免费，基础设施与模型费用另计。","免费自托管（≤10人）","https://roomote.dev/","Roomote"],
 ["OpenHands","👐","编程 / 开发","开源 AI 软件开发 Agent，适合让 AI 在真实代码环境中完成任务。","免费 / 开源","https://www.openhands.dev/","OpenHands"],
 ["Devin","🧑‍💻","编程 / 开发","面向软件开发任务的 AI Agent，可处理编码、调试和工程工作流。","付费为主","https://devin.ai/","Cognition"],
 ["Google Antigravity","🛰️","编程 / 开发","Google 的 Agentic 开发平台，适合让 AI 代理参与编码、浏览器操作和多步骤开发任务。","免费入口","https://antigravity.google/","Google"],
@@ -155,6 +156,20 @@ const tools=[
 ["Msty","🧪","本地 AI","桌面端本地 AI 工作区，方便管理模型、文档和对话。","免费入口","https://msty.ai/","Msty"],
 ["Pinokio","📦","本地 AI","本地 AI 应用启动器，可安装和管理多种开源 AI 工具。","免费 / 开源","https://pinokio.co/","Pinokio"]
 ];
+// Tool lifecycle metadata. Unlisted tools inherit Active defaults; lastVerified stays blank until individually checked.
+const lifecycleDefaults={status:"Active",lastVerified:"",officialEvidence:[],formerNames:[],alternatives:[],defaultRecommended:true,note:""};
+const lifecycleRecords={
+"Gemini Code Assist":{status:"Deprecated",lastVerified:"2026-12-03",officialEvidence:["https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en","https://docs.cloud.google.com/gemini/docs/codeassist/release-notes"],formerNames:[],alternatives:["GitHub Copilot","Cursor","通义灵码"],defaultRecommended:false,note:"个人版及 Google AI Pro/Ultra 用户的 IDE 扩展与 Gemini CLI 自 2026-06-18 起停止服务；企业版新订阅也已停止销售。请查看官方迁移说明。"},
+"Roo Code":{status:"Discontinued",lastVerified:"2026-12-03",officialEvidence:["https://github.com/RooCodeInc/Roo-Code","https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md"],formerNames:[],alternatives:["Roomote","Cline","OpenHands"],defaultRecommended:false,note:"扩展、Cloud 与 Router 已于 2026-05-15 停止服务，GitHub 仓库归档为只读；保留历史条目，不再推荐。"},
+"Roomote":{status:"Active",lastVerified:"2026-12-03",officialEvidence:["https://roomote.dev/","https://github.com/RooCodeInc/Roomote"],formerNames:[],alternatives:["OpenHands","Devin Desktop"],defaultRecommended:true,note:"自托管最多 10 名注册用户免费；服务器、沙箱及模型推理费用由使用者承担。"},
+"Continue":{status:"Deprecated",lastVerified:"2026-12-03",officialEvidence:["https://continue.dev/"],formerNames:[],alternatives:["Cursor","GitHub Copilot","Cline"],defaultRecommended:false,note:"Continue 官方宣布团队已加入 Cursor；原开源代码仍可访问，作为历史条目保留。"},
+"Tabnine":{status:"Acquired",lastVerified:"2026-12-03",officialEvidence:["https://www.tabnine.com/platform/","https://www.tabnine.com/blog/category/product-news/"],formerNames:[],alternatives:["GitHub Copilot","Cursor","通义灵码"],defaultRecommended:false,note:"Tabnine 官方网站已公告被 Tricentis 收购；保留 Tabnine 原名，不改名为 Tricentis，暂停新用户默认推荐。"},
+"Devin Desktop":{status:"Renamed",lastVerified:"2026-12-03",officialEvidence:["https://devin.ai/desktop","https://docs.devin.ai/desktop/devin-desktop-faq"],formerNames:["Windsurf","Codeium"],alternatives:["Cursor","GitHub Copilot"],defaultRecommended:true,note:"Windsurf 已更名为 Devin Desktop；原 IDE 能力及设置延续，旧名称保留为搜索别名。"},
+"TTSMaker":{status:"Active",lastVerified:"2026-12-03",officialEvidence:["https://ttsmaker.com/"],formerNames:[],alternatives:[],defaultRecommended:true,note:"2026-12-03 人工实测：免费版无需注册、无需付费；中文文本使用 204 号中文女声生成成功，播放内容与输入一致，MP3 下载成功。免费额度：每周 20,000 字符（标注“无限制”的音色不限量）；单次最多 1,000 字；每天 10 次快速转换，超出后进入慢速排队；生成文件须在 30 分钟内下载。"}
+};
+function lifecycleFor(name){return {...lifecycleDefaults,...(lifecycleRecords[name]||{})};}
+window.ASHLifecycle={defaults:lifecycleDefaults,records:lifecycleRecords,get:lifecycleFor};
+
 const cats=["全部",...(window.ASHCategories?.list||[])];let active="全部";
 const $=s=>document.querySelector(s);
 const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
@@ -226,7 +241,7 @@ function bindFavoriteButtons(){
 }
 function render({animate=false}={}){
   const input=$("#search"), q=normalize(input.value);
-  let a;if(q&&window.SearchCore){a=window.SearchCore.search(input.value,{tools,category:active,limit:tools.length}).results.map(item=>item.tool);}else{a=tools.filter(x=>active==="全部"||mainCategory(x)===active);}
+  let a;if(q&&window.SearchCore){a=window.SearchCore.search(input.value,{tools,category:active,limit:tools.length}).results.map(item=>item.tool);}else{a=tools.filter(x=>(active==="全部"||mainCategory(x)===active)&&lifecycleFor(x[0]).defaultRecommended!==false);}
   const sort=$("#sort").value;
   const favoriteIds=new Set((window.ASHFavorites?.getAll?.()||[]).map(item=>item.toolId));
   if(sort==="heat") a.sort((x,y)=>heatScore(y[0])-heatScore(x[0]));
@@ -245,11 +260,12 @@ function render({animate=false}={}){
     const desc=window.ASHI18n?.toolDescription(x)||x[3];
     const category=window.ASHI18n?.category(x)||mainCategory(x);
     const status=window.ASHI18n?.status(x[4])||x[4];
+    const lifecycle=lifecycleFor(x[0]);
     const intl=window.ASHI18n?.current()==="zh"&&internationalNames[x[0]]?`<small class="intl-name">${esc(internationalNames[x[0]])}</small>`:"";
-    return `<article class="card" data-name="${esc(x[0])}" data-heat="${score}">
+    return `<article class="card" data-name="${esc(x[0])}" data-heat="${score}" data-lifecycle="${esc(lifecycle.status)}" data-default-recommended="${lifecycle.defaultRecommended}">
       <div class="top"><span class="icon">${ASHIcons.brand(x[0],x[5])}</span>
         <div class="card-top-actions">
-          <span class="badge">${esc(status)}</span>
+          <span class="badge">${esc(status)}</span>${lifecycle.status!=="Active"?`<span class="badge lifecycle-badge" title="${esc(lifecycle.note)}">${esc(lifecycle.status)}</span>`:""}
           <div class="favorite-wrap">
             <button class="favorite-button" type="button" data-favorite-tool-id="${encodeURIComponent(getToolId(x))}" data-favorite-tool-name="${encodeURIComponent(displayName)}" aria-pressed="false" title="${esc(window.ASHI18n?.t("favoriteAdd",displayName)||("收藏 "+displayName))}">
               <span class="favorite-star" aria-hidden="true">☆</span><span class="favorite-label">${esc(window.ASHI18n?.t("favorite")||"收藏")}</span>
@@ -258,7 +274,7 @@ function render({animate=false}={}){
         </div>
       </div>
       <h2>${esc(displayName)}${intl}</h2>
-      <div class="desc">${esc(desc)}</div>
+      <div class="desc">${esc(desc)}</div>${lifecycle.note?`<div class="access-note"><strong>${lifecycle.status==="Active"?"使用说明":"生命周期状态"}</strong> ${esc(lifecycle.note)}${lifecycle.alternatives.length?`<br><strong>替代工具：</strong>${esc(lifecycle.alternatives.join("、"))}`:""}</div>`:""}
       ${accessNotes[x[0]]?`<div class="access-note"><strong>账号提示</strong> ${esc(accessNotes[x[0]])}</div>`:""}
       <div class="meta"><span class="tag">${esc(category)}</span><span class="tag">${esc(x[6])}</span></div>
       <div class="card-signal">
