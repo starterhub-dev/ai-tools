@@ -26,7 +26,7 @@
 const TI=window.ASHTutorialI18n, I18N=window.ASHI18n;
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const slugify=name=>{const seed={"豆包":"Doubao","通义千问":"Qwen","文心助手":"ERNIE Assistant","腾讯元宝":"Yuanbao","智谱清言":"ChatGLM","秘塔AI搜索":"Metaso","即梦AI":"Jimeng AI","通义灵码":"Qoder CN"}[name]||name;let slug=String(seed).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return slug||"tool-"+encodeURIComponent(name).replace(/%/g,"").toLowerCase()};
-const app=await fetch("../app.js?v=20261021-1").then(r=>r.text());
+const app=await fetch("../app.js?v=20261203-lifecycle-1").then(r=>r.text());
 const body=app.match(/const tools=\[(.*?)\n\];/s)?.[1];
 const tools=body?Function("return ["+body+"]")():[];
 function render(){

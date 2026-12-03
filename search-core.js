@@ -123,6 +123,8 @@ function fuzzyScore(term,target){
 function toolScore(tool,ctx){
   const name=toolName(tool),text=norm(toolText(tool)),cat=norm(categoryOf(tool)),meta=metaFor(tool);
   let score=0;
+  const lifecycle=window.ASHLifecycle?.get?.(name);
+  if(lifecycle?.defaultRecommended===false) score-=180;
   const nameN=compact(name);
 
   if(ctx.cleaned&&nameN===compact(ctx.cleaned))score+=1000;
