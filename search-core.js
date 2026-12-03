@@ -85,7 +85,9 @@ function toolName(tool){
   return Array.isArray(tool)?String(tool[0]||""):String(tool?.name||"");
 }
 function toolText(tool){
-  return Array.isArray(tool)?tool.join(" "):JSON.stringify(tool);
+  const base=Array.isArray(tool)?tool.join(" "):JSON.stringify(tool);
+  const aliases=window.ASHLifecycle?.get?.(toolName(tool))?.formerNames||[];
+  return base+" "+aliases.join(" ");
 }
 function metaFor(tool){
   return config.toolMeta[toolName(tool)]||{};
