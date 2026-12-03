@@ -165,7 +165,7 @@ const lifecycleRecords={
 "Continue":{status:"Deprecated",lastVerified:"2026-12-03",officialEvidence:["https://continue.dev/"],formerNames:[],alternatives:["Cursor","GitHub Copilot","Cline"],defaultRecommended:false,note:"Continue 官方宣布团队已加入 Cursor；原开源代码仍可访问，作为历史条目保留。"},
 "Tabnine":{status:"Acquired",lastVerified:"2026-12-03",officialEvidence:["https://www.tabnine.com/platform/","https://www.tabnine.com/blog/category/product-news/"],formerNames:[],alternatives:["GitHub Copilot","Cursor","通义灵码"],defaultRecommended:false,note:"Tabnine 官方网站已公告被 Tricentis 收购；保留 Tabnine 原名，不改名为 Tricentis，暂停新用户默认推荐。"},
 "Devin Desktop":{status:"Renamed",lastVerified:"2026-12-03",officialEvidence:["https://devin.ai/desktop","https://docs.devin.ai/desktop/devin-desktop-faq"],formerNames:["Windsurf","Codeium"],alternatives:["Cursor","GitHub Copilot"],defaultRecommended:true,note:"Windsurf 已更名为 Devin Desktop；原 IDE 能力及设置延续，旧名称保留为搜索别名。"},
-"TTSMaker":{status:"Unverified",lastVerified:"",officialEvidence:["https://ttsmaker.com/"],formerNames:[],alternatives:[],defaultRecommended:true,note:"官方入口保留，等待人工完成文本生成、音频播放与下载测试；免费额度和商用条件需以实测及官方说明为准。"}
+"TTSMaker":{status:"Active",lastVerified:"2026-12-03",officialEvidence:["https://ttsmaker.com/"],formerNames:[],alternatives:[],defaultRecommended:true,note:"2026-12-03 人工实测：免费版无需注册、无需付费；中文文本使用 204 号中文女声生成成功，播放内容与输入一致，MP3 下载成功。免费额度：每周 20,000 字符（标注“无限制”的音色不限量）；单次最多 1,000 字；每天 10 次快速转换，超出后进入慢速排队；生成文件须在 30 分钟内下载。"}
 };
 function lifecycleFor(name){return {...lifecycleDefaults,...(lifecycleRecords[name]||{})};}
 window.ASHLifecycle={defaults:lifecycleDefaults,records:lifecycleRecords,get:lifecycleFor};
