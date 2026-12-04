@@ -1,0 +1,18 @@
+name: Navigation PWA Checks
+on:
+  pull_request:
+    paths: ['sw.js','pwa-register.js','manifest.webmanifest','pwa/**','index.html','appleid/sw.js','scripts/test-pwa.mjs','.github/workflows/pwa-check.yml']
+  push:
+    branches: [main]
+    paths: ['sw.js','pwa-register.js','manifest.webmanifest','pwa/**','index.html','appleid/sw.js','scripts/test-pwa.mjs','.github/workflows/pwa-check.yml']
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check sw.js && node --check pwa-register.js && node --check appleid/sw.js && node scripts/test-pwa.mjs
