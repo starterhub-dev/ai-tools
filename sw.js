@@ -50,19 +50,21 @@ async function put(cache,key,response){
   if(!good(response))return;
   try{await cache.put(key,response.clone());}catch(_){}
 }
+async function safeCache(){try{return await caches.open(CACHE);}catch(_){return null;}}
+async function safeMatch(cache,key){try{return await cache?.match(key);}catch(_){return undefined;}}
 async function networkFirst(request,key=request){
-  const cache=await caches.open(CACHE);
+  const cache=await safeCache();
   try{
     const response=await fetch(request,{cache:"no-store"});
-    if(good(response)){await put(cache,key,response);return response;}
+    if(good(response)){if(cache)await put(cache,key,response);return response;}
     if(response.status<500)return response;
-    return await cache.match(key)||response;
-  }catch(error){const cached=await cache.match(key);if(cached)return cached;throw error;}
+    return await safeMatch(cache,key)||response;
+  }catch(error){const cached=await safeMatch(cache,key);if(cached)return cached;throw error;}
 }
 async function cacheFirst(request){
-  const cache=await caches.open(CACHE);
-  const cached=await cache.match(request);if(cached)return cached;
-  const response=await fetch(request);await put(cache,request,response);return response;
+  const cache=await safeCache();
+  const cached=await safeMatch(cache,request);if(cached)return cached;
+  const response=await fetch(request);if(cache)await put(cache,request,response);return response;
 }
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{

@@ -10,11 +10,11 @@ for(const icon of manifest.icons){
  const [w,h]=icon.sizes.split("x").map(Number);assert.equal(png.readUInt32BE(16),w);assert.equal(png.readUInt32BE(20),h);
 }
 const html=read("index.html").toString();
-for(const m of html.matchAll(/href="(pwa\/[^"]+\.png)"/g)){
- const png=read(m[1]);assert.equal(png.subarray(1,4).toString(),"PNG");
+for(const path of new Set([...manifest.icons.map(i=>i.src),...[...html.matchAll(/href="(pwa\/[^"]+\.png)"/g)].map(m=>m[1])])){
+ const png=read(path);assert.equal(png.subarray(1,4).toString(),"PNG");
  const chunks=[];let offset=8;
  while(offset<png.length){const n=png.readUInt32BE(offset);if(png.toString("ascii",offset+4,offset+8)==="IDAT")chunks.push(png.subarray(offset+8,offset+8+n));offset+=12+n;}
- assert.ok(inflateSync(Buffer.concat(chunks)).length>0);
+ assert.equal(inflateSync(Buffer.concat(chunks)).length,(png.readUInt32BE(16)+1)*png.readUInt32BE(20));
 }
 for(const scope of ["https://example.test/","https://example.test/ai-tools/"]){
  const handlers={};const context=vm.createContext({URL,self:{registration:{scope},addEventListener:(n,fn)=>handlers[n]=fn}});
@@ -34,3 +34,38 @@ for(const scope of ["https://example.test/","https://example.test/ai-tools/"]){
 }
 assert.match(read("appleid/sw.js").toString(),/k\.indexOf\("appleid-"\) === 0/);
 console.log("PWA checks passed: shell paths, manifest, PNGs, two scopes, network exclusions and isolated cache cleanup.");
+
+const scope="https://example.test/";
+const handlers={}, stores=new Map([["appleid-v4",new Map()],["unrelated-cache",new Map()],["ash-navigation-pwa-old",new Map()]]);
+let offline=false,brokenCache=false,failStatus=0,fetchCount=0;
+const keyOf=k=>typeof k==="string"?k:k.url;
+const mockResponse=(body,status=200)=>({body,status,ok:status>=200&&status<300,type:"basic",redirected:false,clone(){return mockResponse(body,status);}});
+const cacheAPI={
+ async open(name){
+  if(brokenCache)throw Error("cache denied");
+  if(!stores.has(name))stores.set(name,new Map());const data=stores.get(name);
+  return {async match(k){return data.get(keyOf(k));},async put(k,r){data.set(keyOf(k),r);},
+    async addAll(entries){for(const k of entries)data.set(keyOf(k),mockResponse("precache"));}};
+ },
+ async keys(){return [...stores.keys()];},async delete(k){return stores.delete(k);}
+};
+const context=vm.createContext({URL,Request,caches:cacheAPI,fetch:async()=>{
+ fetchCount++;if(offline)throw Error("offline");return mockResponse("fresh",failStatus||200);
+},self:{registration:{scope},clients:{claim:async()=>{}},addEventListener:(n,f)=>handlers[n]=f}});
+vm.runInContext(read("sw.js").toString(),context);
+let work;handlers.install({waitUntil:p=>work=p});await work;
+handlers.activate({waitUntil:p=>work=p});await work;
+assert.ok(stores.has("appleid-v4")&&stores.has("unrelated-cache"));
+assert.ok(!stores.has("ash-navigation-pwa-old"));
+function request(path,mode="navigate"){let result;handlers.fetch({request:{url:new URL(path,scope).href,method:"GET",mode},respondWith:p=>result=p});return result;}
+assert.equal((await request("./")).body,"fresh");
+offline=true;assert.equal((await request("./")).body,"fresh");
+assert.equal((await request("app.js?v=20261204-phase-b-1","cors")).body,"precache");
+assert.equal(request("appleid/accounts.json","cors"),undefined);
+assert.equal(request("data/ai-news.json","cors"),undefined);
+assert.equal(request("?code=secret"),undefined);
+assert.equal(request("analytics.js","cors"),undefined);
+offline=false;failStatus=503;assert.equal((await request("./")).body,"fresh");
+failStatus=0;brokenCache=true;assert.equal((await request("./")).body,"fresh");
+assert.equal((await request("pwa/icon-192.png","cors")).body,"fresh");
+console.log("PWA strategy tests passed: offline fallback, HTTP errors, denied storage, cache isolation and bypass.");
