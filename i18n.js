@@ -46,6 +46,11 @@ function toolDescription(tool){if(!Array.isArray(tool))return "";if(lang==="en")
 function toolName(tool){if(!Array.isArray(tool))return "";if(lang==="en")return INTERNATIONAL_NAMES[tool[0]]||tool[0];if(lang==="zh-TW")return toTraditional(tool[0]);return tool[0];}
 function task(value){if(lang==="en")return TASK_EN[value]||value;if(lang==="zh-TW")return TASK_TW[value]||toTraditional(value);return value;}
 
+const FREE_STATUS_COPY={"zh":["免费状态怎么看？","免费可用 ≠ 全功能免费，点击查看判断规则。","查看说明","收起说明","免费使用","有免费使用方式，具体限制以官网为准","免费入口","可进入产品，不代表全部功能免费","免费额度","通常有次数、点数或功能限制","免费试用","试用条件或期限可能变化","免费 / 开源 / 本地","请查看具体许可；本地运行仍需合适硬件","账号注册、手机号验证与免费规则可能变化。进入官网前先看卡片说明，并以官网当前提示为准。"],"zh-TW":["免費狀態怎麼看？","免費可用 ≠ 全功能免費，點擊查看判斷規則。","查看說明","收起說明","免費使用","有免費使用方式，具體限制以官網為準","免費入口","可進入產品，不代表全部功能免費","免費額度","通常有次數、點數或功能限制","免費試用","試用條件或期限可能變化","免費 / 開源 / 本機","請查看具體授權條款；本機執行仍需合適硬體","帳號註冊、手機號碼驗證與免費規則可能變化。進入官網前先看卡片說明，並以官網目前提示為準。"],"en":["What do the free-access labels mean?","Free access ≠ all features are free. Open for details.","View details","Hide details","Free to use","A free option exists; check the official site for limits.","Free access","You can access the product, but not all features are necessarily free.","Free quota","Usage, credits or features may be limited.","Free trial","Trial terms or duration may change.","Free / open source / local","Check the license; local use still requires suitable hardware.","Sign-up, phone verification and free-access rules may change. Read the tool card first and check the current official requirements."]};
+function applyFreeStatusCopy(){
+  const copy=FREE_STATUS_COPY[lang]||FREE_STATUS_COPY.zh;
+  document.querySelectorAll("[data-free-copy]").forEach(el=>{const value=copy[Number(el.dataset.freeCopy)];if(typeof value==="string")el.textContent=value;});
+}
 function applyStatic(){
   if(!document.getElementById("languagePicker"))return;
   document.documentElement.lang=lang==="en"?"en":(lang==="zh-TW"?"zh-TW":"zh-CN");
@@ -100,6 +105,7 @@ function applyStatic(){
   const heads=document.querySelectorAll("#categories > div > small,.resultshead small");if(heads[0])heads[0].textContent=t("explore");if(heads[1])heads[1].textContent=t("directory");
   const catTitle=document.querySelector("#categories > div > h2");if(catTitle)catTitle.textContent=t("categories");
   const toolsTitle=document.querySelector(".resultshead h2");if(toolsTitle)toolsTitle.textContent=t("tools");
+  applyFreeStatusCopy();
   const sort=document.getElementById("sort");if(sort){sort.setAttribute("aria-label",t("sort"));const keys={default:"recommended",heat:"heat",favorites:"favorites",name:"name",free:"free"};[...sort.options].forEach(o=>o.textContent=t(keys[o.value]||"sort"));}
   const empty=document.getElementById("empty");if(empty)empty.innerHTML=t("empty");
   const fp=document.querySelector(".footer .footgrid p"),fs=document.querySelector(".footer .footgrid small");if(fp)fp.innerHTML=t("footerLead");if(fs)fs.textContent=t("footerNote");
