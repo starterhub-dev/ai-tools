@@ -1,0 +1,62 @@
+{
+  "replicate": {
+    "source": "lobe",
+    "file": "replicate.svg"
+  },
+  "cerebras": {
+    "source": "lobe",
+    "file": "cerebras-color.svg"
+  },
+  "modelscope": {
+    "source": "lobe",
+    "file": "modelscope-color.svg"
+  },
+  "vllm": {
+    "source": "lobe",
+    "file": "vllm-color.svg"
+  },
+  "openwebui": {
+    "source": "lobe",
+    "file": "openwebui.svg"
+  },
+  "antigravity": {
+    "source": "lobe",
+    "file": "antigravity-color.svg"
+  },
+  "together": {
+    "source": "lobe",
+    "file": "together-color.svg"
+  },
+  "fireworks": {
+    "source": "lobe",
+    "file": "fireworks-color.svg"
+  },
+  "notion": {
+    "source": "lobe",
+    "file": "notion.svg"
+  },
+  "brave": {
+    "source": "lobe",
+    "file": "brave-color.svg"
+  },
+  "microsoft": {
+    "source": "lobe",
+    "file": "microsoft-color.svg"
+  },
+  "grammarly": {
+    "source": "simple",
+    "file": "grammarly.svg"
+  },
+  "googletranslate": {
+    "source": "simple",
+    "file": "googletranslate.svg"
+  },
+  "veed": {
+    "source": "simple",
+    "file": "veed.svg"
+  },
+  "symbolab": {
+    "source": "simple",
+    "file": "symbolab.svg"
+  }
+}
