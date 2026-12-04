@@ -1,14 +1,14 @@
 /* Navigation PWA. Explicit public shell allowlist; never cache account/auth/analytics data. */
 const PREFIX="ash-navigation-pwa-";
-const CACHE=PREFIX+"20261204-free-status-1";
+const CACHE=PREFIX+"20261204-brand-1";
 const ROOT=new URL("./",self.registration.scope);
 const CORE=[
   "./",
-  "style.css?v=20261204-free-status-1",
+  "style.css?v=20261204-brand-1",
   "favicon.svg",
   "ai-starter-hub-mark.svg",
   "manifest.webmanifest",
-  "icons.js?v=20261004-3",
+  "icons.js?v=20261204-brand-1",
   "tool-id.js?v=20261203-lifecycle-1",
   "categories.js?v=20261004-2",
   "search-config.js?v=20261028-task-polish-1",
@@ -41,6 +41,7 @@ function classify(request){
   if(request.mode==="navigate"){
     return !u.search&&(rel===""||rel==="index.html")?"home":"bypass";
   }
+  if(/^assets\/brands\/[a-z0-9-]+\.svg$/.test(rel)&&!u.search)return "icon";
   if(!STATIC.has(u.pathname))return "bypass";
   if(u.search&&(!/^\?v=[a-zA-Z0-9._-]{1,80}$/.test(u.search)))return "bypass";
   return ICONS.has(u.pathname)?"icon":"static";

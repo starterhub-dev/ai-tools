@@ -1,5 +1,5 @@
 /* AI Starter Hub icon system
- * Brand icons: Simple Icons CDN with website-favicon fallback.
+ * Brand icons: local product SVGs, then domain favicon and initials.
  * UI icons: lightweight inline SVGs for consistent rendering.
  */
 (() => {
@@ -30,94 +30,125 @@
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.5h.01"/>'
   };
 
-  const brandSlugs = {
-    "ChatGPT":"openai",
-    "Gemini":"googlegemini",
-    "Claude":"claude",
-    "Perplexity":"perplexity",
-    "NotebookLM":"notebooklm",
-    "GitHub Copilot":"githubcopilot",
-    "Gemini Code Assist":"googlegemini",
-    "Cursor":"cursor",
-    "Hugging Face":"huggingface",
-    "Ollama":"ollama",
-    "LM Studio":"lmstudio",
-    "ElevenLabs":"elevenlabs",
-    "Suno":"suno",
-    "DeepSeek":"deepseek",
-    "Kimi":"kimi",
-    "Poe":"poe",
-    "HuggingChat":"huggingface",
-    "Mistral Le Chat":"mistralai",
-    "Grammarly":"grammarly",
-    "DeepL":"deepl",
-    "Google Translate":"googletranslate",
-    "VEED":"veed",
-    "Replit":"replit",
-    "Symbolab":"symbolab",
-    "Meta AI":"metaai",
-    "Monica":"monica",
-    "Freepik AI":"freepik",
-    "Pixlr AI":"pixlr",
-    "v0":"v0",
-    "Cline":"cline",
-    "OpenRouter":"openrouter",
-    "Replicate":"replicate",
-    "ModelScope":"modelscope",
-    "vLLM":"vllm"
-  };
-
-  const verifiedSimpleIconSlugs = new Set(["openai","googlegemini","claude","perplexity","notebooklm","githubcopilot","cursor","huggingface","ollama","lmstudio","elevenlabs","suno","deepseek","kimi","poe","huggingface","mistralai","grammarly","deepl","googletranslate","veed","replit","symbolab","metaai","monica","freepik","pixlr","v0","cline","openrouter","replicate","modelscope","vllm"]);
-
   function svg(name, className = "") {
     const paths = uiPaths[name] || uiPaths.info;
     return '<svg class="ui-svg '+className+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
   }
 
-  const brandImageUrls = {
-    "ChatGPT":"https://chatgpt.com/favicon.ico",
-    "GPT4All":"https://raw.githubusercontent.com/nomic-ai/gpt4all/main/gpt4all-chat/icons/gpt4all.svg",
-    "Fooocus":"https://github.com/lllyasviel/Fooocus/assets/19834515/483fb86d-c9a2-4c20-997c-46dafc124f25"
-  };
-
+  // Local product-name registry. Sources: assets/brands/SOURCES.json.
+  const localBrands = Object.freeze({
+  "ChatGPT": "openai",
+  "Gemini": "gemini",
+  "Claude": "claude",
+  "Perplexity": "perplexity",
+  "NotebookLM": "notebooklm",
+  "Microsoft Copilot": "copilot",
+  "GitHub Copilot": "githubcopilot",
+  "Gemini Code Assist": "gemini",
+  "Cursor": "cursor",
+  "Hugging Face": "huggingface",
+  "Ollama": "ollama",
+  "LM Studio": "lmstudio",
+  "Ideogram": "ideogram",
+  "Adobe Firefly": "adobefirefly",
+  "CapCut": "capcut",
+  "Pika": "pika",
+  "Runway": "runway",
+  "Kling AI": "kling",
+  "Luma Dream Machine": "dreammachine",
+  "Hailuo AI": "hailuo",
+  "ElevenLabs": "elevenlabs",
+  "Suno": "suno",
+  "Udio": "udio",
+  "DeepSeek": "deepseek",
+  "豆包": "doubao",
+  "Kimi": "kimi",
+  "通义千问": "qwen",
+  "文心助手": "wenxin",
+  "腾讯元宝": "yuanbao",
+  "智谱清言": "qingyan",
+  "Poe": "poe",
+  "HuggingChat": "huggingface",
+  "Mistral Le Chat": "mistral",
+  "Google AI Studio": "aistudio",
+  "Groq": "groq",
+  "Grammarly": "grammarly",
+  "DeepL": "deepl",
+  "Google Translate": "googletranslate",
+  "即梦AI": "jimeng",
+  "Clipdrop": "clipdrop",
+  "Remove.bg": "removedotbg",
+  "VEED": "veed",
+  "ComfyUI": "comfyui",
+  "Stable Diffusion": "stability",
+  "CodeGeeX": "codegeex",
+  "Replit": "replit",
+  "Phind": "phind",
+  "Symbolab": "symbolab",
+  "Grok": "grok",
+  "Meta AI": "metaai",
+  "Pi": "pi",
+  "Manus": "manus",
+  "Monica": "monica",
+  "Exa": "exa",
+  "Tavily": "tavily",
+  "Brave Search": "brave",
+  "Notion AI": "notion",
+  "LanguageTool": "languagetool",
+  "Midjourney": "midjourney",
+  "Krea": "krea",
+  "Recraft": "recraft",
+  "Freepik AI": "freepik",
+  "Pixlr AI": "pixlr",
+  "Hedra": "hedra",
+  "Devin Desktop": "devin",
+  "Lovable": "lovable",
+  "v0": "v0",
+  "Cline": "cline",
+  "Roo Code": "roocode",
+  "OpenHands": "openhands",
+  "Devin": "devin",
+  "Google Antigravity": "antigravity",
+  "OpenRouter": "openrouter",
+  "Replicate": "replicate",
+  "Together AI": "together",
+  "Fireworks AI": "fireworks",
+  "Cerebras": "cerebras",
+  "ModelScope": "modelscope",
+  "Kaggle Models": "kaggle",
+  "vLLM": "vllm",
+  "Open WebUI": "openwebui"
+});
+  const root = new URL("./", document.currentScript.src);
+  const sharedHosts = /^(?:github\.com|(?:[^.]+\.)*google\.com|(?:[^.]+\.)*microsoft\.com|(?:[^.]+\.)*amazon\.com|(?:[^.]+\.)*aliyun\.com|(?:[^.]+\.)*tencent\.com|(?:[^.]+\.)*baidu\.com|(?:[^.]+\.)*adobe\.com|(?:[^.]+\.)*huggingface\.co)$/i;
+  function localBrandUrl(name) {
+    return Object.hasOwn(localBrands,name) ? new URL("assets/brands/"+localBrands[name]+".svg",root).href : "";
+  }
+  function websiteHost(websiteUrl) {
+    try { const u=new URL(websiteUrl); return u.protocol==="https:"&&!sharedHosts.test(u.hostname)?u.hostname:""; } catch { return ""; }
+  }
   function firstPartyFaviconUrl(websiteUrl) {
-    try {
-      const host = new URL(websiteUrl).hostname;
-      return 'https://' + host + '/favicon.ico';
-    } catch {
-      return '';
-    }
+    const host=websiteHost(websiteUrl);return host?"https://"+host+"/favicon.ico":"";
   }
-
   function googleFaviconUrl(websiteUrl) {
-    try {
-      const host = new URL(websiteUrl).hostname;
-      return 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=128';
-    } catch {
-      return '';
-    }
+    const host=websiteHost(websiteUrl);return host?"https://www.google.com/s2/favicons?domain="+encodeURIComponent(host)+"&sz=128":"";
   }
-
   function brandUrl(name, websiteUrl) {
-    if (brandImageUrls[name]) return brandImageUrls[name];
-    const slug = brandSlugs[name];
-    if (slug && verifiedSimpleIconSlugs.has(slug)) return 'https://cdn.simpleicons.org/' + slug;
-    // Domain-based favicon resolution is more reliable than assuming /favicon.ico is the correct icon.
-    return googleFaviconUrl(websiteUrl) || firstPartyFaviconUrl(websiteUrl);
+    return localBrandUrl(name)||googleFaviconUrl(websiteUrl)||firstPartyFaviconUrl(websiteUrl);
   }
-
+  function escapeHTML(s) { return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+  function initials(name) { return Array.from(String(name||"AI").trim().replace(/\s+/g,"")).slice(0,2).join("").toUpperCase()||"AI"; }
   function brand(name, websiteUrl) {
-    const src = brandUrl(name, websiteUrl);
-    const simpleOrCustom = Boolean(brandImageUrls[name] || (brandSlugs[name] && verifiedSimpleIconSlugs.has(brandSlugs[name])));
-    const fallback = simpleOrCustom ? googleFaviconUrl(websiteUrl) : firstPartyFaviconUrl(websiteUrl);
-    const fallbackAttr = fallback && fallback !== src ? ' data-fallback="'+fallback+'"' : '';
-    const handler = "if(this.dataset.fallback){const next=this.dataset.fallback;this.dataset.fallback='';this.src=next;return;}this.closest('.brand-icon').dataset.broken='1'";
-    return '<span class="brand-icon" aria-hidden="true"><img src="'+src+'" alt="" loading="lazy" referrerpolicy="no-referrer"'+fallbackAttr+' onerror="'+handler+'"><span class="brand-fallback">'+svg("info")+'</span></span>';
+    const local=localBrandUrl(name),src=local||brandUrl(name,websiteUrl);
+    const fallback=local?"":firstPartyFaviconUrl(websiteUrl);
+    const fallbackAttr=fallback&&fallback!==src?' data-fallback="'+escapeHTML(fallback)+'"':'';
+    const handler="if(this.dataset.fallback){const next=this.dataset.fallback;this.dataset.fallback='';this.src=next;return;}this.closest('.brand-icon').dataset.broken='1';this.remove();";
+    return '<span class="brand-icon" aria-hidden="true"'+(src?'':' data-broken="1"')+'>'+(src?'<img src="'+escapeHTML(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"'+fallbackAttr+' onerror="'+handler+'">':'')+'<span class="brand-fallback brand-initials">'+escapeHTML(initials(name))+'</span></span>';
   }
 
   document.querySelectorAll(".category-brand[data-brand-name], .seo-logo[data-brand-name]").forEach(el => {
     el.innerHTML = brand(el.dataset.brandName, el.dataset.brandUrl);
   });
 
-  window.ASHIcons = { svg, brand, brandUrl };
+  window.ASHIcons = { svg, brand, brandUrl, localBrandUrl };
 })();

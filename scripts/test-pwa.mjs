@@ -27,7 +27,7 @@ for(const scope of ["https://example.test/","https://example.test/ai-tools/"]){
  assert.equal(classify("analytics-config.js?v=1"),"bypass");assert.equal(classify("auth.js"),"bypass");
  assert.equal(classify("events.js?v=1"),"static");assert.equal(classify("app.js?v=1"),"static");
  assert.equal(classify("app.js?token=secret"),"bypass");assert.equal(classify("app.js","cors","POST"),"bypass");
- assert.equal(classify("https://other.test/app.js"),"bypass");assert.equal(classify("pwa/icon-192.png"),"icon");
+ assert.equal(classify("https://other.test/app.js"),"bypass");assert.equal(classify("pwa/icon-192.png"),"icon");assert.equal(classify("assets/brands/openai.svg"),"icon");assert.equal(classify("assets/brands/openai.svg?token=secret"),"bypass");
  for(const entry of vm.runInContext("CORE",context)){
   assert.ok(entry==="./"||existsSync(new URL("../"+entry.split("?")[0],import.meta.url)),entry);
  }
