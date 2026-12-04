@@ -170,3 +170,7 @@ button,a{font:inherit}
   .profile-nav-ad .spcx-ad-label{right:2px;top:2px;font-size:4.5px}
   .back-home{flex:0 0 auto;margin-left:0;padding:5px 6px;font-size:9px}
 }
+
+/* Keep the shared brand resolver's fallback visible in favorites and recents. */
+.favorite-item-icon .brand-icon[data-broken="1"] .brand-fallback,.recent-item-icon .brand-icon[data-broken="1"] .brand-fallback{display:grid!important;place-items:center;width:100%!important;height:100%!important;visibility:visible!important;color:#52617a;font-weight:800;font-size:12px}
+.favorite-item-icon .brand-icon[data-broken="1"] img,.recent-item-icon .brand-icon[data-broken="1"] img{display:none!important}

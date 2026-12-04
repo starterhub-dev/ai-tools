@@ -51,35 +51,8 @@ function relativeTime(timestamp) {
 }
 
 function renderToolBrandIcon(container, item) {
-  container.replaceChildren();
-  const src = window.ASHIcons?.brandUrl?.(item.name, item.url);
-  if (!src) {
-    container.textContent = item.icon || "⭐";
-    return;
-  }
-
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = "";
-  img.loading = "lazy";
-  img.referrerPolicy = "no-referrer";
-
-  let triedFallback = false;
-  img.onerror = () => {
-    if (!triedFallback) {
-      triedFallback = true;
-      try {
-        const host = new URL(item.url).hostname;
-        if (host) {
-          img.src = "https://" + host + "/favicon.ico";
-          return;
-        }
-      } catch {}
-    }
-    img.remove();
-  };
-
-  container.append(img);
+  if(window.ASHIcons){container.innerHTML=window.ASHIcons.brand(item.name,item.url);return;}
+  container.textContent=Array.from(String(item.name||"AI")).slice(0,2).join("");
 }
 
 function renderFavorites() {
