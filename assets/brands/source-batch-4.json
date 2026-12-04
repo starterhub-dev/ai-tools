@@ -1,0 +1,62 @@
+{
+  "aistudio": {
+    "source": "lobe",
+    "file": "aistudio.svg"
+  },
+  "monica": {
+    "source": "lobe",
+    "file": "monica-color.svg"
+  },
+  "exa": {
+    "source": "lobe",
+    "file": "exa-color.svg"
+  },
+  "tavily": {
+    "source": "lobe",
+    "file": "tavily-color.svg"
+  },
+  "midjourney": {
+    "source": "lobe",
+    "file": "midjourney.svg"
+  },
+  "krea": {
+    "source": "lobe",
+    "file": "krea.svg"
+  },
+  "recraft": {
+    "source": "lobe",
+    "file": "recraft.svg"
+  },
+  "hedra": {
+    "source": "lobe",
+    "file": "hedra.svg"
+  },
+  "lovable": {
+    "source": "lobe",
+    "file": "lovable-color.svg"
+  },
+  "v0": {
+    "source": "lobe",
+    "file": "v0.svg"
+  },
+  "cline": {
+    "source": "lobe",
+    "file": "cline.svg"
+  },
+  "roocode": {
+    "source": "lobe",
+    "file": "roocode.svg"
+  },
+  "openhands": {
+    "source": "lobe",
+    "file": "openhands-color.svg"
+  },
+  "devin": {
+    "source": "lobe",
+    "file": "devin-color.svg"
+  },
+  "openrouter": {
+    "source": "lobe",
+    "file": "openrouter-color.svg"
+  }
+}
