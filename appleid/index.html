@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
+    <link rel="canonical" href="https://id-share.xyz/appleid/" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0066cc" />
     <title>免费 Apple ID 共享站 | 美区/日区/港区/台区/韩区 Apple ID 免费分享</title>
     <meta name="description" content="免费分享美区、日区、港区、台区、韩区 Apple ID，仅供在 App Store 登录下载应用使用，每 15 分钟自动更新。点开卡片、通过验证即可查看完整账号密码。" />
     <meta name="keywords" content="免费 Apple ID,Apple ID 共享,美区 Apple ID,日区 Apple ID,港区 Apple ID,Apple ID 免费分享" />
@@ -176,6 +179,8 @@
       .region-name { font-weight: 700; font-size: 15px; }
       .status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--green); font-weight: 600; white-space: nowrap; }
       .status.off { color: var(--red); }
+      .status.unknown { color: var(--amber); }
+      .status.unknown .dot { background: var(--amber); }
       .status.off .dot { background: var(--red); }
       .cred { font-family: var(--mono); font-size: 14.5px; word-break: break-all; line-height: 1.5; }
       .cred .lbl { font-family: inherit; font-size: 11.5px; color: var(--ink-3); display: block; letter-spacing: .04em; }
@@ -319,7 +324,7 @@
         </div>
         <p class="subtitle">免费分享各地区 Apple ID，仅供在 App Store 登录下载应用使用。点任意一张卡片，读完提醒并通过验证后即可查看完整账号密码。</p>
         <div class="stats" role="group" aria-label="账号池统计">
-          <div class="stat"><b id="statTotal">–</b><span>可用账号</span></div>
+          <div class="stat"><b id="statTotal">–</b><span>账号总数</span></div>
           <div class="stat"><b id="statRegions">–</b><span>覆盖地区</span></div>
           <div class="stat"><b id="statOnline">–</b><span>在线账号</span></div>
         </div>
@@ -332,25 +337,21 @@
       </a>
 
       <div class="notice">
-        <b>使用须知：</b>共享账号只在 <b>App Store</b> 里登录，<b>千万不要登录 iCloud</b>，也不要改密码、不要绑自己的手机号。用完即退，账号被锁或被找回属于正常情况，换一个继续用就好。
+        <b>使用须知：</b>共享账号只在 <b>App Store</b> 里登录，<b>千万不要登录 iCloud</b>，也不要改密码、不要绑自己的手机号。用完即退，账号被锁或被找回属于正常情况，换一个继续用就好。本站不会要求你升级或关闭任何账户安全设置；如登录时被要求开启双重认证或绑定你的信息，请停止使用该账号。
       </div>
 
       <details class="tutorial" id="tutorial">
         <summary><span>📖 使用教程</span><span class="tut-arrow">›</span></summary>
         <div class="tut-body">
-        <p class="tut-sub">第一次用共享号，按这 6 步走，全程只在 App Store 里操作。</p>
+        <p class="tut-sub">第一次用共享号，按这 6 步走，全程只在 App Store 里操作，不改动号主的任何安全设置。</p>
         <ol class="tut-steps">
           <li><span class="tut-num">1</span><div><b>打开 App Store</b><p>进 App Store，不要进手机“设置”。</p></div></li>
           <li><span class="tut-num">2</span><div><b>点右上角头像</b><p>在“Today”页面右上角，点你的人像图标。</p></div></li>
           <li><span class="tut-num">3</span><div><b>退出当前账号</b><p>滑到页面底部，点“退出登录”。</p></div></li>
           <li><span class="tut-num">4</span><div><b>输入共享账号和密码</b><p>输入本站卡片里的账号和密码，点“登录”。</p></div></li>
-          <li><span class="tut-num">5</span><div><b>弹出安全提示时，点“其他选项”</b><p>不要直接点“继续”，点下方的“其他选项”。</p></div></li>
-          <li><span class="tut-num">6</span><div><b>选择“不升级”</b><p>不要升级账户安全，点“不升级”就能正常下载应用了。</p></div></li>
+          <li><span class="tut-num">5</span><div><b>如弹出账户安全提示</b><p>这是号主账号的安全设置。不要开启双重认证，不要绑定你的手机号或邮箱，也不要改救援信息。</p></div></li>
+          <li><span class="tut-num">6</span><div><b>需要升级安全设置时，换一个账号</b><p>如果系统要求升级账户安全或完成验证才能继续，请停止登录、换一张卡片，不要更改号主的安全设置。</p></div></li>
         </ol>
-        <figure class="tut-img">
-          <img src="tutorial.jpg" alt="共享 Apple ID 登录教程图解：进入 App Store、点头像、退出当前账号、输入账号密码、选其他选项、选不升级" loading="lazy" />
-          <figcaption>图解：按图操作，6 步搞定</figcaption>
-        </figure>
         <div class="tut-warn">
           <p>下载完记得做这几件事</p>
           <ul>
@@ -380,7 +381,7 @@
           <span class="ad-go">去看看 ›</span>
         </a>
         <div class="foot-row">
-          <p class="foot-note">本站账号均为网络公开分享的共享账号，仅供临时下载应用使用，请勿用于任何付费、绑定或长期用途；账号可用性以点开卡片时的检测状态为准。</p>
+          <p class="foot-note">本站账号均为网络公开分享的共享账号，仅供临时下载应用使用，请勿用于任何付费、绑定或长期用途；账号状态为采集时的记录，不保证一定能登录。如果你是账号所有者，不希望账号在此展示，请通过 <a href="https://github.com/starterhub-dev/ai-tools/issues" target="_blank" rel="noopener">GitHub Issues</a> 联系我们移除。</p>
           <a class="ad-mini" href="https://huing.faka24.com/" target="_blank" rel="noopener"><span class="ad-tag">广告</span>广告位招租 · 联系站长</a>
         </div>
       </footer>
@@ -414,13 +415,13 @@
         </section>
 
         <section id="stepCaptcha" hidden>
-          <p style="margin:16px 0 0;font-size:14.5px;">算出图中算式的结果，答对即可显示完整账号和密码。这一步是为了挡批量抓取，答错了会换一道题。</p>
+          <p style="margin:16px 0 0;font-size:14.5px;">算出图中算式的结果，答对即可显示完整账号和密码。这一步只是确认你在手动操作，本身不能保证账号安全；共享账号请仍按上面的提醒谨慎使用。答错了会换一道题。</p>
           <div class="captcha-row">
             <canvas id="captchaCanvas" width="180" height="60" aria-label="算术验证码图片"></canvas>
             <button class="refresh-btn" id="refreshCaptcha" type="button">换一题</button>
           </div>
           <input class="captcha-input" id="captchaInput" type="text" inputmode="numeric" autocomplete="off" placeholder="输入计算结果，例如 19" aria-label="输入计算结果" />
-          <div class="err" id="captchaErr"></div>
+          <div class="err" id="captchaErr" role="alert" aria-live="polite"></div>
           <div class="actions">
             <button class="btn" id="verifyBtn">验证并显示账号</button>
           </div>
@@ -446,46 +447,6 @@
     <script>
       "use strict";
 
-      /* Embedded snapshot (2026-11-24 14:47, sources: starcoreid / jichangba).
-         Used instantly on load and as fallback if the live JSON fetch fails. */
-      var FALLBACK = {
-        fetched_at: "2026-11-24T14:47:24+08:00",
-        sources: ["starcoreid", "jichangba"],
-        accounts: [
-          {region:"us",account:"BrianBryant1535@outlook.com",password:"4FdA68DTXS",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"liuyiqing011116@163.com",password:"7KQsawTSQFjm",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"jdyf1234@163.com",password:"GX4KHp9MtSXz",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"ymq1381@163.com",password:"9YWAtVUamxug",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"yexiaorusw@163.com",password:"zEbsr9MyA18M",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"mxrhy123@163.com",password:"26nU4eyaH59u",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"yp12312345@163.com",password:"VDTKsYG4Qqgk",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"lxh1661@163.com",password:"b8RRBzUGHZA1",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"linsujuan123456@163.com",password:"esCy2s9FVr9s",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"ly901@163.com",password:"CbgvMnJ4WTAj",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"caiboss1234@163.com",password:"8gTcfuTjPTT7",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"bsg0932@163.com",password:"5Rp89areD44d",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"weizixuan21@163.com",password:"6mXfdN2kDHH6",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"wangjie086@163.com",password:"gSGgCrc5Nj4x",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"zxl6022@163.com",password:"QSdcksV5gcyA",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"sekqy64@163.com",password:"3wVpmsX9PSWU",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"kgs9990@163.com",password:"vna14NX3bE2d",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"wo7812170000@163.com",password:"1wWv84heHFBf",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"tvo4052@163.com",password:"pU5qD73X2yE1",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"hjx1370168@163.com",password:"tRDQSkgTsv91",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"1341938286@qq.com",password:"jsChuNc76mZY",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"benson987654321@163.com",password:"fdkgxPj64Sz9",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"lyong2016@163.com",password:"rgp2vzxX4Bnd",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"iloveipad3@163.com",password:"URbNXu45Bf1m",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"us",account:"shajj1234@163.com",password:"RUSYQGuv3RMK",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"jp",account:"LaytonFayed44953@outlook.com",password:"SGJf1cwHEs",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"hk",account:"lienbay1988@gmail.com",password:"ZbdhWrxB2z",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"hk",account:"WinesickleUreno0006@hotmail.com",password:"dmge9yBh96",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"tw",account:"CaoileCzachor6200@hotmail.com",password:"R6QJ7Ex3Jh",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"kr",account:"JoelWoodrqu@outlook.com",password:"DJ6wRN5kt5",software:"",status:"正常",checked_at:"2026-11-24 14:05:02",source:"starcoreid"},
-          {region:"🇺🇸 美国区 (主力 #1)",account:"us_share01@jichangba-id.com",password:"JcBa@2026Us#81",software:"已购 Shadowrocket ChatGPT / TikTok",status:"🟢 正常可用 · 4分钟前解锁",source:"jichangba"}
-        ]
-      };
-
       var LIVE_URL = "https://raw.githubusercontent.com/starterhub-dev/ai-tools/main/appleid/accounts.json";
 
       var REGIONS = {
@@ -494,19 +455,78 @@
         hk: { name: "中国香港", flag: "🇭🇰" },
         tw: { name: "中国台湾", flag: "🇹🇼" },
         kr: { name: "韩国", flag: "🇰🇷" },
-        cn: { name: "中国大陆", flag: "🇨🇳" }
+        cn: { name: "中国大陆", flag: "🇨🇳" },
+        other: { name: "其他", flag: "🌐" }
       };
-      var REGION_ORDER = ["us", "jp", "hk", "tw", "kr", "cn"];
+      var REGION_ORDER = ["us", "jp", "hk", "tw", "kr", "cn", "other"];
 
-      var state = { data: null, filter: "all", current: null };
+      var state = { data: null, filter: "all", current: null, loadFailed: false, refreshFailed: false };
 
+      /* TESTABLE-BEGIN: pure data helpers, exercised by test-data-logic.mjs with mock data only */
+      var REGION_ALIASES = {
+        "美区": "us", "美国": "us", "us": "us", "usa": "us",
+        "日区": "jp", "日本": "jp", "jp": "jp", "japan": "jp",
+        "港区": "hk", "香港": "hk", "中国香港": "hk", "hk": "hk",
+        "台区": "tw", "台湾": "tw", "中国台湾": "tw", "tw": "tw",
+        "韩区": "kr", "韩国": "kr", "kr": "kr",
+        "国区": "cn", "大陆": "cn", "中国大陆": "cn", "中国": "cn", "cn": "cn"
+      };
       function normRegion(r) {
-        if (r && REGIONS[r]) return r;
-        return "us"; /* legacy entries carry a Chinese label string */
+        if (r == null) return "other";
+        var key = String(r).trim().toLowerCase();
+        return REGION_ALIASES[key] || "other";
       }
-      function isOnline(a) {
-        return !a.status || /正常|可用/.test(String(a.status));
+      /* Explicit status classification. Anything unrecognized is "unknown",
+         never silently treated as available. Negative words win over
+         positive substrings (e.g. 不正常 / 不可用). */
+      function classifyStatus(a) {
+        var s = a && a.status != null ? String(a.status).trim() : "";
+        if (!s) return "unknown";
+        if (/不正常|不可用|异常|锁定|被锁|失效|禁用|停用|错误|offline|locked|invalid|disabled|error/i.test(s)) return "bad";
+        if (/^(正常|可用|在线|ok|active|online|available)$/i.test(s)) return "ok";
+        return "unknown";
       }
+      function parseCheckedMs(checkedAt) {
+        if (!checkedAt) return NaN;
+        return new Date(String(checkedAt).replace(" ", "T") + "+08:00").getTime();
+      }
+      /* Validate + normalize fetched JSON. Returns null when the payload
+         is unusable; entries missing account/password are dropped, never
+         rendered as available. */
+      function sanitizeAccounts(json) {
+        if (!json || typeof json !== "object" || !Array.isArray(json.accounts)) return null;
+        var out = [], dropped = 0;
+        json.accounts.forEach(function (a) {
+          if (!a || typeof a !== "object") { dropped++; return; }
+          var account = typeof a.account === "string" ? a.account.trim() : "";
+          var password = typeof a.password === "string" ? a.password : "";
+          if (!account || !password) { dropped++; return; }
+          out.push({
+            region: normRegion(a.region),
+            account: account,
+            password: password,
+            software: typeof a.software === "string" ? a.software : "",
+            status: typeof a.status === "string" ? a.status : "",
+            checked_at: typeof a.checked_at === "string" ? a.checked_at : "",
+            source: typeof a.source === "string" ? a.source : ""
+          });
+        });
+        var fetchedAt = (typeof json.fetched_at === "string" && !isNaN(new Date(json.fetched_at).getTime()))
+          ? json.fetched_at : "";
+        return { accounts: out, fetched_at: fetchedAt, dropped: dropped };
+      }
+      function computeStats(accounts) {
+        var regionSet = {}, online = 0, perRegion = {};
+        accounts.forEach(function (a) {
+          regionSet[a.region] = true;
+          perRegion[a.region] = (perRegion[a.region] || 0) + 1;
+          if (classifyStatus(a) === "ok") online++;
+        });
+        return { total: accounts.length, regions: Object.keys(regionSet).length, online: online, perRegion: perRegion };
+      }
+      /* TESTABLE-END */
+
+      function isOnline(a) { return classifyStatus(a) === "ok"; }
       function esc(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -543,8 +563,8 @@
          guarantee about login success, and we cannot unlock accounts. */
       var FRESH_WINDOW_MS = 2 * 60 * 60 * 1000;
       function checkedMs(a) {
-        if (!a || !a.checked_at) return NaN;
-        return new Date(String(a.checked_at).replace(" ", "T") + "+08:00").getTime();
+        if (!a) return NaN;
+        return parseCheckedMs(a.checked_at);
       }
       function isStale(a) {
         var t = checkedMs(a);
@@ -566,25 +586,41 @@
       var countLineEl = document.getElementById("countLine");
       var syncLineEl = document.getElementById("syncLine");
 
+      function renderDataState() {
+        document.getElementById("statTotal").textContent = "–";
+        document.getElementById("statRegions").textContent = "–";
+        document.getElementById("statOnline").textContent = "–";
+        filtersEl.innerHTML = "";
+        countLineEl.textContent = "";
+        if (state.loadFailed) {
+          syncLineEl.textContent = "账号数据加载失败";
+          gridEl.innerHTML = '<div class="empty">账号数据暂时不可用，可能是网络或数据服务异常。这不代表账号被锁定，请稍后重试。<br /><br /><button class="chip" type="button" id="retryBtn">重新加载</button></div>';
+          var rb = document.getElementById("retryBtn");
+          if (rb) rb.addEventListener("click", function () { loadData(false); });
+        } else {
+          syncLineEl.textContent = "正在加载账号数据…";
+          gridEl.innerHTML = '<div class="empty">正在加载账号数据…</div>';
+        }
+      }
+
       function render() {
+        if (!state.data) { renderDataState(); return; }
         var accounts = state.data.accounts;
-        /* stats */
-        var regionSet = {}, online = 0, perRegion = {};
-        accounts.forEach(function (a) {
-          var r = normRegion(a.region);
-          regionSet[r] = true;
-          perRegion[r] = (perRegion[r] || 0) + 1;
-          if (isOnline(a)) online++;
-        });
-        document.getElementById("statTotal").textContent = accounts.length;
-        document.getElementById("statRegions").textContent = Object.keys(regionSet).length;
-        document.getElementById("statOnline").textContent = online;
+        /* stats: 在线 = 状态明确为正常的账号数，与卡片状态口径一致 */
+        var stats = computeStats(accounts);
+        var perRegion = stats.perRegion;
+        document.getElementById("statTotal").textContent = stats.total;
+        document.getElementById("statRegions").textContent = stats.regions;
+        document.getElementById("statOnline").textContent = stats.online;
         var ft = fmtTime(state.data.fetched_at);
-        syncLineEl.textContent = ft ? ("本页账号数据为 " + ft + " 同步的一份快照") : "";
+        syncLineEl.textContent = (ft ? ("数据同步时间：" + ft) : "数据同步时间未知") +
+          " · 每 15 分钟采集更新 · 本页每 5 分钟自动刷新" +
+          (state.refreshFailed ? " · 上次刷新失败，显示的是上次成功加载的数据" : "");
 
         /* filter chips */
         var chips = [{ code: "all", name: "全部", n: accounts.length }];
         REGION_ORDER.forEach(function (code) {
+          if (code === "other" && !(perRegion[code] > 0)) return;
           chips.push({ code: code, name: REGIONS[code].name, n: perRegion[code] || 0 });
         });
         filtersEl.innerHTML = chips.map(function (c) {
@@ -602,7 +638,7 @@
 
         /* cards */
         var list = accounts.filter(function (a) {
-          return state.filter === "all" || normRegion(a.region) === state.filter;
+          return state.filter === "all" || a.region === state.filter;
         });
         /* newest-checked first; accounts with no usable check time go last */
         list.sort(function (x, y) {
@@ -612,16 +648,20 @@
           return ty - tx;
         });
         countLineEl.textContent = state.filter === "all"
-          ? "共 " + list.length + " 个共享账号，按最近检测时间排序，刚验过的在前面；超过 2 小时未重新确认的标“可能已锁定”（仅按检测时间判断，不保证能登录）"
+          ? "共 " + list.length + " 个共享账号，按最近检测时间排序，刚验过的在前面；超过 2 小时未重新确认的标“数据较旧”（只是数据时效提示，不代表账号已被锁定，也不保证能登录）"
           : REGIONS[state.filter].name + " · 共 " + list.length + " 个账号，按最近检测时间排序";
         if (!list.length) {
-          gridEl.innerHTML = '<div class="empty">这个地区暂时没有可用账号，换个地区看看，或者稍后再来。</div>';
+          gridEl.innerHTML = accounts.length === 0
+            ? '<div class="empty">当前没有可展示的账号数据，采集更新后会自动出现，请稍后再来。</div>'
+            : '<div class="empty">这个地区暂时没有账号数据，换个地区看看，或者稍后再来。</div>';
           return;
         }
         gridEl.innerHTML = "";
         list.forEach(function (a) {
-          var r = REGIONS[normRegion(a.region)];
-          var on = isOnline(a);
+          var r = REGIONS[a.region] || REGIONS.other;
+          var cls = classifyStatus(a);
+          var statusText = cls === "ok" ? "正常" : (cls === "bad" ? "异常" : "未知");
+          var statusClass = cls === "ok" ? "" : (cls === "bad" ? " off" : " unknown");
           var card = document.createElement("button");
           card.type = "button";
           card.className = "card";
@@ -629,12 +669,12 @@
           card.innerHTML =
             '<span class="card-top"><span class="flag" aria-hidden="true">' + r.flag + '</span>' +
             '<span class="region-name">' + esc(r.name) + '区</span>' +
-            '<span class="status' + (on ? "" : " off") + '"><span class="dot"></span>状态：' + (on ? "正常" : "异常") + "</span></span>" +
+            '<span class="status' + statusClass + '"><span class="dot"></span>状态：' + statusText + "</span></span>" +
             '<span class="cred"><span class="lbl">账号</span>' + esc(maskAccount(a.account)) + "</span>" +
             '<span class="cred"><span class="lbl">密码</span>' + esc(maskPassword(a.password)) + "</span>" +
             (a.software ? '<span class="soft">' + esc(a.software) + "</span>" : "") +
             (rel ? '<span class="checked">' + esc(rel) + "</span>" : "") +
-            (isStale(a) ? '<span class="stale-badge">⚠ 可能已锁定</span><span class="stale-note">超过 2 小时未重新确认，仅按检测时间判断，不保证能登录，也无法代为解锁。</span>' : "") +
+            (isStale(a) ? '<span class="stale-badge">⚠ 数据较旧</span><span class="stale-note">超过 2 小时未重新确认。这是数据时效提示，不代表账号已被锁定，也不保证能登录。</span>' : "") +
             '<span class="open-hint">查看完整账号 ›</span>';
           card.addEventListener("click", function () { openModal(a); });
           gridEl.appendChild(card);
@@ -657,13 +697,16 @@
         stepCaptcha.hidden = step !== "captcha";
         stepReveal.hidden = step !== "reveal";
       }
+      var lastFocused = null;
       function openModal(a) {
         state.current = a;
-        var r = REGIONS[normRegion(a.region)];
+        lastFocused = document.activeElement;
+        var r = REGIONS[a.region] || REGIONS.other;
         document.getElementById("modalSub").textContent = r.flag + " " + r.name + "区 · " + maskAccount(a.account);
         showStep("warn");
         overlay.classList.add("open");
         document.body.style.overflow = "hidden";
+        document.getElementById("closeBtn").focus();
         /* 9-second countdown */
         var left = 9;
         agreeBtn.disabled = true;
@@ -685,7 +728,20 @@
         overlay.classList.remove("open");
         document.body.style.overflow = "";
         if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
       }
+      /* keep Tab focus inside the modal while it is open */
+      overlay.addEventListener("keydown", function (e) {
+        if (e.key !== "Tab" || !overlay.classList.contains("open")) return;
+        var focusable = Array.prototype.filter.call(
+          overlay.querySelectorAll("button, input, [href]"),
+          function (el) { return !el.disabled && el.offsetParent !== null; }
+        );
+        if (!focusable.length) return;
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
       document.getElementById("closeBtn").addEventListener("click", closeModal);
       document.getElementById("doneBtn").addEventListener("click", closeModal);
       overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
@@ -772,14 +828,17 @@
 
       /* ---------- copy ---------- */
       function copyText(text, btn) {
-        function done() {
-          var old = btn.textContent;
-          btn.textContent = "已复制 ✓";
-          setTimeout(function () { btn.textContent = old; }, 1600);
+        var old = btn.textContent;
+        function feedback(ok) {
+          btn.textContent = ok ? "已复制 ✓" : "复制失败，请长按手动复制";
+          setTimeout(function () { btn.textContent = old; }, 2000);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
-        } else { legacyCopy(text); done(); }
+          navigator.clipboard.writeText(text).then(
+            function () { feedback(true); },
+            function () { feedback(legacyCopy(text)); }
+          );
+        } else { feedback(legacyCopy(text)); }
       }
       function legacyCopy(text) {
         var ta = document.createElement("textarea");
@@ -787,8 +846,10 @@
         ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); } catch (e) {}
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
         document.body.removeChild(ta);
+        return ok;
       }
       document.getElementById("copyAccount").addEventListener("click", function () {
         copyText(state.current.account, this);
@@ -797,23 +858,43 @@
         copyText(state.current.password, this);
       });
 
-      /* ---------- data: snapshot first, then live refresh ---------- */
-      state.data = FALLBACK;
-      render();
-      (function loadLive() {
+      /* ---------- data: validated live fetch + periodic refresh ---------- */
+      function loadData(isRefresh) {
+        if (!isRefresh) { state.loadFailed = false; renderDataState(); }
         var ctrl = ("AbortController" in window) ? new AbortController() : null;
         var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 7000) : null;
         fetch(LIVE_URL + "?t=" + Date.now(), ctrl ? { signal: ctrl.signal } : {})
           .then(function (res) { if (!res.ok) throw new Error("http " + res.status); return res.json(); })
           .then(function (json) {
             if (timer) clearTimeout(timer);
-            if (json && Array.isArray(json.accounts) && json.accounts.length) {
-              state.data = json;
-              render();
-            }
+            var clean = sanitizeAccounts(json);
+            if (!clean) throw new Error("invalid data");
+            state.data = clean;
+            state.loadFailed = false;
+            state.refreshFailed = false;
+            render();
           })
-          .catch(function () { if (timer) clearTimeout(timer); /* keep snapshot */ });
-      })();
+          .catch(function () {
+            if (timer) clearTimeout(timer);
+            if (state.data) { state.refreshFailed = true; render(); }
+            else { state.loadFailed = true; renderDataState(); }
+          });
+      }
+      loadData(false);
+      setInterval(function () { loadData(true); }, 5 * 60 * 1000);
+
+      /* ---------- service worker: shell cache only, data stays live ---------- */
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+        var swRefreshing = false;
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (swRefreshing) return;
+          swRefreshing = true;
+          window.location.reload();
+        });
+      }
     </script>
   </body>
 </html>
