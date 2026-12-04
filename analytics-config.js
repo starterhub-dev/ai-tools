@@ -9,5 +9,5 @@
  * passwords, or Cloudflare account credentials here.
  */
 window.ASH_ANALYTICS_CONFIG = Object.freeze({
-  cloudflareBeaconToken: ""
+  cloudflareBeaconToken: "68d005cec54f4708840ca697ce7f05f1"
 });
