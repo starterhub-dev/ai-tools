@@ -1,0 +1,62 @@
+{
+  "openai": {
+    "source": "lobe",
+    "file": "openai.svg"
+  },
+  "gemini": {
+    "source": "lobe",
+    "file": "gemini-color.svg"
+  },
+  "claude": {
+    "source": "lobe",
+    "file": "claude-color.svg"
+  },
+  "perplexity": {
+    "source": "lobe",
+    "file": "perplexity-color.svg"
+  },
+  "notebooklm": {
+    "source": "lobe",
+    "file": "notebooklm.svg"
+  },
+  "copilot": {
+    "source": "lobe",
+    "file": "copilot.svg"
+  },
+  "githubcopilot": {
+    "source": "lobe",
+    "file": "githubcopilot.svg"
+  },
+  "cursor": {
+    "source": "lobe",
+    "file": "cursor.svg"
+  },
+  "huggingface": {
+    "source": "lobe",
+    "file": "huggingface-color.svg"
+  },
+  "ollama": {
+    "source": "lobe",
+    "file": "ollama.svg"
+  },
+  "lmstudio": {
+    "source": "lobe",
+    "file": "lmstudio.svg"
+  },
+  "ideogram": {
+    "source": "lobe",
+    "file": "ideogram.svg"
+  },
+  "adobefirefly": {
+    "source": "lobe",
+    "file": "adobefirefly-color.svg"
+  },
+  "capcut": {
+    "source": "lobe",
+    "file": "capcut.svg"
+  },
+  "pika": {
+    "source": "lobe",
+    "file": "pika.svg"
+  }
+}
