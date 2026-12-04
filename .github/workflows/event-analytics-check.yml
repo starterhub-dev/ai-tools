@@ -1,0 +1,37 @@
+name: Event Analytics Checks
+on:
+  pull_request:
+    paths:
+      - 'events*.js'
+      - 'scripts/test-analytics.mjs'
+      - 'app.js'
+      - 'favorites.js'
+      - 'search-suggestions.js'
+      - 'index.html'
+      - 'tutorials/**'
+      - 'scripts/build-seo-pages.mjs'
+      - '.github/workflows/event-analytics-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'events*.js'
+      - 'scripts/test-analytics.mjs'
+      - 'app.js'
+      - 'favorites.js'
+      - 'search-suggestions.js'
+      - 'index.html'
+      - 'tutorials/**'
+      - 'scripts/build-seo-pages.mjs'
+      - '.github/workflows/event-analytics-check.yml'
+permissions:
+  contents: read
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/test-analytics.mjs
+      - run: node --check app.js && node --check favorites.js && node --check search-suggestions.js && node --check tutorials/tutorial-runtime.js && node scripts/build-seo-pages.mjs

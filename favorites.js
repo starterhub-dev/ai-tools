@@ -49,9 +49,10 @@
   function emit(favorites) { window.dispatchEvent(new CustomEvent("ash:favorites-changed", { detail: { favorites } })); }
   function write(favorites) {
     const cleanItems = clean(favorites);
-    try { localStorage.setItem(KEY, JSON.stringify(cleanItems)); } catch (error) { console.warn("Favorites write failed:", error); }
+    let saved = false;
+    try { localStorage.setItem(KEY, JSON.stringify(cleanItems)); saved = true; } catch (error) { console.warn("Favorites write failed:", error); }
     emit(cleanItems);
-    return cleanItems;
+    return {favorites:cleanItems,saved};
   }
   function has(idOrItem) {
     const id = typeof idOrItem === "string" ? idOrItem : makeId(idOrItem);
@@ -62,9 +63,9 @@
     if (!normalized) return { favorite: false, favorites: read() };
     const current = read();
     if (current.some(entry => entry.toolId === normalized.toolId)) {
-      return { favorite: false, favorites: write(current.filter(entry => entry.toolId !== normalized.toolId)) };
+      return { favorite: false, ...write(current.filter(entry => entry.toolId !== normalized.toolId)) };
     }
-    return { favorite: true, favorites: write([normalized, ...current]) };
+    return { favorite: true, ...write([normalized, ...current]) };
   }
   window.addEventListener("storage", event => {
     if (event.key === KEY || event.key === LEGACY_KEY) emit(read());

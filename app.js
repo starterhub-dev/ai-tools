@@ -175,7 +175,49 @@ const $=s=>document.querySelector(s);
 const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
 let initialRender=true;
 let renderMotionTimer=0;
-function renderCats(){ $("#cats").innerHTML=cats.map(c=>`<button class="cat ${c===active?"active":""}" data-c="${c}">${window.ASHI18n?.category(c)||c}</button>`).join("");document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{active=b.dataset.c;renderCats();render({animate:true})})}
+const ashEvents = window.ASHEvents;
+ashEvents?.configurePage("directory",tools);
+function ashTrack(name,params){
+  try {
+    if (!ashEvents?.isActive()) return null;
+    if (name !== "directory_entered") ashEvents.trackEvent("directory_entered",{entry_type:ashEvents.entryType()});
+    return ashEvents.trackEvent(name,params);
+  } catch (_) { return null; }
+}
+let ashSearchTimer=0, ashPendingSearch=null, ashLastSearchValue=null;
+function ashCancelSearch(){
+  if(ashSearchTimer)window.clearTimeout(ashSearchTimer);
+  ashSearchTimer=0;ashPendingSearch=null;
+}
+function ashFlushSearch(){
+  const pending=ashPendingSearch;ashCancelSearch();
+  if(!pending||!ashEvents?.isActive())return;
+  const {category_id,...params}=pending;
+  if(ashTrack("search_used",params)&&params.result_count===0)
+    ashTrack("search_no_results",{search_id:params.search_id,intent_id:params.intent_id,category_id});
+}
+function ashSearchAfterRender(resultCount,method="typed"){
+  ashCancelSearch();
+  try{
+    if(!ashEvents?.isActive()||!$("#search").value.trim()||!window.SearchCore||!Number.isInteger(resultCount))return;
+    const search_id=ashEvents.newId();if(!search_id)return;
+    const intent_id=window.SearchCore.context($("#search").value).intent||"unknown";
+    ashPendingSearch={search_id,intent_id,result_count:resultCount,search_method:method,category_id:ashEvents.categoryId(active)};
+    if(method==="typed")ashSearchTimer=window.setTimeout(ashFlushSearch,800);
+    else ashFlushSearch();
+  }catch(_){ashCancelSearch();}
+}
+window.addEventListener("ash:events-consent-changed",()=>{ashCancelSearch();ashLastSearchValue=null;ashTrack("directory_entered",{entry_type:ashEvents?.entryType()||"unknown"});});
+function renderCats(){
+  $("#cats").innerHTML=cats.map(c=>`<button class="cat ${c===active?"active":""}" data-c="${c}">${window.ASHI18n?.category(c)||c}</button>`).join("");
+  document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{
+    const previous=active;
+    ashFlushSearch();active=b.dataset.c;renderCats();const count=render({animate:true});
+    if(previous!==active&&ashEvents?.isActive())ashTrack("category_selected",{
+      category_id:ashEvents.categoryId(active),previous_category_id:ashEvents.categoryId(previous),result_count:count
+    });
+  });
+}
 function esc(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function normalize(s){return String(s||"").toLowerCase().replace(/[\s_\-]+/g,"").trim()}
 function toolSlug(name){
@@ -212,11 +254,15 @@ function syncFavoriteButton(button){
 }
 function bindRecentLinks(){
   document.querySelectorAll(".open").forEach(link=>{
-    link.addEventListener("click",()=>{
+    link.addEventListener("click",event=>{
       const article=link.closest(".card");
       const name=article?.dataset.name||"";
       const tool=tools.find(item=>item[0]===name);
       if(tool&&window.ASHRecent)window.ASHRecent.add({toolId:getToolId(tool),name:tool[0],url:tool[5],category:tool[2],company:tool[6],icon:tool[1]});
+      if(tool&&!event.defaultPrevented&&ashEvents?.isActive()){
+        ashFlushSearch();
+        ashTrack("tool_opened",{tool_id:getToolId(tool),category_id:ashEvents.categoryId(mainCategory(tool)),entry_source:"card",open_target:"new_tab"});
+      }
     });
   });
 }
@@ -229,7 +275,8 @@ function bindFavoriteButtons(){
       const toolId=decodeURIComponent(button.dataset.favoriteToolId||"");
       const tool=tools.find(item=>getToolId(item)===toolId);
       if(!tool||!window.ASHFavorites)return;
-      window.ASHFavorites.toggle({toolId:getToolId(tool),name:tool[0],url:tool[5],category:tool[2],company:tool[6],icon:tool[1]});
+      const result=window.ASHFavorites.toggle({toolId:getToolId(tool),name:tool[0],url:tool[5],category:tool[2],company:tool[6],icon:tool[1]});
+      if(result?.favorite&&result.saved&&ashEvents?.isActive())ashTrack("favorite_added",{tool_id:getToolId(tool),entry_source:"card"});
       syncFavoriteButton(button);
       if(!reducedMotion){
         button.classList.remove("is-bouncing");
@@ -301,15 +348,55 @@ function render({animate=false}={}){
     renderMotionTimer=window.setTimeout(()=>grid.classList.remove("is-updating"),90);
   }
 
-  bindFavoriteButtons();bindRecentLinks()
+  bindFavoriteButtons();bindRecentLinks();
+  return a.length;
 }
-function syncSearch(){const v=$("#search").value||"";if(v!==window.__lastSearchValue){window.__lastSearchValue=v;render()}}
+function syncSearch(event){
+  const v=$("#search").value||"";
+  const changed=v!==window.__lastSearchValue;
+  let count;
+  if(changed){window.__lastSearchValue=v;count=render();}
+  if(!ashEvents?.isActive())return;
+  if(event?.isComposing){ashCancelSearch();return;}
+  if(!v.trim()){ashCancelSearch();ashLastSearchValue=null;return;}
+  if(v===ashLastSearchValue){
+    if(event?.type==="search"||event?.key==="Enter"){
+      if(ashPendingSearch)ashPendingSearch.search_method="submit";
+      ashFlushSearch();
+    }
+    return;
+  }
+  ashLastSearchValue=v;
+  ashSearchAfterRender(count??document.querySelectorAll("#grid .card").length,event?.type==="search"||event?.key==="Enter"?"submit":"typed");
+}
 ["input","compositionend","search"].forEach(ev=>$("#search").addEventListener(ev,syncSearch));
+$("#search").addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.isComposing&&ashEvents?.isActive())syncSearch(event);});
+// Called from suggestion clicks after existing results are rendered; no extra render in disabled mode.
+window.ASHTrackSuggestion=()=>{
+  if(!ashEvents?.isActive())return;
+  ashLastSearchValue=$("#search").value||"";
+  ashSearchAfterRender(document.querySelectorAll("#grid .card").length,"suggestion");
+};
 window.addEventListener("ash:favorites-changed",()=>document.querySelectorAll(".favorite-button").forEach(syncFavoriteButton));
 $("#sort").onchange=()=>render({animate:true});
 window.addEventListener("ash:language-changed",()=>{renderCats();render({animate:true});if(window.SearchSuggestions?.refresh)window.SearchSuggestions.refresh();});
 renderCats();render();
-function pickTask(task){if(task==="工作总结润色"){$("#search").value="润色工作总结";active="全部";renderCats();render({animate:true});window.SearchSuggestions?.refresh?.();$("#tools").scrollIntoView({behavior:"smooth",block:"start"});return}const c=taskMap[task];if(c){active=c;renderCats();render({animate:true})}$("#tools").scrollIntoView({behavior:"smooth",block:"start"})}
+ashTrack("directory_entered",{entry_type:ashEvents?.entryType()||"unknown"});
+const ashTaskIds={"聊天":"starter_chat","学习":"starter_learn","写作":"starter_write","图片":"starter_image","视频":"starter_video","编程":"starter_code","工作总结润色":"work_summary_polish"};
+function ashTaskSelected(task,count){
+  if(ashEvents?.isActive()&&Object.prototype.hasOwnProperty.call(ashTaskIds,task))ashTrack("task_selected",{
+    task_id:ashTaskIds[task],category_id:ashEvents.categoryId(active),result_count:count
+  });
+}
+function pickTask(task){
+  ashFlushSearch();
+  if(task==="工作总结润色"){
+    $("#search").value="润色工作总结";active="全部";renderCats();const count=render({animate:true});
+    ashTaskSelected(task,count);window.SearchSuggestions?.refresh?.();$("#tools").scrollIntoView({behavior:"smooth",block:"start"});return;
+  }
+  const c=taskMap[task];if(c){active=c;renderCats();const count=render({animate:true});ashTaskSelected(task,count);}
+  $("#tools").scrollIntoView({behavior:"smooth",block:"start"});
+}
 
 const sitebar=document.querySelector(".sitebar");
 let navTick=false;
