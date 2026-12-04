@@ -58,7 +58,7 @@ function draw(options){
   box.querySelectorAll("[data-name]").forEach(b=>b.onclick=function(){
     input.value=this.dataset.name;
     box.hidden=true;
-    if(typeof render==="function")render({animate:true});
+    if(typeof render==="function"){render({animate:true});window.ASHTrackSuggestion?.();}
     setTimeout(function(){
       const cards=document.querySelectorAll(".card");
       for(let i=0;i<cards.length;i++){

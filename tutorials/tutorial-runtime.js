@@ -15,6 +15,23 @@ if(!tool){
  TI.bindPicker(); TI.bindSync(()=>location.reload()); return;
 }
 const [originalTitle,icon,originalCat,originalDesc,originalFree,url,publisher]=tool;
+const ashEvents=window.ASHEvents;
+ashEvents?.configurePage("tool_detail",tools);
+function ashDetailSource(){
+  try{
+    const ref=new URL(document.referrer);
+    if(ref.origin!==location.origin)return "direct";
+    return /^(?:\/ai-tools)?\/(?:index\.html)?$/.test(ref.pathname)?"directory":"other";
+  }catch(_){return "direct";}
+}
+function ashRecordDetail(){
+  try{
+    if(!ashEvents?.isActive())return;
+    const tool_id=window.ASHToolId?.fromUrl(url),entry_source=ashDetailSource();
+    ashEvents.trackEvent("tool_detail_viewed",{tool_id,category_id:ashEvents.categoryId(originalCat),entry_source});
+    ashEvents.trackEvent("tutorial_viewed",{tool_id,tutorial_type:p.videos?.length?"mixed":"text",entry_source});
+  }catch(_){}
+}
 const fallback={
 "聊天 / 综合":{mode:"chat",learn:"先提出一个具体问题，再继续追问。",learnEn:"Start with one concrete question, then refine it.",task:"完成一次真实的小任务。",taskEn:"Complete one small real task.",prompt:"请用零基础能看懂的方式解释这个问题，并给出可执行步骤。",promptEn:"Explain this for a beginner and give actionable steps.",tip:"具体描述目标、对象和限制条件。",tipEn:"State the goal, audience, and constraints.",avoid:"不要一次塞进太多互不相关的要求。",avoidEn:"Do not mix many unrelated tasks in one prompt."},
 "聊天 / 办公":{mode:"office",learn:"从总结、改写或整理开始。",learnEn:"Start with summarizing, rewriting, or organizing.",task:"把一段杂乱内容整理成清晰结果。",taskEn:"Turn messy content into a clear result.",prompt:"把下面内容整理成要点、待办和缺失信息。",promptEn:"Turn the text below into key points, actions, and missing information."},
@@ -122,7 +139,21 @@ function render(){
  document.querySelectorAll("[data-icon]").forEach(el=>{el.innerHTML=ASHIcons.svg(el.dataset.icon);});
  const copy=document.querySelector("#copyPrompt");copy?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(p.prompt);}catch(e){const ta=document.createElement("textarea");ta.value=p.prompt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}copy.textContent=TI.t("copied");setTimeout(()=>copy.textContent=TI.t("copyPrompt"),1500);});
  TI.bindPicker();
+ // Bind only the actual official tool links, never tutorial/video or source links.
+ document.querySelectorAll("#app a[href]").forEach(link=>{
+   if(link.getAttribute("href")!==url)return;
+   link.addEventListener("click",event=>{
+     try{
+       if(!event.defaultPrevented&&ashEvents?.isActive())ashEvents.trackEvent("tool_opened",{
+         tool_id:window.ASHToolId?.fromUrl(url),category_id:ashEvents.categoryId(originalCat),
+         entry_source:"tutorial",open_target:link.target==="_blank"?"new_tab":"same_tab"
+       });
+     }catch(_){}
+   });
+ });
+ ashRecordDetail();
 }
+window.addEventListener("ash:events-consent-changed",ashRecordDetail);
 TI.bindSync(render);
 render();
 })().catch(e=>{console.error(e);document.querySelector("#app").innerHTML='<section class="section"><h2>'+esc?.(TI.t("loadFail"))+'</h2><p class="lead">'+esc?.(TI.t("loadFailLead"))+'</p></section>';});
