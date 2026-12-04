@@ -1,10 +1,10 @@
 /* Navigation PWA. Explicit public shell allowlist; never cache account/auth/analytics data. */
 const PREFIX="ash-navigation-pwa-";
-const CACHE=PREFIX+"20261204-1";
+const CACHE=PREFIX+"20261204-free-status-1";
 const ROOT=new URL("./",self.registration.scope);
 const CORE=[
   "./",
-  "style.css?v=20261027-news-1",
+  "style.css?v=20261204-free-status-1",
   "favicon.svg",
   "ai-starter-hub-mark.svg",
   "manifest.webmanifest",
@@ -12,7 +12,7 @@ const CORE=[
   "tool-id.js?v=20261203-lifecycle-1",
   "categories.js?v=20261004-2",
   "search-config.js?v=20261028-task-polish-1",
-  "i18n.js?v=20261203-title-149",
+  "i18n.js?v=20261204-free-status-1",
   "search-core.js?v=20261203-lifecycle-1",
   "favorites.js?v=20261204-phase-b-1",
   "recent.js?v=20261004-1",
