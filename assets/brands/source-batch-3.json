@@ -1,0 +1,58 @@
+{
+  "dreammachine": {
+    "source": "lobe",
+    "file": "dreammachine.svg"
+  },
+  "poe": {
+    "source": "lobe",
+    "file": "poe-color.svg"
+  },
+  "groq": {
+    "source": "lobe",
+    "file": "groq.svg"
+  },
+  "deepl": {
+    "source": "lobe",
+    "file": "deepl-color.svg"
+  },
+  "jimeng": {
+    "source": "lobe",
+    "file": "jimeng-color.svg"
+  },
+  "clipdrop": {
+    "source": "lobe",
+    "file": "clipdrop.svg"
+  },
+  "comfyui": {
+    "source": "lobe",
+    "file": "comfyui-color.svg"
+  },
+  "codegeex": {
+    "source": "lobe",
+    "file": "codegeex-color.svg"
+  },
+  "replit": {
+    "source": "lobe",
+    "file": "replit-color.svg"
+  },
+  "phind": {
+    "source": "lobe",
+    "file": "phind.svg"
+  },
+  "grok": {
+    "source": "lobe",
+    "file": "grok.svg"
+  },
+  "metaai": {
+    "source": "lobe",
+    "file": "metaai-color.svg"
+  },
+  "pi": {
+    "source": "lobe",
+    "file": "pi.svg"
+  },
+  "manus": {
+    "source": "lobe",
+    "file": "manus.svg"
+  }
+}
