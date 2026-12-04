@@ -1,0 +1,26 @@
+{
+  "stability": {
+    "source": "lobe",
+    "file": "stability-color.svg"
+  },
+  "freepik": {
+    "source": "simple",
+    "file": "freepik.svg"
+  },
+  "pixlr": {
+    "source": "simple",
+    "file": "pixlr.svg"
+  },
+  "kaggle": {
+    "source": "simple",
+    "file": "kaggle.svg"
+  },
+  "languagetool": {
+    "source": "simple",
+    "file": "languagetool.svg"
+  },
+  "removedotbg": {
+    "source": "simple",
+    "file": "removedotbg.svg"
+  }
+}
