@@ -117,7 +117,13 @@ const checks = [];
 for (const [name, profile] of entries) {
   const videos = Array.isArray(profile.videos) ? profile.videos : [];
   if (!videos.length) {
-    checks.push({ name, video: null, result: { ok: false, hard: true, reason: "no-videos" } });
+    if (profile.videoExempt) {
+      // Tool has no suitable tutorial video yet (e.g. brand-new product).
+      // Warn so it stays visible, but do not fail the whole check.
+      checks.push({ name, video: null, result: { ok: false, hard: false, reason: "no-videos-exempt" } });
+    } else {
+      checks.push({ name, video: null, result: { ok: false, hard: true, reason: "no-videos" } });
+    }
     continue;
   }
 
@@ -145,10 +151,10 @@ const toolsWithoutHealthyVideo = entries
   .map(([name, profile]) => {
     const videos = Array.isArray(profile.videos) ? profile.videos : [];
     const ownChecks = checks.filter(item => item.name === name);
-    return [name, videos, ownChecks];
+    return [name, videos, ownChecks, profile.videoExempt === true];
   })
-  .filter(([, videos, ownChecks]) =>
-    videos.length === 0 ||
+  .filter(([, videos, ownChecks, videoExempt]) =>
+    (videos.length === 0 && !videoExempt) ||
     (!ownChecks.some(item => item.result.ok) && ownChecks.some(item => item.result.hard))
   );
 
