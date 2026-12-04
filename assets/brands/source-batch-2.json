@@ -1,0 +1,58 @@
+{
+  "runway": {
+    "source": "lobe",
+    "file": "runway.svg"
+  },
+  "kling": {
+    "source": "lobe",
+    "file": "kling-color.svg"
+  },
+  "hailuo": {
+    "source": "lobe",
+    "file": "hailuo-color.svg"
+  },
+  "elevenlabs": {
+    "source": "lobe",
+    "file": "elevenlabs.svg"
+  },
+  "suno": {
+    "source": "lobe",
+    "file": "suno.svg"
+  },
+  "udio": {
+    "source": "lobe",
+    "file": "udio-color.svg"
+  },
+  "deepseek": {
+    "source": "lobe",
+    "file": "deepseek-color.svg"
+  },
+  "kimi": {
+    "source": "lobe",
+    "file": "kimi-color.svg"
+  },
+  "doubao": {
+    "source": "lobe",
+    "file": "doubao-color.svg"
+  },
+  "qwen": {
+    "source": "lobe",
+    "file": "qwen-color.svg"
+  },
+  "wenxin": {
+    "source": "lobe",
+    "file": "wenxin-color.svg"
+  },
+  "yuanbao": {
+    "source": "lobe",
+    "file": "yuanbao-color.svg"
+  },
+  "qingyan": {
+    "source": "lobe",
+    "file": "qingyan-color.svg"
+  },
+  "mistral": {
+    "source": "lobe",
+    "file": "mistral-color.svg"
+  }
+}
