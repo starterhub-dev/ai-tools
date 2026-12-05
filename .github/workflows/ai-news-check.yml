@@ -56,6 +56,7 @@ jobs:
           node --check i18n.js
           node --check scripts/news/fetch-ai-news.mjs
           node --check scripts/news/validate-ai-news.mjs
+          node --check scripts/news/daily-health-report.mjs
           node --check scripts/build-seo-pages.mjs
           node --input-type=module --check < news/ai-intelligence.js
           node --input-type=module --check < profile.js
