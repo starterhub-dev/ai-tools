@@ -31,7 +31,8 @@ const checks = [
   ["mobile sprint control and heal priority are visible", html.includes('id="sprint"') && source.includes("keys.shift=true") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
   ["depleted resource states rendered", source.includes("n.stock<=0")],
   ["enemy approach warning present", source.includes("感染者 ')+' 接近") || source.includes("感染者 '+arrowTo(enemyTarget)+' 接近")],
-  ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")]
+  ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
+  ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")]
 ];
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
