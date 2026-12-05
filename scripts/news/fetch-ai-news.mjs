@@ -40,7 +40,9 @@ const SOURCE_DEFS = [
 ];
 
 const MAX_ITEMS = 80;
-const KEEP_DAYS = 14;
+const RETENTION_DAYS = 14;
+const FRESHNESS_BUFFER_DAYS = 3;
+const KEEP_DAYS = RETENTION_DAYS - FRESHNESS_BUFFER_DAYS;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -395,6 +397,9 @@ const merged = dedupe([...all, ...(existing.items || [])])
 
 if (!all.length && !(existing.items || []).length) {
   throw new Error("All news sources failed and no existing feed is available.");
+}
+if (!merged.length) {
+  throw new Error("No fresh AI news items remain after the 11-day safety window; refusing to overwrite the feed.");
 }
 
 const ranked = rank(merged).slice(0, MAX_ITEMS);
