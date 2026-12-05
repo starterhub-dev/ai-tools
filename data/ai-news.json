@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T00:01:41.529Z",
+  "updatedAt": "2026-12-05T01:27:42.495Z",
   "sourceStatus": {
     "checked": [
       "OpenAI",
@@ -29,9 +29,7 @@
       "Google News · Taiwan",
       "Google News · Europe"
     ],
-    "errors": [
-      "Google News · South Korea: 429 Too Many Requests"
-    ]
+    "errors": []
   },
   "items": [
     {
@@ -95,16 +93,28 @@
       "region": "India"
     },
     {
-      "id": "news-wqk54n",
+      "id": "news-e8qo6f",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "What AI policy for France's next president? - Euronews.com",
-      "excerpt": "What AI policy for France's next president? Euronews.com",
-      "source": "Euronews.com",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQmUwS1J5eTFiRVZTSi1wVjZ2VF9QbVJmTFA0NXRTODRDMlRSSTc1ajZtUnhwT1hCaVk1VGZqN0dCU2NuNGZHTzh3bkZfSFh4T2ktOGhTNk45T09JYm9abHU4UEJXb3ZUaWM1UnlZNXM5YkNlRDlJYnFUR1A4RUZHX2tFV295a1BSZ25sYUNhZDA5M2lnZkdRc290bGJFeC1xbndiQmlHZDZKV2V1aVAyVw?oc=5",
-      "publishedAt": "2026-12-04T21:33:40.000Z",
+      "title": "Guess launches new AI-enhanced Europe website, Spanish team played big part in development - FashionNetwork France",
+      "excerpt": "Guess launches new AI-enhanced Europe website, Spanish team played big part in development FashionNetwork France",
+      "source": "FashionNetwork France",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPdWQ3RnhwN3FTWFhzdWtJUERMd2ZFYkFWZVVIWFdtVVQ0NDZ5RnpIWVhfTXV5ZkNWaEo1Q3lFUnplQVRUQ1ZLdUZsZHIyRzl0TW92TTZROEI3NThMbEhaRDR4MGtYVEZYdHBWbF9WaXFCU1VNdENtYzVSYnlnZk1Bd1VJMWdhODd5d3JvNzF5c1IxV3VETEFpa0RSaVFHSHUtUG5LbGtVQzNWS1Y4MXBUaGxQWlVxWjVMQlF2Z2djS09qaU1oN2ZoaU03OEVhaWxrQk00?oc=5",
+      "publishedAt": "2026-12-04T10:38:48.000Z",
       "sourceKind": "regional",
       "region": "Europe"
+    },
+    {
+      "id": "news-3xd566",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "King Charles III and tech leaders unveil principles to head off ‘existential risks’ of AI - Yahoo News Canada",
+      "excerpt": "King Charles III and tech leaders unveil principles to head off ‘existential risks’ of AI Yahoo News Canada",
+      "source": "Yahoo News Canada",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1kNkJyYVlBM0RqV1dReTJHUlNWUklsOGdmUUNqdGpEdU9JWTlUWFYzNG16aFZLekc1dV83WTE5aU9WaGVpZEVXWGtZRTQtQmpCWWFxVzRVTU5nNVlWbHNaQVJ6VFJGemUyNlRjVGxla011enJsYWRYbXRn?oc=5",
+      "publishedAt": "2026-12-05T00:02:00.000Z",
+      "sourceKind": "regional",
+      "region": "Canada"
     },
     {
       "id": "news-jtkjbf",
@@ -119,30 +129,6 @@
       "region": "Australia"
     },
     {
-      "id": "news-bx9nue",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "What Is Lifting Xtend AI Robotics (NYSE:XTND) Penny Stock 7% as a USD 40.5 Million STRIKER Order Anchors Its Backlog? - kalkine.ca",
-      "excerpt": "What Is Lifting Xtend AI Robotics (NYSE:XTND) Penny Stock 7% as a USD 40.5 Million STRIKER Order Anchors Its Backlog? kalkine.ca",
-      "source": "kalkine.ca",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPRlR1dTgwcWdSMWdRSEwxNFpHZnk1WXdENWpvcUlaaFJDdzI0Z3JCeVNidlRNbjVwaUs2dm5mdnRxVld0dnpaVFg3MUdOMzRMdS1wZklLZGUyMkkxcms2TnllUEhfbWRySjhEdE12NWhlLTEydzRwNTRRUWxjLXdqZC1zTDJPNWVBY19ERzlEeDdGcDVJVE0tckYyUUZWcUVaaUdld01tSTJROHQ3eW85Qi1TcVQ3MmR3OFJfaGRSQlJfR3lFMVpmWnhBM1hVRENVVFUxLVM2NFhDQ0xFUFVXdElsbzV5aDRSY3VOOGJ0Y1M?oc=5",
-      "publishedAt": "2026-12-04T19:23:00.000Z",
-      "sourceKind": "regional",
-      "region": "Canada"
-    },
-    {
-      "id": "news-c59vps",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion - South China Morning Post",
-      "excerpt": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion South China Morning Post",
-      "source": "South China Morning Post",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPcGtKWm8tUXJoakE2cHl6cUZjN3YxZEFja0dhNElqcjMtd0lsRlZYOHVRS3ZWLVRLdGw1VHNuSnF1SlVJdHhxeVRNLS1LTHV5blpMUjU1S1ZNSnNqeVlXOW5MVll1bzRuS0hvdTR1SkJjR0l4RmRmZTZRcm8yaUhjMGVwN3k4ZGJ3NGZkc21mb3B6QlgtZGtvMVB2eEpuZFc5aFItSnlxbFJaZmhXYzlBT0pXONIBswFBVV95cUxPRmNWVUVRV1BVNlUwV1pxR29fYzJxZ3hhYm5oNWE5dGVaRVl5ei1xbWFOYjNVbjdaMUNKUUE0Y1BWS1c4NlBDbXNrRkZ2ZnJ0aTFuU0VwVXM0clhvd3BEMl9jTXAyeGhGZnIxQ0JMdE9KNV9sMjJWZ1dFRTZkUHJTWHczUHp4UHROcmQ0b0xqRENxSVBYZXJrWS0yRHh1czVEdzhPVzZoYXBiTjdxbldtN2dSZw?oc=5",
-      "publishedAt": "2026-12-04T21:52:05.000Z",
-      "sourceKind": "regional",
-      "region": "Singapore"
-    },
-    {
       "id": "news-75612j",
       "type": "major",
       "label": "🔴 AI 大事",
@@ -155,26 +141,50 @@
       "region": "Brazil"
     },
     {
-      "id": "news-kk6c4j",
+      "id": "news-cyish",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "AI investment boom boosts US manufacturing and construction hiring; job market improves - 联合早报",
+      "excerpt": "AI investment boom boosts US manufacturing and construction hiring; job market improves 联合早报",
+      "source": "联合早报",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNHJzOHJJUlE5XzZSNGlDNFp6NlVONFhxYzRzUkJNNmE1SUdQYXdqd3I3NExoMUpCVk0zRjZHWHlERnI1UWthMEc5MnpKZmEtdW5xb0hlYXJidTlWTXBTeWx0T3dIMFI2bk9xX0dVdnJRaU5ydnRJNWI1RG9uODFwYlhpOVBWY3NGVDJmOEtTUnNrYmN2MTFjV0QzOUktVFpTYW9jZFFPeXowYkNsemNlM2x4R3VLblFwVDU5ZTR4Vk1sakg0?oc=5",
+      "publishedAt": "2026-12-04T15:13:54.000Z",
+      "sourceKind": "regional",
+      "region": "Singapore"
+    },
+    {
+      "id": "news-1jhelo",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "山东：一声冲锋号，满目“智”潮升 - Sohu",
-      "excerpt": "山东：一声冲锋号，满目“智”潮升 Sohu",
-      "source": "Sohu",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZnJxWG5Xbkl3dll0OF95MjM4Y3Q5aXRIcnNBdWR3cTM5TEQ0eDc0OUI1eUdidFRSYkRqWFhtV1kwdHo5RnExWHRtT1ZlVnBqeXREMTNUanpUazFOdEFOREdVb0NPV3VTREhLeEk4SmtTMEo1dVNYZENvRlU1UWVmTHY2UHJ0OW1VUWR5ag?oc=5",
-      "publishedAt": "2026-12-04T23:14:00.000Z",
+      "title": "工信部组织开展“智赋万企”人工智能赋能中小企业全国行活动 - 新浪网",
+      "excerpt": "工信部组织开展“智赋万企”人工智能赋能中小企业全国行活动 新浪网",
+      "source": "新浪网",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1tOHBQTnFmZGxWTEdGRGZqVmJuNU43WWVUUDlvRXZnbkZXMlhtSWFVX2FwZEVCejZ3dFZGclMyN3M5aFJyZTRHQ1lvTmF3QW9LWkY1TGlma0xqTWZNM3pzNkVtSzhieWZmQ25yem5vNnZZZw?oc=5",
+      "publishedAt": "2026-12-05T00:04:47.000Z",
       "sourceKind": "regional",
       "region": "China"
     },
     {
-      "id": "news-1nuimol",
+      "id": "news-19o8u9f",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "Droits d'auteur: des pays européens appellent à rémunérer les médias et artistes utilisés par l'IA - RFI",
-      "excerpt": "Droits d'auteur: des pays européens appellent à rémunérer les médias et artistes utilisés par l'IA RFI",
-      "source": "RFI",
-      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxPRk41U0lDLXltX1hONzBSaDQwMHBEdzZiallCWjJwVGl6MEVDX3E5OGN2Rkk4SmNPRWtHRVpSWG0xWDJDci0tb0RLRkItc2plWng1dFh3Y0M5RENXbnBia2p0cGxqa3FKSHk4cTlOeV96cGtsLVF6dWhPcWNhS0trMzJyR0NTajdWanhuSmhwR0ZKa2U0VnNHUDdsR3gyQXVHQ25KRUlqX290QVIxXzdZX2NOa01kRmxJaUxoUUxMNVFNWk9tdnR4TlBqc2Z4MDBGeFpzalByNV9kRXdaWW82dVF2NWhUS1EyVk5idm5ZMjZrRHVGYVZsLW13aU1EZnd5dVhUVmxzeVFjQ0tYSHFJb1VpMzZmUDNhZm9IQ29B?oc=5",
-      "publishedAt": "2026-12-04T23:00:00.000Z",
+      "title": "비트코인 5만 달러선 붕괴…AI 암호 위협 공포에 2년 4개월 만 최저,지금으로선이 준 충격파? - CBC뉴스",
+      "excerpt": "비트코인 5만 달러선 붕괴…AI 암호 위협 공포에 2년 4개월 만 최저,지금으로선이 준 충격파? CBC뉴스",
+      "source": "CBC뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5vcW56dnBpNUZKaHRuVm9BWlhEdlp1VzdzbmZET082eVdYNU5XcUd5dUw3em1fMk9tUGxMX3hUTk9fSEwzeXl3X3hTd3FaNzlTRVZpQ0VXOVJmU2J4MVd6QmtYTU9ZZEtO?oc=5",
+      "publishedAt": "2026-12-05T00:55:00.000Z",
+      "sourceKind": "regional",
+      "region": "South Korea"
+    },
+    {
+      "id": "news-njwxvw",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "Compiègne : la French Tech Picardie organise une soirée consacrée à l’intelligence artificielle - La Gazette France",
+      "excerpt": "Compiègne : la French Tech Picardie organise une soirée consacrée à l’intelligence artificielle La Gazette France",
+      "source": "La Gazette France",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWHVaNjVUaUVSeGpfbGljbUthNFVBZjRVakwwdWt2QmdSMXBrU2JyTGhRdVE3Y284NVAtQjZzMGx4WXJIdGxkb252UXdNYVEwSWp2b1AwYWhzbk84NEVZeVlTRkRaZUlrbmh6Qk5UVVl2NENlckRER0xra1ludjRKWlhJZW1zTWFlcS0wbnNGQjc4a3hXVEw1MnA2Q3JVdjJmS0FTckl3ZUxibEhPdjVaNWFXWllYM0lUSzNnTnZnMVg2SmhqVEVXOE1XS04?oc=5",
+      "publishedAt": "2026-12-04T21:36:23.000Z",
       "sourceKind": "regional",
       "region": "France"
     },
@@ -191,28 +201,16 @@
       "region": "Germany"
     },
     {
-      "id": "news-qdcfh7",
+      "id": "news-p29tbc",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "守護水獺、識風獅爺！金大AI營深耕金門- 生活新聞 - PChome Online 新聞",
-      "excerpt": "守護水獺、識風獅爺！金大AI營深耕金門- 生活新聞 PChome Online 新聞",
-      "source": "PChome Online 新聞",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTlpvcjdla0dKa3VJeTI1VkdiclBsWjFMbVN3R1JCYldBMlVSRVk4dzBmeUV4UGpublZvcHNqQVo2bmxnbVNzN21wS20zWTlST3JfVXc5QVJsVE9VVVJBclhyaGtHdWNqYUt1U1VBRVZxVHgtZk1TeVRDZExjS3FvcEo3aHo4TVNCSEo1WQ?oc=5",
-      "publishedAt": "2026-12-04T22:15:00.000Z",
+      "title": "落實歐盟AI法 德國媒體訂生成內容3級標示準則 - 放言Fount Media",
+      "excerpt": "落實歐盟AI法 德國媒體訂生成內容3級標示準則 放言Fount Media",
+      "source": "放言Fount Media",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE52S1ZSbWRkX1Jsby1RRFBiNjRhUVRKWDl2aWlUMzcxM2JySkk0a1J5andWaVBIdDBXSG5hRnBlLUtjUTYxQmRhaldrTkpyaVY2MkE?oc=5",
+      "publishedAt": "2026-12-05T00:02:24.000Z",
       "sourceKind": "regional",
       "region": "Taiwan"
-    },
-    {
-      "id": "news-1sr1x77",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "\"검색만 하던 AI는 끝났다\"…일상·업무 반복 루틴 3가지 직접 맡겨라 - 뉴시스",
-      "excerpt": "\"검색만 하던 AI는 끝났다\"…일상·업무 반복 루틴 3가지 직접 맡겨라 뉴시스",
-      "source": "뉴시스",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5MWHJVdjcxQ2x2d2dybFYzN1VSTW9QS1FJTTIxWFNZMGVSLUZDS2ZQUGV4YUdIdnFwcFJpNHcybXg3WXEtZWtwTHp4cjF6MFAxZ3ZEZ0FIRkI2c1JRS054V9IBeEFVX3lxTFA1UWxobHZLYUZMalNFZUN0THlRdzhsSHVsS2UxNTZvV05RUF9xR0JjOElfZmZXc293T042NjA3amhiTmVFQ0xNbkJfQmlwMXBkSFhod3dnVVQzNk9CcVNQUjVKZE5ET1RVNElma0RzaWpCLXB3c1Joeg?oc=5",
-      "publishedAt": "2026-12-04T15:00:00.000Z",
-      "sourceKind": "regional",
-      "region": "South Korea"
     },
     {
       "id": "news-1gw9mq9",
@@ -239,14 +237,14 @@
       "region": "Global"
     },
     {
-      "id": "news-daz4yz",
+      "id": "news-4qskug",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "「服を脱がせるアプリ」はなぜ消えないのか 生成AIの性的加工を日本の法律が止められない理由（尾藤克之） - エキスパート - Yahoo!ニュース",
-      "excerpt": "「服を脱がせるアプリ」はなぜ消えないのか 生成AIの性的加工を日本の法律が止められない理由（尾藤克之） - エキスパート Yahoo!ニュース",
-      "source": "Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS1hFSjN1anVoWGxHTzl4TEl2NmY2U3lhUmtGeG9HQ0RYalpvMnRyQkdVbVF2cGFBeFJXUk0zNGhjLXFmcEZkTWotdEQ4S1VoOTJfMHhVQW1rNHlLNHhOYk16Zi1Ibk1vYzY5anlqdXptcWhTUHRPOFh5TGhDaDFiTldGTC0zOUF5?oc=5",
-      "publishedAt": "2026-12-04T22:08:14.000Z",
+      "title": "「今はAIが24時間働いてくれる」生成AIに仕事を丸投げ→実働2.5時間で年収2000万円…タイで“ホテル暮らし”の25歳経営者が語る、“AI時代に必要な能力” - 文春オンライン",
+      "excerpt": "「今はAIが24時間働いてくれる」生成AIに仕事を丸投げ→実働2.5時間で年収2000万円…タイで“ホテル暮らし”の25歳経営者が語る、“AI時代に必要な能力” 文春オンライン",
+      "source": "文春オンライン",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8wTnZlSkJrSlBheFdfeDMtX0t1cWRYdFY0cS00Z2NneTRVdmllenBkSnpDVUFWS1NyTjc3R3oxVk0wOWpmcE5GaldNcw?oc=5",
+      "publishedAt": "2026-12-05T01:20:00.000Z",
       "sourceKind": "regional",
       "region": "Japan"
     },
@@ -275,16 +273,28 @@
       "region": "India"
     },
     {
-      "id": "news-e8qo6f",
+      "id": "news-10anewo",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "Guess launches new AI-enhanced Europe website, Spanish team played big part in development - FashionNetwork France",
-      "excerpt": "Guess launches new AI-enhanced Europe website, Spanish team played big part in development FashionNetwork France",
-      "source": "FashionNetwork France",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPdWQ3RnhwN3FTWFhzdWtJUERMd2ZFYkFWZVVIWFdtVVQ0NDZ5RnpIWVhfTXV5ZkNWaEo1Q3lFUnplQVRUQ1ZLdUZsZHIyRzl0TW92TTZROEI3NThMbEhaRDR4MGtYVEZYdHBWbF9WaXFCU1VNdENtYzVSYnlnZk1Bd1VJMWdhODd5d3JvNzF5c1IxV3VETEFpa0RSaVFHSHUtUG5LbGtVQzNWS1Y4MXBUaGxQWlVxWjVMQlF2Z2djS09qaU1oN2ZoaU03OEVhaWxrQk00?oc=5",
-      "publishedAt": "2026-12-04T10:38:48.000Z",
+      "title": "Neuroscience and artificial intelligence: €32 million from Europe for the E4HB project - Università di Padova",
+      "excerpt": "Neuroscience and artificial intelligence: €32 million from Europe for the E4HB project Università di Padova",
+      "source": "Università di Padova",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNGpMallzdWpEVzFncnlDZ0NZaW9FRUphT1VUYVNzdnZxQllMM2RPR3lvSHpodS1ScUlCc3ZHdm9RWDlNcVhEcWRpaVRxX29yd3BZaGxNeVpXUEp2azhzNnd6cVNWaEpmUnQ3LWcxRTNReWwxb2ozVXZCSjFsSHhyVWE2anc0R2RsY1lvUlNOSXZXZnhwOXBvVWcteW9CVEpEQmUxMVdDQWk0dEhTWHhfcjB2anlJdw?oc=5",
+      "publishedAt": "2026-12-03T10:46:35.000Z",
       "sourceKind": "regional",
       "region": "Europe"
+    },
+    {
+      "id": "news-bx9nue",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "What Is Lifting Xtend AI Robotics (NYSE:XTND) Penny Stock 7% as a USD 40.5 Million STRIKER Order Anchors Its Backlog? - kalkine.ca",
+      "excerpt": "What Is Lifting Xtend AI Robotics (NYSE:XTND) Penny Stock 7% as a USD 40.5 Million STRIKER Order Anchors Its Backlog? kalkine.ca",
+      "source": "kalkine.ca",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPRlR1dTgwcWdSMWdRSEwxNFpHZnk1WXdENWpvcUlaaFJDdzI0Z3JCeVNidlRNbjVwaUs2dm5mdnRxVld0dnpaVFg3MUdOMzRMdS1wZklLZGUyMkkxcms2TnllUEhfbWRySjhEdE12NWhlLTEydzRwNTRRUWxjLXdqZC1zTDJPNWVBY19ERzlEeDdGcDVJVE0tckYyUUZWcUVaaUdld01tSTJROHQ3eW85Qi1TcVQ3MmR3OFJfaGRSQlJfR3lFMVpmWnhBM1hVRENVVFUxLVM2NFhDQ0xFUFVXdElsbzV5aDRSY3VOOGJ0Y1M?oc=5",
+      "publishedAt": "2026-12-04T19:23:00.000Z",
+      "sourceKind": "regional",
+      "region": "Canada"
     },
     {
       "id": "news-1skt60h",
@@ -299,30 +309,6 @@
       "region": "Australia"
     },
     {
-      "id": "news-8tl9nw",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "President Trump's Investment Team Buys 2 Ultra-Popular Artificial Intelligence (AI) Stocks - The Globe and Mail",
-      "excerpt": "President Trump's Investment Team Buys 2 Ultra-Popular Artificial Intelligence (AI) Stocks The Globe and Mail",
-      "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNMTVhM1RHTGRna0RSY1FGdHJ0Q3QwaVVjMkI0eW9oOHpRRVZrUWh1Zm1ZSkwwbGJNY1o3dUZ3TW9RWXdlWkUxMHJfcVRGSFJJWEpET2ViVHJ5Qkg4MENtWXZVSUMzaUkzSEJDQ21iMjlaU0ZpeFkxQ2pEZ0N4MjdhcVhCSkludVpjVW9HX2VNNWlQOWwzX2dST1hMY0ZTZEhvVG5VYXZfd29ZNkpHSVU5R1JKVHBtY2o0VW9SQ2J5cTVqWG1jV3RSclVVQ2dLZWotaTNOMXZMYlZJa1hGb1ZkcUhVQzZxaEV3b3dlckVzVE90LU9DbG02MHc5RXFCUG8?oc=5",
-      "publishedAt": "2026-12-04T10:51:57.000Z",
-      "sourceKind": "regional",
-      "region": "Canada"
-    },
-    {
-      "id": "news-cyish",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "AI investment boom boosts US manufacturing and construction hiring; job market improves - 联合早报",
-      "excerpt": "AI investment boom boosts US manufacturing and construction hiring; job market improves 联合早报",
-      "source": "联合早报",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNHJzOHJJUlE5XzZSNGlDNFp6NlVONFhxYzRzUkJNNmE1SUdQYXdqd3I3NExoMUpCVk0zRjZHWHlERnI1UWthMEc5MnpKZmEtdW5xb0hlYXJidTlWTXBTeWx0T3dIMFI2bk9xX0dVdnJRaU5ydnRJNWI1RG9uODFwYlhpOVBWY3NGVDJmOEtTUnNrYmN2MTFjV0QzOUktVFpTYW9jZFFPeXowYkNsemNlM2x4R3VLblFwVDU5ZTR4Vk1sakg0?oc=5",
-      "publishedAt": "2026-12-04T15:13:54.000Z",
-      "sourceKind": "regional",
-      "region": "Singapore"
-    },
-    {
       "id": "news-nq3bnn",
       "type": "major",
       "label": "🔴 AI 大事",
@@ -335,26 +321,50 @@
       "region": "Brazil"
     },
     {
-      "id": "news-mw8qm6",
+      "id": "news-1s83vgl",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "MiniMax shares surge over 35% after launch of new M4 model | Lianhe Zaobao - 联合早报",
+      "excerpt": "MiniMax shares surge over 35% after launch of new M4 model | Lianhe Zaobao 联合早报",
+      "source": "联合早报",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVHJRNDNhTEZ2OThNYlBOa3VtVnkyNVdPTWNxcWVnYmg1a3BBTTNmeTRhSUZZVW9rUTNwVE5HOGFlbEVLbFJERFM3cGFXaFZNTC1STFJWZjRlOW5RZXctVEFCc1hDZUU2R1Jqblg3XzhMZDRpQ1RuSE5YNDBZVWxZdVBEYlJLSk83QTZxREVtOE5pd2hxZXlIcVR3?oc=5",
+      "publishedAt": "2026-12-04T03:27:38.000Z",
+      "sourceKind": "regional",
+      "region": "Singapore"
+    },
+    {
+      "id": "news-kk6c4j",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "一场48小时机器人赛事背后 具身智能大模型缺的是什么？ - 21财经",
-      "excerpt": "一场48小时机器人赛事背后 具身智能大模型缺的是什么？ 21财经",
-      "source": "21财经",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNX21ERllaQW9rUVJmZVJDUS1HcXIyX2NJQ0trazRud21fbVVkYzdONmlsZm9Oa2xHVnM3R0FZVy1tSmtoa3RMVm14Z0tJdkpZbW03NU0xS1J5cHVOLXVRdEhrS3dyUWlpejZLaDU4R1JMckxuMWswamdnZ1RzbTgxYjVEN01yUQ?oc=5",
-      "publishedAt": "2026-12-04T23:00:00.000Z",
+      "title": "山东：一声冲锋号，满目“智”潮升 - Sohu",
+      "excerpt": "山东：一声冲锋号，满目“智”潮升 Sohu",
+      "source": "Sohu",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZnJxWG5Xbkl3dll0OF95MjM4Y3Q5aXRIcnNBdWR3cTM5TEQ0eDc0OUI1eUdidFRSYkRqWFhtV1kwdHo5RnExWHRtT1ZlVnBqeXREMTNUanpUazFOdEFOREdVb0NPV3VTREhLeEk4SmtTMEo1dVNYZENvRlU1UWVmTHY2UHJ0OW1VUWR5ag?oc=5",
+      "publishedAt": "2026-12-04T23:14:00.000Z",
       "sourceKind": "regional",
       "region": "China"
     },
     {
-      "id": "news-18w86vy",
+      "id": "news-1qg4no8",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "FBI, CIA, ministère de l’Agriculture... La Chine aurait piraté plusieurs agences américaines grâce à une IA avancée - Le Parisien",
-      "excerpt": "FBI, CIA, ministère de l’Agriculture... La Chine aurait piraté plusieurs agences américaines grâce à une IA avancée Le Parisien",
-      "source": "Le Parisien",
-      "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPZUhfdzBPZktscnpoSkNsUG9Ld01GZXcxQS1BN3gyUkx2TEFZemR0Sk5BcHRybk1HMnNGZHhzbVhhUDdNRXRuUndzM2E5U1RsNUZ5VU0xbFlVMzM0T3pRZXhJQkdPdVIxVEM4RDZvU1Z3NXdzZzExWnVDNW1rLVI2ZlpET0w0WlpnNnpVZUhuNUpySmFDMUp1Qjg4eDlGbjB2RFhvbHcyOVA0WklYd1N1cGVfX3VfRzhxdG14bWZpQU1XbXB6LUdDQkpQSmtVazFJV0VyMWJYcVJhYVdLQlZ0bVJZSGxCQXVYdWZhXzNLczR5czhLMnlLdXNrc1JXNmNQdWpLQkgwTGRTbGhuT1JDS1VrV1ZiVE84azg0aVh6OGJ6WXRMS1B2bXVR?oc=5",
-      "publishedAt": "2026-12-04T22:41:04.000Z",
+      "title": "'AI 황제' 젠슨 황, 의회 청문회 계기로 무한조사 수렁으로 - 글로벌경제신문",
+      "excerpt": "'AI 황제' 젠슨 황, 의회 청문회 계기로 무한조사 수렁으로 글로벌경제신문",
+      "source": "글로벌경제신문",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5RU2JGWFR3UlVlWDlzcjNhSmtWYXlrMlFuQjhIR1FkUnRwZUpEeTlhN181Z0h5YkJ4SlJqOVYtdHh6Rm9kT2szQldnMnMtWUVnUmpJNC1LRmFheVlFY0JoNWNIODVmQTFRU19ES9IBcEFVX3lxTE1MWUd3ZzV6RUNiSmtzaXJ5dGx6Nm44RWtoTThlWlgtUU02LXpCaGNoaXNBTF9za1RiZ1BMdHFfb1BxQlQxb3BiRFdLRFJoQ242dTVTbVEycnIwSG1jaW9qMzZRZEF3VXZLZjBpTVQ5SUQ?oc=5",
+      "publishedAt": "2026-12-05T00:52:40.000Z",
+      "sourceKind": "regional",
+      "region": "South Korea"
+    },
+    {
+      "id": "news-jmprj0",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "Supprimer 150 000 postes de fonctionnaires grâce à l'intelligence artificielle : la promesse de Bruno Retailleau - Capital.fr",
+      "excerpt": "Supprimer 150 000 postes de fonctionnaires grâce à l'intelligence artificielle : la promesse de Bruno Retailleau Capital.fr",
+      "source": "Capital.fr",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOOHpkMmoyQlBkc0RsXzdXUHVqZmhBOUgxOEg3SUxvM0h5eUFlZy1CSjl5TmM1NVZlV3JNVWdTSGhRNERnLTNYaGROWjZrVkJCUVczOVpQWERKZ1J4TEpJeFk5cUJVWGdqbXU0bUh6WGdwV0lVVjRPZ0prUkhRaWs4TXZyaHRlellmRU9yanFacGdqVWk0TXpVLUpiWi1YbDBxakFSMlhQVlFveXJHaklXVU95MGxJbkg4b1NHNG5laDRSUjIzclNUUGpPV1NIbG1mQTgzY0h1MlFXbUZZYURDMGdxS0tKblFUTTFobU03Z3B4UQ?oc=5",
+      "publishedAt": "2026-12-04T21:36:16.000Z",
       "sourceKind": "regional",
       "region": "France"
     },
@@ -371,28 +381,16 @@
       "region": "Germany"
     },
     {
-      "id": "news-1knedii",
+      "id": "news-qdcfh7",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "Anthropic共同創辦人揭露人工智慧運算能力驚人消息 - Business Insider Taiwan",
-      "excerpt": "Anthropic共同創辦人揭露人工智慧運算能力驚人消息 Business Insider Taiwan",
-      "source": "Business Insider Taiwan",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1oVE5RSkZhRWp4QktJU043RFMzVWExaENnNC13WjUtZnNnMUlBYlZlaDROMWlna3BLWU1MM2tpRDNncmN5bGlPblVsRVhkVzV2Y0xYMkRwNA?oc=5",
-      "publishedAt": "2026-12-04T21:45:11.000Z",
+      "title": "守護水獺、識風獅爺！金大AI營深耕金門- 生活新聞 - PChome Online 新聞",
+      "excerpt": "守護水獺、識風獅爺！金大AI營深耕金門- 生活新聞 PChome Online 新聞",
+      "source": "PChome Online 新聞",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTlpvcjdla0dKa3VJeTI1VkdiclBsWjFMbVN3R1JCYldBMlVSRVk4dzBmeUV4UGpublZvcHNqQVo2bmxnbVNzN21wS20zWTlST3JfVXc5QVJsVE9VVVJBclhyaGtHdWNqYUt1U1VBRVZxVHgtZk1TeVRDZExjS3FvcEo3aHo4TVNCSEo1WQ?oc=5",
+      "publishedAt": "2026-12-04T22:15:00.000Z",
       "sourceKind": "regional",
       "region": "Taiwan"
-    },
-    {
-      "id": "news-1bbzi0b",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "방송미디어통신위원회, 인공지능 활용 지역문화 소재 방송프로그램 선봬 - 누리일보",
-      "excerpt": "방송미디어통신위원회, 인공지능 활용 지역문화 소재 방송프로그램 선봬 누리일보",
-      "source": "누리일보",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB5UjZHVVNkbWp3RmlueTR4cndROGYtRjJoRW44T3NJWDhNdEV5U0dLTE5LSlQ2dHQxaXBsR1lwbHdKYTg1R1J6TTNLMHJYaUZxYW5WX2pRVmRZbW1L?oc=5",
-      "publishedAt": "2026-12-04T14:30:02.000Z",
-      "sourceKind": "regional",
-      "region": "South Korea"
     },
     {
       "id": "news-hk115m",
@@ -404,6 +402,18 @@
       "url": "https://arxiv.org/abs/2612.04571",
       "publishedAt": "2026-12-04T05:00:00.000Z",
       "sourceKind": "research",
+      "region": "Global"
+    },
+    {
+      "id": "news-1kw37ig",
+      "type": "abstract",
+      "label": "🗿 AI 抽象",
+      "title": "A Slinky on an Escalator Is a Weirdly Good Test of LLM Intelligence",
+      "excerpt": "Hacker News 社区讨论：A Slinky on an Escalator Is a Weirdly Good Test of LLM Intelligence",
+      "source": "Hacker News · LLM weird",
+      "url": "https://morethanamachine.com/posts/slinky-escalator-benchmark/",
+      "publishedAt": "2026-11-22T07:31:41Z",
+      "sourceKind": "community",
       "region": "Global"
     },
     {
@@ -535,6 +545,18 @@
       "source": "OpenAI",
       "url": "https://openai.com/index/openai-aws-reinvent-2026",
       "publishedAt": "2026-12-01T16:30:00.000Z",
+      "sourceKind": "official",
+      "region": "United States"
+    },
+    {
+      "id": "news-1jfaljy",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "OpenAI and Cisco introduce Shirudo",
+      "excerpt": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-shirudo",
+      "publishedAt": "2026-11-23T21:20:00.000Z",
       "sourceKind": "official",
       "region": "United States"
     },
