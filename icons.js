@@ -95,7 +95,101 @@
   "Continue": "assets/brand-logos/continue.png"
 };
   // BEGIN VERIFIED WEBSITE ICONS
-  const officialWebsiteIcons = {};
+  const officialWebsiteIcons = {
+  "ChatGPT": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon.6a33781f61.svg",
+  "Gemini": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+  "NotebookLM": "https://www.gstatic.com/tailwind/_/static/branding/v6/light_mode/favicon/favicon.svg",
+  "Microsoft Copilot": "https://res.cdn.office.net/officehub/images/content/images/unauth-copilotcom/favicon-copilot-brand-refresh-23392c1f66.ico",
+  "Cursor": "https://cursor.com/marketing-static/favicon.svg",
+  "LM Studio": "https://lmstudio.ai/assets/marketing/logo-192x192.png",
+  "Ideogram": "https://ideogram.ai/favicon.svg?v=new-brand-20261020",
+  "Microsoft Designer": "https://res.public.onecdn.static.microsoft/designer/client/prod/static/media/favicon-64.png",
+  "PhotoRoom": "https://www.photoroom.com/favicons/apple-touch-icon.png",
+  "CapCut": "https://sf16-web-tos-buz.capcutcdn-us.com/obj/capcut-web-buz-tx2/common/images/lv_web-2.ico",
+  "Pika": "https://pika.art/icon.svg?icon.3bty87qirfeg8.svg",
+  "Runway": "https://runway.com/icon.png?icon.35ps9bmugbe1e.png",
+  "Kling AI": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-homepage-aio/logo-180x180.png",
+  "Luma Dream Machine": "https://lumalabs.ai/favicons/favicon-white.ico",
+  "Hailuo AI": "https://cdn.hailuoai.video/open-hailuo-video-web/public_assets/favicon.png",
+  "ElevenLabs": "https://elevenlabs.io/icon.svg?c23f5371fdd26632",
+  "Suno": "https://cdn-o.suno.com/favicon-512x512.png",
+  "Udio": "https://www.udio.com/favicon.ico?favicon.2fjj5kpqr5_sf.ico",
+  "Napkin AI": "https://www.napkin.ai/apple-touch-icon.png?v=2",
+  "Descript": "https://static-cdn.descript.com/web/icons/favicon.svg",
+  "豆包": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/doubao_avatar_red_favicon.png",
+  "Kimi": "https://www.kimi.com/pwa-192.png",
+  "通义千问": "https://img.alicdn.com/imgextra/i4/O1CN01PIhuaD29Z9kq4Y1xq_!!6000000008081-2-tps-80-80.png",
+  "智谱清言": "https://chatglm.cn/favicon.ico",
+  "秘塔AI搜索": "https://metaso.cn/apple-touch-icon.png",
+  "Groq": "https://groq.com/favicon.svg",
+  "Grammarly": "https://static-web.grammarly.com/cms/master/public/favicon.ico",
+  "DeepL": "https://www.deepl.com/icon?29370e53abcc4a3b",
+  "即梦AI": "https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/common/images/dreamina-v1.ico",
+  "SeaArt AI": "https://www.seaart.ai/favicon.ico",
+  "Mage.space": "https://www.mage.space/favicon-192x192.png",
+  "Cleanup.pictures": "https://cleanup.pictures/logo192.png",
+  "OpusClip": "https://cdn.prod.website-files.com/6388604483b03a9ecb34d695/64351a9e4e9223f5e0f46d64_ico-final.png",
+  "VEED": "https://www.veed.io/favicon.ico",
+  "InVideo AI": "https://invideo.io/favicon.svg",
+  "HeyGen": "https://www.heygen.com/favicon.ico?favicon.2m321y0geyyfh.ico",
+  "TTSMaker": "https://ttsmaker.com/static/v3_theme_01_asset/logo/favicon.ico?version=4",
+  "AIVA": "https://www.aiva.ai/assets/img/favicon.ico",
+  "Soundraw": "https://soundraw.io/assets/apple-touch-icon-4ffadde212293f472dc6fde485807f0a51992631e0f2d9169dfac04b84d5e98e.png",
+  "Beautiful.ai": "https://cdn.prod.website-files.com/59deb588800ae30001ec19c9/691b4ae4a724e6c686bfb035_BAI%20symbol%3Dfull%20color%20black.png",
+  "Otter.ai": "https://cdn.prod.website-files.com/618e9316785b3582a5178502/618e94bcbca88b51e2ad81f7_favicon.png",
+  "Fireflies.ai": "https://fireflies.ai/icon.png?icon.3227koqampzl_.png",
+  "CodeGeeX": "https://codegeex.cn/assets/images/only_logo_dark.png",
+  "Blackbox AI": "https://www.blackbox.ai/icon.png?icon.1v940t4cxvy07.png",
+  "Replit": "https://replit.com/public/icons/favicon-prompt-192-rebrand.png",
+  "Symbolab": "https://www.symbolab.com/public/favicon.svg",
+  "Grok": "https://grok.com/images/android-chrome-512x512.png",
+  "You.com": "https://you.com/icon.svg?icon.1r1kw8cf43bjt.svg",
+  "Manus": "https://manus.im/icon.svg?icon.2kbcs13ndm9it.svg",
+  "Replika": "https://replika.com/apple-icon.png?58c5aabf1e3f85c0",
+  "Monica": "https://monica.im/logo.png",
+  "Consensus": "https://consensus.app/favicon.svg",
+  "Elicit": "https://framerusercontent.com/images/nTulAU73crVvwMnbFVIXh8QTIfo.png",
+  "scite": "https://cdn.scite.ai/assets/images/favicon.ico",
+  "Genspark": "https://www.genspark.ai/apple-touch-icon.png",
+  "Felo": "https://felo.ai/icon.ico",
+  "Exa": "https://exa.ai/icon.svg?v=2026-12-01",
+  "Tavily": "https://www.tavily.com/icon.svg?icon.0v6b1ltlljvdd.svg",
+  "WolframAlpha": "https://www.wolframalpha.com/_next/static/images/favicon_b48d893b991ff67016124a4d51822e63.ico",
+  "Brave Search": "https://cdn.search.brave.com/serp/v3/_app/immutable/assets/favicon.CVXAaejQ.svg",
+  "Jasper": "https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/681e121f9445a06741087852_Webclip.png",
+  "Copy.ai": "https://cdn.prod.website-files.com/628288c5cd3e8411b90a36a4/6793eea6a090d6d2f4fa5570_favicon_256x256%20(2).png",
+  "Writesonic": "https://writesonic.com/icon.svg?icon.0hdydehcy1ouj.svg",
+  "Rytr": "https://rytr.me/favicon.ico?favicon.1rqy3u3pdrfn3.ico",
+  "Wordtune": "https://cdn.prod.website-files.com/5f7e0f9d75fee6f6f546df46/6672cdfc1b7a70cf85686651_256x256.png",
+  "LanguageTool": "https://languagetool.org/images/favicons/android-chrome-192x192.png",
+  "Anyword": "https://cdn.prod.website-files.com/65a5365ee6f4219bc2d2f822/65e05bb0fa8c35f3c2c9fa58_Faf-icon.ico",
+  "Sudowrite": "https://framerusercontent.com/images/QCeJzXxRJC6SF9Wc7FSkc1qkA.png",
+  "Krea": "https://www.krea.ai/favicon/favicon-192.png",
+  "Recraft": "https://www.recraft.ai/apps/icon.png",
+  "OpenArt": "https://openart.ai/pageforge-assets/favicon/favicon-192x192.png",
+  "Pixlr AI": "https://pixlr.com/apple-touch-icon.png",
+  "getimg.ai": "https://getimg.ai/icons/favicon.svg?v=20260703",
+  "Dzine": "https://staticglobal.dzine.ai/static/images/favicon/g-favicon-d.ico",
+  "Hedra": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/brand/favicon-20261020/favicon-32x32.png/public",
+  "Synthesia": "https://cdn.prod.website-files.com/65e89895c5a4b8d764c0d710/664f0f482fa5a4d527d892bc_Favicon-Web-Security%201.png",
+  "Captions": "https://captions.ai/mrkt-static/favicon.svg",
+  "Vizard": "https://vizard.ai/favicon.png",
+  "Wisecut": "https://wisecut.ai/favicon.svg",
+  "Vidnoz AI": "https://www.vidnoz.com/touch-icon-ios/touch-icon-iphone-retina.png",
+  "Riverside": "https://cdn.prod.website-files.com/685be7dcd32275d3830651d3/685be7dcd32275d383065e49_RS_favicon-black.png",
+  "Krisp": "https://krisp.ai/wp-content/uploads/2023/12/cropped-favicon-1-192x192.png",
+  "Bolt.new": "https://bolt.new/static/favicon.svg",
+  "Devin": "https://devin.ai/favicon.svg",
+  "Google Antigravity": "https://antigravity.google/favicon.svg",
+  "OpenRouter": "https://openrouter.ai/apple-touch-icon.png",
+  "Replicate": "https://static.replicateassets.com/fe/4695020632c35357955d28410fab6cac36f42c78/favicon-CKiqAkf2.png",
+  "Together AI": "https://cdn.prod.website-files.com/69654e88dce9154b5f1206dd/69a59cff65ed0f267dd2fbe8_touchicon.png",
+  "Fireworks AI": "https://fireworks.ai/icon0.svg?26fd47f5c5eddcac",
+  "Cerebras": "https://cdn.sanity.io/images/e4qjo92p/production/e7a55ae5ab7e2c4fdfd4e66a51f628d1f2f44207-967x967.png?w=512&h=512&fit=max&auto=format",
+  "ModelScope": "https://g.alicdn.com/sail-web/maas/2.13.192/favicon/128.ico",
+  "Msty": "https://msty.ai/brands/msty-cube.webp",
+  "Pinokio": "https://pinokio.co/logo.png"
+};
   // END VERIFIED WEBSITE ICONS
 
   const brandImageUrls = {
@@ -132,13 +226,18 @@
     return googleFaviconUrl(websiteUrl) || firstPartyFaviconUrl(websiteUrl);
   }
 
+  function escapeAttribute(value) {
+    return String(value).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
   function brand(name, websiteUrl) {
     const src = brandUrl(name, websiteUrl);
-    const simpleOrCustom = Boolean(Object.hasOwn(officialLocalAssets, name) || Object.hasOwn(officialWebsiteIcons, name) || brandImageUrls[name] || (brandSlugs[name] && verifiedSimpleIconSlugs.has(brandSlugs[name])));
-    const fallback = simpleOrCustom ? googleFaviconUrl(websiteUrl) : firstPartyFaviconUrl(websiteUrl);
-    const fallbackAttr = fallback && fallback !== src ? ' data-fallback="'+fallback+'"' : '';
-    const handler = "if(this.dataset.fallback){const next=this.dataset.fallback;this.dataset.fallback='';this.src=next;return;}this.closest('.brand-icon').dataset.broken='1'";
-    return '<span class="brand-icon" aria-hidden="true"><img src="'+src+'" alt="" loading="lazy" referrerpolicy="no-referrer"'+fallbackAttr+' onerror="'+handler+'"><span class="brand-fallback">'+svg("info")+'</span></span>';
+    const slug = brandSlugs[name];
+    const legacySimple = slug && verifiedSimpleIconSlugs.has(slug) ? 'https://cdn.simpleicons.org/' + slug : '';
+    const fallback = [...new Set([brandImageUrls[name], legacySimple, googleFaviconUrl(websiteUrl), firstPartyFaviconUrl(websiteUrl)].filter(url => url && url !== src))];
+    const fallbackAttr = fallback.length ? ' data-fallbacks="'+escapeAttribute(JSON.stringify(fallback))+'"' : '';
+    const handler = "const items=JSON.parse(this.dataset.fallbacks||'[]');if(items.length){this.dataset.fallbacks=JSON.stringify(items.slice(1));this.src=items[0];return;}this.closest('.brand-icon').dataset.broken='1'";
+    return '<span class="brand-icon" aria-hidden="true"><img src="'+escapeAttribute(src)+'" alt="" loading="lazy" referrerpolicy="no-referrer"'+fallbackAttr+' onerror="'+handler+'"><span class="brand-fallback">'+svg("info")+'</span></span>';
   }
 
   document.querySelectorAll(".category-brand[data-brand-name], .seo-logo[data-brand-name]").forEach(el => {

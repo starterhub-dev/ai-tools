@@ -1,0 +1,1188 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-05",
+  "auditRun": "https://github.com/starterhub-dev/ai-tools/actions/runs/47463498515",
+  "coverage": 149,
+  "summary": {
+    "officialRepositoryAssets": 16,
+    "firstPartyWebsiteIcons": 69,
+    "siteDeclaredCdnIcons": 24,
+    "manualReview": 40
+  },
+  "note": "Official website icon means the product website declared an icon and returned a recognized image response. It is not necessarily the full product logo, nor confirmation of trademark usage permission. Unresolved entries retain their existing fallback. External icon URLs can change.",
+  "items": [
+    {
+      "name": "ChatGPT",
+      "website": "https://chatgpt.com/",
+      "status": "official-website-icon",
+      "source": "https://chatgpt.com/",
+      "icon": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon.6a33781f61.svg",
+      "format": "svg",
+      "sha256": "2021463df9935dda89cef407aa564bced9d83b4f9b6ae8945d649e56676624f0"
+    },
+    {
+      "name": "Gemini",
+      "website": "https://gemini.google.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://gemini.google.com/",
+      "icon": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+      "format": "png",
+      "sha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1"
+    },
+    {
+      "name": "Claude",
+      "website": "https://claude.ai/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Perplexity",
+      "website": "https://www.perplexity.ai/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "NotebookLM",
+      "website": "https://notebook.google.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://notebook.google.com/",
+      "icon": "https://www.gstatic.com/tailwind/_/static/branding/v6/light_mode/favicon/favicon.svg",
+      "format": "svg",
+      "sha256": "0e369abeda7894c1d9762e9ae709c07d9007574ecc439fff95c675f9a7adf563"
+    },
+    {
+      "name": "Microsoft Copilot",
+      "website": "https://copilot.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://copilot.com/",
+      "icon": "https://res.cdn.office.net/officehub/images/content/images/unauth-copilotcom/favicon-copilot-brand-refresh-23392c1f66.ico",
+      "format": "ico",
+      "sha256": "69e8ead6e5a1a07659606b5a4a5a2c73a41d8a00505594671aef83cad7e8408f"
+    },
+    {
+      "name": "GitHub Copilot",
+      "website": "https://github.com/features/copilot",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Gemini Code Assist",
+      "website": "https://developers.google.com/gemini-code-assist",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Cursor",
+      "website": "https://cursor.com/",
+      "status": "official-website-icon",
+      "source": "https://cursor.com/",
+      "icon": "https://cursor.com/marketing-static/favicon.svg",
+      "format": "svg",
+      "sha256": "878309a7f82021e76cdf211188dd052fe6aaf2f435c24887a731d8a19582d260"
+    },
+    {
+      "name": "Hugging Face",
+      "website": "https://huggingface.co/",
+      "status": "manual-review",
+      "reason": "no declared icon"
+    },
+    {
+      "name": "Ollama",
+      "website": "https://ollama.com/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/ollama/ollama/blob/HEAD/docs/favicon.svg"
+    },
+    {
+      "name": "LM Studio",
+      "website": "https://lmstudio.ai/",
+      "status": "official-website-icon",
+      "source": "https://lmstudio.ai/",
+      "icon": "https://lmstudio.ai/assets/marketing/logo-192x192.png",
+      "format": "png",
+      "sha256": "e79ff2ac0fece5c0a76fcb8b20a29226794d11824ee7c7a2f521dcde0f88e12b"
+    },
+    {
+      "name": "Leonardo AI",
+      "website": "https://leonardo.ai/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Ideogram",
+      "website": "https://ideogram.ai/",
+      "status": "official-website-icon",
+      "source": "https://ideogram.ai/",
+      "icon": "https://ideogram.ai/favicon.svg?v=new-brand-20261020",
+      "format": "svg",
+      "sha256": "7a50d17b8d3d21b31f7bb40c7ca1a36da9c1e9fb0689bd084aaddf31d6c3fa28"
+    },
+    {
+      "name": "Adobe Firefly",
+      "website": "https://firefly.adobe.com/",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Canva",
+      "website": "https://www.canva.com/ai/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Microsoft Designer",
+      "website": "https://designer.microsoft.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://designer.microsoft.com/",
+      "icon": "https://res.public.onecdn.static.microsoft/designer/client/prod/static/media/favicon-64.png",
+      "format": "png",
+      "sha256": "312703a111c356397aa43cd491d1e414fe65659ef76be5ebb95a4c9fbe7164fa"
+    },
+    {
+      "name": "PhotoRoom",
+      "website": "https://www.photoroom.com/",
+      "status": "official-website-icon",
+      "source": "https://www.photoroom.com/",
+      "icon": "https://www.photoroom.com/favicons/apple-touch-icon.png",
+      "format": "png",
+      "sha256": "09c8f0f80b73dae001ee40151b0a7d65eee92969711d3bd2334b52b5e9861f3b"
+    },
+    {
+      "name": "CapCut",
+      "website": "https://www.capcut.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.capcut.com/",
+      "icon": "https://sf16-web-tos-buz.capcutcdn-us.com/obj/capcut-web-buz-tx2/common/images/lv_web-2.ico",
+      "format": "ico",
+      "sha256": "22bc5cebfe9b857ea51b5f861fe1d32e17c3adb6af198bff922f97b126b02965"
+    },
+    {
+      "name": "Pika",
+      "website": "https://pika.art/",
+      "status": "official-website-icon",
+      "source": "https://pika.art/",
+      "icon": "https://pika.art/icon.svg?icon.3bty87qirfeg8.svg",
+      "format": "svg",
+      "sha256": "824758826a4823324167b7ff4e0c6c7c3c59dbe615ec6f7474703aa463b4da31"
+    },
+    {
+      "name": "Runway",
+      "website": "https://runway.com/",
+      "status": "official-website-icon",
+      "source": "https://runway.com/",
+      "icon": "https://runway.com/icon.png?icon.35ps9bmugbe1e.png",
+      "format": "png",
+      "sha256": "f545e0e706d0c6be0e8602a8e8d685d4f43ab72880bd5e6a234916e765ff2b70"
+    },
+    {
+      "name": "Kling AI",
+      "website": "https://kling.ai/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://kling.ai/",
+      "icon": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-homepage-aio/logo-180x180.png",
+      "format": "png",
+      "sha256": "6cb6f7857be8c718a6d6768da67389e169abdacbe5402933378a19a812da9995"
+    },
+    {
+      "name": "Luma Dream Machine",
+      "website": "https://lumalabs.ai/app",
+      "status": "official-website-icon",
+      "source": "https://lumalabs.ai/app",
+      "icon": "https://lumalabs.ai/favicons/favicon-white.ico",
+      "format": "ico",
+      "sha256": "c4a4f349661a0a5972f53e19c7776faac073bfb8389593e215388933918061c5"
+    },
+    {
+      "name": "Hailuo AI",
+      "website": "https://hailuoai.video/",
+      "status": "official-website-icon",
+      "source": "https://hailuoai.video/",
+      "icon": "https://cdn.hailuoai.video/open-hailuo-video-web/public_assets/favicon.png",
+      "format": "png",
+      "sha256": "457a9656ca95bd4b35278b0dbd82210bc6ad2548698e542a6138fca8a7deec8f"
+    },
+    {
+      "name": "ElevenLabs",
+      "website": "https://elevenlabs.io/",
+      "status": "official-website-icon",
+      "source": "https://elevenlabs.io/",
+      "icon": "https://elevenlabs.io/icon.svg?c23f5371fdd26632",
+      "format": "svg",
+      "sha256": "a8ccade64d9d38696c6f47a17ad1eb6d941d687bea0adc7af9b2ccce0e26c29a"
+    },
+    {
+      "name": "Suno",
+      "website": "https://suno.com/",
+      "status": "official-website-icon",
+      "source": "https://suno.com/",
+      "icon": "https://cdn-o.suno.com/favicon-512x512.png",
+      "format": "png",
+      "sha256": "a7dc58229b3c36f1ddda58e1736ec4937ca42d644f0bf326418c4f480fa00283"
+    },
+    {
+      "name": "Udio",
+      "website": "https://www.udio.com/",
+      "status": "official-website-icon",
+      "source": "https://www.udio.com/",
+      "icon": "https://www.udio.com/favicon.ico?favicon.2fjj5kpqr5_sf.ico",
+      "format": "ico",
+      "sha256": "3764b3281d799d8ed4f1c07afba5bfd77c93fae014cdab46a795036333058dc5"
+    },
+    {
+      "name": "Gamma",
+      "website": "https://gamma.app/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Napkin AI",
+      "website": "https://www.napkin.ai/",
+      "status": "official-website-icon",
+      "source": "https://www.napkin.ai/",
+      "icon": "https://www.napkin.ai/apple-touch-icon.png?v=2",
+      "format": "png",
+      "sha256": "b1192417ca7bad6a6e55cca8719079682e39be79744b7ef94ba630c8e8d388e5"
+    },
+    {
+      "name": "Descript",
+      "website": "https://www.descript.com/",
+      "status": "official-website-icon",
+      "source": "https://www.descript.com/",
+      "icon": "https://static-cdn.descript.com/web/icons/favicon.svg",
+      "format": "svg",
+      "sha256": "62d80d495dd8e447ccaa2ed0ddccac833d9e6227bb33b136bd558e590a9d2b85"
+    },
+    {
+      "name": "DeepSeek",
+      "website": "https://chat.deepseek.com/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/deepseek-ai/awesome-deepseek-integration/blob/HEAD/docs/_logo%20svg/ICON.svg"
+    },
+    {
+      "name": "豆包",
+      "website": "https://www.doubao.com/chat/",
+      "status": "official-website-icon",
+      "source": "https://www.doubao.com/chat/",
+      "icon": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/doubao_avatar_red_favicon.png",
+      "format": "png",
+      "sha256": "a8dfeb4bda3ac5fd75e91af410996dbfb46a395a79a830079d2f42dcb45baecb"
+    },
+    {
+      "name": "Kimi",
+      "website": "https://www.kimi.com/",
+      "status": "official-website-icon",
+      "source": "https://www.kimi.com/",
+      "icon": "https://www.kimi.com/pwa-192.png",
+      "format": "png",
+      "sha256": "6c14f9c3062e953b3ed57ae3e19db931c1c1bba38d4d8d55550544f31d55e469"
+    },
+    {
+      "name": "通义千问",
+      "website": "https://www.qianwen.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.qianwen.com/",
+      "icon": "https://img.alicdn.com/imgextra/i4/O1CN01PIhuaD29Z9kq4Y1xq_!!6000000008081-2-tps-80-80.png",
+      "format": "png",
+      "sha256": "5f40984148b6670ca9cbb5137f2e069ee9210f5047cd54b89b5506255f350ecc"
+    },
+    {
+      "name": "文心助手",
+      "website": "https://wenxin.baidu.com/?enter_type=yiyan_site",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "腾讯元宝",
+      "website": "https://yuanbao.tencent.com/",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "智谱清言",
+      "website": "https://chatglm.cn/",
+      "status": "official-website-icon",
+      "source": "https://chatglm.cn/",
+      "icon": "https://chatglm.cn/favicon.ico",
+      "format": "ico",
+      "sha256": "b39b69ee90ec20163d5ec9ce0a4aa582d5a38ab60f02dcbd07cfca7005c65756"
+    },
+    {
+      "name": "秘塔AI搜索",
+      "website": "https://metaso.cn/",
+      "status": "official-website-icon",
+      "source": "https://metaso.cn/",
+      "icon": "https://metaso.cn/apple-touch-icon.png",
+      "format": "png",
+      "sha256": "4b7ad3e6babf39cca0e5685c1d5adfae7d9b618a7aac2118d319671d96879a20"
+    },
+    {
+      "name": "Poe",
+      "website": "https://poe.com/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "HuggingChat",
+      "website": "https://huggingface.co/chat/",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Mistral Le Chat",
+      "website": "https://chat.mistral.ai/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Google AI Studio",
+      "website": "https://aistudio.google.com/welcome",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Groq",
+      "website": "https://groq.com/",
+      "status": "official-website-icon",
+      "source": "https://groq.com/",
+      "icon": "https://groq.com/favicon.svg",
+      "format": "svg",
+      "sha256": "62f86752be058119931605a9b068496dc931ccb3d8210614ea373f11fdeef6a1"
+    },
+    {
+      "name": "Grammarly",
+      "website": "https://www.grammarly.com/",
+      "status": "official-website-icon",
+      "source": "https://www.grammarly.com/",
+      "icon": "https://static-web.grammarly.com/cms/master/public/favicon.ico",
+      "format": "ico",
+      "sha256": "423f36c04fcaec587674a8e1b09477d8a0361ceb36dc4b6376320f5a5a4607ca"
+    },
+    {
+      "name": "QuillBot",
+      "website": "https://quillbot.com/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "DeepL",
+      "website": "https://www.deepl.com/en",
+      "status": "official-website-icon",
+      "source": "https://www.deepl.com/en",
+      "icon": "https://www.deepl.com/icon?29370e53abcc4a3b",
+      "format": "svg",
+      "sha256": "e92ac3065c3121995fedd9b78609e915512af1da0fdd7865abf9f03bc56e1d41"
+    },
+    {
+      "name": "Google Translate",
+      "website": "https://translate.google.com/",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "即梦AI",
+      "website": "https://jimeng.jianying.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://jimeng.jianying.com/",
+      "icon": "https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/common/images/dreamina-v1.ico",
+      "format": "ico",
+      "sha256": "1526054322006955f0bb748c45af230c57bff29a188c463169ee0ac0b2406203"
+    },
+    {
+      "name": "SeaArt AI",
+      "website": "https://www.seaart.ai/",
+      "status": "official-website-icon",
+      "source": "https://www.seaart.ai/",
+      "icon": "https://www.seaart.ai/favicon.ico",
+      "format": "ico",
+      "sha256": "99ab13ad39b359aac3fc6a9e7c417f1d66d407af1fc362d7179115eab4ed6d95"
+    },
+    {
+      "name": "Tensor.Art",
+      "website": "https://tensor.art/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Mage.space",
+      "website": "https://www.mage.space/",
+      "status": "official-website-icon",
+      "source": "https://www.mage.space/",
+      "icon": "https://www.mage.space/favicon-192x192.png",
+      "format": "png",
+      "sha256": "e3a3dc890bac3b212c762f6f6308f0db02231cef538a83f297bd9a4f4675b963"
+    },
+    {
+      "name": "Craiyon",
+      "website": "https://www.craiyon.com/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Playground",
+      "website": "https://playgroundai.com/",
+      "status": "manual-review",
+      "reason": "no declared icon"
+    },
+    {
+      "name": "Clipdrop",
+      "website": "https://clipdrop.co/",
+      "status": "manual-review",
+      "reason": "no declared icon"
+    },
+    {
+      "name": "Cleanup.pictures",
+      "website": "https://cleanup.pictures/",
+      "status": "official-website-icon",
+      "source": "https://cleanup.pictures/",
+      "icon": "https://cleanup.pictures/logo192.png",
+      "format": "png",
+      "sha256": "2e84341ee29779b89fe5042e62126bdc4edc5f3968d5ab9fe5dffa71b7a7d17c"
+    },
+    {
+      "name": "Remove.bg",
+      "website": "https://www.remove.bg/",
+      "status": "manual-review",
+      "reason": "non-first-party or unsafe URL"
+    },
+    {
+      "name": "OpusClip",
+      "website": "https://www.opus.pro/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.opus.pro/",
+      "icon": "https://cdn.prod.website-files.com/6388604483b03a9ecb34d695/64351a9e4e9223f5e0f46d64_ico-final.png",
+      "format": "png",
+      "sha256": "ae25da27e7b14c8b87d27c01f794c54e137957538d542d7c81065399162661fb"
+    },
+    {
+      "name": "VEED",
+      "website": "https://www.veed.io/",
+      "status": "official-website-icon",
+      "source": "https://www.veed.io/",
+      "icon": "https://www.veed.io/favicon.ico",
+      "format": "ico",
+      "sha256": "a00be17255b1ebabf3369a0cdc9abb749447bc953a8b728b3a394c3ca4af8e8d"
+    },
+    {
+      "name": "InVideo AI",
+      "website": "https://invideo.io/",
+      "status": "official-website-icon",
+      "source": "https://invideo.io/",
+      "icon": "https://invideo.io/favicon.svg",
+      "format": "svg",
+      "sha256": "7ff31381bea47f8f8f081008ad9dd9a5fd167ec85e97c2a7f82774825c2871a5"
+    },
+    {
+      "name": "HeyGen",
+      "website": "https://www.heygen.com/",
+      "status": "official-website-icon",
+      "source": "https://www.heygen.com/",
+      "icon": "https://www.heygen.com/favicon.ico?favicon.2m321y0geyyfh.ico",
+      "format": "ico",
+      "sha256": "88129ff619e6caffc7e6082f0aa7495c04220f8a45a86fa0dc235b44920b729c"
+    },
+    {
+      "name": "TTSMaker",
+      "website": "https://ttsmaker.com/",
+      "status": "official-website-icon",
+      "source": "https://ttsmaker.com/",
+      "icon": "https://ttsmaker.com/static/v3_theme_01_asset/logo/favicon.ico?version=4",
+      "format": "ico",
+      "sha256": "6400235c7094a02523a39644cd5b7c2589cd061f31c75a9313b91578ae900e5f"
+    },
+    {
+      "name": "AIVA",
+      "website": "https://www.aiva.ai/",
+      "status": "official-website-icon",
+      "source": "https://www.aiva.ai/",
+      "icon": "https://www.aiva.ai/assets/img/favicon.ico",
+      "format": "ico",
+      "sha256": "0c22c6556e8a75bf23719435d9f53e35e8c3e9dbee3a88db9513f18d07807e6a"
+    },
+    {
+      "name": "Soundraw",
+      "website": "https://soundraw.io/",
+      "status": "official-website-icon",
+      "source": "https://soundraw.io/",
+      "icon": "https://soundraw.io/assets/apple-touch-icon-4ffadde212293f472dc6fde485807f0a51992631e0f2d9169dfac04b84d5e98e.png",
+      "format": "png",
+      "sha256": "2558fd78c1e1f9adcc86b5e93c07227a4509c19c197a3c8ca102558647927e93"
+    },
+    {
+      "name": "Beautiful.ai",
+      "website": "https://www.beautiful.ai/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.beautiful.ai/",
+      "icon": "https://cdn.prod.website-files.com/59deb588800ae30001ec19c9/691b4ae4a724e6c686bfb035_BAI%20symbol%3Dfull%20color%20black.png",
+      "format": "png",
+      "sha256": "67c4c274c606331ff6463c6156fb2f07cb188b05f23f5e42470d51b3c420c68c"
+    },
+    {
+      "name": "Otter.ai",
+      "website": "https://otter.ai/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://otter.ai/",
+      "icon": "https://cdn.prod.website-files.com/618e9316785b3582a5178502/618e94bcbca88b51e2ad81f7_favicon.png",
+      "format": "png",
+      "sha256": "35ecb4b6ff1f901155345fcc531eb04264c717b0b1f7157d564c45ee74f0dfc7"
+    },
+    {
+      "name": "Fireflies.ai",
+      "website": "https://fireflies.ai/",
+      "status": "official-website-icon",
+      "source": "https://fireflies.ai/",
+      "icon": "https://fireflies.ai/icon.png?icon.3227koqampzl_.png",
+      "format": "png",
+      "sha256": "ae4bf3e2208a6e3eebf4b33e469f0eb8fdfb0393a4873cffeb70aa1b1f5bee9d"
+    },
+    {
+      "name": "Jan",
+      "website": "https://www.jan.ai/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/janhq/jan/blob/HEAD/docs/public/assets/images/general/logo-mark.svg"
+    },
+    {
+      "name": "GPT4All",
+      "website": "https://www.nomic.ai/gpt4all",
+      "status": "official-repository-asset",
+      "source": "https://github.com/nomic-ai/gpt4all/blob/HEAD/gpt4all-chat/icons/gpt4all.svg"
+    },
+    {
+      "name": "ComfyUI",
+      "website": "https://comfy.org/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/Comfy-Org/ComfyUI_frontend/blob/HEAD/public/assets/images/comfy-logo-single.svg"
+    },
+    {
+      "name": "Fooocus",
+      "website": "https://github.com/lllyasviel/Fooocus",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Stable Diffusion",
+      "website": "https://stability.ai/stable-image",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "CodeGeeX",
+      "website": "https://codegeex.cn/",
+      "status": "official-website-icon",
+      "source": "https://codegeex.cn/",
+      "icon": "https://codegeex.cn/assets/images/only_logo_dark.png",
+      "format": "png",
+      "sha256": "2779f83b80b9804caaac44b944ece611adc49dd694fc32be0b568f9645a08c16"
+    },
+    {
+      "name": "通义灵码",
+      "website": "https://lingma.aliyun.com/lingma",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Blackbox AI",
+      "website": "https://www.blackbox.ai/",
+      "status": "official-website-icon",
+      "source": "https://www.blackbox.ai/",
+      "icon": "https://www.blackbox.ai/icon.png?icon.1v940t4cxvy07.png",
+      "format": "png",
+      "sha256": "9af3bfdd9c7ddd7ba1aef3241599f44b268b8b78ea5bc490ac9de0a4ab61c0a7"
+    },
+    {
+      "name": "Replit",
+      "website": "https://replit.com/",
+      "status": "official-website-icon",
+      "source": "https://replit.com/",
+      "icon": "https://replit.com/public/icons/favicon-prompt-192-rebrand.png",
+      "format": "png",
+      "sha256": "cbd9fa5be81f1b59919c3ac2a43a6c0b98dc7c873b325a526df214e9ef7afea4"
+    },
+    {
+      "name": "Phind",
+      "website": "https://www.phind.com/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Symbolab",
+      "website": "https://www.symbolab.com/",
+      "status": "official-website-icon",
+      "source": "https://www.symbolab.com/",
+      "icon": "https://www.symbolab.com/public/favicon.svg",
+      "format": "svg",
+      "sha256": "b2980f5b980fe0ba8df9c7bd629e762fb093a8c3bb79e3610e466dc50800d27e"
+    },
+    {
+      "name": "Grok",
+      "website": "https://grok.com/",
+      "status": "official-website-icon",
+      "source": "https://grok.com/",
+      "icon": "https://grok.com/images/android-chrome-512x512.png",
+      "format": "png",
+      "sha256": "3a462c3c2524733c173bb05c431de737812f8219db8fa115b0025d12a347e086"
+    },
+    {
+      "name": "Meta AI",
+      "website": "https://www.meta.ai/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Client challenge"
+    },
+    {
+      "name": "Character.AI",
+      "website": "https://character.ai/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Pi",
+      "website": "https://pi.ai/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "You.com",
+      "website": "https://you.com/",
+      "status": "official-website-icon",
+      "source": "https://you.com/",
+      "icon": "https://you.com/icon.svg?icon.1r1kw8cf43bjt.svg",
+      "format": "svg",
+      "sha256": "9a9092a110da4f6283910961484810f92bb2e37e45c31c2f2972340c60c3f4b1"
+    },
+    {
+      "name": "Manus",
+      "website": "https://manus.im/",
+      "status": "official-website-icon",
+      "source": "https://manus.im/",
+      "icon": "https://manus.im/icon.svg?icon.2kbcs13ndm9it.svg",
+      "format": "svg",
+      "sha256": "ee7825396fb63d32477c6f4728cbdc4e6e31963effc961542e9be326955c77bf"
+    },
+    {
+      "name": "Replika",
+      "website": "https://replika.com/",
+      "status": "official-website-icon",
+      "source": "https://replika.com/",
+      "icon": "https://replika.com/apple-icon.png?58c5aabf1e3f85c0",
+      "format": "png",
+      "sha256": "6003a0bca5389567c32fbc499d320d95c0a312ed84b09bbea90aa5e9f60a9e4e"
+    },
+    {
+      "name": "Monica",
+      "website": "https://monica.im/",
+      "status": "official-website-icon",
+      "source": "https://monica.im/",
+      "icon": "https://monica.im/logo.png",
+      "format": "png",
+      "sha256": "e410b5afe0a7f5e4341f661831379ac4cfd120621a0bcd72a58fb6fd924077ca"
+    },
+    {
+      "name": "Consensus",
+      "website": "https://consensus.app/",
+      "status": "official-website-icon",
+      "source": "https://consensus.app/",
+      "icon": "https://consensus.app/favicon.svg",
+      "format": "svg",
+      "sha256": "196fdd2f621818686bac9555bc8fad6f5ea2f745758283b3024e45c20632a8a8"
+    },
+    {
+      "name": "Elicit",
+      "website": "https://elicit.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://elicit.com/",
+      "icon": "https://framerusercontent.com/images/nTulAU73crVvwMnbFVIXh8QTIfo.png",
+      "format": "png",
+      "sha256": "afdeae8554414f1c9cde54f94c4f7582ec2fbca6112d430bcc294ecc4f535dc5"
+    },
+    {
+      "name": "scite",
+      "website": "https://scite.ai/",
+      "status": "official-website-icon",
+      "source": "https://scite.ai/",
+      "icon": "https://cdn.scite.ai/assets/images/favicon.ico",
+      "format": "ico",
+      "sha256": "6008d15d46a71bba8bcba2ff1f2e65db0b7a7682bd8257bfbb37e41ed9c0279e"
+    },
+    {
+      "name": "Genspark",
+      "website": "https://www.genspark.ai/",
+      "status": "official-website-icon",
+      "source": "https://www.genspark.ai/",
+      "icon": "https://www.genspark.ai/apple-touch-icon.png",
+      "format": "png",
+      "sha256": "f3d80910e6d4564e00d1c3a150944353521fdc9dd62ed97d289493a3c8cc67bc"
+    },
+    {
+      "name": "Felo",
+      "website": "https://felo.ai/search",
+      "status": "official-website-icon",
+      "source": "https://felo.ai/search",
+      "icon": "https://felo.ai/icon.ico",
+      "format": "ico",
+      "sha256": "91263525877a1df0bc63df405db067a5302112009b2687095a946a20f4069aa5"
+    },
+    {
+      "name": "Exa",
+      "website": "https://exa.ai/",
+      "status": "official-website-icon",
+      "source": "https://exa.ai/",
+      "icon": "https://exa.ai/icon.svg?v=2026-12-01",
+      "format": "svg",
+      "sha256": "044146c83abdbfc6e0058ddd9ec67a770cef1f6c4a725d68e86d3abe581ec51f"
+    },
+    {
+      "name": "Tavily",
+      "website": "https://www.tavily.com/",
+      "status": "official-website-icon",
+      "source": "https://www.tavily.com/",
+      "icon": "https://www.tavily.com/icon.svg?icon.0v6b1ltlljvdd.svg",
+      "format": "svg",
+      "sha256": "c265bd72bed3b8c509a4e3abdd378f4462ef26ff4a3c8789b5aa88c2f6107b65"
+    },
+    {
+      "name": "WolframAlpha",
+      "website": "https://www.wolframalpha.com/",
+      "status": "official-website-icon",
+      "source": "https://www.wolframalpha.com/",
+      "icon": "https://www.wolframalpha.com/_next/static/images/favicon_b48d893b991ff67016124a4d51822e63.ico",
+      "format": "ico",
+      "sha256": "4bd93b0250508831250421a8a49f317c10fa74884653e10187cb754186cfd92e"
+    },
+    {
+      "name": "Brave Search",
+      "website": "https://search.brave.com/",
+      "status": "official-website-icon",
+      "source": "https://search.brave.com/",
+      "icon": "https://cdn.search.brave.com/serp/v3/_app/immutable/assets/favicon.CVXAaejQ.svg",
+      "format": "svg",
+      "sha256": "0c837e69925a4c9ac62b3267d73b5022c293c6b4746a380900d3b4f432881d22"
+    },
+    {
+      "name": "Notion AI",
+      "website": "https://www.notion.com/product/ai",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Jasper",
+      "website": "https://www.jasper.ai/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.jasper.ai/",
+      "icon": "https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/681e121f9445a06741087852_Webclip.png",
+      "format": "png",
+      "sha256": "3d0bd75679f0f5250c87a677e5def608083a147ac8bb720464ff39cc6ffad3fe"
+    },
+    {
+      "name": "Copy.ai",
+      "website": "https://www.copy.ai/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.copy.ai/",
+      "icon": "https://cdn.prod.website-files.com/628288c5cd3e8411b90a36a4/6793eea6a090d6d2f4fa5570_favicon_256x256%20(2).png",
+      "format": "png",
+      "sha256": "e4077d7a1f93aca0cb85311554a4f0ba2dd4a378dfa09255b37f6e521a22b1d1"
+    },
+    {
+      "name": "Writesonic",
+      "website": "https://writesonic.com/",
+      "status": "official-website-icon",
+      "source": "https://writesonic.com/",
+      "icon": "https://writesonic.com/icon.svg?icon.0hdydehcy1ouj.svg",
+      "format": "svg",
+      "sha256": "9d2644d1dc2540e8fef409efe06a6ab4f0b0e33deed5f350c6c99cd82140149c"
+    },
+    {
+      "name": "Rytr",
+      "website": "https://rytr.me/",
+      "status": "official-website-icon",
+      "source": "https://rytr.me/",
+      "icon": "https://rytr.me/favicon.ico?favicon.1rqy3u3pdrfn3.ico",
+      "format": "ico",
+      "sha256": "ec6ea49db3bbab80b9d50161398a79a4eb1fbc0a2f7af55a9e55843a30542fc7"
+    },
+    {
+      "name": "Wordtune",
+      "website": "https://www.wordtune.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.wordtune.com/",
+      "icon": "https://cdn.prod.website-files.com/5f7e0f9d75fee6f6f546df46/6672cdfc1b7a70cf85686651_256x256.png",
+      "format": "png",
+      "sha256": "40f911c5e633d89b98e8caccbebf6a91d54a251a2307826355c8325547f09a59"
+    },
+    {
+      "name": "LanguageTool",
+      "website": "https://languagetool.org/",
+      "status": "official-website-icon",
+      "source": "https://languagetool.org/",
+      "icon": "https://languagetool.org/images/favicons/android-chrome-192x192.png",
+      "format": "png",
+      "sha256": "cc1f416367c8b8b61bd714e0d71ff64d68444b34032ec2d5315130061c698069"
+    },
+    {
+      "name": "Anyword",
+      "website": "https://www.anyword.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.anyword.com/",
+      "icon": "https://cdn.prod.website-files.com/65a5365ee6f4219bc2d2f822/65e05bb0fa8c35f3c2c9fa58_Faf-icon.ico",
+      "format": "ico",
+      "sha256": "2fa7c068d6d38aac90c9437bb60d3fa4cb44db2dc55c3113c0641dce86b09369"
+    },
+    {
+      "name": "Sudowrite",
+      "website": "https://sudowrite.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://sudowrite.com/",
+      "icon": "https://framerusercontent.com/images/QCeJzXxRJC6SF9Wc7FSkc1qkA.png",
+      "format": "png",
+      "sha256": "ab690d73aad4ad8677da9231aec4b6fd2b4565b1f1c4f5539f98e196c220d205"
+    },
+    {
+      "name": "Midjourney",
+      "website": "https://www.midjourney.com/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Krea",
+      "website": "https://www.krea.ai/",
+      "status": "official-website-icon",
+      "source": "https://www.krea.ai/",
+      "icon": "https://www.krea.ai/favicon/favicon-192.png",
+      "format": "png",
+      "sha256": "442af3d39273774e5228388aaf9adc7889fb3d65fb90b2c0649ff81b203e2bb4"
+    },
+    {
+      "name": "Recraft",
+      "website": "https://www.recraft.ai/",
+      "status": "official-website-icon",
+      "source": "https://www.recraft.ai/",
+      "icon": "https://www.recraft.ai/apps/icon.png",
+      "format": "png",
+      "sha256": "1236aa59603ef5a46d0e7ddbc32cdad7cbb2cd991221ae7cd6c24ec54d9e95fd"
+    },
+    {
+      "name": "Freepik AI",
+      "website": "https://www.freepik.com/ai",
+      "status": "manual-review",
+      "reason": "non-first-party or unsafe URL"
+    },
+    {
+      "name": "OpenArt",
+      "website": "https://openart.ai/",
+      "status": "official-website-icon",
+      "source": "https://openart.ai/",
+      "icon": "https://openart.ai/pageforge-assets/favicon/favicon-192x192.png",
+      "format": "png",
+      "sha256": "3414557f1bd2730b51e289e4ba856eabe7f7ef75b2c54f1a356b96208135ac9f"
+    },
+    {
+      "name": "Pixlr AI",
+      "website": "https://pixlr.com/",
+      "status": "official-website-icon",
+      "source": "https://pixlr.com/",
+      "icon": "https://pixlr.com/apple-touch-icon.png",
+      "format": "png",
+      "sha256": "a4b4ba151d7fcb1f0d490c690eaadc8f5aec4065a58ef57840bee5bca7112e37"
+    },
+    {
+      "name": "getimg.ai",
+      "website": "https://getimg.ai/",
+      "status": "official-website-icon",
+      "source": "https://getimg.ai/",
+      "icon": "https://getimg.ai/icons/favicon.svg?v=20260703",
+      "format": "svg",
+      "sha256": "20a33298fc06f6673cdada05bf47af0c55e0319ba2dcca36186292aaeb76658a"
+    },
+    {
+      "name": "Magnific AI",
+      "website": "https://magnific.ai/",
+      "status": "manual-review",
+      "reason": "non-first-party or unsafe URL"
+    },
+    {
+      "name": "Dzine",
+      "website": "https://www.dzine.ai/",
+      "status": "official-website-icon",
+      "source": "https://www.dzine.ai/",
+      "icon": "https://staticglobal.dzine.ai/static/images/favicon/g-favicon-d.ico",
+      "format": "ico",
+      "sha256": "eb7ece1ad5428aba0c9d9a0faa453161a88991ee596c01b6588e92c30cb228c9"
+    },
+    {
+      "name": "Hedra",
+      "website": "https://www.hedra.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.hedra.com/",
+      "icon": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/brand/favicon-20261020/favicon-32x32.png/public",
+      "format": "png",
+      "sha256": "2ed360109cdc3933183269b71eecb3c531171d3a78c73e6674b56b7cccc067ee"
+    },
+    {
+      "name": "Synthesia",
+      "website": "https://www.synthesia.io/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.synthesia.io/",
+      "icon": "https://cdn.prod.website-files.com/65e89895c5a4b8d764c0d710/664f0f482fa5a4d527d892bc_Favicon-Web-Security%201.png",
+      "format": "png",
+      "sha256": "636656b81f03714f408c1ed85e2bc385ecbb622e24a980ed8cface59b442285b"
+    },
+    {
+      "name": "Captions",
+      "website": "https://captions.ai/",
+      "status": "official-website-icon",
+      "source": "https://captions.ai/",
+      "icon": "https://captions.ai/mrkt-static/favicon.svg",
+      "format": "svg",
+      "sha256": "e071b89ebbf03fb4bbb68bb39dbf24b292ebc3b57c8acfaa0a102a307c579cdc"
+    },
+    {
+      "name": "Vizard",
+      "website": "https://vizard.ai/",
+      "status": "official-website-icon",
+      "source": "https://vizard.ai/",
+      "icon": "https://vizard.ai/favicon.png",
+      "format": "png",
+      "sha256": "962bb4d63958bbe2f6cf08be85f128489891e9fe3355273ce685e8898608e557"
+    },
+    {
+      "name": "Wisecut",
+      "website": "https://wisecut.ai/",
+      "status": "official-website-icon",
+      "source": "https://wisecut.ai/",
+      "icon": "https://wisecut.ai/favicon.svg",
+      "format": "svg",
+      "sha256": "172dcc640fafcdc84a667821150ee7b47f51d932baab310dd18ef7dca183634a"
+    },
+    {
+      "name": "Vidnoz AI",
+      "website": "https://www.vidnoz.com/",
+      "status": "official-website-icon",
+      "source": "https://www.vidnoz.com/",
+      "icon": "https://www.vidnoz.com/touch-icon-ios/touch-icon-iphone-retina.png",
+      "format": "png",
+      "sha256": "e4ee166441495b4d8aa4331cccfc0029281636cf34ef1cc12160cc24fa9be504"
+    },
+    {
+      "name": "Riverside",
+      "website": "https://riverside.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://riverside.com/",
+      "icon": "https://cdn.prod.website-files.com/685be7dcd32275d3830651d3/685be7dcd32275d383065e49_RS_favicon-black.png",
+      "format": "png",
+      "sha256": "aa252a0ca692c34390fa3e694c289cf407951ddb65994a481f015f889c9dc302"
+    },
+    {
+      "name": "Krisp",
+      "website": "https://krisp.ai/",
+      "status": "official-website-icon",
+      "source": "https://krisp.ai/",
+      "icon": "https://krisp.ai/wp-content/uploads/2023/12/cropped-favicon-1-192x192.png",
+      "format": "png",
+      "sha256": "30c9c78bf44e2ff78d1b4cd14b42e41a8fca51138945ae2b6be85fe4a9cf0a80"
+    },
+    {
+      "name": "Adobe Podcast",
+      "website": "https://podcast.adobe.com/",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Devin Desktop",
+      "website": "https://devin.ai/desktop",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Bolt.new",
+      "website": "https://bolt.new/",
+      "status": "official-website-icon",
+      "source": "https://bolt.new/",
+      "icon": "https://bolt.new/static/favicon.svg",
+      "format": "svg",
+      "sha256": "ffb613a563d769368b996d03b91e8683b645d251a9a27f4cd8a7414715468523"
+    },
+    {
+      "name": "Lovable",
+      "website": "https://lovable.dev/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "v0",
+      "website": "https://v0.app/",
+      "status": "manual-review",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Amazon Q Developer",
+      "website": "https://aws.amazon.com/q/developer/",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "Tabnine",
+      "website": "https://www.tabnine.com/",
+      "status": "manual-review",
+      "reason": "non-first-party or unsafe URL"
+    },
+    {
+      "name": "Continue",
+      "website": "https://www.continue.dev/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/continuedev/continue/blob/HEAD/extensions/vscode/media/icon.png"
+    },
+    {
+      "name": "Cline",
+      "website": "https://cline.bot/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/cline/cline/blob/HEAD/apps/cline-hub/src/webview/public/cline-logo-filled.svg"
+    },
+    {
+      "name": "Roo Code",
+      "website": "https://github.com/RooCodeInc/Roo-Code",
+      "status": "official-repository-asset",
+      "source": "https://github.com/RooCodeInc/Roo-Code/blob/HEAD/src/assets/images/roo-logo.svg"
+    },
+    {
+      "name": "Roomote",
+      "website": "https://roomote.dev/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/RooCodeInc/Roomote/blob/HEAD/apps/docs/favicon.svg"
+    },
+    {
+      "name": "OpenHands",
+      "website": "https://www.openhands.dev/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/OpenHands/OpenHands/blob/HEAD/public/favicon.svg"
+    },
+    {
+      "name": "Devin",
+      "website": "https://devin.ai/",
+      "status": "official-website-icon",
+      "source": "https://devin.ai/",
+      "icon": "https://devin.ai/favicon.svg",
+      "format": "svg",
+      "sha256": "fe0753d2e3823bc1eb8a37943234fac63733b8c9e8abff0ca0402a6c7ddcd682"
+    },
+    {
+      "name": "Google Antigravity",
+      "website": "https://antigravity.google/",
+      "status": "official-website-icon",
+      "source": "https://antigravity.google/",
+      "icon": "https://antigravity.google/favicon.svg",
+      "format": "svg",
+      "sha256": "de7911c3d206a3d2fe3d5b4e76e84b185c581d7a259406f64db247b5b824f02e"
+    },
+    {
+      "name": "OpenRouter",
+      "website": "https://openrouter.ai/",
+      "status": "official-website-icon",
+      "source": "https://openrouter.ai/",
+      "icon": "https://openrouter.ai/apple-touch-icon.png",
+      "format": "png",
+      "sha256": "ec915bd303e5d8501f02a37029fa01ede150b507357ef4c9739efb720d0df445"
+    },
+    {
+      "name": "Replicate",
+      "website": "https://replicate.com/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://replicate.com/",
+      "icon": "https://static.replicateassets.com/fe/4695020632c35357955d28410fab6cac36f42c78/favicon-CKiqAkf2.png",
+      "format": "png",
+      "sha256": "f37c94aa13c296973edb190f845161aaf4dc80eb18165e44bca1c090a7b638ae"
+    },
+    {
+      "name": "Together AI",
+      "website": "https://www.together.ai/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.together.ai/",
+      "icon": "https://cdn.prod.website-files.com/69654e88dce9154b5f1206dd/69a59cff65ed0f267dd2fbe8_touchicon.png",
+      "format": "png",
+      "sha256": "b4755d2c1d2ac7c67ff2002ae2d237db5a9c6c592606d64625991e5a7cf8568f"
+    },
+    {
+      "name": "Fireworks AI",
+      "website": "https://fireworks.ai/",
+      "status": "official-website-icon",
+      "source": "https://fireworks.ai/",
+      "icon": "https://fireworks.ai/icon0.svg?26fd47f5c5eddcac",
+      "format": "svg",
+      "sha256": "d88cab178a47518c6739e33b68bc4ab3670533268e64906aafa6f2c252b1ce03"
+    },
+    {
+      "name": "Cerebras",
+      "website": "https://www.cerebras.ai/",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://www.cerebras.ai/",
+      "icon": "https://cdn.sanity.io/images/e4qjo92p/production/e7a55ae5ab7e2c4fdfd4e66a51f628d1f2f44207-967x967.png?w=512&h=512&fit=max&auto=format",
+      "format": "png",
+      "sha256": "820ee5e5acfbb89fc3ca5044c59acc417fea89cf19dd74ae9a289c11e2f05e4c"
+    },
+    {
+      "name": "ModelScope",
+      "website": "https://modelscope.cn/home",
+      "status": "official-site-declared-cdn-icon",
+      "source": "https://modelscope.cn/home",
+      "icon": "https://g.alicdn.com/sail-web/maas/2.13.192/favicon/128.ico",
+      "format": "ico",
+      "sha256": "3b6b142e048523118878bec4eba9489e8de54ae8308d1c61f6b2a9ee7852e74f"
+    },
+    {
+      "name": "Kaggle Models",
+      "website": "https://www.kaggle.com/models",
+      "status": "manual-review",
+      "reason": "shared product/parent domain; favicon may identify another brand"
+    },
+    {
+      "name": "vLLM",
+      "website": "https://vllm.ai/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/vllm-project/vllm/blob/HEAD/docs/assets/logos/vllm-logo-only-light.png"
+    },
+    {
+      "name": "llama.cpp",
+      "website": "https://github.com/ggml-org/llama.cpp",
+      "status": "official-repository-asset",
+      "source": "https://github.com/ggml-org/llama-brand/blob/HEAD/logo/svg/icon/icon-light.svg"
+    },
+    {
+      "name": "AnythingLLM",
+      "website": "https://anythingllm.com/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/Mintplex-Labs/anything-llm/blob/HEAD/frontend/src/media/logo/anything-llm-icon.png"
+    },
+    {
+      "name": "Open WebUI",
+      "website": "https://openwebui.com/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/open-webui/open-webui/blob/HEAD/static/static/favicon.svg"
+    },
+    {
+      "name": "LocalAI",
+      "website": "https://localai.io/",
+      "status": "official-repository-asset",
+      "source": "https://github.com/mudler/LocalAI/blob/HEAD/website/static/img/brand/mark-color.svg"
+    },
+    {
+      "name": "KoboldCpp",
+      "website": "https://github.com/LostRuins/koboldcpp",
+      "status": "official-repository-asset",
+      "source": "https://github.com/LostRuins/koboldcpp/blob/HEAD/ui/lib/ui/static/favicon.svg"
+    },
+    {
+      "name": "Msty",
+      "website": "https://msty.ai/",
+      "status": "official-website-icon",
+      "source": "https://msty.ai/",
+      "icon": "https://msty.ai/brands/msty-cube.webp",
+      "format": "webp",
+      "sha256": "b52dd02131ab4ece3cc971dc9ccea29a4a8514bdeb68e39bcdd224c5cf606044"
+    },
+    {
+      "name": "Pinokio",
+      "website": "https://pinokio.co/",
+      "status": "official-website-icon",
+      "source": "https://pinokio.co/",
+      "icon": "https://pinokio.co/logo.png",
+      "format": "png",
+      "sha256": "c985dd42b49a67e2f0ab6272d8b081e827f3e7de03284e2ae244540224d72de6"
+    }
+  ]
+}
