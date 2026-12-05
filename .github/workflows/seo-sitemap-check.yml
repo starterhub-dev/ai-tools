@@ -1,0 +1,30 @@
+name: Sitemap and SEO Consistency
+on:
+  pull_request:
+    paths:
+      - "app.js"
+      - "tutorials/tutorial-data.js"
+      - "scripts/build-seo-pages.mjs"
+      - "scripts/check-sitemap-consistency.mjs"
+      - "seo-url-aliases.json"
+      - "sitemap.xml"
+      - ".github/workflows/seo-sitemap-check.yml"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate detail pages and sitemap from source data
+        run: node scripts/build-seo-pages.mjs
+      - name: Verify catalog, detail pages, canonical and sitemap
+        run: node scripts/check-sitemap-consistency.mjs --self-test
