@@ -80,6 +80,24 @@
       "path": "assets/brand-logos/gpt4all.svg",
       "source": "https://github.com/nomic-ai/gpt4all/blob/HEAD/gpt4all-chat/icons/gpt4all.svg",
       "upstreamBlob": "9b293e8480245750076755a22c01bc4e644ce47e"
+    },
+    {
+      "name": "AnythingLLM",
+      "path": "assets/brand-logos/anythingllm.png",
+      "source": "https://github.com/Mintplex-Labs/anything-llm/blob/HEAD/frontend/src/media/logo/anything-llm-icon.png",
+      "upstreamBlob": "6d9f3c1ddde569043ada5e58d72fb9259c1e4598"
+    },
+    {
+      "name": "vLLM",
+      "path": "assets/brand-logos/vllm.png",
+      "source": "https://github.com/vllm-project/vllm/blob/HEAD/docs/assets/logos/vllm-logo-only-light.png",
+      "upstreamBlob": "7aaf1748725945c4616e838484fa46d4bafba46a"
+    },
+    {
+      "name": "Continue",
+      "path": "assets/brand-logos/continue.png",
+      "source": "https://github.com/continuedev/continue/blob/HEAD/extensions/vscode/media/icon.png",
+      "upstreamBlob": "d8f9f16c59b41ce3cf49ccb4909370ed3fb401c6"
     }
   ],
   "unresolvedOfficialRepositoryAssets": []
