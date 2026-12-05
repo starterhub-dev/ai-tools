@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T01:27:42.495Z",
+  "updatedAt": "2026-12-05T01:29:00.905Z",
   "sourceStatus": {
     "checked": [
       "OpenAI",
@@ -425,6 +425,18 @@
       "source": "Hacker News · AI fails",
       "url": "https://www.dw.com/en/eu-says-meta-failed-to-spot-scam-ai-ads-on-facebook-and-instagram/a-80129793",
       "publishedAt": "2026-12-03T18:11:23Z",
+      "sourceKind": "community",
+      "region": "Global"
+    },
+    {
+      "id": "news-1bgbtl0",
+      "type": "abstract",
+      "label": "🗿 AI 抽象",
+      "title": "83% of game releases on Steam fail to gain even 10 concurrent players",
+      "excerpt": "Hacker News 社区讨论：83% of game releases on Steam fail to gain even 10 concurrent players",
+      "source": "Hacker News · AI fails",
+      "url": "https://frvr.com/blog/news/as-steam-is-flooded-with-ai-slop-83-of-game-releases-fail-to-gain-even-10-concurrent-players/",
+      "publishedAt": "2026-12-02T16:35:34Z",
       "sourceKind": "community",
       "region": "Global"
     },
@@ -964,6 +976,18 @@
       "excerpt": "arXiv:2612.05143v1 Announce Type: new Abstract: We study the problem of collaborative design creation on 2D computer-aided design (CAD). A human designer starts with a target design in mind. The designer then communicates to an AI agent over multiple iteration",
       "source": "arXiv cs.AI",
       "url": "https://arxiv.org/abs/2612.05143",
+      "publishedAt": "2026-12-04T05:00:00.000Z",
+      "sourceKind": "research",
+      "region": "Global"
+    },
+    {
+      "id": "news-ednu2t",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "Garbage In, Verified Out When the Verifier Is Wrong",
+      "excerpt": "arXiv:2612.05155v1 Announce Type: new Abstract: A growing family of AI systems lets a large language model propose an answer and accepts it only after an external checker, called a verifier, approves it. The design assumes that the verifier is right. This retr",
+      "source": "arXiv cs.AI",
+      "url": "https://arxiv.org/abs/2612.05155",
       "publishedAt": "2026-12-04T05:00:00.000Z",
       "sourceKind": "research",
       "region": "Global"
