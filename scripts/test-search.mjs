@@ -64,7 +64,10 @@ window.ASHCategories = ASHCategories;
 window.ASHI18n = {
   current: () => "zh",
   t: () => "",
-  task: value => value
+  task: value => value,
+  toolName: tool => tool[0],
+  toolDescription: tool => tool[3],
+  category: tool => tool[2]
 };
 window.ASHIcons = { brand: name => '<span class="brand-icon">' + name + '</span>' };
 const document = {

@@ -28,7 +28,7 @@ const css=read("style.css");
 assert.match(css,/\.brand-icon\[data-broken="1"\] img\{display:none\}/);
 assert.match(css,/\.brand-icon\[data-broken="1"\] \.brand-initials\{[^}]*place-items:center/);
 const profileCss=read("profile.css");
-assert.match(profileCss,/\.favorite-item-icon \.brand-icon\[data-broken="1"\] \.brand-initials\{[^}]*display:grid!important/);
+assert.match(profileCss,/\.favorite-item-icon \.brand-icon\[data-broken="1"\] \.brand-initials[^{]*\{[^}]*display:grid!important/);
 const lab=read("ai-lab/lab.js");
 assert.match(lab,/image\.addEventListener\("error"/);
 assert.match(lab,/node\.classList\.add\("logo-fallback"\)/);
