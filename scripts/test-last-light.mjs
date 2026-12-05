@@ -26,6 +26,9 @@ const checks = [
   ["stamina sprint implemented", source.includes("keys.shift&&p.en>8")],
   ["food drain increased", source.includes("p.food-dt*.48")],
   ["fixed crafting recipe disclosure", source.includes("固定配方，不随机变化")],
+  ["handgun recipe is fixed at scrap 7 + wood 4 and damage 48", source.includes("cost:{scrap:7,wood:4}") && source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
+  ["barricade recipe and durability are fixed at 100", source.includes("cost:{wood:5,stone:2}") && source.includes("固定配方：木材 5、石料 2 · 耐久 100") && source.includes("hp:100")],
+  ["mobile sprint control and heal priority are visible", html.includes('id="sprint"') && source.includes("keys.shift=true") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
   ["depleted resource states rendered", source.includes("n.stock<=0")],
   ["enemy approach warning present", source.includes("感染者 ')+' 接近") || source.includes("感染者 '+arrowTo(enemyTarget)+' 接近")],
   ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")]
