@@ -1,47 +1,18 @@
 name: Diagnose production sitemap fetch
 on:
   push:
-    branches: ["diagnose/gsc-sitemap-http"]
+    branches: ["fix/gsc-sitemap-http-diagnostics"]
 permissions:
   contents: read
 jobs:
   diagnose:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe production endpoints with browser and Googlebot user agents
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p diagnostic
-          for target in sitemap.xml robots.txt; do
-            for agent in browser googlebot; do
-              if [ "$agent" = "browser" ]; then
-                ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-              else
-                ua='Googlebot'
-              fi
-              echo "===== $target / $agent ====="
-              curl --silent --show-error --location --max-time 30 \
-                --user-agent "$ua" \
-                --dump-header "diagnostic/${target}.${agent}.headers" \
-                --output "diagnostic/${target}.${agent}.body" \
-                --write-out 'http_code=%{http_code}\nurl_effective=%{url_effective}\nnum_redirects=%{num_redirects}\ncontent_type=%{content_type}\nsize_download=%{size_download}\ntime_total=%{time_total}\n' \
-                "https://id-share.xyz/$target" | tee "diagnostic/${target}.${agent}.summary"
-              echo "-- response headers --"
-              cat "diagnostic/${target}.${agent}.headers"
-              echo "-- first 160 bytes --"
-              head -c 160 "diagnostic/${target}.${agent}.body" | od -An -tx1c
-              echo
-            done
-          done
-          echo "===== DNS ====="
-          getent ahosts id-share.xyz || true
-          echo "===== Googlebot sitemap summary ====="
-          cat diagnostic/sitemap.xml.googlebot.summary
-          echo "===== Browser sitemap summary ====="
-          cat diagnostic/sitemap.xml.browser.summary
-          echo "===== Googlebot robots summary ====="
-          cat diagnostic/robots.txt.googlebot.summary
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe production sitemap and robots with browser and Googlebot user agents
+        run: node scripts/probe-production-sitemap.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: gsc-sitemap-http-diagnostic
