@@ -1,5 +1,7 @@
 name: Weekly Official Entry Link Check
 on:
+  push:
+    branches: ["chore/second-batch-seo-links-domain"]
   schedule:
     - cron: "20 2 * * 1"
   workflow_dispatch:
