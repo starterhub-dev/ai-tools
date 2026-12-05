@@ -63,7 +63,7 @@ def audit(tool):
     name, website=tool
     row={"name":name,"website":website}
     if name in local:
-        return dict(row,status="official-repository-asset",source=local[name]["source"])
+        return dict(row,status="local-sourced-asset",source=local[name]["source"])
     p=urlsplit(website); allowed=domain(p.hostname)
     if name in PRODUCT_PATHS or p.hostname=="github.com" or name=="Notion AI":
         return dict(row,status="manual-review",reason="shared product/parent domain; favicon may identify another brand")
@@ -99,7 +99,13 @@ for line in block.splitlines():
     m=re.match(r'^\["([^"]+)".*?"(https?://[^"]+)"',line)
     if m: tools.append(m.groups())
 if len(tools)<100 or len({x[0] for x in tools})!=len(tools): raise SystemExit("tool list parse failed")
-local={x["name"]:x for x in json.loads((ROOT/"docs/brand-logo-sources.json").read_text())["assets"]}
+catalog=json.loads((ROOT/"assets/brand-logos/catalog.json").read_text())
+source_by_asset={}
+for filename in catalog["sourceFiles"]:
+    source_by_asset.update(json.loads((ROOT/"assets/brand-logos"/filename).read_text()))
+local={name:{"source":source_by_asset.get(Path(path).name,path)} for name,path in catalog["toolLogos"].items()}
+if len(local)!=catalog["localToolCount"]:
+    raise SystemExit("brand logo catalog mapping count mismatch")
 with ThreadPoolExecutor(max_workers=16) as pool:
     rows=list(pool.map(audit,tools))
 print("BRAND_AUDIT_SUMMARY "+json.dumps({s:sum(r["status"]==s for r in rows) for s in sorted({r["status"] for r in rows})},ensure_ascii=False))

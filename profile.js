@@ -50,36 +50,9 @@ function relativeTime(timestamp) {
   return new Date(timestamp).toLocaleDateString(lang === "en" ? "en-US" : (lang === "zh-TW" ? "zh-TW" : "zh-CN"));
 }
 
-function renderToolBrandIcon(container, item) {
-  container.replaceChildren();
-  const src = window.ASHIcons?.brandUrl?.(item.name, item.url);
-  if (!src) {
-    container.textContent = item.icon || "⭐";
-    return;
-  }
-
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = "";
-  img.loading = "lazy";
-  img.referrerPolicy = "no-referrer";
-
-  let triedFallback = false;
-  img.onerror = () => {
-    if (!triedFallback) {
-      triedFallback = true;
-      try {
-        const host = new URL(item.url).hostname;
-        if (host) {
-          img.src = "https://" + host + "/favicon.ico";
-          return;
-        }
-      } catch {}
-    }
-    img.remove();
-  };
-
-  container.append(img);
+function renderToolBrandIcon(container,item) {
+  container.innerHTML = window.ASHIcons?.brand(item.name,item.url) || "";
+  if (!container.firstElementChild) container.textContent = item.icon || "AI";
 }
 
 function renderFavorites() {

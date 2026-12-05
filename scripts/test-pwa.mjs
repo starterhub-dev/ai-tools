@@ -28,6 +28,9 @@ for(const scope of ["https://example.test/","https://example.test/ai-tools/"]){
  assert.equal(classify("events.js?v=1"),"static");assert.equal(classify("app.js?v=1"),"static");
  assert.equal(classify("app.js?token=secret"),"bypass");assert.equal(classify("app.js","cors","POST"),"bypass");
  assert.equal(classify("https://other.test/app.js"),"bypass");assert.equal(classify("pwa/icon-192.png"),"icon");
+ assert.equal(classify("assets/brand-logos/openai.svg"),"icon");
+ assert.equal(classify("assets/brand-logos/openai.svg?token=secret"),"bypass");
+ assert.equal(classify("assets/brand-logos/LICENSE-lobehub.txt"),"bypass");
  for(const entry of vm.runInContext("CORE",context)){
   assert.ok(entry==="./"||existsSync(new URL("../"+entry.split("?")[0],import.meta.url)),entry);
  }

@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const html = readFileSync(new URL("../tutorials/index.html", import.meta.url), "utf8");
+const title = html.match(/<title>([^<]+)<\/title>/)?.[1] || "";
+const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1] || "";
+const ogTitle = html.match(/<meta property="og:title" content="([^"]+)"/)?.[1] || "";
+const twitterTitle = html.match(/<meta name="twitter:title" content="([^"]+)"/)?.[1] || "";
+const jsonLdText = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+assert.match(title, /149 AI 工具/);
+assert.match(description, /149 AI 工具/);
+assert.match(ogTitle, /149 AI 工具/);
+assert.match(twitterTitle, /149 AI 工具/);
+assert.ok(jsonLdText, "CollectionPage JSON-LD should exist");
+const jsonLd = JSON.parse(jsonLdText);
+assert.match(jsonLd.description, /149 工具/);
+assert.equal(jsonLd.mainEntity?.numberOfItems, 149);
+assert.doesNotMatch(html, /\b148\b/, "tutorial directory source must not contain the stale 148 count");
+console.log("Tutorial metadata checks passed: title, description, Open Graph, Twitter and CollectionPage ItemList all report 149.");

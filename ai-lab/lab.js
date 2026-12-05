@@ -2,7 +2,7 @@ const LOGOS = {
   qwen: "assets/logos/qwen.svg",
   deepseek: "assets/logos/deepseek.svg",
   huggingface: "assets/logos/huggingface.svg",
-  microsoft: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg",
+  microsoft: "../assets/brand-logos/microsoft.svg",
   mistral: "assets/logos/mistral.svg"
 };
 
@@ -16,7 +16,7 @@ const MODELS = [
   { id:"SmolLM2-360M-Instruct-q4f16_1-MLC", name:"SmolLM2", detail:"360M · Instruct", kind:"超轻量英文", category:"global", tier:"light", brand:"Hugging Face", initials:"HF", logo:LOGOS.huggingface, license:"Apache-2.0", vram:"0.38 GB", tag:"超轻量", desc:"特别小的开放模型，偏向英文短文本任务；设备需支持 shader-f16。", link:"https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct", system:"You are a small, helpful assistant. Prefer concise English answers. If a task is beyond your capability, say so plainly." },
   { id:"SmolLM2-1.7B-Instruct-q4f16_1-MLC", name:"SmolLM2", detail:"1.7B · Instruct", kind:"轻量通用", category:"global", tier:"light", brand:"Hugging Face", initials:"HF", logo:LOGOS.huggingface, license:"Apache-2.0", vram:"1.77 GB", tag:"多语言尝试", desc:"更大的 SmolLM2 版本，英文表现更稳；设备需支持 shader-f16。", link:"https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct", system:"You are a helpful assistant. Respond in the user's language when possible, keep answers grounded, and state uncertainty when needed." },
   { id:"Phi-4-mini-instruct-q4f16_1-MLC", name:"Phi-4 mini", detail:"3.8B · Instruct", kind:"多语言通用", category:"global", tier:"mid", brand:"Microsoft Phi", initials:"φ", logo:LOGOS.microsoft, license:"MIT", vram:"3.44 GB", tag:"中等显存", desc:"偏强的小型指令模型，内存开销更高，建议中高性能设备尝试。", link:"https://huggingface.co/microsoft/Phi-4-mini-instruct", system:"You are a careful assistant. Answer clearly and concisely, prefer verifiable claims, and acknowledge uncertainty." },
-  { id:"Mistral-7B-Instruct-v0.3-q4f16_1-MLC", name:"Mistral", detail:"7B · Instruct", kind:"进阶通用", category:"global", tier:"heavy", brand:"Mistral AI", initials:"MI", logo:"https://cdn.simpleicons.org/mistralai/F2A13A", license:"Apache-2.0", vram:"4.57 GB", tag:"高显存", desc:"开放权重 7B 模型，适合尝试更复杂的任务；需支持 shader-f16。", link:"https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3", system:"You are a helpful, careful assistant. Respond in the user's language, structure answers clearly, and avoid inventing facts." },
+  { id:"Mistral-7B-Instruct-v0.3-q4f16_1-MLC", name:"Mistral", detail:"7B · Instruct", kind:"进阶通用", category:"global", tier:"heavy", brand:"Mistral AI", initials:"MI", logo:LOGOS.mistral, license:"Apache-2.0", vram:"4.57 GB", tag:"高显存", desc:"开放权重 7B 模型，适合尝试更复杂的任务；需支持 shader-f16。", link:"https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3", system:"You are a helpful, careful assistant. Respond in the user's language, structure answers clearly, and avoid inventing facts." },
   { id:"DeepSeek-R1-Distill-Qwen-7B-q4f16_1-MLC", name:"DeepSeek R1", detail:"Distill · 7B", kind:"复杂问题 · 深度推理", category:"reasoning", tier:"heavy", brand:"DeepSeek", initials:"DS", logo:LOGOS.deepseek, license:"MIT", vram:"5.1 GB", tag:"高显存 · 进阶", heavy:true, desc:"蒸馏推理模型，适合多步骤问题；不建议老旧或内存紧张的设备。", link:"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B", system:"你是一名谨慎的分析助手。面对复杂问题，先梳理条件并检查结论；回答时给出结论和可核验的理由或步骤摘要，不需要展示冗长的内部思考过程。" }
 ];
 
@@ -58,6 +58,7 @@ function createLogoNode(model, className) {
   node.className = className;
   node.title = model.brand;
   const image = document.createElement("img");
+  if (!model.logo) { node.textContent = model.initials || "AI"; node.classList.add("logo-fallback"); return node; }
   image.src = model.logo;
   image.alt = "";
   image.loading = "lazy";

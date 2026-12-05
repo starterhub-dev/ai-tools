@@ -1,0 +1,53 @@
+name: Site Interaction Checks
+
+on:
+  pull_request:
+    paths:
+      - "app.js"
+      - "search-config.js"
+      - "search-core.js"
+      - "search-suggestions.js"
+      - "auth.js"
+      - "index.html"
+      - "tutorials/index.html"
+      - "scripts/test-search.mjs"
+      - "scripts/test-auth-sdk-fallback.mjs"
+      - "scripts/test-tutorial-count.mjs"
+      - ".github/workflows/site-interaction-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "search-config.js"
+      - "search-core.js"
+      - "search-suggestions.js"
+      - "auth.js"
+      - "index.html"
+      - "tutorials/index.html"
+      - "scripts/test-search.mjs"
+      - "scripts/test-auth-sdk-fallback.mjs"
+      - "scripts/test-tutorial-count.mjs"
+      - ".github/workflows/site-interaction-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  interaction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check source syntax
+        run: |
+          node --check search-core.js
+          node --check search-suggestions.js
+          node --input-type=module --check < auth.js
+      - name: Test search and homepage synchronization
+        run: node scripts/test-search.mjs
+      - name: Test Google auth SDK fallback and normal flow
+        run: node scripts/test-auth-sdk-fallback.mjs
+      - name: Test tutorial metadata count
+        run: node scripts/test-tutorial-count.mjs
