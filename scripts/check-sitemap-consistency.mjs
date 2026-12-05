@@ -8,7 +8,7 @@ const ROOT=process.cwd();
 const SITE="https://id-share.xyz/";
 const app=fs.readFileSync(path.join(ROOT,"app.js"),"utf8");
 const data=fs.readFileSync(path.join(ROOT,"tutorials/tutorial-data.js"),"utf8");
-const match=app.match(/const tools=\\[(.*?)\\n\\];/s);
+const match=app.match(/const tools=\[(.*?)\n\];/s);
 assert(match,"Cannot find tools array in app.js");
 const tools=Function('"use strict";return ['+match[1]+']')();
 const sandbox={window:{}};
@@ -41,7 +41,7 @@ const toolsDir=path.join(ROOT,"tools");
 const detailSlugs=fs.existsSync(toolsDir)?fs.readdirSync(toolsDir).filter(s=>fs.existsSync(path.join(toolsDir,s,"index.html"))):[];
 assert.deepEqual([...detailSlugs].sort(),[...slugMap.keys()].sort(),"Generated detail-page set differs from valid catalog set");
 const xml=fs.readFileSync(path.join(ROOT,"sitemap.xml"),"utf8");
-const urls=[...xml.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m=>m[1]);
+const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 const expected=[SITE,SITE+"tutorials/",SITE+"ai-lab/",SITE+"news/",...([...slugMap.keys()].map(s=>SITE+"tools/"+s+"/"))].sort();
 assert.deepEqual([...urls].sort(),expected,"Sitemap URL set differs from static pages + generated tool details");
 assert.equal(new Set(urls).size,urls.length,"Sitemap contains duplicate URLs");
@@ -56,7 +56,7 @@ console.log("Sitemap consistency passed:",tools.length,"catalog tools,",detailSl
 if(process.argv.includes("--self-test")){
  const corrupted=xml.replace(SITE+"tools/"+[...slugMap.keys()][0]+"/",SITE+"tools/__intentional-mismatch__/");
  assert.notEqual(corrupted,xml,"Self-test mutation failed");
- const corruptedUrls=[...corrupted.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m=>m[1]).sort();
+ const corruptedUrls=[...corrupted.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
  assert.notDeepEqual(corruptedUrls,expected,"CI checker must reject a mismatched sitemap");
  console.log("Negative self-test passed: intentional sitemap URL mismatch was rejected.");
 }
