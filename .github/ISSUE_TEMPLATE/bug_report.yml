@@ -24,7 +24,7 @@ body:
     attributes:
       label: 受影响的页面链接 / Affected page URL
       description: Paste the AI Starter Hub page where you noticed the issue.
-      placeholder: https://starterhub-dev.github.io/ai-tools/...
+      placeholder: https://id-share.xyz/...
     validations:
       required: true
   - type: textarea
