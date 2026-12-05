@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T16:51:04.654Z",
+  "updatedAt": "2026-12-05T22:56:09.998Z",
   "sourceStatus": {
     "checked": [
       "OpenAI",
@@ -29,10 +29,7 @@
       "Google News · Taiwan",
       "Google News · Europe"
     ],
-    "errors": [
-      "arXiv cs.AI: 403 Forbidden",
-      "Google News · South Korea: 429 Too Many Requests"
-    ]
+    "errors": []
   },
   "items": [
     {
@@ -72,6 +69,18 @@
       "region": "Japan"
     },
     {
+      "id": "news-rp2twg",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "In AI Tug of War, US Bond Investors Gain Ground - Yahoo Finance UK",
+      "excerpt": "In AI Tug of War, US Bond Investors Gain Ground Yahoo Finance UK",
+      "source": "Yahoo Finance UK",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhZWJQMjJmN0h0ekNIeHFwdktwZm1TcWJXQnNpcTNUV2lqRElZV0VMS2w3cFllb2toT0hfN1VXMFRFSlBTNWNsbkx4VDlZLXpNM3dVOEdVcHVwYVFDNEtDd0dNMmdBbnBxcW1lcU5ZU0hxNWVhLXc?oc=5",
+      "publishedAt": "2026-12-05T20:00:00.000Z",
+      "sourceKind": "regional",
+      "region": "United Kingdom"
+    },
+    {
       "id": "news-1sj4i8o",
       "type": "major",
       "label": "🔴 AI 大事",
@@ -82,18 +91,6 @@
       "publishedAt": "2026-12-05T16:05:05.000Z",
       "sourceKind": "regional",
       "region": "India"
-    },
-    {
-      "id": "news-awtu2w",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "Humans face 'extinction in years' without AI safeguards, Anthropic investor warns - Metro.co.uk",
-      "excerpt": "Humans face 'extinction in years' without AI safeguards, Anthropic investor warns Metro.co.uk",
-      "source": "Metro.co.uk",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQV0FoX3FzdkRCVFVnN01rT3JGWmJueVRqZzZsQVJfVnhnaGV4V3FvSUswZWFTWjMtM0hpY0FoYldxUWMxU053c1gzMEdVNndjcTFXRHN4SlU0Ymk1TlFOVEhmSWUwNzNON2lQZEtFdWFpZzBjOUFka1E2Q0JMVGJNWWpILXdVbGwwLUdvRGlhRXIyVnAteDJydmoxT1l6a0YyUngwWDJaRkFWQkhkOEVOdjBkSkFXSXfSAbwBQVVfeXFMUExFSXZYbmJLQlhIS3kxT1cxbnhyVGpHWUh2QmVjT01PeEtfTzktSHhBN2JhYjRoUkg1cUxxOEliTWVzR2UydW9LaFFFSGxnZ3B4UDFnVTQyT19mQUlDc3R3RFNra29jTE44RzdmNnQwT3ZCaU50VTl2QnBJek54ZDJJUHR3eUcxa2tkclZic3IxQkx5YjhwekM1bF9aQjJjQ3RkZ2JETGwtRjljSy1MNXhtQklqSkFveGF4cEk?oc=5",
-      "publishedAt": "2026-12-05T09:51:00.000Z",
-      "sourceKind": "regional",
-      "region": "United Kingdom"
     },
     {
       "id": "news-e8qo6f",
@@ -132,62 +129,74 @@
       "region": "Canada"
     },
     {
-      "id": "news-c59vps",
+      "id": "news-cyish",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion - South China Morning Post",
-      "excerpt": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion South China Morning Post",
-      "source": "South China Morning Post",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPcGtKWm8tUXJoakE2cHl6cUZjN3YxZEFja0dhNElqcjMtd0lsRlZYOHVRS3ZWLVRLdGw1VHNuSnF1SlVJdHhxeVRNLS1LTHV5blpMUjU1S1ZNSnNqeVlXOW5MVll1bzRuS0hvdTR1SkJjR0l4RmRmZTZRcm8yaUhjMGVwN3k4ZGJ3NGZkc21mb3B6QlgtZGtvMVB2eEpuZFc5aFItSnlxbFJaZmhXYzlBT0pXONIBswFBVV95cUxPRmNWVUVRV1BVNlUwV1pxR29fYzJxZ3hhYm5oNWE5dGVaRVl5ei1xbWFOYjNVbjdaMUNKUUE0Y1BWS1c4NlBDbXNrRkZ2ZnJ0aTFuU0VwVXM0clhvd3BEMl9jTXAyeGhGZnIxQ0JMdE9KNV9sMjJWZ1dFRTZkUHJTWHczUHp4UHROcmQ0b0xqRENxSVBYZXJrWS0yRHh1czVEdzhPVzZoYXBiTjdxbldtN2dSZw?oc=5",
-      "publishedAt": "2026-12-04T21:52:05.000Z",
+      "title": "AI investment boom boosts US manufacturing and construction hiring; job market improves - 联合早报",
+      "excerpt": "AI investment boom boosts US manufacturing and construction hiring; job market improves 联合早报",
+      "source": "联合早报",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNHJzOHJJUlE5XzZSNGlDNFp6NlVONFhxYzRzUkJNNmE1SUdQYXdqd3I3NExoMUpCVk0zRjZHWHlERnI1UWthMEc5MnpKZmEtdW5xb0hlYXJidTlWTXBTeWx0T3dIMFI2bk9xX0dVdnJRaU5ydnRJNWI1RG9uODFwYlhpOVBWY3NGVDJmOEtTUnNrYmN2MTFjV0QzOUktVFpTYW9jZFFPeXowYkNsemNlM2x4R3VLblFwVDU5ZTR4Vk1sakg0?oc=5",
+      "publishedAt": "2026-12-04T15:13:54.000Z",
       "sourceKind": "regional",
       "region": "Singapore"
     },
     {
-      "id": "news-75612j",
+      "id": "news-1x0kc4k",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "SENAI CIMATEC terá centro nacional de IA para a indústria, com investimentos de R$ 195 mi - Agência de Notícias da Indústria",
-      "excerpt": "SENAI CIMATEC terá centro nacional de IA para a indústria, com investimentos de R$ 195 mi Agência de Notícias da Indústria",
-      "source": "Agência de Notícias da Indústria",
-      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNQmp3R0JYSFNFbENjNGc0MHlJVE5rTHNwcV94MkdNNm5qQkhsVDhCSFJST0h0cldQMmhneEJqVF9aYXNlT1haMVRNSS10Q0hpaC1uaHVPc2lsZDBta3gxcGR0cmlzT1ZwamctZE5VdFBkLW0xMjQ3YlVFaXRnTm9oN21kamc4M1AzZDZEUGsweHlUUklOb3NaU0NsUHA5cUluTG9XYjdoZlZhMmxLRkNQNGF3MmxHOFJBQ1paRlplUHBXREdXZDZHZ2NSQmlFRzdlU0ZScG13bzVoejF5T0JVRjB5LVcySzJRS0Q5RU9R?oc=5",
-      "publishedAt": "2026-12-04T20:06:20.000Z",
+      "title": "Da experimentação à escala: a implementação estratégica da Inteligência Artificial nas empresas - Fundação Getulio Vargas",
+      "excerpt": "Da experimentação à escala: a implementação estratégica da Inteligência Artificial nas empresas Fundação Getulio Vargas",
+      "source": "Fundação Getulio Vargas",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNd2dLMWJtVDI4LUJXSE8xRWpoei1qLVFaWVpuN193ekhkc2pLVkg3MVVZWXhJMi0teGJzdkNmeHN0N1F5eTZWMEx4ek1Na0UtcjVjTlhjR2VIMmFQelBuRnhRX1c1WFhFTGdYSUp4bHVTLWJaOFhsYmlQNWk1RjlYRVREUWpiQVk3azNBaGhBbUdwQzdoNHloQ3VOYTU4cHUxOUdRVUdRYjBBOVNsUDRabDBkWWtwcFlNWlBScWlR?oc=5",
+      "publishedAt": "2026-12-03T12:00:00.000Z",
       "sourceKind": "regional",
       "region": "Brazil"
     },
     {
-      "id": "news-1bfo3zy",
+      "id": "news-182of65",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "2026人工智能合作与治理国际论坛分论坛一“从技术到增长——人工智能最佳实践驱动范式转移”成功举办 - 智源社区",
-      "excerpt": "2026人工智能合作与治理国际论坛分论坛一“从技术到增长——人工智能最佳实践驱动范式转移”成功举办 智源社区",
-      "source": "智源社区",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBNMmdFa1BybjdDa2NneVZTbGI1LTRjWTM1eHdfRUN4Znl3alBQNkNFNFRPdExCbmdRSFo0YldIXzZYcEFvcmN4ZA?oc=5",
-      "publishedAt": "2026-12-05T14:40:00.000Z",
+      "title": "段志刚：AI竞争要深入行业“最后一公里” - 新浪网",
+      "excerpt": "段志刚：AI竞争要深入行业“最后一公里” 新浪网",
+      "source": "新浪网",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBwZ2JXVmFYRTVGYk90UVZGMmhDNi10eGRvcjFMODBMbkRxVVBUYmNVd0NCZExjYkF0M1FoMTBQdVNtY3VjQ1NTQWYxaEptTXFTWURCa3FfcDI4bGg5R19XTDZQYllMdkJWdXN6MG1CRGxIRjY0SV85WnNJR29wQQ?oc=5",
+      "publishedAt": "2026-12-05T19:34:10.000Z",
       "sourceKind": "regional",
       "region": "China"
     },
     {
-      "id": "news-1i4uymv",
+      "id": "news-1tf7cj4",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "Depuis la sortie du Google Pixel 11 boosté à l’IA, cet ancien modèle ultra puissant est passé à moins de 300 euros - Le Parisien",
-      "excerpt": "Depuis la sortie du Google Pixel 11 boosté à l’IA, cet ancien modèle ultra puissant est passé à moins de 300 euros Le Parisien",
-      "source": "Le Parisien",
-      "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxObDZUaGxLMTA0VzBVdUJfU09OM2JyWFhsU0NpcUVONnEtQktZUGhpbTZMbGFSYjI2VTZiMlhZd1FLZTg1cGZ3bGdJaGlBdmw4bXFaZ2o2WlRFVVVwbUtDTFJuaVFXeGd1bGZoMHZ3djd1Tm50VUtYanJmNnlISGhwNG1xUXVpVG1tVTRUTXRYYjYtTmNyQzYxMVhxRXZuNVVaQ21YV0lRTFRaV3NpYVBHRTh3Sm9OWFo1RURxQ0V4WDliVGNuVjRzVzZCRXBRRzNYVk5iTk12bHhXVFU5SWc2bHVRZE9qNV9fY1ZHLUQybjloQW5KSkxMendyQUNuMlRIVmhJTk95aERFTFJ3SDlxM0E5RF9BM0NGaW5kWkI1MWpPQTJobGU4aVBZanQ5RWg4MUZ2VkpVeXJTVmRRb3c?oc=5",
-      "publishedAt": "2026-12-05T16:30:00.000Z",
+      "title": "나르시시스트가 아첨꾼 AI 만나면 [.txt] - 한겨레",
+      "excerpt": "나르시시스트가 아첨꾼 AI 만나면 [.txt] 한겨레",
+      "source": "한겨레",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBfOGdyTDVpQml1QWZuMldHdTF6WHlNWjF0SmZVR0FFUUZYM3ZwTmVnT2FiZHNrT3JwdWV3SE01aHh4cGNOeDJRNUVWbkNXdXcwRWRUS3JOMGxZNS1zZXdjeFBQSGFvTGx5NzBiOE9mS1p2dw?oc=5",
+      "publishedAt": "2026-12-05T22:08:00.000Z",
+      "sourceKind": "regional",
+      "region": "South Korea"
+    },
+    {
+      "id": "news-zbdq7o",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "Faut-il avoir peur des jouets gonflés à l'IA ? - TF1+",
+      "excerpt": "Faut-il avoir peur des jouets gonflés à l'IA ? TF1+",
+      "source": "TF1+",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWmF6bVF4NnFnb1RidHZ3X1JJTG9MWHl2MFNORHBXUkJER3VRQ01XRVUzcnBVdUNFWkdUaHZoZHRGMGRSdTJTVDVORjk3QUh5MFdwYzJua2VOeEVFNkk3RnVkVTZJYWFSZWVCZjg0M0cxTHhuamVOc1dmTEQ4dDN0WDV2OFNXOFJHcmVOSXFrLWlocVM4SEp5MWl3X3FseXVuR3BXZg?oc=5",
+      "publishedAt": "2026-12-05T21:05:12.000Z",
       "sourceKind": "regional",
       "region": "France"
     },
     {
-      "id": "news-pggck3",
+      "id": "news-1d196kp",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "ASML Aktie: Mistral AI plant KI-Rechenpower für Europa - Börse Express",
-      "excerpt": "ASML Aktie: Mistral AI plant KI-Rechenpower für Europa Börse Express",
-      "source": "Börse Express",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc19mVHkzdjNYRTlwSjNGbmtieHVBU3BlQ3RIcm9qZjNSM1N2ZHRIano2NGtVejY4Z3p4WEh5c2JXQXB6b3RzQ2xueUFGODZ1emllVHZEN1BwN3dYamdCQUd3WXRaeGRzQ0hvTlA0clgydDlHYTNub1FiWmlSZEkwbF9BMjV4Tm5Ib0wxRzd1NDJOemVLdXhma1hhUlQwQUpUZjYwcks3MzZoQQ?oc=5",
-      "publishedAt": "2026-12-05T12:24:09.000Z",
+      "title": "Künstliche Intelligenz: MI6-Chefin warnt vor »katastrophalen« KI-Risiken - Spiegel",
+      "excerpt": "Künstliche Intelligenz: MI6-Chefin warnt vor »katastrophalen« KI-Risiken Spiegel",
+      "source": "Spiegel",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPUDIwcWgtaHh4ZUh2THVqOXppQ0hQYzZuTndjUUdXeFQ2cDN0MU5ITkFGbExEQ2VtSUU3Ukk3Tjk4WTVNVUg0RDEwaUstNzhpZUpmZlJZX1ZKR0otSFRIdFhfYWVNV21SS0pmVVBqT1NULXdyQzNCelhmU204aGNUV0o0NlBvemhBMTM5Q19PT0dDWHRMbWZDU3A1Zk9HdEVXV2UyMU5TN2M0Zk1rUnFnMEU5SUliNjh4Tm5CRVppWGR5WHhUQ1l5WlZHWTAzeHRSZlp1WlFlaFNEbUc4elVUMWxyelU?oc=5",
+      "publishedAt": "2026-12-05T16:34:00.000Z",
       "sourceKind": "regional",
       "region": "Germany"
     },
@@ -202,18 +211,6 @@
       "publishedAt": "2026-12-05T14:17:17.000Z",
       "sourceKind": "regional",
       "region": "Taiwan"
-    },
-    {
-      "id": "news-1aphhei",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "\"AI로 수학 빼고 모두 1등급\"…'내신냥이' 인증글에 경찰 수사 - 머니투데이",
-      "excerpt": "\"AI로 수학 빼고 모두 1등급\"…'내신냥이' 인증글에 경찰 수사 머니투데이",
-      "source": "머니투데이",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE56Q3BJeTJBZkQ2VERxRmQ5X2trS2ZOc2UzSjV2VnQyN1czV1dNcGRPY0tTWDRCSGNBZVJxVjJlak0tQkF6VkdueWhubTdyQld0NFVaLV80aEJGbVptQnIyQTFqZndLcjl5Sm1N0gFwQVVfeXFMTVpyZXdLOUdvZllTZ2J3TW01dEdVVWw3S2paRFdmdmF1WnMwc3pUcEdNNmdtRXRpckZienlxZTROejhocHZfUjM2M1NVMFBiMUgtbUIwM1MzOTZiM3daVG1LMEIxamRCZ0dWUThSNFNKZg?oc=5",
-      "publishedAt": "2026-12-05T07:23:26.000Z",
-      "sourceKind": "regional",
-      "region": "South Korea"
     },
     {
       "id": "news-1gw9mq9",
@@ -240,16 +237,28 @@
       "region": "Global"
     },
     {
-      "id": "news-18dz77f",
+      "id": "news-15jifx9",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "【NTTデータ】古い基幹システムを生成AIで再設計！開発工期約4割短縮・保守開発工数約5割削減を見込む新サービス - DXマガジン",
-      "excerpt": "【NTTデータ】古い基幹システムを生成AIで再設計！開発工期約4割短縮・保守開発工数約5割削減を見込む新サービス DXマガジン",
-      "source": "DXマガジン",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5kcE5wdHhSVTRxREI5aV9jaWZDWm1fNE9sMGRvWEJLMGJZZUNqelJrREt4ZDA1ZFAyXzNlS0tNNmVqakFjV05JY2ZHMjJQdUJL?oc=5",
-      "publishedAt": "2026-12-05T11:03:45.000Z",
+      "title": "商品選びをサポートする生成AI機能をZOZOTOWN上で提供（ZOZO） - ペイメントナビ",
+      "excerpt": "商品選びをサポートする生成AI機能をZOZOTOWN上で提供（ZOZO） ペイメントナビ",
+      "source": "ペイメントナビ",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE43dkwwWXVHRU5WSjN0MHdEcVV3NzlmTVpNNDBSTjdQWnZtOW1VZkN6WmRnY2Item9Sd09uUk9TR2hKS3RKa0xYS3FzdHAxeElrLXZsbkZEYWI1YkE?oc=5",
+      "publishedAt": "2026-12-05T22:00:00.000Z",
       "sourceKind": "regional",
       "region": "Japan"
+    },
+    {
+      "id": "news-10103nb",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "‘Unified across the political spectrum’: protesters march in London to demand AI regulation - The Guardian",
+      "excerpt": "‘Unified across the political spectrum’: protesters march in London to demand AI regulation The Guardian",
+      "source": "The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUEdJRkxSM2w4Y1IwX0dpNGdMNlRyWndMcXFhQksxcTM3ZXpwZ0s4OHNMajRoUjB3b0hrR3RySzdRbFZ3ckd0VzdraWZ1WWhJX0Noa2V3cHZkd080eVM2bDhrWUtfMURDNERsTS1tQVF6amtpb1hzQ0IzQ2FVYkwyaTVwSWRMVmRKT0l3YmlfcGpPMDlMSHZYR09UOA?oc=5",
+      "publishedAt": "2026-12-05T18:45:00.000Z",
+      "sourceKind": "regional",
+      "region": "United Kingdom"
     },
     {
       "id": "news-jd1jur",
@@ -262,18 +271,6 @@
       "publishedAt": "2026-12-05T10:42:00.000Z",
       "sourceKind": "regional",
       "region": "India"
-    },
-    {
-      "id": "news-p80w6m",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "From global regulation to ‘kill switch’: five ways the world could rein in AI - The Guardian",
-      "excerpt": "From global regulation to ‘kill switch’: five ways the world could rein in AI The Guardian",
-      "source": "The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSXRuTjZ3WXdKMGs5YlZVQkFZQnA3RExQRjFvT0FOSEFrT3V6dFE0MVJkT1VpQkpoWkFWOUNXMEt5RWZyMlpieDdBWFFVbF9haFp1SDJ0TUdRZV9QdmY4WDdHRk1HeFdDeW9yNi1CQy16UTZZcXlfVmtGclVVY0pDU05pcEN1c2hGaGY3R3ZqU081WHpodWxJ?oc=5",
-      "publishedAt": "2026-12-04T19:14:00.000Z",
-      "sourceKind": "regional",
-      "region": "United Kingdom"
     },
     {
       "id": "news-kvunbw",
@@ -300,74 +297,86 @@
       "region": "Australia"
     },
     {
-      "id": "news-17ih497",
+      "id": "news-1qt5g7o",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "UNBC launching five new Artificial Intelligence related programs, extends RoboGarden partnership - My Prince George Now",
-      "excerpt": "UNBC launching five new Artificial Intelligence related programs, extends RoboGarden partnership My Prince George Now",
-      "source": "My Prince George Now",
-      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNRjBsaU1lNGo3enFsdW5EVU1meFFZRmxicnlqa3BNU3BpSjBka1JYd1FmX0phd09aMWYxMUUxVUpLVlBrN3JiWmpQZ0Fxc0l3aVQtdm9QNVNfbXV0RWdxNkI3WGtXSklLUVdIRmlETFpmNXR3Ynhacnk0S1haOXZ6VnR5WG53bk9CNi1sXzY2WGZ3WHF6ZmVrTll6RmZ0eXIyZ0JoUnhPWFZFVWJSUEVyMVlfMGRhY0lBc1Y3cERZWTFIeWU5Sk92WnNGS19JempKbjJMWGRxcUR5RE5yRFNnV0ZVZVZjM3c2NllORG13?oc=5",
-      "publishedAt": "2026-12-03T16:07:17.000Z",
+      "title": "21.2% of Cathie Wood’s Portfolio Is Invested in These 3 Artificial Intelligence (AI) Stocks - The Globe and Mail",
+      "excerpt": "21.2% of Cathie Wood’s Portfolio Is Invested in These 3 Artificial Intelligence (AI) Stocks The Globe and Mail",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQbE1zWDdRa0VVX0NMU2xPbHBVUTNTS1JJM1RDWHRMYjdRSVI0NHY5NGpacUhRbkxmaGE4WV9XeURmckVWU3Eyb1JsZHRVajBFaEpnZjhacDh6Vmk4TzhFVjl3TFExY1RValRuT0ZBMXpZaDRHRWYyQkRmdDhMLXBQNVpYaUFnTTRRNzhlbzl0Mm5taml0ODJnUHZnM0JhcGNYemhpMWxROXhrWUxoaGJZT1htaWN6eXQtVU85RUZ5QlFmbnU5eUdpYm4wdlk3UTVUM09DVldwejQ5djJwRjg5Z3V4TlZyd1RuWWFKN3FsdTRnOHQzQ29hLTFoMG9VOGJp?oc=5",
+      "publishedAt": "2026-12-03T14:58:40.000Z",
       "sourceKind": "regional",
       "region": "Canada"
     },
     {
-      "id": "news-jql5d7",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "AIC Does Not Invest in Artificial Intelligence: Key Facts, Clarifications, and Core Focus Breakdown - 36Kr",
-      "excerpt": "AIC Does Not Invest in Artificial Intelligence: Key Facts, Clarifications, and Core Focus Breakdown 36Kr",
-      "source": "36Kr",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5JV3l5TG1wUXJaVy1BcXlJTWZSejlDNFNkcEU5QVJNc216YzlGNFJMZXZKazU5UlpuZGVlcG1lYVNsalVsdUNXel93NXBfRGUzNV93?oc=5",
-      "publishedAt": "2026-12-04T11:24:04.000Z",
+      "id": "news-lgnlwr",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "OpenAI, Anthropic speed up efforts to prevent cryptography attacks - The Straits Times",
+      "excerpt": "OpenAI, Anthropic speed up efforts to prevent cryptography attacks The Straits Times",
+      "source": "The Straits Times",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcVVRb2Zfc09obzhwTk9rc255WXdPRl9DaXNzbjM0UXMzZlBZd2JseGc1Y3RXTXZ2cF9OR3p5ZDdjUll4b0tRdTJoZUJDN2lCOGlGM3RwbWxpY2lRT3N3Qjc5X2E1ZUEyemdxWXdjSkRzd1BEM1VlUXU4cThLS3VIRkdYbnZ2QWJ5VG1WMHRub2pXeXp6a1FSaXJkZ3JoZXY5M1hQRjFucTYxa3JKZlVwUTZuc2o?oc=5",
+      "publishedAt": "2026-12-05T18:50:00.000Z",
       "sourceKind": "regional",
       "region": "Singapore"
     },
     {
-      "id": "news-1x0kc4k",
+      "id": "news-n2c41r",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "Da experimentação à escala: a implementação estratégica da Inteligência Artificial nas empresas - Fundação Getulio Vargas",
-      "excerpt": "Da experimentação à escala: a implementação estratégica da Inteligência Artificial nas empresas Fundação Getulio Vargas",
+      "title": "Quando a inteligência artificial precisa olhar o mapa - Fundação Getulio Vargas",
+      "excerpt": "Quando a inteligência artificial precisa olhar o mapa Fundação Getulio Vargas",
       "source": "Fundação Getulio Vargas",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNd2dLMWJtVDI4LUJXSE8xRWpoei1qLVFaWVpuN193ekhkc2pLVkg3MVVZWXhJMi0teGJzdkNmeHN0N1F5eTZWMEx4ek1Na0UtcjVjTlhjR2VIMmFQelBuRnhRX1c1WFhFTGdYSUp4bHVTLWJaOFhsYmlQNWk1RjlYRVREUWpiQVk3azNBaGhBbUdwQzdoNHloQ3VOYTU4cHUxOUdRVUdRYjBBOVNsUDRabDBkWWtwcFlNWlBScWlR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa3VSVGJQN2UtZVVrdXJLZ1pvY0I3Z3c2dURPcUJ3bk9FV3BYN2xYdlp0d0JVSktQQksxeFZJLXBTeFZ1V2MtWjVvZ2lraFdPbldzUWxuMFR6S3E5MEp3Q3p0cm91SkxySWRRb28zOU84Nk13R2cxTm5fZWpibkJDZ3J2U2IzRGVa?oc=5",
       "publishedAt": "2026-12-03T12:00:00.000Z",
       "sourceKind": "regional",
       "region": "Brazil"
     },
     {
-      "id": "news-afqhut",
+      "id": "news-1bfo3zy",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "昇腾在千行万业｜云鼎科技探索能源与AI的深度融合与双向赋能 - www.icloudnews.net",
-      "excerpt": "昇腾在千行万业｜云鼎科技探索能源与AI的深度融合与双向赋能 www.icloudnews.net",
-      "source": "www.icloudnews.net",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5lZkZ1Z2JrRndEeUNIZ25LT1p5alNVMkgzR3VaWUtNc084V0lmWGtKMEVDcjNuUVJoTDVPV01VcVZyLXBUYXdoTWhuRnpxNDh1S0E?oc=5",
-      "publishedAt": "2026-12-05T14:32:00.000Z",
+      "title": "2026人工智能合作与治理国际论坛分论坛一“从技术到增长——人工智能最佳实践驱动范式转移”成功举办 - 智源社区",
+      "excerpt": "2026人工智能合作与治理国际论坛分论坛一“从技术到增长——人工智能最佳实践驱动范式转移”成功举办 智源社区",
+      "source": "智源社区",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBNMmdFa1BybjdDa2NneVZTbGI1LTRjWTM1eHdfRUN4Znl3alBQNkNFNFRPdExCbmdRSFo0YldIXzZYcEFvcmN4ZA?oc=5",
+      "publishedAt": "2026-12-05T14:40:00.000Z",
       "sourceKind": "regional",
       "region": "China"
     },
     {
-      "id": "news-1mclzln",
+      "id": "news-17orc5d",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "Panique sur les cryptomonnaies : et si l’intelligence artificielle devenait assez puissante pour briser leur défense ? - Ouest-France",
-      "excerpt": "Panique sur les cryptomonnaies : et si l’intelligence artificielle devenait assez puissante pour briser leur défense ? Ouest-France",
-      "source": "Ouest-France",
-      "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxOM3V0S21mV2dEME1MMkEyWXpBZjhLdkpsSjFlMDFwVWlveWNubW9iZ2hYZlRXbGJBLTVlaFhvaURCUnBCSUxkNkdvX1pOOFhDeHREcXRlT0xqX1RQYWw0OU9mcEdKUC1ROFQ2cEZfZjA2Y1l4Mjg4RTFiOEM3LW5BTDF3ak04SmZ1SEs3clduVVhPTm9SUFZ1djVtam92QjZXbGwwbGVqLS1KVGtsaGk2THAwMnRVcENqdjdqdEozU25HSzNjUlNfTE0tdEFMSnRENmN0eWhxVm56VlRPczFMNHg3VTZXazBTLWxCMjZlWkVXWWZlS3RscTNNTDU1eEE3MDc4ZjZwQk5UY3BManJjNjdNYVB6TkwzOXpfT1UzT19TcnFfUDlSVw?oc=5",
-      "publishedAt": "2026-12-05T16:25:54.000Z",
+      "title": "양천구, AI로 당직업무 효율 높인다…‘당직ON’ 본격 운영 - 매일일보",
+      "excerpt": "양천구, AI로 당직업무 효율 높인다…‘당직ON’ 본격 운영 매일일보",
+      "source": "매일일보",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1JRDFBVGJXa1JhUjlKekhyNVkyR01IQkdTRWxkbUpvMEdoLUxuTnRyX3FtMDVKQkVtQVYybWhFdVlveFdfZm85aUIwNUFpb2xmWlg4M0d0cmNKOWd4LW9TQ1k3Q1U?oc=5",
+      "publishedAt": "2026-12-05T22:06:51.000Z",
+      "sourceKind": "regional",
+      "region": "South Korea"
+    },
+    {
+      "id": "news-mcwfju",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "OpenAI et Anthropic disent avoir identifié des «faiblesses» dans la cryptographie, sans «menace immédiate» - Le Temps",
+      "excerpt": "OpenAI et Anthropic disent avoir identifié des «faiblesses» dans la cryptographie, sans «menace immédiate» Le Temps",
+      "source": "Le Temps",
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPSWpUZmhzeDZNUmk4cXZkcWg3N0ZTTS13RjlKNmVQRE42Rjludl8yRWZobW5ISEhicGpaSlhxSXZuNnlWLUZGUy15ZXlqREtZZ3g1dnlHb29fTktPbm5SVm4zS3g4RWdUZE1RTVVTQS1XYVk2czAyeXAtRFppa3pXcnhHTFVCZHBDdFhGX2I4YUkxVHgySHZ3b1FGbl9mcGdoZE56MmxTdjNNang1YWZiWHpESkpEdF81eFZMc1p1MGpwQ1BvRE1QM1VHR0lVbnZQU3NtcEtrMVZBcnk1N3FtYjdaT0h4cEU4elBqTA?oc=5",
+      "publishedAt": "2026-12-05T21:00:11.000Z",
       "sourceKind": "regional",
       "region": "France"
     },
     {
-      "id": "news-16g1pf7",
+      "id": "news-pggck3",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "iShares MSCI World ETF: KI-Zweifel und US-Jobs drücken den Weltindex - Börse Express",
-      "excerpt": "iShares MSCI World ETF: KI-Zweifel und US-Jobs drücken den Weltindex Börse Express",
+      "title": "ASML Aktie: Mistral AI plant KI-Rechenpower für Europa - Börse Express",
+      "excerpt": "ASML Aktie: Mistral AI plant KI-Rechenpower für Europa Börse Express",
       "source": "Börse Express",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUWt4QS1vcjNjWEx0VkhKeVdBWHNuZ0dVSVg1UFYydDZ4aGxEVXA0VmNkSTJrb092ZjNVZEhRb002U3RTZHVlTm5nWFhOZ2NSbWJCRkZpLWxPdEozRktmNVNURWgybTZmb0VRb0oxZUpOV1VRWnNEUHlibHZOQk92dng3UVZRamc2UFhRZGZQUWdhdDBzQ2MtSHlOQzlxZFpwSjFZMWtzODVPcWFzWlBFa2ZVOEZhNzVhTlhqTA?oc=5",
-      "publishedAt": "2026-12-05T03:08:07.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc19mVHkzdjNYRTlwSjNGbmtieHVBU3BlQ3RIcm9qZjNSM1N2ZHRIano2NGtVejY4Z3p4WEh5c2JXQXB6b3RzQ2xueUFGODZ1emllVHZEN1BwN3dYamdCQUd3WXRaeGRzQ0hvTlA0clgydDlHYTNub1FiWmlSZEkwbF9BMjV4Tm5Ib0wxRzd1NDJOemVLdXhma1hhUlQwQUpUZjYwcks3MzZoQQ?oc=5",
+      "publishedAt": "2026-12-05T12:24:09.000Z",
       "sourceKind": "regional",
       "region": "Germany"
     },
@@ -382,18 +391,6 @@
       "publishedAt": "2026-12-05T13:12:20.000Z",
       "sourceKind": "regional",
       "region": "Taiwan"
-    },
-    {
-      "id": "news-ay3lkw",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "비트코인, 6천만원선 뚫렸다…AI·양자컴 공포에 가상자산 시장 ‘패닉’ - 한겨레",
-      "excerpt": "비트코인, 6천만원선 뚫렸다…AI·양자컴 공포에 가상자산 시장 ‘패닉’ 한겨레",
-      "source": "한겨레",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE44SHd3V2FRTU9JaktlWEZhSmlPaGVybTBSQVc5cldKbFVPdlNDOEJwRmN3VURPTE5KZ3JZTG9mN1M5d3JxQXo4RGVZOUtnLTRNZUcxdWw5NXNpLXVqY19EV2NyaDk2aEU?oc=5",
-      "publishedAt": "2026-12-05T06:59:00.000Z",
-      "sourceKind": "regional",
-      "region": "South Korea"
     },
     {
       "id": "news-bxx2nj",
@@ -442,6 +439,18 @@
       "publishedAt": "2026-12-04T17:21:32Z",
       "sourceKind": "community",
       "region": "Global"
+    },
+    {
+      "id": "news-15emr8w",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "excerpt": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "publishedAt": "2026-12-05T09:00:00.000Z",
+      "sourceKind": "official",
+      "region": "United States"
     },
     {
       "id": "news-kmdo9q",
@@ -520,22 +529,10 @@
       "type": "update",
       "label": "🟣 AI 动态",
       "title": "Joint statement on transition to post-quantum cryptography",
-      "excerpt": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
+      "excerpt": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
       "source": "OpenAI",
       "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
       "publishedAt": "2026-12-02T08:00:00.000Z",
-      "sourceKind": "official",
-      "region": "United States"
-    },
-    {
-      "id": "news-63iuno",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
-      "excerpt": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/godaddy",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
       "sourceKind": "official",
       "region": "United States"
     },
@@ -555,8 +552,8 @@
       "id": "news-1d66s5a",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "Introducing Olmicro: Small, efficient hybrid models built in the open allenai • 5 days ago • 21",
-      "excerpt": "Introducing Olmicro: Small, efficient hybrid models built in the open allenai • 5 days ago • 21。来自 Hugging Face 的公开更新，点击查看原文。",
+      "title": "Introducing Olmicro: Small, efficient hybrid models built in the open allenai • 5 days ago • 22",
+      "excerpt": "Introducing Olmicro: Small, efficient hybrid models built in the open allenai • 5 days ago • 22。来自 Hugging Face 的公开更新，点击查看原文。",
       "source": "Hugging Face",
       "url": "https://huggingface.co/blog/allenai/olmicro",
       "publishedAt": "2026-11-30T00:00:00.000Z",
@@ -648,6 +645,18 @@
       "region": "United States"
     },
     {
+      "id": "news-63iuno",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+      "excerpt": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
+      "source": "OpenAI",
+      "url": "https://openai.com/business/customer-stories/godaddy",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sourceKind": "official",
+      "region": "United States"
+    },
+    {
       "id": "news-1vjs1fg",
       "type": "update",
       "label": "🟣 AI 动态",
@@ -708,30 +717,6 @@
       "region": "United States"
     },
     {
-      "id": "news-10103nb",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "‘Unified across the political spectrum’: protesters march in London to demand AI regulation - The Guardian",
-      "excerpt": "‘Unified across the political spectrum’: protesters march in London to demand AI regulation The Guardian",
-      "source": "The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUEdJRkxSM2w4Y1IwX0dpNGdMNlRyWndMcXFhQksxcTM3ZXpwZ0s4OHNMajRoUjB3b0hrR3RySzdRbFZ3ckd0VzdraWZ1WWhJX0Noa2V3cHZkd080eVM2bDhrWUtfMURDNERsTS1tQVF6amtpb1hzQ0IzQ2FVYkwyaTVwSWRMVmRKT0l3YmlfcGpPMDlMSHZYR09UOA?oc=5",
-      "publishedAt": "2026-12-05T15:23:00.000Z",
-      "sourceKind": "regional",
-      "region": "United States"
-    },
-    {
-      "id": "news-174hk7e",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "Put Women at the Center of Global AI Governance - Foreign Policy in Focus",
-      "excerpt": "Put Women at the Center of Global AI Governance Foreign Policy in Focus",
-      "source": "Foreign Policy in Focus",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1oSUdtT1lKM05sNG5ncmdlZW1Ibl91NHpxSUYyMWJZaUpMZ3RyVTZaNzFfTU5uZHMyZVpXVmNUY2ZBc2RlbEhkdmhOMENpVVFSRzZLSm50Slo5cFpqVi1YcDdZTnNoUFpRMmZkeUNZQWFzQ3M?oc=5",
-      "publishedAt": "2026-12-05T14:50:18.000Z",
-      "sourceKind": "regional",
-      "region": "United States"
-    },
-    {
       "id": "news-1ifeo74",
       "type": "major",
       "label": "🔴 AI 大事",
@@ -744,14 +729,14 @@
       "region": "United States"
     },
     {
-      "id": "news-ap9mxd",
+      "id": "news-jhcy2m",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "Why a mysterious math breakthrough has tech firms scrambling to protect your data - The Washington Post",
-      "excerpt": "Why a mysterious math breakthrough has tech firms scrambling to protect your data The Washington Post",
-      "source": "The Washington Post",
-      "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxObVhqN0VRdlJUeGc5Y2YtSHY0SGxUSERsYTl1N1JkVWZaaUYzbFV3WU1xUWRuY1BxSUNqWUtIRFdEdjQxTnNwUDZVUk1qZlh3eGUzZ003OUxMOTVuWkxuMFJyTlNxODlMUEJsRDd3VUR4ejQ4eXowUE8yUXhXSlBxRk5aeDdfRi0wVFlwVWxnVENUTFRMTU1PZkJINk5TalA5R1QybTJoTlZvalpTU0E4aDNxam1ZbXdQU1VnYk5iSFE0UzJCREVxQVh5TktkRFlRNHNJNE9zdGw4bHJKVmFKRDYzcklpUGpDbjBJZkdybDZZeEVPc2Y4NWFleWpXR1RZT0dTNUVUTGU3QlByaXk3d01KT2QxZ3dwbFRaVzVuUmY0LS00RE5OaEpqVQ?oc=5",
-      "publishedAt": "2026-12-04T18:00:00.000Z",
+      "title": "OpenAI Revenue Report Revives Artificial Intelligence Fears; AI Stocks Fall - Investor's Business Daily",
+      "excerpt": "OpenAI Revenue Report Revives Artificial Intelligence Fears; AI Stocks Fall Investor's Business Daily",
+      "source": "Investor's Business Daily",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNdGk4bW1rZlZFcFJ0MmZsc2N0QnRxeS12RVFuTk45NEpOcW5wak1DckNPcExmLXRXX0ZRc1p6b2V6RnhOV2FLWF9Pd0lmZUVvVGd0UW1Sc2JvWk5nNnE3TGN3b2hpRS04UXlLRHdITklsMERJMk00TnFLaWdqMW1TVUloZGpFRXd0aWl2MU5JZUZicmE1UEdGQXJn?oc=5",
+      "publishedAt": "2026-12-04T15:19:00.000Z",
       "sourceKind": "regional",
       "region": "United States"
     },
@@ -780,6 +765,18 @@
       "region": "United States"
     },
     {
+      "id": "news-1waww6v",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "Here's Every Artificial Intelligence (AI) Stock and Private Investment Owned by Leopold Aschenbrenner's Situational Awareness - Yahoo Finance",
+      "excerpt": "Here's Every Artificial Intelligence (AI) Stock and Private Investment Owned by Leopold Aschenbrenner's Situational Awareness Yahoo Finance",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObDlOMjFXRlpDaVdGZ1ozTzg5TlgtcEdJVy0xaTZNX2JIVUNGYzd5LWVNX1o3aWszbi1HVkRmcmliTTZFQWFmbVVTdHhhcmtYOHlkX3lwTERDUGJvRXYtNXMxYm1JQklTOFVmQkFRbHFWQko4SkJnbkNDX0NGZ3pHNDBhaUNqdWZETGlHeXZuM0Y2SFpnQUF2MGVZMDhvOFBTR0pUdWJn?oc=5",
+      "publishedAt": "2026-12-03T16:35:01.000Z",
+      "sourceKind": "regional",
+      "region": "United States"
+    },
+    {
       "id": "news-4vmrco",
       "type": "major",
       "label": "🔴 AI 大事",
@@ -792,16 +789,28 @@
       "region": "United States"
     },
     {
-      "id": "news-ngdvwm",
+      "id": "news-1ii7qi0",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "21.2% of Cathie Wood’s Portfolio Is Invested in These 3 Artificial Intelligence (AI) Stocks - Nasdaq",
-      "excerpt": "21.2% of Cathie Wood’s Portfolio Is Invested in These 3 Artificial Intelligence (AI) Stocks Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQnU4SUs2cm9iQWtvLTZlak1VRDc1ZWJJU0dRSnh2U0Q0Uy0zWjM1OHJXUGNJX1VCaHpoeTFtWmRXbU41Vi1oX3pSZXhMWTNxcDc5azVxSE5UY0d0RmdOZVdPelFJWDFFOTJJZGlNdnRweV82SWlrSDUzYTc5QUdrbk0xbzQ1V2dvbGU1XzNaQXZjTGlzdHE1MEtzb0M5a2w3T0tkNDRaSHAzcXdYelE?oc=5",
-      "publishedAt": "2026-12-03T14:50:00.000Z",
+      "title": "21.2% of Cathie Wood’s Portfolio Is Invested in These 3 Artificial Intelligence (AI) Stocks - The Motley Fool",
+      "excerpt": "21.2% of Cathie Wood’s Portfolio Is Invested in These 3 Artificial Intelligence (AI) Stocks The Motley Fool",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMjgzTHJEcHR6aERiS2RFazF2Q2hEWEl6Y3kta1VKc3BUa25WVVJqaTVFMG9sSU9KMC1pWnZTUHhsdllkRGtFaGxvbXZBa29tQWRjYm8wSFZVUmlOc3hrbTZoZ1hSUzVqQVRDUk1WdXVhaEUzZ2R6OFJoa2wyalpvek5kY05Sc2JCM3RsQnIwVlVJcUFjbkJaMF9uVFFvZnozS29qTG9UbDFpQm1wSUxSdnJQTzNua19GYXJLVHExTnFkZno4TXRiTnNaWQ?oc=5",
+      "publishedAt": "2026-12-03T14:30:02.000Z",
       "sourceKind": "regional",
       "region": "United States"
+    },
+    {
+      "id": "news-13uw4ti",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "Anthropic investor claims AI could make humans extinct in 'next few years' - The National Scot",
+      "excerpt": "Anthropic investor claims AI could make humans extinct in 'next few years' The National Scot",
+      "source": "The National Scot",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYmRLazN1ZERQbW9yVjRFUGlNZ1NVYVlNQ2pmNXdxZGFreHBhbm9yNldtemhkQmcxRnZRbHMxbC1ncFdENGlycjRiaXVVTVBZVXFpMFFiZE03ZlVmU1ZBcVowblI2NXRYZktQbUEzZUpOQjFyMVk5UmNQaU55RjFnQ0FFN0VYMjhtYmNzYTlQeVVIenBXd3hhaDVkbFBCUQ?oc=5",
+      "publishedAt": "2026-12-05T09:58:08.000Z",
+      "sourceKind": "regional",
+      "region": "United Kingdom"
     },
     {
       "id": "news-1p2mcvb",
@@ -814,6 +823,18 @@
       "publishedAt": "2026-12-04T10:27:10.000Z",
       "sourceKind": "regional",
       "region": "United Kingdom"
+    },
+    {
+      "id": "news-166mza9",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "US Sounds Urgent Alarm On Critical Systems Amid Encryption Breakthroughs - NDTV",
+      "excerpt": "US Sounds Urgent Alarm On Critical Systems Amid Encryption Breakthroughs NDTV",
+      "source": "NDTV",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQak5XNEVZXzRtUTk2TzNoa1VoU0twTW44NWNzclpzUXBQR0hhODNmSnJNLUxMUVlHMEozTEJvNkpkVWoyRXk0VnZIRmxocTBfTlY5SFM4eVJ2T2xIaE5MenN2NXFHaDg0UUFBWl9sNDlfT21fcUVHdkE5b3BRV29TLW1Gc2JhLVhvXzBpSm5kWDhrNFNoV0VhZEZVMHNzYVl4Ri10RG1obHNIa1I0cFdmWlhKRjljNlR2M0JOZTRPUGdWcTlW0gHMAUFVX3lxTE0yWFdYYU81czVNS2lVc1QtbWtlNWszdXh2THhpQWJrQkFTckZYSHVFdGxIdXp6bXNqRHVCR2tIVVljQmptTWlyT3VFVUNOWDVUSFNGNFc2aGREdzJTRmVnUWpYY3dyeTV1QlcyX2xsOVp3Q3lPdUNHSF8yZEU4aEd0U3V1ZmRTOWhmTUFJTzFEYllvUTlmcUp6TS1sSk5IcXlzUFZxcUNDZXNfckdLOE40V3lLOFZlNnpyZ0VZSjY0WVdkSjh6LVhqLUU0WQ?oc=5",
+      "publishedAt": "2026-12-04T07:38:00.000Z",
+      "sourceKind": "regional",
+      "region": "India"
     },
     {
       "id": "news-s19r4a",
@@ -852,23 +873,23 @@
       "region": "India"
     },
     {
-      "id": "news-17pu672",
+      "id": "news-13thgz4",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "India AI Mission and National Cancer Grid launch CATCH 2.0 to accelerate AI-based innovation in cancer care - BioSpectrum India",
-      "excerpt": "India AI Mission and National Cancer Grid launch CATCH 2.0 to accelerate AI-based innovation in cancer care BioSpectrum India",
-      "source": "BioSpectrum India",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQSHdtWUZBcWVSUEVScXRwWmVXSWUxZG9qa1Yxc252b1FuLURKdThSVGF3aUszUnVROTBkdm5vaHRPc0YtSENqQmtmQUdjclRDbDFldVNxMGt0VFZBdVB3VWJweEt0alllTUgtS1MxLUdOWlVfa3lBNnAyRHlYbUUtNDRwbVlqbk92RjZfY29FTFY2VmtiYkVXbjVqS1llV0tWdG9VS0V4RUpwMWhvckJ1TUQ0QVFuYmU4WVNEVDJSLUE3T0RxejJCY3JFYkVKVzlGN0JLWHdQdzllWU1iMXQ5VlpuVXBId0laemxUcWdqdlg?oc=5",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "sourceKind": "regional",
-      "region": "India"
+      "title": "Ask HN: Why aren't we also seeing major AI breakthroughs from Chinese models?",
+      "excerpt": "Hacker News 社区讨论：Ask HN: Why aren't we also seeing major AI breakthroughs from Chinese models?",
+      "source": "Hacker News",
+      "url": "https://news.ycombinator.com/item?id=50776838",
+      "publishedAt": "2026-12-05T19:17:10Z",
+      "sourceKind": "community",
+      "region": "Global"
     },
     {
       "id": "news-nm8c65",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "Ash: a leading Physical AI model built for the edge 16 December 4, 2026",
-      "excerpt": "Ash: a leading Physical AI model built for the edge 16 December 4, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
+      "title": "Ash: a leading Physical AI model built for the edge 17 December 4, 2026",
+      "excerpt": "Ash: a leading Physical AI model built for the edge 17 December 4, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
       "source": "Hugging Face",
       "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
       "publishedAt": "2026-12-04T00:00:00.000Z",
@@ -879,8 +900,8 @@
       "id": "news-iajohj",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "qwen4 multimodal local-ai Hot Welcome Qwen 4: Cutting-edge intelligence on-device +6 224 December 4, 2026",
-      "excerpt": "qwen4 multimodal local-ai Hot Welcome Qwen 4: Cutting-edge intelligence on-device +6 224 December 4, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
+      "title": "qwen4 multimodal local-ai Hot Welcome Qwen 4: Cutting-edge intelligence on-device +6 235 December 4, 2026",
+      "excerpt": "qwen4 multimodal local-ai Hot Welcome Qwen 4: Cutting-edge intelligence on-device +6 235 December 4, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
       "source": "Hugging Face",
       "url": "https://huggingface.co/blog/qwen4",
       "publishedAt": "2026-12-04T00:00:00.000Z",
@@ -939,8 +960,8 @@
       "id": "news-1n02df9",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion 45 November 30, 2026",
-      "excerpt": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion 45 November 30, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
+      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion 46 November 30, 2026",
+      "excerpt": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion 46 November 30, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
       "source": "Hugging Face",
       "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
       "publishedAt": "2026-11-30T00:00:00.000Z",
@@ -968,30 +989,6 @@
       "source": "Hugging Face",
       "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
       "publishedAt": "2026-11-30T00:00:00.000Z",
-      "sourceKind": "community",
-      "region": "Global"
-    },
-    {
-      "id": "news-1ea3ett",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "agents evaluation benchmark Evaluating agents entirely on the Hub 6 November 28, 2026",
-      "excerpt": "agents evaluation benchmark Evaluating agents entirely on the Hub 6 November 28, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
-      "source": "Hugging Face",
-      "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
-      "publishedAt": "2026-11-30T00:00:00.000Z",
-      "sourceKind": "community",
-      "region": "Global"
-    },
-    {
-      "id": "news-2qt5x6",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "Do cryptographers trust they can prevent \"Harvest Now, Decrypt Later\"?",
-      "excerpt": "There is a broad consensus we should accelerate the transition to PQC when we build secure systems. Reasons are: It is an explicit recommendation of the NSA; some classic cryptography appears to be broken (most likely 256 bit ECC); and it&#x27;s not unlikely w",
-      "source": "Hacker News",
-      "url": "https://news.ycombinator.com/item?id=50775015",
-      "publishedAt": "2026-12-05T16:18:55Z",
       "sourceKind": "community",
       "region": "Global"
     }
