@@ -6,6 +6,8 @@ on:
       - "tutorials/tutorial-data.js"
       - "scripts/build-seo-pages.mjs"
       - "scripts/check-sitemap-consistency.mjs"
+      - "scripts/probe-production-sitemap.mjs"
+      - ".github/workflows/pages.yml"
       - "seo-url-aliases.json"
       - "sitemap.xml"
       - ".github/workflows/seo-sitemap-check.yml"
@@ -24,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate production HTTP probe script syntax
+        run: node --check scripts/probe-production-sitemap.mjs
       - name: Generate detail pages and sitemap from source data
         run: node scripts/build-seo-pages.mjs
       - name: Verify catalog, detail pages, canonical and sitemap
