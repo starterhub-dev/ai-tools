@@ -18,6 +18,8 @@ const end=app.indexOf(";",assign);
 assert(start>=0&&assign>=0&&end>=0,"Lifecycle metadata missing");
 vm.runInNewContext(app.slice(start,end+1),sandbox,{timeout:5000});
 const lifecycle=sandbox.window.ASHLifecycle.records||{};
+const hiddenDefaults=Object.entries(lifecycle).filter(([,record])=>record.defaultRecommended===false).map(([name])=>name).sort();
+assert.deepEqual(hiddenDefaults,["Continue","Gemini Code Assist","Roo Code","Tabnine"].sort(),"The four historical/non-default recommendations must remain hidden from homepage defaults");
 const profilesSandbox={window:{}};
 vm.runInNewContext(data,profilesSandbox,{timeout:5000});
 const profiles=profilesSandbox.window.tutorialProfiles||{};
