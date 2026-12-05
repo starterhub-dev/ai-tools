@@ -10,6 +10,8 @@ on:
       - ".github/workflows/pages.yml"
       - "seo-url-aliases.json"
       - "sitemap.xml"
+      - "games/last-light/index.html"
+      - "scripts/test-last-light.mjs"
       - ".github/workflows/seo-sitemap-check.yml"
   push:
     branches: ["main", "chore/second-batch-seo-links-domain"]
@@ -26,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate Last Light game logic and save compatibility
+        run: node scripts/test-last-light.mjs
       - name: Validate production HTTP probe script syntax
         run: node --check scripts/probe-production-sitemap.mjs
       - name: Generate detail pages and sitemap from source data
