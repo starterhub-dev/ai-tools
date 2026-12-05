@@ -39,9 +39,15 @@
 ## 用户反馈与基础统计
 
 - 网站页脚提供“报告问题”和“推荐工具”入口，直接打开 GitHub Issue 表单，不需要新数据库。
-- Cloudflare Web Analytics 接入代码已准备好，但默认关闭。只有在 `analytics-config.js` 配置站点 beacon token 后才会加载统计脚本。
+- Cloudflare Web Analytics 已在正式站点启用，正式域名为 https://id-share.xyz/。
 - 统计接入步骤、启用条件和隐私范围见 [docs/ANALYTICS_SETUP.md](docs/ANALYTICS_SETUP.md)。
 - 当前方案不跟踪搜索词、收藏内容或账号身份，不添加自建分析数据库。
+
+## Sitemap 与链接巡检
+
+- Sitemap 由 `scripts/build-seo-pages.mjs` 根据目录数据生成，CI 会校验目录、详情页、canonical 与 Sitemap 的 URL 集合。
+- 每周运行官方入口只读巡检，报告保存在 GitHub Actions artifact；403 单独列为人工复核，不自动修改目录数据。
+- 已改名工具的旧 slug 映射记录在 `seo-url-aliases.json`。
 
 ## 自动化
 

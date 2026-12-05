@@ -37,6 +37,9 @@ jobs:
       - name: Generate SEO pages
         run: node scripts/build-seo-pages.mjs
 
+      - name: Check catalog, detail pages, canonical and sitemap consistency
+        run: node scripts/check-sitemap-consistency.mjs --self-test
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
