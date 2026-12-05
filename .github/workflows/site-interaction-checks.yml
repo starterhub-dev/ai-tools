@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "app.js"
+      - "i18n.js"
+      - "starter-tasks.js"
       - "search-config.js"
       - "search-core.js"
       - "search-suggestions.js"
@@ -11,6 +13,7 @@ on:
       - "index.html"
       - "tutorials/index.html"
       - "scripts/test-search.mjs"
+      - "scripts/test-starter-cards.mjs"
       - "scripts/test-auth-sdk-fallback.mjs"
       - "scripts/test-tutorial-count.mjs"
       - ".github/workflows/site-interaction-checks.yml"
@@ -18,6 +21,8 @@ on:
     branches: [main]
     paths:
       - "app.js"
+      - "i18n.js"
+      - "starter-tasks.js"
       - "search-config.js"
       - "search-core.js"
       - "search-suggestions.js"
@@ -25,6 +30,7 @@ on:
       - "index.html"
       - "tutorials/index.html"
       - "scripts/test-search.mjs"
+      - "scripts/test-starter-cards.mjs"
       - "scripts/test-auth-sdk-fallback.mjs"
       - "scripts/test-tutorial-count.mjs"
       - ".github/workflows/site-interaction-checks.yml"
@@ -47,6 +53,8 @@ jobs:
           node --input-type=module --check < auth.js
       - name: Test search and homepage synchronization
         run: node scripts/test-search.mjs
+      - name: Test START HERE card labels and task state
+        run: node scripts/test-starter-cards.mjs
       - name: Test Google auth SDK fallback and normal flow
         run: node scripts/test-auth-sdk-fallback.mjs
       - name: Test tutorial metadata count

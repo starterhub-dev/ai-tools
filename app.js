@@ -1,7 +1,7 @@
 const internationalNames={"豆包":"Doubao","通义千问":"Qwen","文心助手":"ERNIE Assistant","腾讯元宝":"Yuanbao","智谱清言":"ChatGLM","秘塔AI搜索":"Metaso","即梦AI":"Jimeng AI","通义灵码":"Qoder CN"};
 
 const mainCategory=(toolOrCategory)=>window.ASHCategories?.main(toolOrCategory)||((Array.isArray(toolOrCategory)?toolOrCategory[2]:toolOrCategory)||"其他");
-const taskMap={"聊天":"聊天 / 助手","学习":"搜索 / 研究","写作":"写作 / 办公","图片":"图片 / 设计","视频":"视频 / 音频","编程":"编程 / 开发"};
+const taskMap=window.ASHStarterTasks;
 const accessNotes={"ChatGPT":"通常需要账号登录；注册要求以官网当前提示为准。","DeepSeek":"通常需要账号登录；免费规则以官网当前提示为准。","豆包":"通常需要账号登录；免费规则以官网当前提示为准。","Kimi":"通常需要账号登录；免费规则以官网当前提示为准。","通义千问":"通常需要账号登录；免费规则以官网当前提示为准。"};
 
 const tools=[
@@ -382,19 +382,25 @@ $("#sort").onchange=()=>render({animate:true});
 window.addEventListener("ash:language-changed",()=>{renderCats();render({animate:true});if(window.SearchSuggestions?.refresh)window.SearchSuggestions.refresh();});
 renderCats();render();
 ashTrack("directory_entered",{entry_type:ashEvents?.entryType()||"unknown"});
-const ashTaskIds={"聊天":"starter_chat","学习":"starter_learn","写作":"starter_write","图片":"starter_image","视频":"starter_video","编程":"starter_code","工作总结润色":"work_summary_polish"};
 function ashTaskSelected(task,count){
-  if(ashEvents?.isActive()&&Object.prototype.hasOwnProperty.call(ashTaskIds,task))ashTrack("task_selected",{
-    task_id:ashTaskIds[task],category_id:ashEvents.categoryId(active),result_count:count
+  const taskId=taskMap?.get?.(task)?.analyticsId;
+  if(ashEvents?.isActive()&&taskId)ashTrack("task_selected",{
+    task_id:taskId,category_id:ashEvents.categoryId(active),result_count:count
   });
 }
 function pickTask(task){
+  const config=taskMap?.get?.(task);
+  if(!config)return;
   ashFlushSearch();
-  if(task==="工作总结润色"){
-    $("#search").value="润色工作总结";active="全部";renderCats();const count=render({animate:true});
-    ashTaskSelected(task,count);window.SearchSuggestions?.refresh?.();$("#tools").scrollIntoView({behavior:"smooth",block:"start"});return;
-  }
-  const c=taskMap[task];if(c){active=c;renderCats();const count=render({animate:true});ashTaskSelected(task,count);}
+  const input=$("#search");
+  input.value=config.query;
+  active=config.category;
+  window.__lastSearchValue=config.query;
+  ashLastSearchValue=null;
+  renderCats();
+  const count=render({animate:true});
+  ashTaskSelected(task,count);
+  window.SearchSuggestions?.refresh?.();
   $("#tools").scrollIntoView({behavior:"smooth",block:"start"});
 }
 

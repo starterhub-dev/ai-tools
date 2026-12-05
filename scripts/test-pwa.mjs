@@ -63,7 +63,7 @@ assert.ok(!stores.has("ash-navigation-pwa-old"));
 function request(path,mode="navigate"){let result;handlers.fetch({request:{url:new URL(path,scope).href,method:"GET",mode},respondWith:p=>result=p});return result;}
 assert.equal((await request("./")).body,"fresh");
 offline=true;assert.equal((await request("./")).body,"fresh");
-assert.equal((await request("app.js?v=20261204-phase-b-1","cors")).body,"precache");
+assert.equal((await request("app.js?v=20261205-starter-cards-1","cors")).body,"precache");
 assert.equal(request("appleid/accounts.json","cors"),undefined);
 assert.equal(request("data/ai-news.json","cors"),undefined);
 assert.equal(request("?code=secret"),undefined);
