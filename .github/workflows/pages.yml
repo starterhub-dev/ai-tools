@@ -98,6 +98,18 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+      - name: Probe production sitemap and robots (browser + Googlebot UA)
+        if: ${{ steps.freshness.outputs.current == 'true' && steps.deployment.outcome == 'success' }}
+        run: node scripts/probe-production-sitemap.mjs
+
+      - name: Upload sitemap HTTP diagnostic
+        if: ${{ steps.freshness.outputs.current == 'true' && steps.deployment.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitemap-http-diagnostic
+          path: reports/sitemap-http-diagnostic.md
+          retention-days: 30
+
       - name: Notify IndexNow
         if: ${{ steps.freshness.outputs.current == 'true' }}
         continue-on-error: true
