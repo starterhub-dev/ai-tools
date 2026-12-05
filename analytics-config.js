@@ -1,9 +1,9 @@
 /*
  * AI Starter Hub analytics configuration.
  *
- * Cloudflare Web Analytics is opt-in. Leave the token empty to keep analytics
- * disabled. To enable it, create a site in Cloudflare Web Analytics and paste
- * that site's beacon token below. No database or server is required.
+ * Cloudflare Web Analytics is enabled for the production site. The configured
+ * value is the public site beacon token, not an account API credential.
+ * No database or custom analytics server is required.
  *
  * This is a public site identifier, not an API secret. Never place API keys,
  * passwords, or Cloudflare account credentials here.
