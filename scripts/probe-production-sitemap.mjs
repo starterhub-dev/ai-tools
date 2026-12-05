@@ -48,7 +48,7 @@ for (const agentName of Object.keys(agents)) {
   assert(sitemap && !sitemap.error, "Sitemap probe failed for " + agentName + ": " + JSON.stringify(sitemap));
   assert.equal(sitemap.status, 200, "Sitemap must return HTTP 200 for " + agentName);
   assert.equal(sitemap.redirected, false, "Sitemap must not redirect for " + agentName);
-  assert.match(sitemap.headers?.["content-type"] || "", /(?:application|text)\\/xml/i, "Sitemap Content-Type must be XML for " + agentName);
+  assert(["application/xml", "text/xml"].includes((sitemap.headers?.["content-type"] || "").split(";")[0].toLowerCase()), "Sitemap Content-Type must be XML for " + agentName);
   assert.equal(sitemap.xmlDeclaration, true, "Sitemap XML declaration/UTF-8 check failed for " + agentName);
   assert.equal(sitemap.rootUrlset, true, "Sitemap root/namespace check failed for " + agentName);
   assert.equal(sitemap.urlCount, 153, "Sitemap must contain exactly 153 URLs for " + agentName);
@@ -57,7 +57,7 @@ for (const agentName of Object.keys(agents)) {
   assert(robots && !robots.error, "robots.txt probe failed for " + agentName + ": " + JSON.stringify(robots));
   assert.equal(robots.status, 200, "robots.txt must return HTTP 200 for " + agentName);
   assert.equal(robots.redirected, false, "robots.txt must not redirect for " + agentName);
-  assert.match(robots.headers?.["content-type"] || "", /text\\/plain/i, "robots.txt Content-Type must be text/plain for " + agentName);
+  assert((robots.headers?.["content-type"] || "").toLowerCase().startsWith("text/plain"), "robots.txt Content-Type must be text/plain for " + agentName);
   assert.equal(robots.allowAll, true, "robots.txt must allow crawling for " + agentName);
   assert.equal(robots.sitemapDirective, "Sitemap: https://id-share.xyz/sitemap.xml", "robots.txt Sitemap directive mismatch for " + agentName);
 }
