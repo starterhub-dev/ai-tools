@@ -32,7 +32,7 @@ const checks = [
   ["depleted resource states rendered", source.includes("n.stock<=0")],
   ["enemy approach warning present", source.includes("感染者 ')+' 接近") || source.includes("感染者 '+arrowTo(enemyTarget)+' 接近")],
   ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
-  ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")]
+  ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")],
   ["day two enemy cap is five", source.includes("day()===2?5")],
   ["day two daytime spawn interval is 28 seconds", source.includes("if(day()===2)return night()?16:28")],
   ["camp heals and shows visible feedback", source.includes("if(s.camp&&dist(p,home)<155){let before=p.hp") && source.includes("营火 +2.6/秒")],
