@@ -10,7 +10,7 @@ on:
       - "sitemap.xml"
       - ".github/workflows/seo-sitemap-check.yml"
   push:
-    branches: ["main"]
+    branches: ["main", "chore/second-batch-seo-links-domain"]
   workflow_dispatch:
 permissions:
   contents: read
