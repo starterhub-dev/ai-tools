@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 const ROOT=process.cwd();
 const app=fs.readFileSync(path.join(ROOT,"app.js"),"utf8");
 const match=app.match(/const tools=\\[(.*?)\\n\\];/s);
@@ -37,7 +36,7 @@ async function worker(){while(true){const i=cursor++;if(i>=tools.length)return;a
 await Promise.all(Array.from({length:concurrency},worker));
 const counts=Object.fromEntries(["normal","redirect","403","404","5xx","other"].map(k=>[k,results.filter(r=>r.category===k).length]));
 const now=new Date().toISOString();
-const lines=["# 官方入口链接巡检报告","", "- 检查时间："+now,"- 目录记录："+tools.length,"- 方法：HEAD 优先；遇到 405/501 或 HEAD 请求异常时 GET 兜底","- 单次请求超时：10 秒；并发："+concurrency,"","## 分类汇总","",...Object.entries(counts).map(([k,v])=>"- "+k+"："+v),"","## 逐项结果","","| 工具 | 官方入口 | 方法 | HTTP | 分类 | 备注 |","|---|---|---:|---:|---|---|",...results.map(r=>"| "+r.name.replace(/\\|/g,"\\\\|")+" | "+r.url+" | "+r.method+" | "+r.status+" | "+r.category+" | "+(r.error||"")+" |"),"","> 403 仅列为人工复核，不直接判定链接失效；本报告为只读检查，不修改目录数据。",""];
+const lines=["# 官方入口链接巡检报告","", "- 检查时间："+now,"- 目录记录："+tools.length,"- 方法：HEAD 优先；遇到 405/501 或 HEAD 请求异常时 GET 兜底","- 单次请求超时：10 秒；并发："+concurrency,"","## 分类汇总","",...Object.entries(counts).map(([k,v])=>"- "+k+"："+v),"","## 逐项结果","","| 工具 | 官方入口 | 方法 | HTTP | 分类 | 备注 |","|---|---|---:|---:|---|---|",...results.map(r=>"| "+r.name.replace(/\\|/g,"\\|")+" | "+r.url+" | "+r.method+" | "+r.status+" | "+r.category+" | "+(r.error||"")+" |"),"","> 403 仅列为人工复核，不直接判定链接失效；本报告为只读检查，不修改目录数据。",""];
 const report=lines.join("\n");
 const date=now.slice(0,10);
 const outDir=path.join(ROOT,"reports","official-link-check");
