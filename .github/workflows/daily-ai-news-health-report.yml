@@ -1,0 +1,46 @@
+name: Daily AI News Health Report
+
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-ai-news-health-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: Generate daily news health report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout latest main feed
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate existing news feed (read-only)
+        run: node scripts/news/validate-ai-news.mjs
+
+      - name: Generate health report and Actions Summary
+        id: report
+        run: node scripts/news/daily-health-report.mjs
+
+      - name: Upload JSON report
+        if: always() && hashFiles('artifacts/ai-news-health-report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-news-health-report
+          path: artifacts/ai-news-health-report.json
+          if-no-files-found: error
+          retention-days: 90
