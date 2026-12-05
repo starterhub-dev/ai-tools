@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-05",
+  "note": "Official upstream project assets; provenance does not establish trademark permission. Website icon verification is separate.",
+  "assets": [
+    {
+      "name": "DeepSeek",
+      "path": "assets/brand-logos/deepseek.svg",
+      "source": "https://github.com/deepseek-ai/awesome-deepseek-integration/blob/HEAD/docs/_logo%20svg/ICON.svg",
+      "upstreamBlob": "2e4650aee9fd05f4681c426cdb74ee2aeff1fb07"
+    },
+    {
+      "name": "Ollama",
+      "path": "assets/brand-logos/ollama.svg",
+      "source": "https://github.com/ollama/ollama/blob/HEAD/docs/favicon.svg",
+      "upstreamBlob": "99d6b5e03199184b38fba9ce79531c905e15d3e2"
+    },
+    {
+      "name": "ComfyUI",
+      "path": "assets/brand-logos/comfyui.svg",
+      "source": "https://github.com/Comfy-Org/ComfyUI_frontend/blob/HEAD/public/assets/images/comfy-logo-single.svg",
+      "upstreamBlob": "3d02ee030c5acde105cc8a25e9e2e92369f36bab"
+    },
+    {
+      "name": "Jan",
+      "path": "assets/brand-logos/jan.svg",
+      "source": "https://github.com/janhq/jan/blob/HEAD/docs/public/assets/images/general/logo-mark.svg",
+      "upstreamBlob": "188c822f649ed5406a89bd3c9d3ebfb4d14b1b86"
+    },
+    {
+      "name": "Open WebUI",
+      "path": "assets/brand-logos/open-webui.svg",
+      "source": "https://github.com/open-webui/open-webui/blob/HEAD/static/static/favicon.svg",
+      "upstreamBlob": "5f200b4bf89504b1842001ad029041cc31d375ee"
+    },
+    {
+      "name": "llama.cpp",
+      "path": "assets/brand-logos/llama-cpp.svg",
+      "source": "https://github.com/ggml-org/llama-brand/blob/HEAD/logo/svg/icon/icon-light.svg",
+      "upstreamBlob": "a33cdcec05f64d53ccc3fef7c01154fb5181ff19"
+    },
+    {
+      "name": "Cline",
+      "path": "assets/brand-logos/cline.svg",
+      "source": "https://github.com/cline/cline/blob/HEAD/apps/cline-hub/src/webview/public/cline-logo-filled.svg",
+      "upstreamBlob": "6aa16dcae363f220fa3a3af7f69394225edf158b"
+    },
+    {
+      "name": "LocalAI",
+      "path": "assets/brand-logos/localai.svg",
+      "source": "https://github.com/mudler/LocalAI/blob/HEAD/website/static/img/brand/mark-color.svg",
+      "upstreamBlob": "691b0f2a465eb46d89fd43321c812b5a5d5ad7e3"
+    },
+    {
+      "name": "KoboldCpp",
+      "path": "assets/brand-logos/koboldcpp.svg",
+      "source": "https://github.com/LostRuins/koboldcpp/blob/HEAD/ui/lib/ui/static/favicon.svg",
+      "upstreamBlob": "e15ac3d7675c14fde2f083b1f4f4996d7dd35102"
+    },
+    {
+      "name": "Roomote",
+      "path": "assets/brand-logos/roomote.svg",
+      "source": "https://github.com/RooCodeInc/Roomote/blob/HEAD/apps/docs/favicon.svg",
+      "upstreamBlob": "2e9d037c04ee971f9ef2f9ff30532df2cadfcb27"
+    },
+    {
+      "name": "Roo Code",
+      "path": "assets/brand-logos/roo-code.svg",
+      "source": "https://github.com/RooCodeInc/Roo-Code/blob/HEAD/src/assets/images/roo-logo.svg",
+      "upstreamBlob": "d2af8edd7ad2fa943a446fec1c84536c3e0f0e76"
+    },
+    {
+      "name": "OpenHands",
+      "path": "assets/brand-logos/openhands.svg",
+      "source": "https://github.com/OpenHands/OpenHands/blob/HEAD/public/favicon.svg",
+      "upstreamBlob": "4877e59fda7fb61e334a528414dbec8bc675985a"
+    },
+    {
+      "name": "GPT4All",
+      "path": "assets/brand-logos/gpt4all.svg",
+      "source": "https://github.com/nomic-ai/gpt4all/blob/HEAD/gpt4all-chat/icons/gpt4all.svg",
+      "upstreamBlob": "9b293e8480245750076755a22c01bc4e644ce47e"
+    },
+    {
+      "name": "AnythingLLM",
+      "path": "assets/brand-logos/anythingllm.png",
+      "source": "https://github.com/Mintplex-Labs/anything-llm/blob/HEAD/frontend/src/media/logo/anything-llm-icon.png",
+      "upstreamBlob": "6d9f3c1ddde569043ada5e58d72fb9259c1e4598"
+    },
+    {
+      "name": "vLLM",
+      "path": "assets/brand-logos/vllm.png",
+      "source": "https://github.com/vllm-project/vllm/blob/HEAD/docs/assets/logos/vllm-logo-only-light.png",
+      "upstreamBlob": "7aaf1748725945c4616e838484fa46d4bafba46a"
+    },
+    {
+      "name": "Continue",
+      "path": "assets/brand-logos/continue.png",
+      "source": "https://github.com/continuedev/continue/blob/HEAD/extensions/vscode/media/icon.png",
+      "upstreamBlob": "d8f9f16c59b41ce3cf49ccb4909370ed3fb401c6"
+    }
+  ],
+  "unresolvedOfficialRepositoryAssets": []
+}
