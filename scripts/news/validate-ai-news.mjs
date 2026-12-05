@@ -27,7 +27,12 @@ for (const [index, item] of feed.items.entries()) {
   const published = Date.parse(item.publishedAt);
   if (!Number.isFinite(published)) throw new Error(`item ${n}: invalid publishedAt`);
   if (published > Date.now() + 86400000) throw new Error(`item ${n}: publishedAt is suspiciously far in the future`);
-  if (Date.now() - published > 14 * 86400000) throw new Error(`item ${n}: item is older than retention window`);
+  const ageMs = Date.now() - published;
+  if (ageMs > 14 * 86400000) throw new Error(`item ${n}: item is older than retention window`);
+  if (ageMs >= 11 * 86400000) {
+    const ageDays = (ageMs / 86400000).toFixed(1);
+    console.warn(`item ${n} (${item.id}) is nearing the 14-day retention limit: ${ageDays} days old`);
+  }
   if (!["major", "update", "abstract"].includes(item.type)) throw new Error(`item ${n}: invalid type`);
 }
 

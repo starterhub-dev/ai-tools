@@ -407,18 +407,6 @@
       "region": "Global"
     },
     {
-      "id": "news-1kw37ig",
-      "type": "abstract",
-      "label": "🗿 AI 抽象",
-      "title": "A Slinky on an Escalator Is a Weirdly Good Test of LLM Intelligence",
-      "excerpt": "Hacker News 社区讨论：A Slinky on an Escalator Is a Weirdly Good Test of LLM Intelligence",
-      "source": "Hacker News · LLM weird",
-      "url": "https://morethanamachine.com/posts/slinky-escalator-benchmark/",
-      "publishedAt": "2026-11-22T07:31:41Z",
-      "sourceKind": "community",
-      "region": "Global"
-    },
-    {
       "id": "news-bxx2nj",
       "type": "abstract",
       "label": "🗿 AI 抽象",
@@ -547,18 +535,6 @@
       "source": "OpenAI",
       "url": "https://openai.com/index/openai-aws-reinvent-2026",
       "publishedAt": "2026-12-01T16:30:00.000Z",
-      "sourceKind": "official",
-      "region": "United States"
-    },
-    {
-      "id": "news-1jfaljy",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "OpenAI and Cisco introduce Shirudo",
-      "excerpt": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/introducing-shirudo",
-      "publishedAt": "2026-11-23T21:20:00.000Z",
       "sourceKind": "official",
       "region": "United States"
     },
