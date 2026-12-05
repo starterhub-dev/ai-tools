@@ -4,7 +4,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
-const match = app.match(/const tools=\\[(.*?)\\n\\];/s);
+const match = app.match(/const tools=\[(.*?)\n\];/s);
 if (!match) throw new Error("Cannot parse tools array");
 const tools = Function('"use strict";return [' + match[1] + ']')();
 
@@ -158,7 +158,7 @@ const lines = [
   "",
   "| 工具 | 官方入口 | 方法 | HTTP | 分类 | 备注 |",
   "|---|---|---|---:|---|---|",
-  ...results.map(result => "| " + result.name.replace(/\\|/g, "\\\\|") + " | " + result.url + " | " + result.method + " | " + result.status + " | " + result.category + " | " + (result.note || result.error || "") + " |"),
+  ...results.map(result => "| " + result.name.replace(/\|/g, "\\|") + " | " + result.url + " | " + result.method + " | " + result.status + " | " + result.category + " | " + (result.note || result.error || "") + " |"),
   "",
   "## 需要重点人工复核",
   "",
@@ -167,7 +167,7 @@ const lines = [
   ""
 ];
 
-const report = lines.join("\\n");
+const report = lines.join("\n");
 const outDir = path.join(ROOT, "reports", "official-link-check");
 fs.mkdirSync(outDir, { recursive: true });
 const out = path.join(outDir, "latest.md");
