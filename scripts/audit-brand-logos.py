@@ -35,7 +35,9 @@ def get(url, allowed):
     req = Request(safe(url,allowed), headers={"User-Agent":"Mozilla/5.0 (compatible; AIStarterHubIconAudit/1.0)", "Accept":"*/*"})
     with build_opener(Redirect(allowed)).open(req,timeout=7) as resp:
         data = resp.read(MAX+1)
-        if len(data)>MAX: raise ValueError("response too large")
+        if len(data)>MAX and resp.headers.get_content_type() not in ("text/html", "application/xhtml+xml"): raise ValueError("response too large")
+        # Only the head is needed for large HTML pages; never read an unbounded body.
+        if len(data)>MAX: data=data[:MAX]
         return data, resp.geturl(), resp.headers.get_content_type()
 
 class Icons(HTMLParser):
@@ -63,7 +65,7 @@ def audit(tool):
     if name in local:
         return dict(row,status="official-repository-asset",source=local[name]["source"])
     p=urlsplit(website); allowed=domain(p.hostname)
-    if name in PRODUCT_PATHS or p.hostname=="github.com":
+    if name in PRODUCT_PATHS or p.hostname=="github.com" or name=="Notion AI":
         return dict(row,status="manual-review",reason="shared product/parent domain; favicon may identify another brand")
     try:
         html, final, mime=get(website,allowed)
@@ -73,11 +75,17 @@ def audit(tool):
         for _, href in sorted(set(parser.icons),reverse=True)[:4]:
             try:
                 icon=urljoin(final,href)
-                data, image, mime=get(icon,allowed)
+                icon_host=urlsplit(icon).hostname
+                icon_domain=domain(icon_host)
+                # An explicit rel=icon from the official page is provenance even on its CDN.
+                # Fetch only HTTPS public hosts, and keep redirects within the icon domain.
+                if not icon_host or icon_domain in {"github.com", "google.com", "facebook.com"} and icon_domain != allowed:
+                    raise ValueError("generic/shared external icon host")
+                data, image, mime=get(icon,icon_domain)
                 kind=image_kind(data)
                 if not kind or not (mime.startswith("image/") or mime in ("application/octet-stream","application/ico")): raise ValueError("not a verified image response")
                 if not re.fullmatch(r"https://[^\s\"'<>\\]+",image): raise ValueError("unsafe image URL")
-                return dict(row,status="official-website-icon",source=final,icon=image,format=kind,sha256=hashlib.sha256(data).hexdigest())
+                return dict(row,status="official-website-icon" if icon_domain==allowed else "official-site-declared-cdn-icon",source=final,icon=image,format=kind,sha256=hashlib.sha256(data).hexdigest())
             except Exception as exc:
                 failures.append(str(exc)[:110])
         return dict(row,status="manual-review",reason="; ".join(failures)[:240] or "no declared icon")
