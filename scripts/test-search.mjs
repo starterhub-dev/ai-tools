@@ -83,7 +83,7 @@ input.addEventListener("input", () => {
   renderedNames = SearchCore.search(input.value, { tools, category: activeCategory, limit: tools.length }).results.map(x => x.tool[0]);
 });
 
-vm.runInNewContext(read("search-suggestions.js"), { document, window, tools, Event: FakeEvent, console });
+vm.runInNewContext(read("search-suggestions.js"), { document, window, tools, Event: FakeEvent, ASHIcons: window.ASHIcons, console });
 function clickRecommendation(query, expectedIntent) {
   input.value = "";
   input.dispatchEvent(new FakeEvent("focus"));

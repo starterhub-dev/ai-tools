@@ -22,7 +22,7 @@ assert.equal(cards.length,catalog.totalTools,"homepage static card count must ma
 for(const card of cards){
   assert.match(card,/brand-icon/);
   assert.match(card,/brand-initials/);
-  assert.ok(card.includes('onerror="this.closest(\\'.brand-icon\\').dataset.broken=\\'1\\'"') || card.includes('data-broken="1"'), "brand image must have an error handler or start in initials fallback");
+  assert.ok(card.includes("onerror=\"this.closest('.brand-icon').dataset.broken='1'\"") || card.includes('data-broken="1"'), "brand image must have an error handler or start in initials fallback");
 }
 const css=read("style.css");
 assert.match(css,/\.brand-icon\[data-broken="1"\] img\{display:none\}/);
