@@ -128,13 +128,13 @@ const harness = [
 vm.runInContext(harness, sandbox);
 
 const expectedCounts = {
-  "聊天": null,
-  "学习": null,
+  "聊天": 20,
+  "学习": 13,
   "写作": 19,
   "工作总结润色": 27,
   "图片": 24,
-  "视频": null,
-  "编程": null
+  "视频": 26,
+  "编程": 19
 };
 const observedCounts = {};
 for (const card of cardsForClick) {
@@ -159,9 +159,23 @@ for (const card of cardsForClick) {
   }
   assert.deepEqual(sandbox.lastSelectedTask, { task: card.dataset.task, count: sandbox.lastRenderedCount });
 }
-assert.equal(sandbox.flushCount, cards.length, "each click should flush any pending search before switching tasks");
-assert.equal(sandbox.renderCatsCount, cards.length, "each click should refresh selected category chips");
-assert.equal(sandbox.refreshCount, cards.length, "each click should refresh search suggestions");
-assert.equal(sandbox.scrollCount, cards.length, "each click should scroll to the tool list");
+const imageCard = cardsForClick.find(card => card.dataset.task === "图片");
+const videoCard = cardsForClick.find(card => card.dataset.task === "视频");
+input.value = "润色工作总结";
+sandbox.window.__lastSearchValue = "润色工作总结";
+sandbox.__setActive("写作 / 办公");
+imageCard.onclick();
+assert.equal(input.value, "", "clicking Images after a writing search must clear the old query");
+assert.equal(sandbox.__getState().active, "图片 / 设计");
+assert.equal(sandbox.lastRenderedCount, 24);
+videoCard.onclick();
+assert.equal(input.value, "", "clicking Video immediately after Images must keep the query cleared");
+assert.equal(sandbox.__getState().active, "视频 / 音频");
+assert.equal(sandbox.lastRenderedCount, 26, "repeated Images -> Video clicks must show the full video/audio category");
+
+assert.equal(sandbox.flushCount, cards.length + 2, "each click should flush any pending search before switching tasks");
+assert.equal(sandbox.renderCatsCount, cards.length + 2, "each click should refresh selected category chips");
+assert.equal(sandbox.refreshCount, cards.length + 2, "each click should refresh search suggestions");
+assert.equal(sandbox.scrollCount, cards.length + 2, "each click should scroll to the tool list");
 console.log("START HERE observed result counts:", JSON.stringify(observedCounts));
-console.log("START HERE checks passed: 7 unique cards, locale mapping, search reset, category reset, result counts and zero click exceptions.");
+console.log("START HERE checks passed: 7 unique cards, locale mapping, search reset, category reset, exact result counts, repeated Images -> Video clicks and zero click exceptions.");

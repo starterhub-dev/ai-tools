@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --check sw.js && node --check pwa-register.js && node --check appleid/sw.js && node scripts/test-pwa.mjs && node scripts/test-brand-logos.mjs
+      - run: node --check sw.js && node --check starter-tasks.js && node --check i18n.js && node --check pwa-register.js && node --check appleid/sw.js && node scripts/test-pwa.mjs && node scripts/test-brand-logos.mjs

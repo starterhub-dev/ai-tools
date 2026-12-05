@@ -50,6 +50,8 @@ jobs:
         run: |
           node --check search-core.js
           node --check search-suggestions.js
+          node --check starter-tasks.js
+          node --check i18n.js
           node --input-type=module --check < auth.js
       - name: Test search and homepage synchronization
         run: node scripts/test-search.mjs
