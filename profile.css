@@ -170,3 +170,7 @@ button,a{font:inherit}
   .profile-nav-ad .spcx-ad-label{right:2px;top:2px;font-size:4.5px}
   .back-home{flex:0 0 auto;margin-left:0;padding:5px 6px;font-size:9px}
 }
+
+/* Consistent tool-brand fallback in saved and recent lists. */
+.favorite-item-icon .brand-icon[data-broken="1"] img,.recent-item-icon .brand-icon[data-broken="1"] img{display:none!important}
+.favorite-item-icon .brand-icon[data-broken="1"] .brand-initials,.recent-item-icon .brand-icon[data-broken="1"] .brand-initials{display:grid!important;width:100%!important;height:100%!important;visibility:visible!important;place-items:center;font-size:13px;font-weight:800;color:#52647e}

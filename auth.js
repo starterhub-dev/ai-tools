@@ -1,4 +1,11 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+let createClient;
+let sdkLoadError = null;
+try {
+  ({ createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"));
+} catch (error) {
+  sdkLoadError = error;
+  console.error("Supabase SDK failed to load:", error);
+}
 
 /*
   AI Starter Hub · Google Auth
@@ -8,15 +15,16 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = "https://rebwsnahwpyqahmuycri.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TVRAm1r1Er3xBfrtA6Q8DA_eeCYqQZk";
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+export const supabase = createClient ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true
   }
-});
+}) : null;
 
 export async function signInWithGoogle({ redirectTo, prompt } = {}) {
+  if (!supabase) throw new Error("Google 登录组件加载失败，请检查网络后刷新页面。");
   const options = {
     redirectTo: redirectTo || (window.location.origin + window.location.pathname)
   };
@@ -115,7 +123,7 @@ function renderUser(user) {
 
 window.addEventListener("ash:language-changed", () => renderUser(currentUser));
 
-if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+if (supabase) {
   supabase.auth.onAuthStateChange((_event, session) => {
     renderUser(session?.user || null);
   });
@@ -128,9 +136,10 @@ if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
     renderUser(data.session?.user || null);
   });
 } else if (button) {
-  button.classList.add("auth-unconfigured");
-  button.title = "Google 登录尚未配置";
-  button.addEventListener("click", () => {
-    window.alert("Google 登录正在配置中，请稍后再试。");
-  });
+  const message = "Google 登录组件加载失败，请检查网络后刷新页面。";
+  button.className = "auth-button auth-unavailable";
+  button.title = message;
+  button.replaceChildren(makeText("span", "!", "auth-error-mark"), makeText("span", "登录暂不可用"));
+  button.setAttribute("aria-label", message);
+  button.onclick = () => window.alert("Google 登录组件加载失败：" + (sdkLoadError?.message || message));
 }

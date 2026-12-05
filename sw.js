@@ -4,7 +4,7 @@ const CACHE=PREFIX+"20261205-brand-1";
 const ROOT=new URL("./",self.registration.scope);
 const CORE=[
   "./",
-  "style.css?v=20261204-free-status-1",
+  "style.css?v=20261205-brand-1",
   "favicon.svg",
   "ai-starter-hub-mark.svg",
   "manifest.webmanifest",
@@ -20,7 +20,7 @@ const CORE=[
   "events-schema.js?v=20261204-phase-b-1",
   "events.js?v=20261204-phase-b-1",
   "app.js?v=20261204-phase-b-1",
-  "search-suggestions.js?v=20261204-phase-b-1",
+  "search-suggestions.js?v=20261205-search-sync-1",
   "pwa-register.js?v=20261204-pwa-1",
   "pwa/icon-192.png",
   "pwa/icon-512.png",
@@ -41,6 +41,7 @@ function classify(request){
   if(request.mode==="navigate"){
     return !u.search&&(rel===""||rel==="index.html")?"home":"bypass";
   }
+  if(/^assets\/brand-logos\/[a-z0-9-]+\.svg$/.test(rel)&&!u.search)return "icon";
   if(!STATIC.has(u.pathname))return "bypass";
   if(u.search&&(!/^\?v=[a-zA-Z0-9._-]{1,80}$/.test(u.search)))return "bypass";
   return ICONS.has(u.pathname)?"icon":"static";
