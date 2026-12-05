@@ -12,6 +12,8 @@ on:
       - "auth.js"
       - "index.html"
       - "tutorials/index.html"
+      - "games/last-light/index.html"
+      - "scripts/test-last-light.mjs"
       - "scripts/test-search.mjs"
       - "scripts/test-starter-cards.mjs"
       - "scripts/test-auth-sdk-fallback.mjs"
@@ -59,5 +61,8 @@ jobs:
         run: node scripts/test-starter-cards.mjs
       - name: Test Google auth SDK fallback and normal flow
         run: node scripts/test-auth-sdk-fallback.mjs
+      - name: Test Last Light gameplay and save compatibility
+        if: ${{ hashFiles('scripts/test-last-light.mjs') != '' }}
+        run: node scripts/test-last-light.mjs
       - name: Test tutorial metadata count
         run: node scripts/test-tutorial-count.mjs
