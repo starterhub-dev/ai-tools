@@ -1,6 +1,6 @@
 /* Navigation PWA. Explicit public shell allowlist; never cache account/auth/analytics data. */
 const PREFIX="ash-navigation-pwa-";
-const CACHE=PREFIX+"20261205-brand-1";
+const CACHE=PREFIX+"20261205-starter-cards-1";
 const ROOT=new URL("./",self.registration.scope);
 const CORE=[
   "./",
@@ -11,15 +11,16 @@ const CORE=[
   "icons.js?v=20261205-brand-1",
   "tool-id.js?v=20261203-lifecycle-1",
   "categories.js?v=20261004-2",
+  "starter-tasks.js?v=20261205-starter-cards-1",
   "search-config.js?v=20261028-task-polish-1",
-  "i18n.js?v=20261204-free-status-1",
+  "i18n.js?v=20261205-starter-cards-1",
   "search-core.js?v=20261203-lifecycle-1",
   "favorites.js?v=20261204-phase-b-1",
   "recent.js?v=20261004-1",
   "events-config.js?v=20261204-phase-b-1",
   "events-schema.js?v=20261204-phase-b-1",
   "events.js?v=20261204-phase-b-1",
-  "app.js?v=20261204-phase-b-1",
+  "app.js?v=20261205-starter-cards-1",
   "search-suggestions.js?v=20261205-search-sync-1",
   "pwa-register.js?v=20261204-pwa-1",
   "pwa/icon-192.png",

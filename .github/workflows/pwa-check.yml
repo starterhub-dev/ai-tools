@@ -1,10 +1,10 @@
 name: Navigation PWA Checks
 on:
   pull_request:
-    paths: ['sw.js','pwa-register.js','manifest.webmanifest','pwa/**','index.html','appleid/sw.js','scripts/test-pwa.mjs','scripts/test-brand-logos.mjs','assets/brand-logos/**','icons.js','app.js','.github/workflows/pwa-check.yml']
+    paths: ['sw.js','starter-tasks.js','i18n.js','pwa-register.js','manifest.webmanifest','pwa/**','index.html','appleid/sw.js','scripts/test-pwa.mjs','scripts/test-brand-logos.mjs','scripts/test-starter-cards.mjs','assets/brand-logos/**','icons.js','app.js','.github/workflows/pwa-check.yml']
   push:
     branches: [main]
-    paths: ['sw.js','pwa-register.js','manifest.webmanifest','pwa/**','index.html','appleid/sw.js','scripts/test-pwa.mjs','scripts/test-brand-logos.mjs','assets/brand-logos/**','icons.js','app.js','.github/workflows/pwa-check.yml']
+    paths: ['sw.js','starter-tasks.js','i18n.js','pwa-register.js','manifest.webmanifest','pwa/**','index.html','appleid/sw.js','scripts/test-pwa.mjs','scripts/test-brand-logos.mjs','scripts/test-starter-cards.mjs','assets/brand-logos/**','icons.js','app.js','.github/workflows/pwa-check.yml']
 permissions:
   contents: read
 jobs:
@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --check sw.js && node --check pwa-register.js && node --check appleid/sw.js && node scripts/test-pwa.mjs && node scripts/test-brand-logos.mjs
+      - run: node --check sw.js && node --check starter-tasks.js && node --check i18n.js && node --check pwa-register.js && node --check appleid/sw.js && node scripts/test-pwa.mjs && node scripts/test-brand-logos.mjs
