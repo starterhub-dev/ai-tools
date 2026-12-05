@@ -1,6 +1,6 @@
 /* Navigation PWA. Explicit public shell allowlist; never cache account/auth/analytics data. */
 const PREFIX="ash-navigation-pwa-";
-const CACHE=PREFIX+"20261204-free-status-1";
+const CACHE=PREFIX+"20261205-brand-1";
 const ROOT=new URL("./",self.registration.scope);
 const CORE=[
   "./",
@@ -8,7 +8,7 @@ const CORE=[
   "favicon.svg",
   "ai-starter-hub-mark.svg",
   "manifest.webmanifest",
-  "icons.js?v=20261004-3",
+  "icons.js?v=20261205-brand-1",
   "tool-id.js?v=20261203-lifecycle-1",
   "categories.js?v=20261004-2",
   "search-config.js?v=20261028-task-polish-1",

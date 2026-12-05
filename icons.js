@@ -1,5 +1,5 @@
 /* AI Starter Hub icon system
- * Brand icons: Simple Icons CDN with website-favicon fallback.
+ * Brand icons: verified first-party assets, then existing third-party fallbacks.
  * UI icons: lightweight inline SVGs for consistent rendering.
  */
 (() => {
@@ -74,6 +74,30 @@
     return '<svg class="ui-svg '+className+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
   }
 
+  // First-party assets copied unchanged from official repositories; see docs/brand-logo-sources.json.
+  const brandAssetBase = new URL(".", document.currentScript?.src || document.baseURI);
+  const officialLocalAssets = {
+  "DeepSeek": "assets/brand-logos/deepseek.svg",
+  "Ollama": "assets/brand-logos/ollama.svg",
+  "ComfyUI": "assets/brand-logos/comfyui.svg",
+  "Jan": "assets/brand-logos/jan.svg",
+  "Open WebUI": "assets/brand-logos/open-webui.svg",
+  "llama.cpp": "assets/brand-logos/llama-cpp.svg",
+  "Cline": "assets/brand-logos/cline.svg",
+  "LocalAI": "assets/brand-logos/localai.svg",
+  "KoboldCpp": "assets/brand-logos/koboldcpp.svg",
+  "Roomote": "assets/brand-logos/roomote.svg",
+  "Roo Code": "assets/brand-logos/roo-code.svg",
+  "OpenHands": "assets/brand-logos/openhands.svg",
+  "GPT4All": "assets/brand-logos/gpt4all.svg",
+  "AnythingLLM": "assets/brand-logos/anythingllm.png",
+  "vLLM": "assets/brand-logos/vllm.png",
+  "Continue": "assets/brand-logos/continue.png"
+};
+  // BEGIN VERIFIED WEBSITE ICONS
+  const officialWebsiteIcons = {};
+  // END VERIFIED WEBSITE ICONS
+
   const brandImageUrls = {
     "ChatGPT":"https://chatgpt.com/favicon.ico",
     "GPT4All":"https://raw.githubusercontent.com/nomic-ai/gpt4all/main/gpt4all-chat/icons/gpt4all.svg",
@@ -99,6 +123,8 @@
   }
 
   function brandUrl(name, websiteUrl) {
+    if (Object.hasOwn(officialLocalAssets, name)) return new URL(officialLocalAssets[name], brandAssetBase).href;
+    if (Object.hasOwn(officialWebsiteIcons, name)) return officialWebsiteIcons[name];
     if (brandImageUrls[name]) return brandImageUrls[name];
     const slug = brandSlugs[name];
     if (slug && verifiedSimpleIconSlugs.has(slug)) return 'https://cdn.simpleicons.org/' + slug;
@@ -108,7 +134,7 @@
 
   function brand(name, websiteUrl) {
     const src = brandUrl(name, websiteUrl);
-    const simpleOrCustom = Boolean(brandImageUrls[name] || (brandSlugs[name] && verifiedSimpleIconSlugs.has(brandSlugs[name])));
+    const simpleOrCustom = Boolean(Object.hasOwn(officialLocalAssets, name) || Object.hasOwn(officialWebsiteIcons, name) || brandImageUrls[name] || (brandSlugs[name] && verifiedSimpleIconSlugs.has(brandSlugs[name])));
     const fallback = simpleOrCustom ? googleFaviconUrl(websiteUrl) : firstPartyFaviconUrl(websiteUrl);
     const fallbackAttr = fallback && fallback !== src ? ' data-fallback="'+fallback+'"' : '';
     const handler = "if(this.dataset.fallback){const next=this.dataset.fallback;this.dataset.fallback='';this.src=next;return;}this.closest('.brand-icon').dataset.broken='1'";
