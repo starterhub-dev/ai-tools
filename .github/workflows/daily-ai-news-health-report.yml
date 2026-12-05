@@ -1,6 +1,13 @@
 name: Daily AI News Health Report
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "data/ai-news.json"
+      - "scripts/news/daily-health-report.mjs"
+      - "scripts/news/validate-ai-news.mjs"
+      - ".github/workflows/daily-ai-news-health-report.yml"
   schedule:
     - cron: "15 0 * * *"
   workflow_dispatch:
