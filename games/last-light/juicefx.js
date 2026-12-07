@@ -186,9 +186,9 @@ class JuiceFX {
             const d = this.damageNumbers[i];
             d.life -= dt;
             d.y -= (34 / d.maxLife) * dt; // 0.75s 上漂 34px
-            // 弹性缩放渐变：从 1.4 回弹至 1.0
+            // 弹性缩放渐变：从 1.35 回弹至 1.0
             const progress = 1 - (d.life / d.maxLife);
-            d.scale = 1.4 - 0.4 * progress;
+            d.scale = 1.35 - 0.35 * progress;
 
             if (d.life <= 0) {
                 this.damageNumbers.splice(i, 1);
