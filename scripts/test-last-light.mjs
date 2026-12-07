@@ -12,8 +12,8 @@ new vm.Script(source, { filename: "last-light-inline.js" });
 
 // Execute the actual top-level effect-state declaration and resetTransient() in strict mode.
 // This catches undeclared transient arrays that syntax-only parsing cannot detect.
-const topLevelStateDeclaration = source.match(/^let [^\\n]+;/m)?.[0];
-const resetTransientFunction = source.match(/function resetTransient\\(\\)\\{[^\\n]*\\}/)?.[0];
+const topLevelStateDeclaration = source.match(/^let [^\n]+;/m)?.[0];
+const resetTransientFunction = source.match(/function resetTransient\(\)\{[^\n]*\}/)?.[0];
 assert(topLevelStateDeclaration, "Top-level transient state declaration must exist");
 assert(resetTransientFunction, "resetTransient() must exist");
 assert.doesNotThrow(() => {
@@ -25,8 +25,9 @@ assert.doesNotThrow(() => {
     document: { createElement: () => ({ getContext: () => ({ clearRect() {} }) }) },
     $: () => ({ style: {}, classList: { remove() {} }, textContent: "" })
   };
-  new vm.Script(`'use strict';\\n${topLevelStateDeclaration}\\n${resetTransientFunction}\\nresetTransient();`)
-    .runInNewContext(isolatedContext, { timeout: 1000 });
+  const isolatedSource = "'use strict';\n" + topLevelStateDeclaration + "\n" +
+    resetTransientFunction + "\nresetTransient();\nif (!Array.isArray(acidShots)) throw new Error('acidShots was not reset');";
+  new vm.Script(isolatedSource).runInNewContext(isolatedContext, { timeout: 1000 });
 }, "resetTransient() must run without ReferenceError in strict mode");
 
 const checks = [
