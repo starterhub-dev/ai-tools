@@ -314,6 +314,7 @@ new vm.Script(dayRoamerFunction + "\nglobalThis.__updateDayRoamers=updateDayRoam
 dayRoamerContext.__updateDayRoamers(0.02);
 assert.equal(daySpawnCalls, 1, "daytime spawn scheduler must fire at 40 seconds");
 const specialSpawnContext = {
+  vw: 800, vh: 600,
   state: { p: { x: 1000, y: 1000 }, zombies: [] },
   findSpawnPoint: () => ({ x: 1400, y: 1000 }),
   specialCounts: () => ({ bomber: 2, crawler: 4, spitter: 0 }),
