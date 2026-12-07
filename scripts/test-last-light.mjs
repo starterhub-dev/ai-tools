@@ -39,7 +39,7 @@ const checks = [
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
   ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
   ["depleted trees render as stumps", source.includes("n.stock<=0") && source.includes("c1a77a")],
-  ["resource trees render as leafless deadwood", source.includes("66523d") && source.includes("line(-2,-1,-15,-19")],
+  ["resource trees render as outlined deadwood", source.includes("'#6b4c32'") && source.includes("line(-4,1,-20,-25")],
   ["berry bushes render red berries", source.includes("#b91f32")],
   ["safe prep warning replaces enemy warning", source.includes("安全准备期")],
   ["tutorial enemy spawns nearby with speed fallback", source.includes("Math.cos(a)*82") && source.includes("zombieSpeed(z.type)*2.4") && source.includes("s.elapsed-(z.born||s.elapsed)>12")],
