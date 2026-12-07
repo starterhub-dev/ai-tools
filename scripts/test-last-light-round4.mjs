@@ -32,7 +32,7 @@ const checks=[
 ["all seven rare item definitions exist",["barrel","mag","sight","grip","toxic","core","moon"].every(k=>source.includes(k+":{name:"))],
 ["rarity rates are white 65 blue 28 purple 7",source.includes("v<.65?0:v<.93?1:2")],
 ["elite loot is guaranteed blue or purple",source.includes("elite?(Math.random()<.15?2:1)")],
-["crate rarity weighting is 70/25/5",source.includes("crate?(Math.random()<.05?2:Math.random()<.25?1:0)")],
+["crate rarity weighting is 70/25/5",source.includes("q<.05?2:q<.30?1:0")],
 ["normal kill rare drop chance is eight percent",source.includes("Math.random()<.08)dropRare")],
 ["crate rare drop chance is 35 percent",source.includes("Math.random()<.35)dropRare")],
 ["weapons support max three attachments",source.includes("w.parts.length>=3")],
