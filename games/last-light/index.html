@@ -70,8 +70,8 @@ function paintBlood(mark){bloodCtx.save();bloodCtx.translate(mark.x,mark.y);bloo
 function addBloodStain(x,y,r=rand(2,5),color='#552b2b'){let mark={x,y,r,color,a:rand(-.5,.5),alpha:rand(.28,.62)};bloodMarks.push(mark);if(bloodMarks.length>100){bloodMarks.shift();bloodCtx.clearRect(0,0,W,H);for(let m of bloodMarks)paintBlood(m)}else paintBlood(mark)}
 function impactBurst(x,y,angle,color='#d66a60',count=10){for(let i=0;i<count;i++){let a=angle+Math.PI+rand(-.85,.85),v=rand(100,300);particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.3,maxLife:.3,color,bloodMark:true,size:rand(1.2,2.8)})}if(particles.length>250)particles.splice(0,particles.length-250)}
 function addTrauma(amount,maxOffset){trauma=clamp(trauma+amount,0,1);traumaOffset=Math.max(traumaOffset,maxOffset)}
-function triggerHitSquash(actor){hitSquashValues.set(actor,1)}
-function updateHitSquash(actor,dt){let x=hitSquashValues.get(actor)||0,v=squashVelocities.get(actor)||0,w=55,zeta=.9;v+=(-2*zeta*w*v-w*w*x)*dt;x+=v*dt;if(x<0){x=0;v=0}hitSquashValues.set(actor,x);squashVelocities.set(actor,v)}
+function triggerHitSquash(actor){hitSquashValues.set(actor,1);squashVelocities.set(actor,0)}
+function updateHitSquash(actor,dt){let x=hitSquashValues.get(actor)||0,v=squashVelocities.get(actor)||0,w=55,zeta=.9,steps=Math.max(1,Math.ceil(dt/.008)),step=dt/steps;for(let i=0;i<steps;i++){v+=(-2*zeta*w*v-w*w*x)*step;x+=v*step}if(x<0){x=0;v=0}hitSquashValues.set(actor,x);squashVelocities.set(actor,v)}
 function addImpulse(actor,angle,speed=250){if(actor&&typeof actor==='object')impulses.set(actor,{x:Math.cos(angle)*speed,y:Math.sin(angle)*speed})}
 function applyImpulse(actor,dt){let v=impulses.get(actor);if(!v)return;shift(actor,v.x*dt,v.y*dt,actor===state.p?14:12);v.x*=.85;v.y*=.85;if(Math.hypot(v.x,v.y)<8)impulses.delete(actor)}
 function stepParticle(p){let road=Math.abs(p.y-940)<78||Math.abs(p.x-1200)<78,dirt=!road&&state.ruins.some(b=>Math.abs(p.x-b.x)<b.w/2+35&&Math.abs(p.y-b.y)<b.h/2+35),color=road?'#aab5b0':dirt?'#a58b69':'#9aa77c';particles.push({x:p.x+rand(-5,5),y:p.y+rand(-5,5),vx:rand(-10,10),vy:rand(-10,10),life:.22,maxLife:.22,color,size:1.7})}
