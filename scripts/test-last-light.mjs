@@ -77,6 +77,43 @@ const reloadFinished = ammoProbe.update(1.2);
 const cappedSpawn = Ember.pickSpawnType(5, { bomber: 2, crawler: 4, spitter: 2 }, () => 0);
 const firstAvailableSpecial = Ember.pickSpawnType(5, { bomber: 0, crawler: 0, spitter: 0 }, () => 0);
 
+const dayOneWaveSizes = [R4.buildWave(1,0).length,R4.buildWave(1,1).length];
+const dayThreeWaveSizes = [R4.buildWave(3,0).length,R4.buildWave(3,1).length,R4.buildWave(3,2).length];
+const dayFiveThirdWave = R4.buildWave(5,2);
+const waveState = { minutes:1140, zombies:[], p:{x:1200,y:950}, weapon:0, inv:{scrap:0} };
+const spawnEvents = [];
+const firstWaveState = R4.updateSpawnSchedule(waveState,0.05,true,1,e=>spawnEvents.push(e));
+const secondWaveState = R4.updateSpawnSchedule(waveState,25,true,1,e=>spawnEvents.push(e));
+const oldRoundThreeSave = {version:1,weapon:2,campLevel:0,magazine:7,magCapacity:7,inv:{ammo:12,scrap:0},p:{x:1200,y:950},nodes:[],ruins:[],zombies:[],walls:[]};
+R4.ensureState(oldRoundThreeSave);
+const pistolMergeState = {weapon:2,campLevel:0,inv:{scrap:0}};
+R4.ensureState(pistolMergeState);
+R4.addWeapon(pistolMergeState,'pistol');
+const pistolMergeOne = R4.mergeWeapon(pistolMergeState,'pistol');
+const pistolPlusOneStats = R4.weaponStats(pistolMergeState);
+const partState = {weapon:2,campLevel:0,inv:{scrap:0}};
+R4.ensureState(partState);
+partState.round4.parts={barrel:1,magazine:1,sight:1,grip:1};
+const partOne=R4.installPart(partState,'barrel');
+const partTwo=R4.installPart(partState,'magazine');
+const partThree=R4.installPart(partState,'sight');
+const partFour=R4.installPart(partState,'grip');
+const partStats=R4.weaponStats(partState);
+const shotgunState={weapon:3,campLevel:0,inv:{scrap:0}};
+R4.ensureState(shotgunState);
+shotgunState.round4.weaponStock.shotgun=[0,0];
+const shotgunMerge=R4.mergeWeapon(shotgunState,'shotgun');
+const shotgunStats=R4.weaponStats(shotgunState);
+const lootState={weapon:0,inv:{scrap:0}};
+R4.ensureState(lootState);
+const rareDrop=R4.addDrop(lootState,{kind:'rare',itemId:'ember-core',rarity:2},100,120);
+const rarePickup=R4.pickupDrop(lootState,rareDrop);
+const duplicateDrop=R4.addDrop(lootState,{kind:'rare',itemId:'ember-core',rarity:2},100,120);
+const duplicatePickup=R4.pickupDrop(lootState,duplicateDrop);
+const deterministicSpawnState={p:{x:1200,y:950},weapon:0};
+R4.ensureState(deterministicSpawnState);
+const deterministicSpawnPoint=R4.nextSpawnPoint(deterministicSpawnState,2400,1900,()=>false);
+
 
 
 // Execute the actual top-level effect-state declaration and resetTransient() in strict mode.
@@ -194,7 +231,32 @@ const checks = [
   ["AmmoSystem default magazine is seven rounds", new Ember.AmmoSystem().magSize === 7],
   ["AmmoSystem fires exactly seven rounds and completes a 1.2s reload", sevenShotsFire && eighthShotBlocked && reloadStarted && reloadFinished && ammoProbe.ammo === 7],
   ["Ember special spawn selector respects per-type caps", cappedSpawn === "normal" && firstAvailableSpecial === "bomber"],
-  ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
+  ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900],
+  ["round-four movement speeds are 78/112/55px per second", R4.infectedSpeed('walker',1)===78 && R4.infectedSpeed('runner',1)===112 && R4.infectedSpeed('crawler',1)===55],
+  ["round-four day caps are 5/6/7/8/9", [1,2,3,4,5].every((d,i)=>R4.CONFIG.SCREEN_CAPS[i]===[5,6,7,8,9][i])],
+  ["nightly target counts and wave counts match the approved curve", [1,2,3,4,5].every((d,i)=>R4.nightTarget(d)===[18,24,32,40,50][i]) && [1,2,3,4,5].every((d,i)=>R4.waveCount(d)===[2,2,3,3,3][i])],
+  ["first two nights contain two waves of nine and twelve enemies", JSON.stringify(dayOneWaveSizes)==='[9,9]' && R4.buildWave(2,0).length===12 && R4.buildWave(2,1).length===12],
+  ["day three waves total 32 and wave three includes one elite", JSON.stringify(dayThreeWaveSizes)==='[10,11,11]' && dayThreeWave.filter(z=>z.elite&&z.type==='brute').length===1],
+  ["day five wave three has one elite and 17 queued enemies", dayFiveThirdWave.length===17 && dayFiveThirdWave.filter(z=>z.elite).length===1],
+  ["night scheduler starts wave one immediately and schedules wave two at 25 seconds", firstWaveState.waveIndex===1 && spawnEvents.length===2 && secondWaveState.waveIndex===2],
+  ["spawn points follow deterministic eight-direction sectors", deterministicSpawnPoint.sector===0 && deterministicSpawnPoint.x===1560 && deterministicSpawnPoint.y===950],
+  ["ordinary kill rarity weights are white 65 blue 28 purple 7", R4.rollRarity('kill',()=>0.64)===0 && R4.rollRarity('kill',()=>0.65)===1 && R4.rollRarity('kill',()=>0.93)===2],
+  ["chest rarity weights are white 70 blue 25 purple 5", R4.rollRarity('chest',()=>0.69)===0 && R4.rollRarity('chest',()=>0.70)===1 && R4.rollRarity('chest',()=>0.95)===2],
+  ["elite drops are guaranteed blue with 15 percent purple", R4.rollRarity('elite',()=>0.149)===1 && R4.rollRarity('elite',()=>0.15)===2],
+  ["blood-moon hook raises purple rarity to 20 percent without adding the event", R4.rollRarity('kill',()=>0.80,true)===2 && R4.CONFIG.BLOOD_MOON_RARITY_WEIGHTS[2]===0.20 && !source.includes("bloodMoonEvent")),
+  ["seven rare item definitions are present", Object.keys(R4.RARE_ITEMS).length===7],
+  ["normal kill and chest weapon-part chances are configurable", R4.CONFIG.PART_KILL_CHANCE===0.08 && R4.CONFIG.PART_CHEST_CHANCE===0.35],
+  ["pistol merge +1 applies damage, fire-rate and magazine bonuses", pistolMergeOne.ok && pistolMergeOne.to===1 && pistolPlusOneStats.damage===55 && pistolPlusOneStats.fireRate===1.08 && pistolPlusOneStats.magSize===8],
+  ["shotgun merge +1 applies 1.3 damage and +1 magazine", shotgunMerge.ok && shotgunStats.damage===39 && shotgunStats.magSize===5],
+  ["three firearm part slots install and a fourth is rejected", partOne.ok && partTwo.ok && partThree.ok && !partFour.ok && partStats.damage===56 && partStats.magSize===10 && partStats.critChance===0.2],
+  ["rare-item pickup activates the item and duplicate pickup salvages scrap", rarePickup.ok && R4.hasRare(lootState,'ember-core') && duplicatePickup.duplicate && lootState.inv.scrap===2],
+  ["old version-one saves gain round-four defaults without a schema bump", oldRoundThreeSave.version===1 && oldRoundThreeSave.round4.version===1 && oldRoundThreeSave.round4.weaponStock.pistol.includes(0)],
+  ["workbench includes part assembly, merge buttons and rare item inventory", source.includes("data-part=") && source.includes("data-merge=") && source.includes("R4.rareItemCount(state)")],
+  ["2.5D actors and scenery are y-sorted and use the Gemini modules", source.includes("Character2D.draw") && source.includes("Environment2D.drawRuin") && source.includes("actors.sort((a,b)=>a.y-b.y)")],
+  ["environment objects include ruin tent campfire barricade and rare drop renderers", ["drawRuin","drawTent","drawCampfire","drawBarricade","drawLoot"].every(k=>typeof Environment2D[k]==="function")],
+  ["round-four bloodmoon movement bonus is a hook on the rare emblem", source.includes("R4.hasRare(state,'bloodmoon-emblem')&&night()")],
+  ["poison blade and ember core passive effects are wired into combat", source.includes("target.poisonTimer=3;target.poisonDps=6") && source.includes("R4.hasRare(state,'ember-core')")],
+  ["all new modules are syntax checked and exported", !!R4 && !!characterContext.window.LastLightCharacter && !!Environment2D]
 ];
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
