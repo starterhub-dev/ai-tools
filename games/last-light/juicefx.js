@@ -122,9 +122,9 @@ class JuiceFX {
             x: x + (Math.random() - 0.5) * 10,
             y,
             val,
-            life: 0.4,
-            maxLife: 0.4,
-            scale: 1.4
+            life: 0.75,
+            maxLife: 0.75,
+            scale: 1.35
         });
     }
 
@@ -185,10 +185,10 @@ class JuiceFX {
         for (let i = this.damageNumbers.length - 1; i >= 0; i--) {
             const d = this.damageNumbers[i];
             d.life -= dt;
-            d.y -= (30 / d.maxLife) * dt; // 0.4s 上漂 30px
-            // 弹性缩放渐变：从 1.4 回弹至 1.0
+            d.y -= (34 / d.maxLife) * dt; // 0.75s 上漂 34px
+            // 弹性缩放渐变：从 1.35 回弹至 1.0
             const progress = 1 - (d.life / d.maxLife);
-            d.scale = 1.4 - 0.4 * progress;
+            d.scale = 1.35 - 0.35 * progress;
 
             if (d.life <= 0) {
                 this.damageNumbers.splice(i, 1);
@@ -267,7 +267,7 @@ class JuiceFX {
     }
 
     /** 5) 绘制伤害数字 */
-    drawDamageNumbers(ctx) {
+    drawDamageNumbers(ctx, offsetX = 0, offsetY = 0) {
         ctx.save();
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -276,7 +276,7 @@ class JuiceFX {
         for (const d of this.damageNumbers) {
             const alpha = Math.max(0, d.life / d.maxLife);
             ctx.save();
-            ctx.translate(d.x, d.y);
+            ctx.translate(d.x - offsetX, d.y - offsetY);
             ctx.scale(d.scale, d.scale);
             
             ctx.fillStyle = `rgba(255, 220, 0, ${alpha})`;
