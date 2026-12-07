@@ -16,8 +16,7 @@ const characterSource = fs.readFileSync("games/last-light/character-2p5d.js", "u
 const environmentSource = fs.readFileSync("games/last-light/environment-2p5d.js", "utf8");
 const spriteSource = fs.readFileSync("games/last-light/sprite-atlas.js", "utf8");
 const spriteManifest = JSON.parse(fs.readFileSync("games/last-light/assets/sprites.json", "utf8"));
-const spriteSheetA = fs.readFileSync("games/last-light/assets/sprites-a.webp");
-const spriteSheetB = fs.readFileSync("games/last-light/assets/sprites-b.webp");
+const spriteSheets = Array.from({length:8}, (_,i) => fs.readFileSync(`games/last-light/assets/sprites-${i}.webp`));
 const isWebP = bytes => bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
@@ -208,15 +207,15 @@ const checks = [
   ["building mode supports continuous placement and Esc exit", source.includes("buildMode=true") && source.includes("placeBuildingAt(buildCursor.x,buildCursor.y)") && source.includes("if(buildMode){buildMode=false;paused=false")],
   ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
   ["player is included in foot-y actor sorting", source.includes("actors.push({y:p.y") && source.includes("actors.sort((a,b)=>a.y-b.y)")],
-  ["sprite atlas manifest contains all 64 supplied sprite names", Object.keys(spriteManifest.sprites).length===64 && spriteManifest.cell===40],
-  ["sprite atlas preloads asynchronously and exposes procedural fallback", spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("g.LastLightSprites&&g.LastLightSprites.draw")],
+  ["sprite atlas manifest maps all 64 supplied sprites across eight 4x2 sheets", Object.keys(spriteManifest.sprites).length===64 && spriteManifest.cell===40 && spriteManifest.columns===4 && spriteManifest.rows===2 && Object.values(spriteManifest.sprites).every(s=>s.sheet>=0&&s.sheet<8)],
+  ["sprite atlas preloads eight sheets asynchronously and exposes procedural fallback", spriteSource.includes("Array.from({length:8}") && spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("g.LastLightSprites&&g.LastLightSprites.draw")],
   ["ground textures use grass, dirt, concrete and asphalt tiles", ["tile-grass","tile-dirt","tile-concrete","tile-asphalt"].every(name=>environmentSource.includes(name))],
   ["inventory and crafting panels render sprite icons", source.includes("function itemIcon(name,size=22)") && source.includes("renderItemIcons($('resources'))") && source.includes("item-part-barrel")],
   ["barrels, car wrecks and workbench use their supplied sprites", ["env-barrel","env-car-wreck","env-workbench"].every(name=>environmentSource.includes(name)) && source.includes("LastLightEnvironment.prop(ctx,prop)")],
   ["map props are saved and migrated for legacy saves", /nodes,ruins,props,zombies:\[\]/.test(source) && source.includes("if(!Array.isArray(state.props))state.props=[]")],
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("scale=n<=0?.55") && environmentSource.includes("n<=0){this.ellipse") && environmentSource.includes("globalAlpha=n>0?1:.38")],
   ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
-  ["sprite atlases are present as valid WebP binaries", isWebP(spriteSheetA) && isWebP(spriteSheetB) && spriteSheetA.length>10000 && spriteSheetB.length>10000],
+  ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
   ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
 ];
 for (const [name, ok] of checks) assert.equal(ok, true, name);
