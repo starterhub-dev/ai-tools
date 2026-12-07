@@ -60,6 +60,7 @@ function ensureState(state){
   if(!Number.isFinite(r.spawnTimer))r.spawnTimer=0;
   if(!Number.isFinite(r.dayTimer))r.dayTimer=0;
   if(!Number.isFinite(r.spawnIndex))r.spawnIndex=0;
+  if(!Number.isFinite(r.dropSerial))r.dropSerial=0;
   if(!Array.isArray(r.spawnHints))r.spawnHints=[];
   if(!Array.isArray(r.drops))r.drops=[];
   if(!r.rareItems||typeof r.rareItems!=='object')r.rareItems={};
@@ -184,7 +185,7 @@ function weaponLevel(state,id){const r=ensureState(state);return clamp(Math.floo
 function weaponStats(state){
   const r=ensureState(state),id=weaponId(state.weapon),w=WEAPONS[id],level=weaponLevel(state,id);
   const isShotgun=id==='shotgun',damageMultiplier=isShotgun?Math.pow(1.30,level):MERGE_DAMAGE[level];
-  let damage=w.baseDamage*damageMultiplier,fireRate=MERGE_RATE[level],magSize=w.baseMagazine? w.baseMagazine+MERGE_MAG[level]:0,critChance=0.10;
+  let damage=w.baseDamage*damageMultiplier,fireRate=isShotgun?1:MERGE_RATE[level],magSize=w.baseMagazine? w.baseMagazine+MERGE_MAG[level]:0,critChance=0.10;
   if(id==='pistol'&&state.campLevel>=3)magSize=12+MERGE_MAG[level];
   if(id==='pistol'||id==='shotgun'){
     for(const part of r.installedParts){
@@ -215,7 +216,7 @@ function mergeWeapon(state,id){
   const level=mergeCandidate(state,id);if(level===null)return {ok:false,reason:'need two same-grade weapons'};
   let removed=0;r.weaponStock[id]=r.weaponStock[id].filter(x=>{if(x===level&&removed<2){removed++;return false}return true});
   r.weaponStock[id].push(level+1);
-  if(Number(state.weapon)===WEAPONS[id].index)r.weaponLevels[id]=level+1;
+  if(Number(state.weapon)===WEAPONS[id].index)r.weaponLevels[id]=Math.max(r.weaponLevels[id]||0,level+1);
   return {ok:true,from:level,to:level+1};
 }
 function installPart(state,id){
@@ -231,7 +232,7 @@ function rarityName(rarity){return ['白','蓝','紫'][clamp(Math.floor(rarity),
 function dropLabel(drop){return drop.kind==='part'?(PARTS[drop.partId]?.name||'武器部件'):(RARE_ITEMS[drop.itemId]?.name||'稀有物品')}
 function addDrop(state,drop,x,y){
   const r=ensureState(state);if(r.drops.length>=40)r.drops.shift();
-  const id='r4-'+Math.floor((state.elapsed||0)*1000)+'-'+r.drops.length+'-'+r.spawnIndex;
+  const id='r4-'+(++r.dropSerial)+'-'+Math.floor((state.elapsed||0)*1000);
   r.drops.push({id,kind:drop.kind,itemId:drop.itemId||null,partId:drop.partId||null,rarity:drop.rarity||0,x,y});
   return r.drops[r.drops.length-1];
 }
