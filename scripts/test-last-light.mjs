@@ -14,8 +14,13 @@ const juiceSource = fs.readFileSync("games/last-light/juicefx.js", "utf8");
 const emberSource = fs.readFileSync("games/last-light/ember-system.js", "utf8");
 const characterSource = fs.readFileSync("games/last-light/character-2p5d.js", "utf8");
 const environmentSource = fs.readFileSync("games/last-light/environment-2p5d.js", "utf8");
+const spriteSource = fs.readFileSync("games/last-light/sprite-atlas.js", "utf8");
+const spriteManifest = JSON.parse(fs.readFileSync("games/last-light/assets/sprites.json", "utf8"));
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
+new vm.Script(characterSource, { filename: "character-2p5d.js" });
+new vm.Script(environmentSource, { filename: "environment-2p5d.js" });
+new vm.Script(spriteSource, { filename: "sprite-atlas.js" });
 
 const emberContext = {};
 new vm.Script(emberSource).runInNewContext(emberContext);
@@ -112,9 +117,9 @@ const checks = [
   ["camp heals at revised rate and shows visible feedback", source.includes("CAMPFIRE_HEAL_RADIUS") && source.includes("CAMPFIRE_HEAL_RATE") && source.includes("regen.toFixed(1)")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
   ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
-  ["depleted trees render as stumps", source.includes("n.stock<=0") && source.includes("c1a77a")],
-  ["resource trees render as outlined deadwood", source.includes("'#6b4c32'") && source.includes("line(-4,1,-20,-25")],
-  ["berry bushes render three red-purple berries", source.includes("#87304e") && source.includes("for(let i=0;i<3;i++)")],
+  ["depleted trees use the dead-tree sprite with procedural fallback", source.includes("n.stock<=0") && environmentSource.includes("env-tree-dead")],
+  ["living and depleted trees use distinct sprite variants", environmentSource.includes("env-tree-green") && environmentSource.includes("env-tree-dead")],
+  ["berry bushes use the supplied environment sprite", environmentSource.includes("env-bush")],
   ["safe prep warning replaces enemy warning", source.includes("安全准备期")],
   ["tutorial enemy spawns nearby with speed fallback", source.includes("Math.cos(a)*82") && source.includes("zombieSpeed(z.type)*2.4") && source.includes("s.elapsed-(z.born||s.elapsed)>12")],
   ["hit flash and individual damage labels are visible", source.includes("target.flash=.06") && source.includes("单次 -")],
@@ -137,7 +142,7 @@ const checks = [
   ["daily task rewards include scrap, ammo and medkit", source.includes("gain('scrap',scrap)") && source.includes("gain('ammo',3+Math.floor") && source.includes("gain('med',1)")],
   ["daily medical task has a directional ruin target", source.includes("type:'medical',x:site.x,y:site.y") && source.includes("arrowTo(q)")],
   ["suicide infected uses configured player and barricade blast damage", source.includes("自爆者预警") && source.includes("bomber.explodeDamage") && source.includes("bomber.explodeDamageBarricade") && Ember.SPECIAL_TYPES.bomber.explodeDamageBarricade === 60],
-  ["crawler infected bypasses barricades", source.includes("z.type==='crawler'?null:s.walls.find") && source.includes("z.type!=='crawler'")],
+  ["crawler infected bypasses fences and towers do not block movement", source.includes("z.type==='crawler'?null:[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("b.type!=='tower'")],
   ["acid infected launches damaging projectiles", source.includes("喷酸者锁定") && source.includes("acidShots.push") && source.includes("酸液 -")],
   ["special infected have visual labels", source.includes("suicide:'自爆者',crawler:'爬行者',acid:'喷酸者'")],
   ["combat critical and kill trauma tiers are present", source.includes("addTrauma(critical?.8:.3,critical?12:4)") && source.includes("addTrauma(.8,12)")],
@@ -163,14 +168,14 @@ const checks = [
   ["suicide crawler and acid silhouettes are distinct in the new renderer", characterSource.includes("type==='suicide'") && characterSource.includes("type==='crawler'") && characterSource.includes("type==='acid'")],
   ["acid infected emits animated toxic gas particles", source.includes("z.type==='acid'&&Math.random()<dt*5") && source.includes("color:'#a8df73'")],
   ["explosions trigger their own impact sound", source.includes("sound(75,.22,'sawtooth')")],
-  ["resource models distinguish outlined deadwood, five-sided rock, three berries and metal scrap", source.includes("ctx.strokeRect(-9,-4,10,25)") && source.includes("lineTo(17,10)") && source.includes("for(let i=0;i<3;i++)") && source.includes("let gear=[]")],
+  ["environment objects use the supplied tree, rock, bush, crate and ruin sprites", ["env-tree-green","env-rock","env-bush","env-crate","env-ruin-wall"].every(name=>environmentSource.includes(name))],
   ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("Math.sin(phase)*2.4") && characterSource.includes("el(-8,-5-step,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-step")],
   ["hit squash uses a damped spring and bounded 1.12 by 0.88 scale", source.includes("w=55,zeta=.9") && characterSource.includes("1+.12*squash") && characterSource.includes("1-.12*squash")],
   ["2.5D weapon sprite receives recoil from the existing combat state", characterSource.includes("24-(anim.recoil||0)") && source.includes("recoil:gunRecoil")],
   ["gather tool swings at 10Hz through the 2.5D renderer", characterSource.includes("Math.sin((.3-anim.gather)*Math.PI*20)*.61") && source.includes("gather:gatherAnim")],
   ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("progress*Math.PI/2") && source.includes("life:.3,maxLife:.3") && source.includes("globalAlpha=(c.life/c.maxLife)*.48")],
   ["new visual effects stay outside the version-1 saved state", source.includes("hitSquashValues=new WeakMap()") && source.includes("playerFlashTimer=0") && !source.includes("p.flash") && !source.includes("p.hitSquash") && !source.includes("o.hitSquash")],
-  ["both external modules are loaded before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
+  ["sprite loader and gameplay modules load before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./sprite-atlas.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
   ["Ember day five is the intended peak", Ember.getDayConfig(5).maxOnScreen === 7 && Ember.getDayConfig(5).hp === 70 && Ember.getDayConfig(5).dmgNight === 7 && Ember.getDayConfig(5).speedMul === 1.10 && JSON.stringify(Ember.getDayConfig(5).specialCaps) === JSON.stringify({bomber:2,crawler:4,spitter:2})],
   ["day six extrapolates beyond the fixed table", Ember.getDayConfig(6).maxOnScreen === 8 && Ember.getDayConfig(6).hp === 76],
   ["spitter uses 200px range, 6 damage, 2.8s interval and 0.4s acid resistance", Ember.SPECIAL_TYPES.spitter.range === 200 && Ember.SPECIAL_TYPES.spitter.acidDamage === 6 && Ember.SPECIAL_TYPES.spitter.fireInterval === 2.8 && Ember.SPECIAL_TYPES.spitter.acidResistTime === 0.4 && source.includes("acidResistTimer=Ember.SPECIAL_TYPES.spitter.acidResistTime")],
@@ -178,6 +183,32 @@ const checks = [
   ["AmmoSystem default magazine is seven rounds", new Ember.AmmoSystem().magSize === 7],
   ["AmmoSystem fires exactly seven rounds and completes a 1.2s reload", sevenShotsFire && eighthShotBlocked && reloadStarted && reloadFinished && ammoProbe.ammo === 7],
   ["Ember special spawn selector respects per-type caps", cappedSpawn === "normal" && firstAvailableSpecial === "bomber"],
+  ["damage renderer converts world coordinates into camera coordinates", juiceSource.includes("drawDamageNumbers(ctx, offsetX = 0, offsetY = 0)") && juiceSource.includes("d.x - offsetX") && source.includes("juice.drawDamageNumbers(ctx,camera.x,camera.y)")],
+  ["melee and firearm hits both spawn visible damage labels", source.includes("floating(target.x,target.y-24") && source.includes("if(!gun)consumeDurability(1)") && source.includes("juice.spawnDamageNumber")],
+  ["enemy resource loot spawns on the ground before inventory credit", source.includes("function spawnGroundDrop(resource,amount,x,y)") && source.includes("spawnGroundDrop('scrap'") && source.includes("spawnGroundDrop(drop.type,amount") && source.includes("if(d.resource){gain(d.resource,d.amount")],
+  ["ground drops have a visible pickup delay and finite lifetime", source.includes("pickupDelay:.45") && source.includes("d.pickupDelay=Math.max(0,(d.pickupDelay||0)-dt)") && source.includes("d.life-=dt")],
+  ["rare drops retain rarity metadata and render light pillars", source.includes("type:'rare'") && source.includes("const rare=!!d.key") && source.includes("createLinearGradient(d.x,d.y-62,d.x,d.y)")],
+  ["safe-prep countdown updates every animation frame and clamps at zero", source.includes("function updateSafePrepWarning()") && source.includes("remaining>.05") && source.includes("updateSafePrepWarning();draw();")],
+  ["camera follows player beyond all four map edges", source.includes("camera.x=s.p.x-vw/2;camera.y=s.p.y-vh/2") && source.includes("camera.x=state.p.x-vw/2;camera.y=state.p.y-vh/2") && !source.includes("camera.x=clamp(s.p.x-vw/2")],
+  ["camp safe zone is checked before acid and suicide attacks", source.indexOf("let cx=home.x+27,cy=home.y+8,radius=") < source.indexOf("if(z.type==='acid'&&Math.random()<dt*5") && source.includes("playerProtected&&d<48")],
+  ["weapon durability bases are 60, 80, 120 and 100", source.includes("DURABILITY_BASE={铁棍:60,石斧:80,手枪:120,霰弹枪:100}")],
+  ["weapon durability consumes one point on hit, shot and gathering", source.includes("consumeDurability(1);let v=state.inv") && source.includes("state.magazine=ammoSystem.ammo;gunRecoil=8;consumeDurability(1)") && source.includes("if(!gun)consumeDurability(1)")],
+  ["weapon break removes the item and falls back safely", source.includes("state.weapons.splice(index,1)") && source.includes("state.activeWeapon=-1;state.weapon=0")],
+  ["repair kit restores half maximum durability", source.includes("state.inv.repairKit--;const restore=Math.ceil(w.maxDurability*.5)")],
+  ["same-level merge adds durability and caps to merged maximum", source.includes("let durabilitySum=w.durability+duplicate.durability") && source.includes("w.durability=Math.min(w.maxDurability,durabilitySum)")],
+  ["old saves migrate buildings, repair kits and weapon durability", source.includes("if(!Array.isArray(state.buildings))state.buildings=[]") && source.includes("if(!Number.isFinite(state.inv.repairKit))state.inv.repairKit=0") && source.includes("for(let w of state.weapons)normalizeWeapon(w)")],
+  ["durability HUD warns in red below twenty percent", source.includes("durability/equipped.maxDurability<=.2") && html.includes('id="durabilityHud"')],
+  ["three independent weapon part slots are rendered", source.includes("Array.from({length:3}") && source.includes("class=\"part-slot\"")],
+  ["base building placement snaps to a 40px grid", source.includes("Math.round((worldX)/40)*40") || source.includes("Math.round((e.clientX-r.left+camera.x)/40)*40")],
+  ["wood and stone fences use 150 and 300 durability", source.includes("woodFence:{name:'木围栏',cost:{wood:8},hp:150}") && source.includes("stoneFence:{name:'石围栏',cost:{stone:10},hp:300}")],
+  ["defense tower deals twelve damage per second within 160px", source.includes("let best=160") && source.includes("target.hp-=12*dt")],
+  ["building mode supports continuous placement and Esc exit", source.includes("buildMode=true") && source.includes("placeBuildingAt(buildCursor.x,buildCursor.y)") && source.includes("if(buildMode){buildMode=false;paused=false")],
+  ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
+  ["player is included in foot-y actor sorting", source.includes("actors.push({y:p.y") && source.includes("actors.sort((a,b)=>a.y-b.y)")],
+  ["sprite atlas manifest contains all 64 supplied sprite names", Object.keys(spriteManifest.sprites).length===64 && spriteManifest.cell===40],
+  ["sprite atlas preloads asynchronously and exposes procedural fallback", spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("g.LastLightSprites&&g.LastLightSprites.draw")],
+  ["ground textures use grass, dirt, concrete and asphalt tiles", ["tile-grass","tile-dirt","tile-concrete","tile-asphalt"].every(name=>environmentSource.includes(name))],
+  ["inventory and crafting panels render sprite icons", source.includes("function itemIcon(name,size=22)") && source.includes("renderItemIcons($('resources'))") && source.includes("item-part-barrel")],
   ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
 ];
 for (const [name, ok] of checks) assert.equal(ok, true, name);
