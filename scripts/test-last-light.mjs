@@ -12,6 +12,8 @@ new vm.Script(source, { filename: "last-light-inline.js" });
 
 const juiceSource = fs.readFileSync("games/last-light/juicefx.js", "utf8");
 const emberSource = fs.readFileSync("games/last-light/ember-system.js", "utf8");
+const characterSource = fs.readFileSync("games/last-light/character-2p5d.js", "utf8");
+const environmentSource = fs.readFileSync("games/last-light/environment-2p5d.js", "utf8");
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
 
