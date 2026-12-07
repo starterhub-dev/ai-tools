@@ -243,7 +243,7 @@ function runCombatProbe(weapon) {
     triggerHitstop() {}, addImpulse() {}, impactBurst() {}, addTrauma() {},
     sound() {}, killEnemy() {}, burst() {},
     Math: deterministicMath,
-    Ember: { AmmoSystem: class { constructor(o) { this.magSize=o.magSize; this.ammo=o.startAmmo; } fire() { if(this.ammo<=0)return false;this.ammo--;return true; } } }
+    Ember: { CONSTANTS: { RELOAD_TIME: 1.2 }, AmmoSystem: class { constructor(o) { this.magSize=o.magSize; this.ammo=o.startAmmo; } fire() { if(this.ammo<=0)return false;this.ammo--;return true; } } }
   };
   new vm.Script(floatingFunction + "\n" + attackFunction + "\nglobalThis.__attack=attack;").runInNewContext(context);
   context.__attack();
