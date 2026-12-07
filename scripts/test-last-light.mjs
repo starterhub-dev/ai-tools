@@ -51,6 +51,14 @@ juice.resizeViewport(640, 480);
 assert.equal(juice.nightCanvas.width, 640);
 assert.equal(juice.nightCanvas.height, 480);
 
+const ammoProbe = new Ember.AmmoSystem();
+const sevenShotsFire = Array.from({ length: 7 }, () => ammoProbe.fire()).every(Boolean);
+const eighthShotBlocked = !ammoProbe.fire();
+const reloadStarted = ammoProbe.reload();
+const reloadFinished = ammoProbe.update(1.2);
+const cappedSpawn = Ember.pickSpawnType(5, { bomber: 2, crawler: 4, spitter: 2 }, () => 0);
+const firstAvailableSpecial = Ember.pickSpawnType(5, { bomber: 0, crawler: 0, spitter: 0 }, () => 0);
+
 
 
 // Execute the actual top-level effect-state declaration and resetTransient() in strict mode.
@@ -166,6 +174,8 @@ const checks = [
   ["spitter uses 200px range, 6 damage, 2.8s interval and 0.4s acid resistance", Ember.SPECIAL_TYPES.spitter.range === 200 && Ember.SPECIAL_TYPES.spitter.acidDamage === 6 && Ember.SPECIAL_TYPES.spitter.fireInterval === 2.8 && Ember.SPECIAL_TYPES.spitter.acidResistTime === 0.4 && source.includes("acidResistTimer=Ember.SPECIAL_TYPES.spitter.acidResistTime")],
   ["crawler vault slows to 110 percent for half a second", Ember.SPECIAL_TYPES.crawler.vaultSpeedMul === 1.10 && Ember.SPECIAL_TYPES.crawler.vaultDuration === 0.5 && source.includes("z.vaultTimer=Ember.SPECIAL_TYPES.crawler.vaultDuration")],
   ["AmmoSystem default magazine is seven rounds", new Ember.AmmoSystem().magSize === 7],
+  ["AmmoSystem fires exactly seven rounds and completes a 1.2s reload", sevenShotsFire && eighthShotBlocked && reloadStarted && reloadFinished && ammoProbe.ammo === 7],
+  ["Ember special spawn selector respects per-type caps", cappedSpawn === "normal" && firstAvailableSpecial === "bomber"],
   ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
 ];
 for (const [name, ok] of checks) assert.equal(ok, true, name);
