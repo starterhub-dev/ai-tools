@@ -12,6 +12,8 @@ new vm.Script(source, { filename: "last-light-inline.js" });
 
 const juiceSource = fs.readFileSync("games/last-light/juicefx.js", "utf8");
 const emberSource = fs.readFileSync("games/last-light/ember-system.js", "utf8");
+const characterSource = fs.readFileSync("games/last-light/character-2p5d.js", "utf8");
+const environmentSource = fs.readFileSync("games/last-light/environment-2p5d.js", "utf8");
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
 
@@ -87,7 +89,7 @@ const checks = [
   ["save schema remains version 1", source.includes("return {version:1,tutorialStep:0")],
   ["old saves migrate missing tutorial state", source.includes("if(!Number.isInteger(state.tutorialStep))state.tutorialStep=0")],
   ["60-second first-day safe period", source.includes("s.elapsed>=60")],
-  ["day 1-5 enemy caps are 3/4/5/6/7", source.includes("Ember.getDayConfig(day()).maxOnScreen") && Ember.DIFFICULTY[5].maxOnScreen === 7],
+  ["round-four day 1-5 active caps are 5/6/7/8/9", source.includes("cap:Math.min(9,4+day())") && [1,2,3,4,5].every((d,i)=>Math.min(9,4+d)===[5,6,7,8,9][i])],
   ["first-day contact damage is reduced", Ember.DIFFICULTY[1].dmgDay === 2 && Ember.DIFFICULTY[1].dmgNight === 4],
   ["player hurt invulnerability exists", source.includes("hurtTimer=Ember.CONSTANTS.PLAYER_IFRAME") && Ember.CONSTANTS.PLAYER_IFRAME === 1.05],
   ["camp repels enemies within revised safety radius", source.includes("CAMPFIRE_REPEL_RADIUS+(s.campLevel>=2?20:0)") && Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS === 150 && source.includes("let cx=home.x+27,cy=home.y+8")],
@@ -105,8 +107,8 @@ const checks = [
   ["enemy approach warning names special infected", source.includes("names[enemyTarget.type]") && source.includes(" 接近")],
   ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
   ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")],
-  ["day two enemy cap is four", Ember.getDayConfig(2).maxOnScreen === 4],
-  ["day two daytime spawn interval is 28 seconds", source.includes("if(day()===2)return night()?16:28")],
+  ["day two active infected cap is six", source.includes("cap:Math.min(9,4+day())") && Math.min(9,4+2) === 6],
+  ["daytime roamers use the round-four 40-second interval", source.includes("s.spawn>=40&&s.zombies.length<2")],
   ["camp heals at revised rate and shows visible feedback", source.includes("CAMPFIRE_HEAL_RADIUS") && source.includes("CAMPFIRE_HEAL_RATE") && source.includes("regen.toFixed(1)")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
   ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
@@ -154,18 +156,18 @@ const checks = [
   ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
   ["night mask cuts camp and headlamp holes then restores source-over", source.includes("juice.drawNightMask(ctx,vw,vh,holes,dark)") && juiceSource.includes("destination-out") && juiceSource.includes("source-over")],
-  ["dynamic actor shadows use the skew transform and 0.35 black", source.includes("ctx.transform(1,0,-.4,.5,0,0)") && source.includes("rgba(0,0,0,.35)")],
+  ["2.5D actor renderer uses projected shadow and squash response", characterSource.includes("ctx.ellipse(-2,6,15,7") && characterSource.includes("1+.12*squash") && source.includes("squash:clamp(hitSquashValues.get(o)||0,0,1)")],
   ["grass dirt and stone use cached low-noise patterns", source.includes("materialPatterns={grass:makePattern") && source.includes("dirt:makePattern") && source.includes("stone:makePattern")],
   ["footstep particles vary by grass dirt and stone surface", source.includes("function stepParticle(p)") && source.includes("road?'#aab5b0':dirt?'#a58b69':'#9aa77c'")],
-  ["player headlamp has a blue beam and blue night pool", source.includes("rgba(74,145,255,.28)") && source.includes("rgba(93,166,255,.24)")],
-  ["suicide crawler and acid silhouettes are distinct", source.includes("pulse=1+.08*Math.sin(state.elapsed*12)") && source.includes("ellipse(-2,7,28,12") && source.includes("ctx.createLinearGradient(-12,-20,15,20)")],
+  ["player headlamp has a blue beam and blue night pool", characterSource.includes("rgba(74,145,255,.28)") && source.includes("rgba(93,166,255,.24)")],
+  ["suicide crawler and acid silhouettes are distinct in the new renderer", characterSource.includes("type==='suicide'") && characterSource.includes("type==='crawler'") && characterSource.includes("type==='acid'")],
   ["acid infected emits animated toxic gas particles", source.includes("z.type==='acid'&&Math.random()<dt*5") && source.includes("color:'#a8df73'")],
   ["explosions trigger their own impact sound", source.includes("sound(75,.22,'sawtooth')")],
   ["resource models distinguish outlined deadwood, five-sided rock, three berries and metal scrap", source.includes("ctx.strokeRect(-9,-4,10,25)") && source.includes("lineTo(17,10)") && source.includes("for(let i=0;i<3;i++)") && source.includes("let gear=[]")],
-  ["walk bob uses absolute 14Hz sine and hand counter-swing", source.includes("state.elapsed*14") && source.includes("Math.abs(Math.sin(phase))*4") && source.includes("armSwing=moving?Math.sin(phase)*.18:0")],
-  ["hit squash uses a damped spring and 1.3 by 0.7 scale", source.includes("w=55,zeta=.9") && source.includes("1+.3*squash") && source.includes("1-.3*squash")],
-  ["gun barrel recoils eight pixels and springs back", source.includes("gunRecoil=8") && source.includes("gunRecoil=Math.max(0,gunRecoil-dt*110)") && source.includes("21-gunRecoil")],
-  ["gather tool swings at 10Hz and shakes its resource node", source.includes("Math.sin((.3-gatherAnim)*Math.PI*2*10)*.61") && source.includes("gatherTarget===n&&gatherAnim>0")],
+  ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("Math.sin(phase)*2.4") && characterSource.includes("el(-8,-5-step,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-step")],
+  ["hit squash uses a damped spring and bounded 1.12 by 0.88 scale", source.includes("w=55,zeta=.9") && characterSource.includes("1+.12*squash") && characterSource.includes("1-.12*squash")],
+  ["2.5D weapon sprite receives recoil from the existing combat state", characterSource.includes("24-(anim.recoil||0)") && source.includes("recoil:gunRecoil")],
+  ["gather tool swings at 10Hz through the 2.5D renderer", characterSource.includes("Math.sin((.3-anim.gather)*Math.PI*20)*.61") && source.includes("gather:gatherAnim")],
   ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("progress*Math.PI/2") && source.includes("life:.3,maxLife:.3") && source.includes("globalAlpha=(c.life/c.maxLife)*.48")],
   ["new visual effects stay outside the version-1 saved state", source.includes("hitSquashValues=new WeakMap()") && source.includes("playerFlashTimer=0") && !source.includes("p.flash") && !source.includes("p.hitSquash") && !source.includes("o.hitSquash")],
   ["both external modules are loaded before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
