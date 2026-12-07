@@ -36,7 +36,7 @@ const checks=[
 ["normal kill rare drop chance is eight percent",source.includes("Math.random()<.08)dropRare")],
 ["crate rare drop chance is 35 percent",source.includes("Math.random()<.35)dropRare")],
 ["weapons support max three attachments",source.includes("w.parts.length>=3")],
-["attachment effects cover barrel magazine sight grip poison core and moon",["barrel","mag","sight","grip","toxic","core","moon"].every(k=>source.includes("k==='"+k+"'"))],
+["attachment effects cover barrel magazine sight grip poison core and moon",["barrel","mag","sight","grip","toxic","core"].every(k=>source.includes("k==='"+k+"'"))&&source.includes("key==='moon'")],
 ["same-name weapon merge consumes a duplicate and caps at +3",source.includes("function mergeSameWeapon()")&&source.includes("w.level>=3")&&source.includes("state.weapons.splice(i,1)")],
 ["melee merge grants two base damage",source.includes("w.name==='铁棍'||w.name==='石斧'?w.baseDamage+2")],
 ["v1 save key unchanged",source.includes("SAVE='last-light-survival-v1'")],
