@@ -12,7 +12,7 @@
   const DIFFICULTY = {
     1: {
       day: 1,
-      maxOnScreen: 3,
+      maxOnScreen: 5,
       hp: 48,
       dmgDay: 2,
       dmgNight: 4,
@@ -21,38 +21,38 @@
     },
     2: {
       day: 2,
-      maxOnScreen: 4,
+      maxOnScreen: 6,
       hp: 48,
       dmgDay: 2,
       dmgNight: 4,
-      speedMul: 1.02,
+      speedMul: 1.01,
       specialCaps: { bomber: 0, crawler: 0, spitter: 0 }
     },
     3: {
       day: 3,
-      maxOnScreen: 5,
+      maxOnScreen: 7,
       hp: 58,
       dmgDay: 3,
       dmgNight: 5,
-      speedMul: 1.05,
+      speedMul: 1.02,
       specialCaps: { bomber: 1, crawler: 2, spitter: 0 }
     },
     4: {
       day: 4,
-      maxOnScreen: 6,
+      maxOnScreen: 8,
       hp: 64,
       dmgDay: 3,
       dmgNight: 6,
-      speedMul: 1.08,
+      speedMul: 1.03,
       specialCaps: { bomber: 1, crawler: 2, spitter: 0 }
     },
     5: {
       day: 5,
-      maxOnScreen: 7,
+      maxOnScreen: 9,
       hp: 70,
       dmgDay: 4,
       dmgNight: 7,
-      speedMul: 1.10,
+      speedMul: 1.04,
       specialCaps: { bomber: 2, crawler: 4, spitter: 2 }
     }
   };
