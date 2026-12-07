@@ -72,7 +72,7 @@ const checks = [
   ["attack button switches to reload when magazine is empty", source.includes("s.weapon===2?(s.magazine>0?' 射击':' 换弹')")],
   ["camp collision and healing use the exact visible ring center", source.includes("home.x+27,y:home.y+8") && source.includes("ctx.arc(27,8,170+")],
   ["magazine HUD has visible positioned overlay styling", html.includes("#ammoHud{position:absolute") && html.includes("id=\"ammoHud\"")],
-  ["35ms hitstop freezes the active and following simulation frames while drawing continues", source.includes("hitstop=Math.max(hitstop,.035)") && source.includes("if(hitstop>0)hitstop=Math.max(0,hitstop-dt);else update(dt)") && source.includes("if(hitstop>0)return;let interval=spawnInterval()") && source.includes("if(hitstop>0)return;s.zombies=")],
+  ["35ms hitstop freezes the active and following simulation frames while drawing continues", source.includes("hitstop=Math.max(hitstop,.035)") && source.includes("if(hitstop>0)hitstop=Math.max(0,hitstop-dt);else update(dt)") && source.includes("if(hitstop>0)return;let interval=spawnInterval()") && source.includes("if(hitstop>0){s.zombies=s.zombies.filter(z=>!z.dead);return}")],
   ["trauma shake uses squared trauma and tiered 4px/12px offsets", source.includes("function addTrauma(amount,maxOffset)") && source.includes("traumaOffset*trauma*trauma") && source.includes("addTrauma(critical?.8:.3,critical?12:4)")],
   ["250px/s knockback decays by 0.85 each frame", source.includes("speed=250") && source.includes("v.x*=.85;v.y*=.85")],
   ["impact particles reverse along trajectory at 100-300px/s for 0.3s", source.includes("angle+Math.PI+rand(-.85,.85)") && source.includes("rand(100,300)") && source.includes("life:.3,maxLife:.3")],
