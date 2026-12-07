@@ -58,8 +58,9 @@ function drawCharacter2D(o, player) {
 
         // 左臂：从左肩向前伸出
         const gAnim = typeof gatherAnim !== 'undefined' ? gatherAnim : 0;
-        line(-1, -9, 10 + gAnim * 4, -6, '#2e4d36', 4.5);
-        circle(10 + gAnim * 4, -6, 2.5, '#e5c09f'); // 左手
+        const gSwing = gAnim > 0 ? Math.sin((0.3 - gAnim) * Math.PI * 2 * 10) * 4 : 0;
+        line(-1, -9, 10 + gSwing, -6, '#2e4d36', 4.5);
+        circle(10 + gSwing, -6, 2.5, '#e5c09f'); // 左手
 
         // 右臂与武器：受 recoil 反冲与 gatherAnim 影响
         const recoil = typeof gunRecoil !== 'undefined' ? gunRecoil : 0;
