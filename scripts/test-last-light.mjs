@@ -12,8 +12,26 @@ new vm.Script(source, { filename: "last-light-inline.js" });
 
 const juiceSource = fs.readFileSync("games/last-light/juicefx.js", "utf8");
 const emberSource = fs.readFileSync("games/last-light/ember-system.js", "utf8");
+const characterSource = fs.readFileSync("games/last-light/character-renderer.js", "utf8");
+const environmentSource = fs.readFileSync("games/last-light/environment-2p5d.js", "utf8");
+const round4Source = fs.readFileSync("games/last-light/round4-system.js", "utf8");
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
+new vm.Script(characterSource, { filename: "character-renderer.js" });
+new vm.Script(environmentSource, { filename: "environment-2p5d.js" });
+new vm.Script(round4Source, { filename: "round4-system.js" });
+
+const r4Context = { window: {} };
+new vm.Script(round4Source).runInNewContext(r4Context);
+const R4 = r4Context.window.LastLightR4;
+assert(R4, "Round-four systems must be exported");
+const characterContext = { window: {} };
+new vm.Script(characterSource).runInNewContext(characterContext);
+assert(characterContext.window.LastLightCharacter?.draw, "2.5D character renderer must be exported");
+const environmentContext = { window: {} };
+new vm.Script(environmentSource).runInNewContext(environmentContext);
+const Environment2D = environmentContext.window.LastLightEnvironment;
+assert(Environment2D?.drawTree && Environment2D?.drawRuin && Environment2D?.drawLoot, "2.5D environment renderer must be exported");
 
 const emberContext = {};
 new vm.Script(emberSource).runInNewContext(emberContext);
@@ -87,7 +105,7 @@ const checks = [
   ["save schema remains version 1", source.includes("return {version:1,tutorialStep:0")],
   ["old saves migrate missing tutorial state", source.includes("if(!Number.isInteger(state.tutorialStep))state.tutorialStep=0")],
   ["60-second first-day safe period", source.includes("s.elapsed>=60")],
-  ["day 1-5 enemy caps are 3/4/5/6/7", source.includes("Ember.getDayConfig(day()).maxOnScreen") && Ember.DIFFICULTY[5].maxOnScreen === 7],
+  ["day 1-5 enemy caps are 5/6/7/8/9", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).maxOnScreen === [5,6,7,8,9][i])],
   ["first-day contact damage is reduced", Ember.DIFFICULTY[1].dmgDay === 2 && Ember.DIFFICULTY[1].dmgNight === 4],
   ["player hurt invulnerability exists", source.includes("hurtTimer=Ember.CONSTANTS.PLAYER_IFRAME") && Ember.CONSTANTS.PLAYER_IFRAME === 1.05],
   ["camp repels enemies within revised safety radius", source.includes("CAMPFIRE_REPEL_RADIUS+(s.campLevel>=2?20:0)") && Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS === 150 && source.includes("let cx=home.x+27,cy=home.y+8")],
@@ -105,8 +123,8 @@ const checks = [
   ["enemy approach warning names special infected", source.includes("names[enemyTarget.type]") && source.includes(" 接近")],
   ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
   ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")],
-  ["day two enemy cap is four", Ember.getDayConfig(2).maxOnScreen === 4],
-  ["day two daytime spawn interval is 28 seconds", source.includes("if(day()===2)return night()?16:28")],
+  ["day two enemy cap is six", Ember.getDayConfig(2).maxOnScreen === 6],
+  ["daytime wander uses a two-enemy cap and 40-second interval", source.includes("R4.updateSpawnSchedule") && round4Source.includes("DAY_WANDER_CAP:2") && round4Source.includes("DAY_WANDER_INTERVAL:40")],
   ["camp heals at revised rate and shows visible feedback", source.includes("CAMPFIRE_HEAL_RADIUS") && source.includes("CAMPFIRE_HEAL_RATE") && source.includes("regen.toFixed(1)")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
   ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
@@ -121,7 +139,7 @@ const checks = [
   ["barricade recipe disclosure matches 90 durability", source.includes("基础路障耐久 90")],
 
   ["day health curve is 48, 48, 58, 64, 70", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).hp === [48,48,58,64,70][i])],
-  ["speed multiplier curve is 100, 102, 105, 108, 110 percent", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).speedMul === [1,1.02,1.05,1.08,1.10][i])],
+  ["speed multiplier curve is 100, 101, 102, 103, 104 percent", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).speedMul === [1,1.01,1.02,1.03,1.04][i])],
   ["food kill drop probability is ten percent", emberSource.includes("r() < 0.10") && Ember.CONSTANTS.FOOD_DROP_CHANCE === 0.10],
   ["enemy and crate ammo drops are fixed at one round", Ember.rollDrops("normal",()=>0.99)[0].amount === 1 && Ember.rollDrops("bomber",()=>0)[0].amount === 1 && source.includes("let a=1+Math.floor(rand(0,3)),b=1;")],
   ["base magazine starts at seven and legacy eight-round saves migrate", source.includes("magazine:7,magCapacity:7") && source.includes("state.magCapacity===8") && Ember.CONSTANTS.MAG_SIZE === 7],
@@ -141,10 +159,10 @@ const checks = [
   ["combat critical and kill trauma tiers are present", source.includes("addTrauma(critical?.8:.3,critical?12:4)") && source.includes("addTrauma(.8,12)")],
   ["existing four-step tutorial and ESC/C/H controls remain", source.includes("教学 1/4") && source.includes("教学 4/4") && source.includes("k==='escape'") && source.includes("k==='c')craft()") && source.includes("k==='h')heal()")],
   ["save key and schema remain unchanged with migration defaults", source.includes("SAVE='last-light-survival-v1'") && source.includes("if(!Number.isFinite(state.magazine))") && source.includes("if(!Number.isInteger(state.campLevel))")],
-  ["attack button switches to reload when magazine is empty", source.includes("s.weapon===2?(s.magazine>0?' 射击':' 换弹')")],
+  ["attack button switches to reload for either firearm", source.includes("isFirearm()?(s.magazine>0?' 射击':' 换弹')")],
   ["camp collision and healing use the exact visible ring center", source.includes("home.x+27,y:home.y+8") && source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS")],
   ["magazine HUD has visible positioned overlay styling", html.includes("#ammoHud{position:absolute") && html.includes("id=\"ammoHud\"")],
-  ["35ms hitstop freezes simulation while drawing continues", source.includes("triggerHitstop(35)") && source.includes("juice.update(dt)") && source.includes("if(hitstop>0)return;let interval=spawnInterval()") && source.includes("if(hitstop>0){s.zombies=s.zombies.filter(z=>!z.dead);return}")],
+  ["35ms hitstop freezes simulation while deterministic wave scheduling replaces random spawns", source.includes("triggerHitstop(35)") && source.includes("juice.update(dt)") && source.includes("if(hitstop>0)return;") && source.includes("R4.updateSpawnSchedule")],
   ["trauma shake uses squared trauma with 14px maximum offset", source.includes("function addTrauma(amount,maxOffset){juice.addTrauma(amount)}") && juiceSource.includes("this.trauma * this.trauma") && juiceSource.includes("this.maxOffset = 14")],
   ["250px/s knockback decays by 0.85 each frame", source.includes("speed=250") && source.includes("v.x*=.85;v.y*=.85")],
   ["impact particles emit at 100-300px/s for 0.3s", source.includes("juice.spawnParticles") && juiceSource.includes("100 + Math.random() * 200") && juiceSource.includes("life: 0.3")],
@@ -154,23 +172,23 @@ const checks = [
   ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
   ["night mask cuts camp and headlamp holes then restores source-over", source.includes("juice.drawNightMask(ctx,vw,vh,holes,dark)") && juiceSource.includes("destination-out") && juiceSource.includes("source-over")],
-  ["dynamic actor shadows use the skew transform and 0.35 black", source.includes("ctx.transform(1,0,-.4,.5,0,0)") && source.includes("rgba(0,0,0,.35)")],
+  ["2.5D environment shadows use offset soft ellipses", environmentSource.includes("function drawShadow(ctx") && environmentSource.includes("envEllipse(ctx, x + rx * 0.15")],
   ["grass dirt and stone use cached low-noise patterns", source.includes("materialPatterns={grass:makePattern") && source.includes("dirt:makePattern") && source.includes("stone:makePattern")],
   ["footstep particles vary by grass dirt and stone surface", source.includes("function stepParticle(p)") && source.includes("road?'#aab5b0':dirt?'#a58b69':'#9aa77c'")],
-  ["player headlamp has a blue beam and blue night pool", source.includes("rgba(74,145,255,.28)") && source.includes("rgba(93,166,255,.24)")],
-  ["suicide crawler and acid silhouettes are distinct", source.includes("pulse=1+.08*Math.sin(state.elapsed*12)") && source.includes("ellipse(-2,7,28,12") && source.includes("ctx.createLinearGradient(-12,-20,15,20)")],
+  ["player headlamp is oriented along the character forward axis", characterSource.includes("ctx.arc(8, 0, 160") && characterSource.includes("rgba(255, 245, 200, 0.35)")],
+  ["Gemini renderer includes distinct crawler, suicide and acid silhouettes", characterSource.includes("type === 'suicide'") && characterSource.includes("type === 'crawler'") && characterSource.includes("type === 'acid'")],
   ["acid infected emits animated toxic gas particles", source.includes("z.type==='acid'&&Math.random()<dt*5") && source.includes("color:'#a8df73'")],
   ["explosions trigger their own impact sound", source.includes("sound(75,.22,'sawtooth')")],
-  ["resource models distinguish outlined deadwood, five-sided rock, three berries and metal scrap", source.includes("ctx.strokeRect(-9,-4,10,25)") && source.includes("lineTo(17,10)") && source.includes("for(let i=0;i<3;i++)") && source.includes("let gear=[]")],
-  ["walk bob uses absolute 14Hz sine and hand counter-swing", source.includes("state.elapsed*14") && source.includes("Math.abs(Math.sin(phase))*4") && source.includes("armSwing=moving?Math.sin(phase)*.18:0")],
-  ["hit squash uses a damped spring and 1.3 by 0.7 scale", source.includes("w=55,zeta=.9") && source.includes("1+.3*squash") && source.includes("1-.3*squash")],
+  ["environment module exports distinct 2.5D tree rock bush and crate models", ["drawTree","drawRock","drawBush","drawCrate"].every(k=>typeof Environment2D[k]==="function")],
+  ["character renderer separates feet arms torso and head in a local forward-facing layer", characterSource.includes("双脚") && characterSource.includes("左臂") && characterSource.includes("头部") && characterSource.includes("ellipse(-4 + walkStep")],
+  ["hit squash spring remains active with layered character scaling", source.includes("w=55,zeta=.9") && characterSource.includes("ctx.scale(1 + squash, 1 - squash)")],
   ["gun barrel recoils eight pixels and springs back", source.includes("gunRecoil=8") && source.includes("gunRecoil=Math.max(0,gunRecoil-dt*110)") && source.includes("21-gunRecoil")],
   ["gather tool swings at 10Hz and shakes its resource node", source.includes("Math.sin((.3-gatherAnim)*Math.PI*2*10)*.61") && source.includes("gatherTarget===n&&gatherAnim>0")],
   ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("progress*Math.PI/2") && source.includes("life:.3,maxLife:.3") && source.includes("globalAlpha=(c.life/c.maxLife)*.48")],
   ["new visual effects stay outside the version-1 saved state", source.includes("hitSquashValues=new WeakMap()") && source.includes("playerFlashTimer=0") && !source.includes("p.flash") && !source.includes("p.hitSquash") && !source.includes("o.hitSquash")],
-  ["both external modules are loaded before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
-  ["Ember day five is the intended peak", Ember.getDayConfig(5).maxOnScreen === 7 && Ember.getDayConfig(5).hp === 70 && Ember.getDayConfig(5).dmgNight === 7 && Ember.getDayConfig(5).speedMul === 1.10 && JSON.stringify(Ember.getDayConfig(5).specialCaps) === JSON.stringify({bomber:2,crawler:4,spitter:2})],
-  ["day six extrapolates beyond the fixed table", Ember.getDayConfig(6).maxOnScreen === 8 && Ember.getDayConfig(6).hp === 76],
+  ["all external modules load before the inline game", ["juicefx.js","ember-system.js","round4-system.js","character-renderer.js","environment-2p5d.js"].every(name=>html.includes('<script src="./'+name+'"></script>'))],
+  ["day five is the intended cap and speed peak", Ember.getDayConfig(5).maxOnScreen === 9 && Ember.getDayConfig(5).hp === 70 && Ember.getDayConfig(5).dmgNight === 7 && Ember.getDayConfig(5).speedMul === 1.04],
+  ["day six extrapolates beyond the fixed table", Ember.getDayConfig(6).maxOnScreen === 10 && Ember.getDayConfig(6).hp === 76],
   ["spitter uses 200px range, 6 damage, 2.8s interval and 0.4s acid resistance", Ember.SPECIAL_TYPES.spitter.range === 200 && Ember.SPECIAL_TYPES.spitter.acidDamage === 6 && Ember.SPECIAL_TYPES.spitter.fireInterval === 2.8 && Ember.SPECIAL_TYPES.spitter.acidResistTime === 0.4 && source.includes("acidResistTimer=Ember.SPECIAL_TYPES.spitter.acidResistTime")],
   ["crawler vault slows to 110 percent for half a second", Ember.SPECIAL_TYPES.crawler.vaultSpeedMul === 1.10 && Ember.SPECIAL_TYPES.crawler.vaultDuration === 0.5 && source.includes("z.vaultTimer=Ember.SPECIAL_TYPES.crawler.vaultDuration")],
   ["AmmoSystem default magazine is seven rounds", new Ember.AmmoSystem().magSize === 7],
