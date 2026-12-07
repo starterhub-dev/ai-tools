@@ -167,7 +167,7 @@ const checks = [
   ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("Math.sin(phase)*2.4") && characterSource.includes("el(-8,-5-step,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-step")],
   ["hit squash uses a damped spring and bounded 1.12 by 0.88 scale", source.includes("w=55,zeta=.9") && characterSource.includes("1+.12*squash") && characterSource.includes("1-.12*squash")],
   ["2.5D weapon sprite receives recoil from the existing combat state", characterSource.includes("24-(anim.recoil||0)") && source.includes("recoil:gunRecoil")],
-  ["gather tool swings at 10Hz and shakes its resource node", source.includes("Math.sin((.3-gatherAnim)*Math.PI*2*10)*.61") && source.includes("gatherTarget===n&&gatherAnim>0")],
+  ["gather tool swings at 10Hz and shakes its resource node", characterSource.includes("Math.sin((.3-anim.gather)*Math.PI*20)*.61") && source.includes("gatherTarget===n&&gatherAnim>0") && source.includes("gather:gatherAnim")],
   ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("progress*Math.PI/2") && source.includes("life:.3,maxLife:.3") && source.includes("globalAlpha=(c.life/c.maxLife)*.48")],
   ["new visual effects stay outside the version-1 saved state", source.includes("hitSquashValues=new WeakMap()") && source.includes("playerFlashTimer=0") && !source.includes("p.flash") && !source.includes("p.hitSquash") && !source.includes("o.hitSquash")],
   ["both external modules are loaded before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
