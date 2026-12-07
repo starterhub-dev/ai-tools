@@ -244,7 +244,7 @@ const checks = [
   ["ordinary kill rarity weights are white 65 blue 28 purple 7", R4.rollRarity('kill',()=>0.64)===0 && R4.rollRarity('kill',()=>0.65)===1 && R4.rollRarity('kill',()=>0.93)===2],
   ["chest rarity weights are white 70 blue 25 purple 5", R4.rollRarity('chest',()=>0.69)===0 && R4.rollRarity('chest',()=>0.70)===1 && R4.rollRarity('chest',()=>0.95)===2],
   ["elite drops are guaranteed blue with 15 percent purple", R4.rollRarity('elite',()=>0.149)===2 && R4.rollRarity('elite',()=>0.15)===1],
-  ["blood-moon hook raises purple rarity to 20 percent without adding the event", R4.rollRarity('kill',()=>0.80,true)===2 && R4.CONFIG.BLOOD_MOON_RARITY_WEIGHTS[2]===0.20 && !source.includes("bloodMoonEvent"),
+  ["blood-moon hook raises purple rarity to 20 percent without adding the event", R4.rollRarity('kill',()=>0.80,true)===2 && R4.CONFIG.BLOOD_MOON_RARITY_WEIGHTS[2]===0.20 && !source.includes("bloodMoonEvent")],
   ["seven rare item definitions are present", Object.keys(R4.RARE_ITEMS).length===7],
   ["normal kill and chest weapon-part chances are configurable", R4.CONFIG.PART_KILL_CHANCE===0.08 && R4.CONFIG.PART_CHEST_CHANCE===0.35],
   ["pistol merge +1 applies damage, fire-rate and magazine bonuses", pistolMergeOne.ok && pistolMergeOne.to===1 && pistolPlusOneStats.damage===55 && pistolPlusOneStats.fireRate===1.08 && pistolPlusOneStats.magSize===8],
