@@ -40,7 +40,7 @@ const checks = [
   ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
   ["depleted trees render as stumps", source.includes("n.stock<=0") && source.includes("c1a77a")],
   ["resource trees render as outlined deadwood", source.includes("'#6b4c32'") && source.includes("line(-4,1,-20,-25")],
-  ["berry bushes render red berries", source.includes("#b91f32")],
+  ["berry bushes render three red-purple berries", source.includes("#87304e") && source.includes("for(let i=0;i<3;i++)")],
   ["safe prep warning replaces enemy warning", source.includes("安全准备期")],
   ["tutorial enemy spawns nearby with speed fallback", source.includes("Math.cos(a)*82") && source.includes("zombieSpeed(z.type)*2.4") && source.includes("s.elapsed-(z.born||s.elapsed)>12")],
   ["hit flash and individual damage labels are visible", source.includes("target.flash=.06") && source.includes("单次 -")],
