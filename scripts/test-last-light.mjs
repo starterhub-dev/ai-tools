@@ -65,6 +65,7 @@ assert.doesNotThrow(() => {
     innerHeight: 800,
     W: 2400,
     H: 1900,
+    juice: { reset() {} },
     document: { createElement: () => ({ getContext: () => ({ clearRect() {} }) }) },
     $: () => ({ style: {}, classList: { remove() {} }, textContent: "" })
   };
