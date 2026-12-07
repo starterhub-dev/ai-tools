@@ -575,27 +575,50 @@ function drawBarricade(ctx, x, y, hp, maxHp, spiked) {
 function drawLoot(ctx, x, y, drop, t) {
     const baseType = drop.kind === 'part' ? 'parts' : 'rare';
     drawItemDrop(ctx, x, y, baseType, drop.rarity || 0, t);
-    const glyphs = {
-        'refined-barrel': 'B',
-        'extended-magazine': 'M',
-        'red-dot-sight': 'R',
-        'tactical-grip': 'G',
-        'poison-blade': 'P',
-        'ember-core': 'E',
-        'bloodmoon-emblem': '☾',
-        barrel: 'B', magazine: 'M', sight: 'R', grip: 'G'
-    };
-    const glyph = glyphs[drop.itemId || drop.partId] || '✦';
+    const id = drop.itemId || drop.partId;
+    const fy = y - 12 - Math.sin(t * 3.5) * 4;
     ctx.save();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.shadowColor = '#000';
-    ctx.shadowBlur = 3;
-    ctx.fillText(glyph, x, y - 12 - Math.sin(t * 3.5) * 4);
+    ctx.translate(x, fy);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (id === 'refined-barrel' || id === 'barrel') {
+        ctx.fillStyle = '#9da9b6';
+        ctx.fillRect(-6, -2, 12, 4);
+        ctx.fillStyle = '#e4e9ee';
+        ctx.fillRect(-4, -2, 7, 1);
+        ctx.fillStyle = '#222a31';
+        ctx.beginPath(); ctx.arc(6, 0, 1.5, 0, Math.PI * 2); ctx.fill();
+    } else if (id === 'extended-magazine' || id === 'magazine') {
+        envPoly(ctx, [[-3,-6],[4,-4],[3,6],[-3,5]], '#687b8b', '#d5e0e8', 1);
+        envLine(ctx, -2, -2, 2, -1, '#d6b46e', 1.5);
+        envLine(ctx, -2, 1, 2, 2, '#d6b46e', 1.5);
+    } else if (id === 'red-dot-sight' || id === 'sight') {
+        ctx.fillStyle = '#66717c'; ctx.fillRect(-6, 1, 12, 3);
+        ctx.strokeStyle = '#d9e0e6'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(0, -1, 4, Math.PI, 0); ctx.stroke();
+        ctx.fillStyle = '#ff4141'; ctx.beginPath(); ctx.arc(0, -1, 1.6, 0, Math.PI * 2); ctx.fill();
+    } else if (id === 'tactical-grip' || id === 'grip') {
+        envPoly(ctx, [[-4,-5],[2,-3],[5,5],[1,6],[-3,1]], '#4c5b50', '#c5d0c2', 1);
+        envLine(ctx, -1, -1, 2, 3, '#9fb09b', 1);
+    } else if (id === 'poison-blade') {
+        envPoly(ctx, [[-6,5],[-3,1],[6,-6],[3,2]], '#b7c4ce', '#f0f4f8', 1);
+        envLine(ctx, -5, 5, -1, 1, '#6c4a35', 2.5);
+        ctx.fillStyle = '#79e28a'; ctx.beginPath(); ctx.arc(3, -3, 1.8, 0, Math.PI * 2); ctx.fill();
+    } else if (id === 'ember-core') {
+        const glow = ctx.createRadialGradient(0,0,1,0,0,8);
+        glow.addColorStop(0,'#fff4b2'); glow.addColorStop(.45,'#ff9c38'); glow.addColorStop(1,'#8c2b18');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0,0,7,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#fff8d6'; ctx.beginPath(); ctx.arc(0,-1,2,0,Math.PI*2); ctx.fill();
+    } else if (id === 'bloodmoon-emblem') {
+        ctx.fillStyle = '#542b72'; ctx.beginPath(); ctx.arc(0,0,7,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#e8c6ff'; ctx.beginPath(); ctx.arc(1,-1,5,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#542b72'; ctx.beginPath(); ctx.arc(4,-3,5,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#f2d7ff'; ctx.beginPath(); ctx.arc(-3,3,1,0,Math.PI*2); ctx.fill();
+    } else {
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('✦', 0, 0);
+    }
     ctx.restore();
 }
-
 global.LastLightEnvironment = {drawTree,drawRock,drawBush,drawCrate,drawCampfire,drawTent,drawRuin,drawGroundDetail,drawItemDrop,drawBarricade,drawLoot};
 })(window);
