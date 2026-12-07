@@ -115,7 +115,7 @@ const checks = [
   ["day health curve is 48, 48, 58, 64, 70", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).hp === [48,48,58,64,70][i])],
   ["speed multiplier curve is 100, 102, 105, 108, 110 percent", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).speedMul === [1,1.02,1.05,1.08,1.10][i])],
   ["food kill drop probability is ten percent", emberSource.includes("r() < 0.10") && Ember.CONSTANTS.FOOD_DROP_CHANCE === 0.10],
-  ["kill ammo drop is fixed at one round", Ember.rollDrops("normal",()=>0.99)[0].amount === 1 && Ember.rollDrops("bomber",()=>0)[0].amount === 1],
+  ["enemy and crate ammo drops are fixed at one round", Ember.rollDrops("normal",()=>0.99)[0].amount === 1 && Ember.rollDrops("bomber",()=>0)[0].amount === 1 && source.includes("let a=1+Math.floor(rand(0,3)),b=1;")],
   ["base magazine starts at seven and legacy eight-round saves migrate", source.includes("magazine:7,magCapacity:7") && source.includes("state.magCapacity===8") && Ember.CONSTANTS.MAG_SIZE === 7],
   ["reload duration is 1.2 seconds and consumes reserve through AmmoSystem", source.includes("Ember.CONSTANTS.RELOAD_TIME") && source.includes("state.magazine+=take;state.inv.ammo-=take")],
   ["ammo HUD shows magazine and reserve", html.includes('id="ammoHud"') && source.includes("弹匣 '+s.magazine")],
