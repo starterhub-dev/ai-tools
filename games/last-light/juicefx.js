@@ -267,7 +267,7 @@ class JuiceFX {
     }
 
     /** 5) 绘制伤害数字 */
-    drawDamageNumbers(ctx) {
+    drawDamageNumbers(ctx, offsetX = 0, offsetY = 0) {
         ctx.save();
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -276,7 +276,7 @@ class JuiceFX {
         for (const d of this.damageNumbers) {
             const alpha = Math.max(0, d.life / d.maxLife);
             ctx.save();
-            ctx.translate(d.x, d.y);
+            ctx.translate(d.x - offsetX, d.y - offsetY);
             ctx.scale(d.scale, d.scale);
             
             ctx.fillStyle = `rgba(255, 220, 0, ${alpha})`;
