@@ -242,14 +242,8 @@ class JuiceFX {
     /** 3) 命中闪白绘制辅助函数 (timer 单位 ms) */
     drawWithFlash(ctx, drawFn, timer) {
         ctx.save();
-        drawFn(ctx); // 先进行常规绘制
-
-        if (timer > 0) {
-            ctx.globalCompositeOperation = 'source-atop';
-            ctx.fillStyle = '#ffffff';
-            // 覆盖一层全白 (覆盖范围足够大即可)
-            ctx.fillRect(-200, -200, 400, 400);
-        }
+        if (timer > 0) ctx.filter = 'brightness(0) invert(1)';
+        drawFn(ctx);
         ctx.restore();
     }
 
