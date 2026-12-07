@@ -43,7 +43,7 @@ const checks=[
 ["v1 save key unchanged",source.includes("SAVE='last-light-survival-v1'")],
 ["legacy saves migrate weapons, drops, rare inventory and wave state",["state.weapons","state.drops","state.inventoryRare","state.waveState"].every(k=>source.includes("if(!")&&source.includes(k))],
 ["resource and set-piece environment renderers are integrated",["env.tree(ctx","env.rock(ctx","env.bush(ctx","env.crate(ctx","LastLightEnvironment.camp","LastLightEnvironment.tent","LastLightEnvironment.ruin","LastLightEnvironment.barricade","LastLightEnvironment.drop","LastLightEnvironment.ground"].every(k=>source.includes(k))],
-["loot drops are rendered and collected",source.includes("LastLightEnvironment.drop(ctx")&&source.includes("function collectDrops()")],
+["loot drops are rendered and collected",source.includes("LastLightEnvironment.drop(ctx")&&source.includes("function collectDrops(")],
 ["Blood Moon remains deferred with no active event system",!source.includes("function startBloodMoon")&&source.includes("function dropRare")]
 ];
 for(const [name,ok] of checks)assert.equal(ok,true,name);
