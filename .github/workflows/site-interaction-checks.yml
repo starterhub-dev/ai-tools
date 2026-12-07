@@ -13,6 +13,8 @@ on:
       - "index.html"
       - "tutorials/index.html"
       - "games/last-light/index.html"
+      - "games/last-light/juicefx.js"
+      - "games/last-light/ember-system.js"
       - "scripts/test-last-light.mjs"
       - "scripts/test-search.mjs"
       - "scripts/test-starter-cards.mjs"
@@ -32,6 +34,8 @@ on:
       - "index.html"
       - "tutorials/index.html"
       - "games/last-light/index.html"
+      - "games/last-light/juicefx.js"
+      - "games/last-light/ember-system.js"
       - "scripts/test-last-light.mjs"
       - "scripts/test-search.mjs"
       - "scripts/test-starter-cards.mjs"
@@ -57,6 +61,8 @@ jobs:
           node --check starter-tasks.js
           node --check i18n.js
           node --input-type=module --check < auth.js
+          node --check games/last-light/juicefx.js
+          node --check games/last-light/ember-system.js
       - name: Test search and homepage synchronization
         run: node scripts/test-search.mjs
       - name: Test START HERE card labels and task state
