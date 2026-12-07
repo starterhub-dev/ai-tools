@@ -84,7 +84,7 @@ function infectedSpeed(type,day){
   const base=type==='runner'?CONFIG.RUNNER_SPEED:type==='crawler'?CONFIG.CRAWLER_SPEED:type==='brute'?CONFIG.INFECTED_BASE_SPEED*0.78:type==='acid'?CONFIG.INFECTED_BASE_SPEED*0.68:type==='suicide'?CONFIG.INFECTED_BASE_SPEED*0.72:CONFIG.INFECTED_BASE_SPEED;
   return base*daySpeedMultiplier(day);
 }
-function screenCap(day){return CONFIG.SCREEN_CAPS[Math.min(4,Math.max(0,Math.floor(day)-1))]}
+function screenCap(day){const d=Math.max(1,Math.floor(day));return d<=5?CONFIG.SCREEN_CAPS[d-1]:9+(d-5)}
 function nightKey(minutes){return Math.floor((minutes+300)/1440)}
 function waveCount(day){return CONFIG.NIGHT_WAVES[Math.min(4,Math.max(0,Math.floor(day)-1))]}
 function nightTarget(day){return CONFIG.NIGHT_KILL_TARGETS[Math.min(4,Math.max(0,Math.floor(day)-1))]}
@@ -142,11 +142,13 @@ function updateSpawnSchedule(state,dt,isNight,day,spawnFn){
 function nextSpawnPoint(state,W,H,blocked){
   const r=ensureState(state),idx=Math.max(0,r.spawnIndex-1);
   const base=(idx*3+Math.max(0,(r.nightDay||1)-1)*2)%8;
-  for(let k=0;k<8;k++){
-    const sector=(base+k)%8,angle=sector*Math.PI/4,d=360+(idx%3)*24;
-    const x=clamp(state.p.x+Math.cos(angle)*d,28,W-28),y=clamp(state.p.y+Math.sin(angle)*d,28,H-28);
-    if(Math.hypot(x-state.p.x,y-state.p.y)<300)continue;
-    if(!blocked||!blocked(x,y,15))return {x,y,angle,sector};
+  for(const d of [360+(idx%3)*24,420,480]){
+    for(let k=0;k<8;k++){
+      const sector=(base+k)%8,angle=sector*Math.PI/4;
+      const x=clamp(state.p.x+Math.cos(angle)*d,28,W-28),y=clamp(state.p.y+Math.sin(angle)*d,28,H-28);
+      if(Math.hypot(x-state.p.x,y-state.p.y)<300)continue;
+      if(!blocked||!blocked(x,y,15))return {x,y,angle,sector};
+    }
   }
   return null;
 }
