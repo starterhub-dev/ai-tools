@@ -348,6 +348,10 @@ envProbe.camp(envCanvas, 0, 0, 1, 1);
 assert(envSpriteCalls.includes("env-tent") && envSpriteCalls.includes("env-campfire"),
   "tent and campfire must request their supplied sprite atlas entries");
 assert.equal(envFallbackPolygons, 0, "loaded tent and campfire sprites must not be covered by procedural base polygons");
+assert(source.includes("LastLightEnvironment.tent(ctx,-30,-30)") && source.includes("LastLightEnvironment.camp(ctx,27,8"),
+  "camp sprites must be drawn in local coordinates after the camp transform");
+assert(!source.includes("ellipse(27,8,15,12") && !source.includes("poly([[-59,4]"),
+  "old procedural tent and campfire icon overlays must be removed");
 
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
