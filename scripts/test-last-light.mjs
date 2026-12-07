@@ -54,7 +54,7 @@ juice.update(0.31);
 assert.equal(juice.bloodCount, 1, "blood particles settle into the persistent decal canvas");
 juice.spawnDamageNumber(10, 20, "-6");
 assert.equal(juice.damageNumbers.length, 1);
-juice.update(0.4);
+juice.update(0.8);
 assert.equal(juice.damageNumbers.length, 0, "damage numbers expire after 0.4 seconds");
 juice.resizeViewport(640, 480);
 assert.equal(juice.nightCanvas.width, 640);
@@ -115,7 +115,7 @@ const checks = [
   ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
   ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")],
   ["day two active infected cap is six", source.includes("cap:Math.min(9,4+day())") && Math.min(9,4+2) === 6],
-  ["daytime roamers use the round-four 40-second interval", source.includes("s.spawn>=40&&s.zombies.length<2")],
+  ["daytime roamers use the 40-second timer and special-aware spawn path", source.includes("state.spawn<40") && source.includes("updateDayRoamers(dt)")],
   ["camp heals at revised rate and shows visible feedback", source.includes("CAMPFIRE_HEAL_RADIUS") && source.includes("CAMPFIRE_HEAL_RATE") && source.includes("regen.toFixed(1)")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
   ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
@@ -125,7 +125,7 @@ const checks = [
   ["safe prep warning replaces enemy warning", source.includes("安全准备期")],
   ["tutorial enemy spawns nearby with speed fallback", source.includes("Math.cos(a)*82") && source.includes("zombieSpeed(z.type)*2.4") && source.includes("s.elapsed-(z.born||s.elapsed)>12")],
   ["hit flash and individual damage labels are visible", source.includes("target.flash=.06") && source.includes("单次 -")],
-  ["normal floaters persist for 1.8 seconds and damage popups use JuiceFX", source.includes("life:1.8,maxLife:1.8") && juiceSource.includes("life: 0.4") && source.includes("juice.spawnDamageNumber")],
+  ["normal floaters persist for 1.8 seconds and damage popups use JuiceFX", source.includes("life:1.8,maxLife:1.8") && juiceSource.includes("life: 0.75") && source.includes("juice.spawnDamageNumber")],
   ["camp ring matches revised 150px base radius plus level-two bonus", source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS+(state.campLevel>=2?20:0)")],
   ["barricade recipe disclosure matches 90 durability", source.includes("基础路障耐久 90")],
 
@@ -153,13 +153,13 @@ const checks = [
   ["attack button switches to reload when magazine is empty", source.includes("s.weapon===2?(s.magazine>0?' 射击':' 换弹')")],
   ["camp collision and healing use the exact visible ring center", source.includes("home.x+27,y:home.y+8") && source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS")],
   ["magazine HUD has visible positioned overlay styling", html.includes("#ammoHud{position:absolute") && html.includes("id=\"ammoHud\"")],
-  ["35ms hitstop freezes simulation while drawing continues", source.includes("triggerHitstop(35)") && source.includes("juice.update(dt)") && source.includes("if(hitstop>0)return;let interval=spawnInterval()") && source.includes("if(hitstop>0){s.zombies=s.zombies.filter(z=>!z.dead);return}")],
+  ["35ms hitstop freezes simulation while drawing continues", source.includes("triggerHitstop(35)") && source.includes("juice.update(dt)") && source.includes("if(hitstop>0)return;") && source.includes("updateDayRoamers(dt)") && source.includes("if(hitstop>0){s.zombies=s.zombies.filter(z=>!z.dead);return}")],
   ["trauma shake uses squared trauma with 14px maximum offset", source.includes("function addTrauma(amount,maxOffset){juice.addTrauma(amount)}") && juiceSource.includes("this.trauma * this.trauma") && juiceSource.includes("this.maxOffset = 14")],
   ["250px/s knockback decays by 0.85 each frame", source.includes("speed=250") && source.includes("v.x*=.85;v.y*=.85")],
   ["impact particles emit at 100-300px/s for 0.3s", source.includes("juice.spawnParticles") && juiceSource.includes("100 + Math.random() * 200") && juiceSource.includes("life: 0.3")],
   ["offscreen blood buffer keeps at most 100 ground marks", juiceSource.includes("maxBloodDecals = 100") && juiceSource.includes("_drawBloodDecal") && source.includes("juice.drawBlood(ctx)")],
   ["white hit flash routes actor rendering through JuiceFX", source.includes("target.flash=.06") && source.includes("juice.drawWithFlash") && juiceSource.includes("brightness(0) invert(1)")],
-  ["damage numbers pop at 1.4x and rise 30px over 0.4s", juiceSource.includes("life: 0.4") && juiceSource.includes("d.y -= (30 / d.maxLife)") && juiceSource.includes("1.4 - 0.4 * progress")],
+  ["damage numbers pop at 1.35x and rise 34px over 0.75s", juiceSource.includes("life: 0.75") && juiceSource.includes("d.y -= (34 / d.maxLife)") && juiceSource.includes("1.35 - 0.4 * progress")],
   ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
   ["night mask cuts camp and headlamp holes then restores source-over", source.includes("juice.drawNightMask(ctx,vw,vh,holes,dark)") && juiceSource.includes("destination-out") && juiceSource.includes("source-over")],
@@ -185,12 +185,12 @@ const checks = [
   ["AmmoSystem default magazine is seven rounds", new Ember.AmmoSystem().magSize === 7],
   ["AmmoSystem fires exactly seven rounds and completes a 1.2s reload", sevenShotsFire && eighthShotBlocked && reloadStarted && reloadFinished && ammoProbe.ammo === 7],
   ["Ember special spawn selector respects per-type caps", cappedSpawn === "normal" && firstAvailableSpecial === "bomber"],
-  ["damage labels stay in world coordinates under the camera transform", juiceSource.includes("drawDamageNumbers(ctx)") && juiceSource.includes("ctx.translate(d.x, d.y)") && source.includes("juice.drawDamageNumbers(ctx)") && !source.includes("juice.drawDamageNumbers(ctx,camera.x,camera.y)")],
+  ["damage labels render in screen space after camera and lighting transforms", juiceSource.includes("drawDamageNumbers(ctx, offsetX = 0, offsetY = 0)") && juiceSource.includes("ctx.translate(d.x - offsetX, d.y - offsetY)") && source.includes("juice.drawDamageNumbers(ctx,camera.x-juice.shakeX,camera.y-juice.shakeY)")],
   ["melee and firearm hits both spawn visible damage labels", source.includes("floating(target.x,target.y-24") && source.includes("if(!gun)consumeDurability(1)") && source.includes("juice.spawnDamageNumber")],
   ["enemy resource loot spawns on the ground before inventory credit", source.includes("function spawnGroundDrop(resource,amount,x,y)") && source.includes("spawnGroundDrop('scrap'") && source.includes("spawnGroundDrop(drop.type,amount") && source.includes("if(d.resource){gain(d.resource,d.amount")],
   ["ground drops have a visible pickup delay and finite lifetime", source.includes("pickupDelay:.45") && source.includes("d.pickupDelay=Math.max(0,(d.pickupDelay||0)-dt)") && source.includes("d.life-=dt")],
   ["rare drops retain rarity metadata and render light pillars", source.includes("type:'rare'") && source.includes("const rare=!!d.key") && source.includes("createLinearGradient(d.x,d.y-62,d.x,d.y)")],
-  ["safe-prep countdown clamps at zero, clears paused UI and ends at 60 seconds", source.includes("function updateSafePrepWarning()") && source.includes("remaining>0") && source.includes("Math.ceil(remaining)") && source.includes("updateSafePrepWarning();draw();") && source.includes("s.spawn>=40&&s.zombies.length<2&&s.elapsed>=60")],
+  ["safe prep is a persisted one-shot state and pauses without resetting", source.includes("safePrepDone:false") && source.includes("function safePrepActive(s=state)") && source.includes("安全准备期已暂停") && source.includes("if(s.elapsed>=60)s.safePrepDone=true") && !source.includes("function updateSafePrepWarning()")],
   ["camera follows player beyond all four map edges", source.includes("camera.x=s.p.x-vw/2;camera.y=s.p.y-vh/2") && source.includes("camera.x=state.p.x-vw/2;camera.y=state.p.y-vh/2") && !source.includes("camera.x=clamp(s.p.x-vw/2")],
   ["camp safe zone repels enemies before special attacks and blocks acid projectiles", source.indexOf("let cx=home.x+27,cy=home.y+8,radius=") < source.indexOf("if(z.type==='acid'&&Math.random()<dt*5") && source.includes("protectPlayer=playerProtected&&d<attackRange") && source.includes("if(!campProtected&&acidResistTimer<=0&&hurtTimer<=0)")],
   ["weapon durability bases are 60, 80, 120 and 100", source.includes("DURABILITY_BASE={铁棍:60,石斧:80,手枪:120,霰弹枪:100}")],
@@ -203,7 +203,7 @@ const checks = [
   ["three independent weapon part slots are rendered", source.includes("Array.from({length:3}") && source.includes("class=\"part-slot\"")],
   ["base building placement snaps to a 40px grid", source.includes("Math.round((worldX)/40)*40") || source.includes("Math.round((e.clientX-r.left+camera.x)/40)*40")],
   ["wood and stone fences use 150 and 300 durability", source.includes("woodFence:{name:'木围栏',cost:{wood:8},hp:150}") && source.includes("stoneFence:{name:'石围栏',cost:{stone:10},hp:300}")],
-  ["defense tower deals twelve damage per second within 160px", source.includes("let target=null,best=160") && source.includes("target.hp-=12*dt")],
+  ["defense tower deals twelve damage per second through an inclusive 160px radius", source.includes("let target=null,best=160") && source.includes("target.hp-=12*dt") && source.includes("if(d<=best)")],
   ["building mode supports continuous placement and Esc exit", source.includes("buildMode=true") && source.includes("placeBuildingAt(buildCursor.x,buildCursor.y)") && source.includes("if(buildMode){buildMode=false;paused=false")],
   ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
   ["player is included in foot-y actor sorting", source.includes("actors.push({y:p.y") && source.includes("actors.sort((a,b)=>a.y-b.y)")],
@@ -218,5 +218,136 @@ const checks = [
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
   ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
 ];
+
+assert(source.includes('id="confirmNewGame"') && !source.includes("confirm('开始新游戏"),
+  "new-game overwrite must use a visible in-app confirmation instead of a native confirm dialog");
+const floatingFunction = source.match(/function floating\([^\n]*\}/)?.[0];
+const attackFunction = source.match(/function attack\(\)[^\n]*\}/)?.[0];
+assert(floatingFunction && attackFunction, "combat functions must be extractable for runtime tests");
+function runCombatProbe(weapon) {
+  const damageNumbers = [];
+  const deterministicMath = Object.create(Math);
+  deterministicMath.random = () => 0.99;
+  const context = {
+    state: {
+      p: { x: 0, y: 0, en: 100, angle: 0 },
+      inv: { ammo: 10 }, weapon, magazine: 7, magCapacity: 7, reloadTimer: 0,
+      zombies: [{ x: 24, y: 0, hp: 100, max: 100 }]
+    },
+    paused: false, dead: false, attackCd: 0, ammoSystem: null,
+    floaters: [], particles: [],
+    juice: { spawnDamageNumber(x, y, val) { damageNumbers.push({ x, y, val }); } },
+    weaponStats: () => ({ damage: 25, crit: 0, rate: 1 }),
+    dist: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
+    blocked: () => false, consumeDurability() {}, triggerHitSquash() {},
+    triggerHitstop() {}, addImpulse() {}, impactBurst() {}, addTrauma() {},
+    sound() {}, killEnemy() {}, burst() {},
+    Math: deterministicMath,
+    Ember: { AmmoSystem: class { constructor(o) { this.magSize=o.magSize; this.ammo=o.startAmmo; } fire() { if(this.ammo<=0)return false;this.ammo--;return true; } } }
+  };
+  new vm.Script(floatingFunction + "\n" + attackFunction + "\nglobalThis.__attack=attack;").runInNewContext(context);
+  context.__attack();
+  return { damageNumbers, hp: context.state.zombies[0].hp, magazine: context.state.magazine };
+}
+const meleeProbe = runCombatProbe(0);
+const gunProbe = runCombatProbe(2);
+assert.equal(meleeProbe.hp, 75, "melee probe must apply its 25 damage");
+assert.equal(gunProbe.hp, 75, "firearm probe must apply its 25 damage");
+assert.equal(meleeProbe.damageNumbers.length, 1, "actual melee attack must create a damage-number object");
+assert.equal(gunProbe.damageNumbers.length, 1, "actual firearm attack must create a damage-number object");
+assert.equal(meleeProbe.damageNumbers[0].val, "-25", "melee popup must contain the actual damage value");
+assert.equal(gunProbe.damageNumbers[0].val, "-25", "firearm popup must contain the actual damage value");
+const drawProbe = new JuiceFX(800, 600);
+drawProbe.spawnDamageNumber(300, 200, "-25");
+const drawCalls = [];
+const drawContext = {
+  save() {}, restore() {}, translate(x, y) { drawCalls.push({ x, y }); },
+  scale() {}, strokeText(value) { drawCalls.push({ stroke: value }); },
+  fillText(value) { drawCalls.push({ fill: value }); }
+};
+drawProbe.drawDamageNumbers(drawContext, 100, 50);
+assert(drawCalls.some(call => call.fill === "-25"), "Canvas fillText must receive the actual damage label");
+assert(drawCalls.some(call => Number.isFinite(call.x) && call.x >= 195 && call.x <= 205 && call.y === 150),
+  "damage label must be translated from world to screen coordinates");
+const towerFunction = source.match(/function updateTowers\(dt\)\{[^\n]*\}/)?.[0];
+assert(towerFunction, "updateTowers() must exist for runtime range and DPS verification");
+function runTowerProbe(distance) {
+  const target = { x: distance, y: 0, hp: 100, flash: 0 };
+  const context = {
+    state: { buildings: [{ type: "tower", x: 0, y: 0, fireTimer: 0 }], zombies: [target] },
+    dist: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
+    particles: [], killEnemy() {}
+  };
+  new vm.Script(towerFunction + "\nglobalThis.__updateTowers=updateTowers;").runInNewContext(context);
+  context.__updateTowers(1);
+  return target.hp;
+}
+assert.equal(runTowerProbe(160), 88, "tower must deal 12 damage over one second at exactly 160px");
+assert.equal(runTowerProbe(160.01), 100, "tower must not hit beyond 160px");
+const specialCountsFunction = source.match(/function specialCounts\([^\n]*\}/)?.[0];
+const waveEnemyTypeFunction = source.match(/function waveEnemyType\([^\n]*\}/)?.[0];
+const makeWaveQueueFunction = source.match(/function makeWaveQueue\([^\n]*\}/)?.[0];
+const dayRoamerFunction = source.match(/function updateDayRoamers\(dt\)\{[^\n]*\}/)?.[0];
+const spawnFunction = source.match(/function spawn\(\)[^\n]*\}/)?.[0];
+assert(specialCountsFunction && waveEnemyTypeFunction && makeWaveQueueFunction && dayRoamerFunction && spawnFunction,
+  "special spawn and daytime scheduler functions must be extractable");
+const deterministicMath = Object.create(Math);
+deterministicMath.random = () => 0.99;
+const spawnContext = { Ember, Math: deterministicMath };
+new vm.Script(specialCountsFunction + "\n" + waveEnemyTypeFunction + "\n" + makeWaveQueueFunction +
+  "\nglobalThis.__waveEnemyType=waveEnemyType;globalThis.__makeWaveQueue=makeWaveQueue;").runInNewContext(spawnContext);
+assert.equal(spawnContext.__waveEnemyType(5, { bomber: 0, crawler: 4, spitter: 2 }, 0.2, () => 0), "suicide",
+  "day-five spawn selector must map bomber to suicide");
+assert.equal(spawnContext.__waveEnemyType(5, { bomber: 2, crawler: 4, spitter: 0 }, 0.2, () => 0), "acid",
+  "day-five spawn selector must map spitter to acid");
+assert.equal(spawnContext.__waveEnemyType(5, { bomber: 2, crawler: 0, spitter: 2 }, 0.2, () => 0), "crawler",
+  "day-five spawn selector must preserve crawler mapping");
+const waveQueue = spawnContext.__makeWaveQueue(5, { wave: 3 }, { waves: 3 }, 5, [], () => 0);
+assert.equal(waveQueue.at(-1).type, "brute", "final wave's last queued enemy must be a brute");
+assert.equal(waveQueue.at(-1).elite, true, "final wave brute must retain elite metadata");
+let daySpawnCalls = 0;
+const dayRoamerContext = {
+  state: { spawn: 39.99, elapsed: 100, zombies: [] },
+  night: () => false, spawn() { daySpawnCalls++; }
+};
+new vm.Script(dayRoamerFunction + "\nglobalThis.__updateDayRoamers=updateDayRoamers;").runInNewContext(dayRoamerContext);
+dayRoamerContext.__updateDayRoamers(0.02);
+assert.equal(daySpawnCalls, 1, "daytime spawn scheduler must fire at 40 seconds");
+const specialSpawnContext = {
+  state: { p: { x: 1000, y: 1000 }, zombies: [] },
+  findSpawnPoint: () => ({ x: 1400, y: 1000 }),
+  specialCounts: () => ({ bomber: 2, crawler: 4, spitter: 0 }),
+  day: () => 5,
+  Ember: { pickSpawnType: () => "spitter", SPECIAL_TYPES: { spitter: { hp: 55 } }, getDayConfig: () => ({ hp: 70 }) },
+  Math: deterministicMath
+};
+new vm.Script(spawnFunction + "\nglobalThis.__spawn=spawn;").runInNewContext(specialSpawnContext);
+specialSpawnContext.__spawn();
+assert.equal(specialSpawnContext.state.zombies[0].type, "acid", "actual spawn() must instantiate the acid type");
+const safePrepFunction = source.match(/function safePrepActive\(s=state\)\{[^\n]*\}/)?.[0];
+const dayFunction = source.match(/function day\(s=state\)\{[^\n]*\}/)?.[0];
+assert(safePrepFunction && dayFunction, "safe-prep state predicate and day helper must exist");
+const safePrepContext = { state: { minutes: 480, elapsed: 59, safePrepDone: false } };
+new vm.Script(dayFunction + "\n" + safePrepFunction + "\nglobalThis.__safePrepActive=safePrepActive;").runInNewContext(safePrepContext);
+assert.equal(safePrepContext.__safePrepActive(), true, "safe prep is active before 60 seconds");
+safePrepContext.state.elapsed = 60;
+assert.equal(safePrepContext.__safePrepActive(), false, "safe prep ends at 60 seconds");
+safePrepContext.state = { minutes: 480, elapsed: 20, safePrepDone: true };
+assert.equal(safePrepContext.__safePrepActive(), false, "completed safe prep must not reappear");
+safePrepContext.state = { minutes: 1440, elapsed: 20, safePrepDone: false };
+assert.equal(safePrepContext.__safePrepActive(), false, "safe prep must not reappear after day one");
+const envSpriteCalls = [];
+const envProbeContext = { window: { LastLightSprites: { draw(_ctx, name) { envSpriteCalls.push(name); return true; } } } };
+new vm.Script(environmentSource).runInNewContext(envProbeContext);
+const envProbe = envProbeContext.window.LastLightEnvironment;
+let envFallbackPolygons = 0;
+envProbe.poly = () => { envFallbackPolygons++; };
+const envCanvas = { save() {}, restore() {}, beginPath() {}, ellipse() {}, fill() {} };
+envProbe.tent(envCanvas, 0, 0);
+envProbe.camp(envCanvas, 0, 0, 1, 1);
+assert(envSpriteCalls.includes("env-tent") && envSpriteCalls.includes("env-campfire"),
+  "tent and campfire must request their supplied sprite atlas entries");
+assert.equal(envFallbackPolygons, 0, "loaded tent and campfire sprites must not be covered by procedural base polygons");
+
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
