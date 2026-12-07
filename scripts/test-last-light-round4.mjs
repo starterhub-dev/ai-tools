@@ -183,7 +183,7 @@ const checks = [
   ["old long backward limb drawing is removed", !source.includes("line(-6,-7,-24,-11-armSwing*8") && source.includes("LastLightCharacter.draw")],
   ["player movement is exactly 110 walk and 165 sprint", source.includes("speed=sprint?165:110") || source.includes("speed=(sprint?165:110)")],
   ["infected base speeds match round-four values", source.includes("type==='runner'?112") && source.includes(":78")],
-  ["night waves are queued with 25-second spacing and cap 5-9", source.includes("function waveConfig()") && source.includes("waves:day()<=2?2:3") && source.includes("cap:Math.min(9,4+day())") && source.includes("nextAt:state.elapsed+25")],
+  ["night waves are queued with 25-second spacing and cap 5-9", source.includes("function waveConfig()") && source.includes("waves:day()<=2?2:3") && source.includes("cap:Math.min(9,4+day())") && source.includes("w.nextAt=state.elapsed+25")],
   ["daytime infected count is capped at two with 40-second interval", source.includes("s.spawn>=40&&s.zombies.length<2")],
   ["rare loot defines all seven specified items", ["barrel","mag","sight","grip","toxic","core","moon"].every(k=>source.includes(k+":{name:"))],
   ["rare loot supports white blue purple rates and elite guarantee", source.includes("v<.65?0:v<.93?1:2") && source.includes("elite?(Math.random()<.15?2:1)")],
