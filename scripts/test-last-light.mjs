@@ -209,6 +209,9 @@ const checks = [
   ["sprite atlas preloads asynchronously and exposes procedural fallback", spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("g.LastLightSprites&&g.LastLightSprites.draw")],
   ["ground textures use grass, dirt, concrete and asphalt tiles", ["tile-grass","tile-dirt","tile-concrete","tile-asphalt"].every(name=>environmentSource.includes(name))],
   ["inventory and crafting panels render sprite icons", source.includes("function itemIcon(name,size=22)") && source.includes("renderItemIcons($('resources'))") && source.includes("item-part-barrel")],
+  ["barrels, car wrecks and workbench use their supplied sprites", ["env-barrel","env-car-wreck","env-workbench"].every(name=>environmentSource.includes(name)) && source.includes("LastLightEnvironment.prop(ctx,prop)")],
+  ["map props are saved and migrated for legacy saves", source.includes("props, zombies:[]") && source.includes("if(!Array.isArray(state.props))state.props=[]")],
+  ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("scale=n<=0?.55") && environmentSource.includes("n<=0){this.ellipse") && environmentSource.includes("globalAlpha=n>0?1:.38")],
   ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
 ];
 for (const [name, ok] of checks) assert.equal(ok, true, name);
