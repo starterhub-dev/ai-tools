@@ -201,7 +201,7 @@ const checks = [
   ["three independent weapon part slots are rendered", source.includes("Array.from({length:3}") && source.includes("class=\"part-slot\"")],
   ["base building placement snaps to a 40px grid", source.includes("Math.round((worldX)/40)*40") || source.includes("Math.round((e.clientX-r.left+camera.x)/40)*40")],
   ["wood and stone fences use 150 and 300 durability", source.includes("woodFence:{name:'木围栏',cost:{wood:8},hp:150}") && source.includes("stoneFence:{name:'石围栏',cost:{stone:10},hp:300}")],
-  ["defense tower deals twelve damage per second within 160px", source.includes("let best=160") && source.includes("target.hp-=12*dt")],
+  ["defense tower deals twelve damage per second within 160px", source.includes("let target=null,best=160") && source.includes("target.hp-=12*dt")],
   ["building mode supports continuous placement and Esc exit", source.includes("buildMode=true") && source.includes("placeBuildingAt(buildCursor.x,buildCursor.y)") && source.includes("if(buildMode){buildMode=false;paused=false")],
   ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
   ["player is included in foot-y actor sorting", source.includes("actors.push({y:p.y") && source.includes("actors.sort((a,b)=>a.y-b.y)")],
