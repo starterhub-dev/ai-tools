@@ -19,6 +19,17 @@ function drawCharacter2D(o, player) {
     // 斜投影阴影（绘制于最底层）
     const shadowRadius = o.type === 'brute' ? 18 : (o.type === 'crawler' ? 16 : 12);
     ellipse(-2, 3, shadowRadius, shadowRadius * 0.65, 'rgba(0, 0, 0, 0.35)');
+    if (o.elite) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.9)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 25, 18, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+    }
 
     // ------------------------------------------------------------------------
     // 1) 玩家 (Player)
@@ -226,7 +237,7 @@ function drawCharacter2D(o, player) {
             ctx.fillStyle = '#ffffff';
             ctx.font = '10px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(typeNames[o.type], 0, barY - 4);
+            ctx.fillText((o.elite ? '精英 ' : '') + typeNames[o.type], 0, barY - 4);
         }
     }
 
