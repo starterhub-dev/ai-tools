@@ -105,6 +105,11 @@ R4.ensureState(shotgunState);
 shotgunState.round4.weaponStock.shotgun=[0,0];
 const shotgunMerge=R4.mergeWeapon(shotgunState,'shotgun');
 const shotgunStats=R4.weaponStats(shotgunState);
+const noDowngradeState={weapon:2,campLevel:0,inv:{scrap:0}};
+R4.ensureState(noDowngradeState);
+noDowngradeState.round4.weaponStock.pistol=[2,0,0];
+noDowngradeState.round4.weaponLevels.pistol=2;
+const noDowngradeMerge=R4.mergeWeapon(noDowngradeState,'pistol');
 const lootState={weapon:0,inv:{scrap:0}};
 R4.ensureState(lootState);
 const rareDrop=R4.addDrop(lootState,{kind:'rare',itemId:'ember-core',rarity:2},100,120);
@@ -238,7 +243,7 @@ const checks = [
   ["nightly target counts and wave counts match the approved curve", [1,2,3,4,5].every((d,i)=>R4.nightTarget(d)===[18,24,32,40,50][i]) && [1,2,3,4,5].every((d,i)=>R4.waveCount(d)===[2,2,3,3,3][i])],
   ["first two nights contain two waves of nine and twelve enemies", JSON.stringify(dayOneWaveSizes)==='[9,9]' && R4.buildWave(2,0).length===12 && R4.buildWave(2,1).length===12],
   ["day three waves total 32 and wave three includes one elite", JSON.stringify(dayThreeWaveSizes)==='[10,11,11]' && dayThreeWave.filter(z=>z.elite&&z.type==='brute').length===1],
-  ["day five wave three has one elite and 17 queued enemies", dayFiveThirdWave.length===17 && dayFiveThirdWave.filter(z=>z.elite).length===1],
+  ["day five wave three has one elite and 17 queued enemies", dayFiveThirdWave.length===17 && dayFiveThirdWave.filter(z=>z.elite).length===1 && characterSource.includes("o.elite") && characterSource.includes("rgba(192, 132, 252, 0.9)")],
   ["night scheduler starts wave one immediately and schedules wave two at 25 seconds", firstWaveState.waveIndex===1 && spawnEvents.length===2 && secondWaveState.waveIndex===2],
   ["spawn points follow deterministic eight-direction sectors", deterministicSpawnPoint.sector===0 && deterministicSpawnPoint.x===1560 && deterministicSpawnPoint.y===950],
   ["ordinary kill rarity weights are white 65 blue 28 purple 7", R4.rollRarity('kill',()=>0.64)===0 && R4.rollRarity('kill',()=>0.65)===1 && R4.rollRarity('kill',()=>0.93)===2],
@@ -248,7 +253,8 @@ const checks = [
   ["seven rare item definitions are present", Object.keys(R4.RARE_ITEMS).length===7],
   ["normal kill and chest weapon-part chances are configurable", R4.CONFIG.PART_KILL_CHANCE===0.08 && R4.CONFIG.PART_CHEST_CHANCE===0.35],
   ["pistol merge +1 applies damage, fire-rate and magazine bonuses", pistolMergeOne.ok && pistolMergeOne.to===1 && pistolPlusOneStats.damage===55 && pistolPlusOneStats.fireRate===1.08 && pistolPlusOneStats.magSize===8],
-  ["shotgun merge +1 applies 1.3 damage and +1 magazine", shotgunMerge.ok && shotgunStats.damage===39 && shotgunStats.magSize===5],
+  ["shotgun merge +1 applies 1.3 damage and +1 magazine without an unrequested fire-rate bonus", shotgunMerge.ok && shotgunStats.damage===39 && shotgunStats.magSize===5 && shotgunStats.fireRate===1],
+  ["merging lower-grade copies never downgrades an equipped higher-grade weapon", noDowngradeMerge.ok && noDowngradeState.round4.weaponLevels.pistol===2],
   ["three firearm part slots install and a fourth is rejected", partOne.ok && partTwo.ok && partThree.ok && !partFour.ok && partStats.damage===56 && partStats.magSize===10 && partStats.critChance===0.2],
   ["rare-item pickup activates the item and duplicate pickup salvages scrap", rarePickup.ok && R4.hasRare(lootState,'ember-core') && duplicatePickup.duplicate && lootState.inv.scrap===2],
   ["old version-one saves gain round-four defaults without a schema bump", oldRoundThreeSave.version===1 && oldRoundThreeSave.round4.version===1 && oldRoundThreeSave.round4.weaponStock.pistol.includes(0)],
