@@ -16,6 +16,9 @@ const characterSource = fs.readFileSync("games/last-light/character-2p5d.js", "u
 const environmentSource = fs.readFileSync("games/last-light/environment-2p5d.js", "utf8");
 const spriteSource = fs.readFileSync("games/last-light/sprite-atlas.js", "utf8");
 const spriteManifest = JSON.parse(fs.readFileSync("games/last-light/assets/sprites.json", "utf8"));
+const spriteSheetA = fs.readFileSync("games/last-light/assets/sprites-a.webp");
+const spriteSheetB = fs.readFileSync("games/last-light/assets/sprites-b.webp");
+const isWebP = bytes => bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
 new vm.Script(characterSource, { filename: "character-2p5d.js" });
@@ -183,14 +186,14 @@ const checks = [
   ["AmmoSystem default magazine is seven rounds", new Ember.AmmoSystem().magSize === 7],
   ["AmmoSystem fires exactly seven rounds and completes a 1.2s reload", sevenShotsFire && eighthShotBlocked && reloadStarted && reloadFinished && ammoProbe.ammo === 7],
   ["Ember special spawn selector respects per-type caps", cappedSpawn === "normal" && firstAvailableSpecial === "bomber"],
-  ["damage renderer converts world coordinates into camera coordinates", juiceSource.includes("drawDamageNumbers(ctx, offsetX = 0, offsetY = 0)") && juiceSource.includes("d.x - offsetX") && source.includes("juice.drawDamageNumbers(ctx,camera.x,camera.y)")],
+  ["damage labels stay in world coordinates under the camera transform", juiceSource.includes("drawDamageNumbers(ctx)") && juiceSource.includes("ctx.translate(d.x, d.y)") && source.includes("juice.drawDamageNumbers(ctx)") && !source.includes("juice.drawDamageNumbers(ctx,camera.x,camera.y)")],
   ["melee and firearm hits both spawn visible damage labels", source.includes("floating(target.x,target.y-24") && source.includes("if(!gun)consumeDurability(1)") && source.includes("juice.spawnDamageNumber")],
   ["enemy resource loot spawns on the ground before inventory credit", source.includes("function spawnGroundDrop(resource,amount,x,y)") && source.includes("spawnGroundDrop('scrap'") && source.includes("spawnGroundDrop(drop.type,amount") && source.includes("if(d.resource){gain(d.resource,d.amount")],
   ["ground drops have a visible pickup delay and finite lifetime", source.includes("pickupDelay:.45") && source.includes("d.pickupDelay=Math.max(0,(d.pickupDelay||0)-dt)") && source.includes("d.life-=dt")],
   ["rare drops retain rarity metadata and render light pillars", source.includes("type:'rare'") && source.includes("const rare=!!d.key") && source.includes("createLinearGradient(d.x,d.y-62,d.x,d.y)")],
-  ["safe-prep countdown updates every animation frame and clamps at zero", source.includes("function updateSafePrepWarning()") && source.includes("remaining>.05") && source.includes("updateSafePrepWarning();draw();")],
+  ["safe-prep countdown clamps at zero, clears paused UI and ends at 60 seconds", source.includes("function updateSafePrepWarning()") && source.includes("remaining>0") && source.includes("Math.ceil(remaining)") && source.includes("updateSafePrepWarning();draw();") && source.includes("s.spawn>=40&&s.zombies.length<2&&s.elapsed>=60")],
   ["camera follows player beyond all four map edges", source.includes("camera.x=s.p.x-vw/2;camera.y=s.p.y-vh/2") && source.includes("camera.x=state.p.x-vw/2;camera.y=state.p.y-vh/2") && !source.includes("camera.x=clamp(s.p.x-vw/2")],
-  ["camp safe zone is checked before acid and suicide attacks", source.indexOf("let cx=home.x+27,cy=home.y+8,radius=") < source.indexOf("if(z.type==='acid'&&Math.random()<dt*5") && source.includes("playerProtected&&d<48")],
+  ["camp safe zone repels enemies before special attacks and blocks acid projectiles", source.indexOf("let cx=home.x+27,cy=home.y+8,radius=") < source.indexOf("if(z.type==='acid'&&Math.random()<dt*5") && source.includes("protectPlayer=playerProtected&&d<attackRange") && source.includes("if(!campProtected&&acidResistTimer<=0&&hurtTimer<=0)")],
   ["weapon durability bases are 60, 80, 120 and 100", source.includes("DURABILITY_BASE={铁棍:60,石斧:80,手枪:120,霰弹枪:100}")],
   ["weapon durability consumes one point on hit, shot and gathering", source.includes("consumeDurability(1);let v=state.inv") && source.includes("state.magazine=ammoSystem.ammo;gunRecoil=8;consumeDurability(1)") && source.includes("if(!gun)consumeDurability(1)")],
   ["weapon break removes the item and falls back safely", source.includes("state.weapons.splice(index,1)") && source.includes("state.activeWeapon=-1;state.weapon=0")],
@@ -205,13 +208,15 @@ const checks = [
   ["building mode supports continuous placement and Esc exit", source.includes("buildMode=true") && source.includes("placeBuildingAt(buildCursor.x,buildCursor.y)") && source.includes("if(buildMode){buildMode=false;paused=false")],
   ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
   ["player is included in foot-y actor sorting", source.includes("actors.push({y:p.y") && source.includes("actors.sort((a,b)=>a.y-b.y)")],
-  ["sprite atlas manifest contains all 64 supplied sprite names", Object.keys(spriteManifest.sprites).length===64 && spriteManifest.cell===40],
+  ["sprite atlas manifest contains all 64 supplied sprite names", Object.keys(spriteManifest.sprites).length===64 && spriteManifest.cell===64],
   ["sprite atlas preloads asynchronously and exposes procedural fallback", spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("g.LastLightSprites&&g.LastLightSprites.draw")],
   ["ground textures use grass, dirt, concrete and asphalt tiles", ["tile-grass","tile-dirt","tile-concrete","tile-asphalt"].every(name=>environmentSource.includes(name))],
   ["inventory and crafting panels render sprite icons", source.includes("function itemIcon(name,size=22)") && source.includes("renderItemIcons($('resources'))") && source.includes("item-part-barrel")],
   ["barrels, car wrecks and workbench use their supplied sprites", ["env-barrel","env-car-wreck","env-workbench"].every(name=>environmentSource.includes(name)) && source.includes("LastLightEnvironment.prop(ctx,prop)")],
-  ["map props are saved and migrated for legacy saves", source.includes("props, zombies:[]") && source.includes("if(!Array.isArray(state.props))state.props=[]")],
+  ["map props are saved and migrated for legacy saves", /nodes,ruins,props,zombies:\[\]/.test(source) && source.includes("if(!Array.isArray(state.props))state.props=[]")],
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("scale=n<=0?.55") && environmentSource.includes("n<=0){this.ellipse") && environmentSource.includes("globalAlpha=n>0?1:.38")],
+  ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
+  ["sprite atlases are present as valid WebP binaries", isWebP(spriteSheetA) && isWebP(spriteSheetB) && spriteSheetA.length>10000 && spriteSheetB.length>10000],
   ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
 ];
 for (const [name, ok] of checks) assert.equal(ok, true, name);
