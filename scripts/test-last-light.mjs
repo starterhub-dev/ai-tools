@@ -18,8 +18,8 @@ const checks = [
   ["day 1-5 enemy caps are 3/4/5/6/7", source.includes("let cap=[3,4,5,6,7][Math.min(4,day()-1)]")],
   ["first-day contact damage is reduced", source.includes("curve=[{day:2,night:4},{day:2,night:4},{day:3,night:5},{day:3,night:6},{day:4,night:7}]")],
   ["player hurt invulnerability exists", source.includes("hurtTimer=1.05")],
-  ["camp repels enemies within safety radius", source.includes("dist(z,home)<(170+(s.campLevel>=2?20:0))") && source.includes("let safe=(170+(s.campLevel>=2?20:0))")],
-  ["camp regeneration strengthened", source.includes("dist(p,home)<150")],
+  ["camp repels enemies within safety radius", source.includes("dist(z,{x:home.x+27,y:home.y+8})<(170+(s.campLevel>=2?20:0))") && source.includes("let cx=home.x+27,cy=home.y+8")],
+  ["camp regeneration strengthened", source.includes("dist(p,{x:home.x+27,y:home.y+8})<150")],
   ["empty gun attack does not consume ammo", source.includes("hasGun&&!target")],
   ["ESC toggles pause and resume", source.includes("sessionStarted&&paused&&!dead")],
   ["full needs block consumable use", source.includes("p.hp>=99&&p.food>=99")],
@@ -35,7 +35,7 @@ const checks = [
   ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")],
   ["day two enemy cap is four", source.includes("let cap=[3,4,5,6,7][Math.min(4,day()-1)]")],
   ["day two daytime spawn interval is 28 seconds", source.includes("if(day()===2)return night()?16:28")],
-  ["camp heals and shows visible feedback", source.includes("if(s.camp&&dist(p,home)<150){let regen=2.2+(s.campLevel>=3?.8:0)") && source.includes("regen.toFixed(1)")],
+  ["camp heals and shows visible feedback", source.includes("if(s.camp&&dist(p,{x:home.x+27,y:home.y+8})<150){let regen=2.2+(s.campLevel>=3?.8:0)") && source.includes("regen.toFixed(1)")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
   ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
   ["depleted trees render as stumps", source.includes("n.stock<=0") && source.includes("c1a77a")],
@@ -68,7 +68,9 @@ const checks = [
   ["special infected have visual labels", source.includes("suicide:'自爆者',crawler:'爬行者',acid:'喷酸者'")],
   ["combat critical and kill shakes are present", source.includes("critical)shake=9") && source.includes("shake=8;floating(target.x,target.y-30,'击杀 +1'")],
   ["existing four-step tutorial and ESC/C/H controls remain", source.includes("教学 1/4") && source.includes("教学 4/4") && source.includes("k==='escape'") && source.includes("k==='c')craft()") && source.includes("k==='h')heal()")],
-  ["save key and schema remain unchanged with migration defaults", source.includes("SAVE='last-light-survival-v1'") && source.includes("if(!Number.isFinite(state.magazine))") && source.includes("if(!Number.isInteger(state.campLevel))")]
+  ["save key and schema remain unchanged with migration defaults", source.includes("SAVE='last-light-survival-v1'") && source.includes("if(!Number.isFinite(state.magazine))") && source.includes("if(!Number.isInteger(state.campLevel))")],
+  ["attack button switches to reload when magazine is empty", source.includes("s.weapon===2?(s.magazine>0?' 射击':' 换弹')")],
+  ["camp collision and healing use the exact visible ring center", source.includes("home.x+27,y:home.y+8") && source.includes("ctx.arc(27,8,170+")]
 ];
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
