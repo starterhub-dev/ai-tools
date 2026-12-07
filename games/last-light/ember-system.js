@@ -236,9 +236,9 @@
   class AmmoSystem {
     /**
      * @param {Object} opts
-     * @param {number} [opts.magSize=8]        弹匣容量
+     * @param {number} [opts.magSize=7]        弹匣容量
      * @param {number} [opts.reloadTime=1.2]   换弹时间（秒）
-     * @param {number} [opts.startAmmo=8]      初始弹匣
+     * @param {number} [opts.startAmmo=7]      初始弹匣
      */
     constructor(opts) {
       const o = opts || {};
