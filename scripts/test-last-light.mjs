@@ -44,7 +44,7 @@ const checks = [
   ["safe prep warning replaces enemy warning", source.includes("安全准备期")],
   ["tutorial enemy spawns nearby with speed fallback", source.includes("Math.cos(a)*82") && source.includes("zombieSpeed(z.type)*2.4") && source.includes("s.elapsed-(z.born||s.elapsed)>12")],
   ["hit flash and individual damage labels are visible", source.includes("target.flash=.06") && source.includes("单次 -")],
-  ["floaters persist for 1.8 seconds and render larger", source.includes("life:1.8,maxLife:1.8") && source.includes("q.life/(q.maxLife||1.8)") && source.includes("bold 15px sans-serif")],
+  ["normal floaters persist for 1.8 seconds and damage popups use the short animation", source.includes("life:damage?.4:1.8") && source.includes("q.life/(q.maxLife||1.8)") && source.includes("bold 15px sans-serif")],
   ["camp ring matches 170 base radius plus level-two bonus", source.includes("ctx.arc(27,8,170+(state.campLevel>=2?20:0)")],
   ["barricade recipe disclosure matches 120 durability", source.includes("基础路障耐久 120")],
 
