@@ -10,6 +10,25 @@ assert(open >= 0 && close > open, "Game inline script must exist");
 const source = html.slice(open + 8, close);
 new vm.Script(source, { filename: "last-light-inline.js" });
 
+// Execute the actual top-level effect-state declaration and resetTransient() in strict mode.
+// This catches undeclared transient arrays that syntax-only parsing cannot detect.
+const topLevelStateDeclaration = source.match(/^let [^\\n]+;/m)?.[0];
+const resetTransientFunction = source.match(/function resetTransient\\(\\)\\{[^\\n]*\\}/)?.[0];
+assert(topLevelStateDeclaration, "Top-level transient state declaration must exist");
+assert(resetTransientFunction, "resetTransient() must exist");
+assert.doesNotThrow(() => {
+  const isolatedContext = {
+    innerWidth: 1280,
+    innerHeight: 800,
+    W: 2400,
+    H: 1900,
+    document: { createElement: () => ({ getContext: () => ({ clearRect() {} }) }) },
+    $: () => ({ style: {}, classList: { remove() {} }, textContent: "" })
+  };
+  new vm.Script(`'use strict';\\n${topLevelStateDeclaration}\\n${resetTransientFunction}\\nresetTransient();`)
+    .runInNewContext(isolatedContext, { timeout: 1000 });
+}, "resetTransient() must run without ReferenceError in strict mode");
+
 const checks = [
   ["save key remains compatible", source.includes("SAVE='last-light-survival-v1'")],
   ["save schema remains version 1", source.includes("return {version:1,tutorialStep:0")],
