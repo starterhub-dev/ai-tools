@@ -53,6 +53,7 @@ function ensureState(state){
   r.version=1;
   if(!Number.isFinite(r.nightKey))r.nightKey=-1;
   if(!Number.isFinite(r.nightDay))r.nightDay=1;
+  if(!Number.isFinite(r.lastWaveToast))r.lastWaveToast=0;
   if(!Number.isFinite(r.nightElapsed))r.nightElapsed=0;
   if(!Number.isFinite(r.waveIndex))r.waveIndex=0;
   if(!Array.isArray(r.waveQueue))r.waveQueue=[];
@@ -109,7 +110,7 @@ function updateSpawnSchedule(state,dt,isNight,day,spawnFn){
   if(isNight){
     const key=nightKey(state.minutes||0);
     if(r.nightKey!==key){
-      r.nightKey=key;r.nightDay=day;r.nightElapsed=0;r.waveIndex=0;r.waveQueue=[];r.spawnTimer=0;r.nightKills=0;
+      r.nightKey=key;r.nightDay=day;r.nightElapsed=0;r.waveIndex=0;r.waveQueue=[];r.spawnTimer=0;r.nightKills=0;r.lastWaveToast=0;
     }
     r.nightElapsed+=dt;
     const waves=waveCount(r.nightDay);
