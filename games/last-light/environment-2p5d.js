@@ -11,7 +11,7 @@
 
 function envEllipse(ctx, x, y, rx, ry, color) {
     ctx.beginPath();
-    ctx.envEllipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
     ctx.fillStyle = color;
     ctx.fill();
 }
