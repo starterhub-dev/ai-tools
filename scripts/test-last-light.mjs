@@ -757,6 +757,22 @@ assert(source.includes("食物来源：红色浆果丛（每次 +2）、物资�
 assert(source.includes("cost:{food:1,wood:1}"),"medkit recipe uses one food and one wood instead of two food");
 
 const warningFns=["formatCountdown","secondsUntilFirstNight","updateNightWarning"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+assert(source.includes("const overlapsPlayer=n.y>p.y&&dist(n,p)<66")&&source.includes("ctx.globalAlpha*=.55"),"foreground resource canopies fade near the player instead of fully occluding the sprite");
+const healLine=source.split("\n").find(line=>line.startsWith("function heal("));
+assert(healLine,"food and medkit recovery action exists");
+const healState={p:{x:10,y:20,hp:50,food:10,en:20},inv:{food:1,med:0},tutorialStep:3};
+const healContext={paused:false,dead:false,state:healState,toast(){},floating(){},sound(){},updateHud(){}};
+new vm.Script(healLine+"\nglobalThis.__heal=heal;").runInNewContext(healContext);
+healContext.__heal();
+assert.equal(healState.p.hp,55,"food restores five health");
+assert.equal(healState.p.food,38,"food restores twenty-eight hunger");
+assert.equal(healState.p.en,40,"food restores twenty stamina");
+assert.equal(healState.inv.food,0,"food is consumed exactly once");
+const medState={p:{x:10,y:20,hp:40,food:10,en:20},inv:{food:1,med:1},tutorialStep:3};
+healContext.state=medState;healContext.__heal();
+assert.equal(medState.p.hp,80,"emergency kit remains the large forty-health heal");
+assert.equal(medState.inv.med,0,"emergency kit is consumed when available");
+assert.equal(medState.inv.food,1,"food is not consumed when the emergency kit is selected");
 const recoveryStart=source.indexOf("function updateRecovery(dt){"),recoveryEnd=source.indexOf("\nfunction resolveZombieBite",recoveryStart);
 assert(recoveryStart>=0&&recoveryEnd>recoveryStart,"recovery helper is independently testable");
 const recoveryFn=source.slice(recoveryStart,recoveryEnd);
