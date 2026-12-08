@@ -115,7 +115,7 @@ const checks = [
   ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
   ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")],
   ["day two active infected cap is six", source.includes("cap:Math.min(9,4+day())") && Math.min(9,4+2) === 6],
-  ["daytime roamers use the 40-second timer and special-aware spawn path", source.includes("state.spawn<40") && source.includes("updateDayRoamers(dt)")],
+  ["daytime roamers use the 40-second timer and special-aware spawn path", source.includes("state.spawn<(ow?ow.CONFIG.spawnEvery:40)") && source.includes("updateDayRoamers(dt)")],
   ["camp heals at revised rate and shows visible feedback", source.includes("CAMPFIRE_HEAL_RADIUS") && source.includes("CAMPFIRE_HEAL_RATE") && source.includes("regen.toFixed(1)")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
   ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
@@ -461,6 +461,30 @@ assert.equal(victim.hp,100,"melee does not damage on windup frame");
 biteContext.__bite(biter,victim,.17);
 assert.equal(victim.hp,98,"melee damage resolves on the delayed hit frame");
 assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
+
+const openWorldSource = fs.readFileSync(new URL("../games/last-light/open-world-ai.js", import.meta.url), "utf8");
+const aiContext = { window: {}, Math };
+new vm.Script(openWorldSource).runInNewContext(aiContext);
+const AI = aiContext.window.LastLightOpenWorld;
+assert.equal(AI.CONFIG.maxZombies, 100, "world population cap must be 100");
+assert.equal(AI.CONFIG.sightNight, Math.round(AI.CONFIG.sightDay * .55), "night sight must be about 55 percent of daytime sight");
+assert.deepEqual(JSON.parse(JSON.stringify(AI.CONFIG.noise)), {walk:60,gather:140,melee:180,gun:520}, "noise radii must match synthesis pack");
+let probe = {x:0,y:0}, target = {x:250,y:0};
+let p = AI.updateZombie(probe,target,.4,{night:false});
+assert.equal(p.state,"alert","visible player first creates alert state");
+p = AI.updateZombie(probe,target,.4,{night:false});
+assert.equal(p.state,"chase","alert accumulation transitions to chase");
+target = {x:1000,y:0};
+p = AI.updateZombie(probe,target,3.6,{night:false});
+assert.equal(p.state,"wander","lost target returns to wandering after 3.5 seconds");
+AI.emitNoise(0,0,"walk");
+assert(AI.CONFIG.noise.gun>AI.CONFIG.noise.melee && AI.CONFIG.noise.melee>AI.CONFIG.noise.gather && AI.CONFIG.noise.gather>AI.CONFIG.noise.walk,"gunfire is the loudest noise source");
+assert(source.includes("ow?ow.randomSpawnPoint") && source.includes("ow?ow.chooseSpecial"),"random world spawn and weighted special selection are integrated");
+assert(source.includes("state.zombies.length>=(ow?ow.CONFIG.maxZombies:100)") && source.includes("Math.min(cfg.cap,typeof LastLightOpenWorld"),"ordinary and event spawns respect shared population cap");
+assert(source.includes("LastLightOpenWorld.updateZombie") && source.includes("LastLightOpenWorld.emitNoise(p.x,p.y,gun?'gun':'melee')"),"perception AI and gun/melee noise are wired into gameplay");
+assert(source.includes("camera.x=clamp(camera.x+") && source.includes("camera.y=clamp(camera.y+"),"camera is clamped to map boundaries");
+assert(source.includes("state.hordeWarningTimer=8") && source.includes("state.hordeEventActive=true"),"horde event has an advance warning");
+
 
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
