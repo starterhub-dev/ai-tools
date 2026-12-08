@@ -993,7 +993,7 @@ assert(recipeHelperStart>=0&&recipeHelperEnd>recipeHelperStart,"recipe validatio
 const recipeHelperSource=source.slice(recipeHelperStart,recipeHelperEnd);
 const recipeState={inv:{food:0,wood:6,med:2},builds:0,crafts:0};
 const recipeMessages=[];let recipeRefreshes=0,recipeSaves=0;
-const recipeContext={state:recipeState,recipes:[{name:"急救包 ×1",cost:{food:1,wood:1},ok:()=>true,apply(){recipeState.inv.med++},scoreType:"craft"}],
+const recipeContext={dead:false,state:recipeState,recipes:[{name:"急救包 ×1",cost:{food:1,wood:1},ok:()=>true,apply(){recipeState.inv.med++},scoreType:"craft"}],
  labels:{food:"食物",wood:"木材"},RESOURCE_SPRITES:{food:"food",wood:"wood"},itemIcon:()=>"",toast:m=>recipeMessages.push(m),craft:()=>{recipeRefreshes++},sound(){},save(){recipeSaves++},updateHud(){},ammoSystem:null};
 new vm.Script(recipeHelperSource+"\nglobalThis.__recipeReason=recipeReason;globalThis.__recipeButton=recipeButton;globalThis.__craftRecipe=craftRecipe;").runInNewContext(recipeContext);
 assert(recipeContext.__recipeReason(recipeContext.recipes[0],0).includes("食物 缺 1"),"recipe panel reports the exact missing food amount");
