@@ -479,7 +479,7 @@ p = AI.updateZombie(probe,target,3.6,{night:false});
 assert.equal(p.state,"wander","lost target returns to wandering after 3.5 seconds");
 AI.emitNoise(0,0,"walk");
 assert(AI.CONFIG.noise.gun>AI.CONFIG.noise.melee && AI.CONFIG.noise.melee>AI.CONFIG.noise.gather && AI.CONFIG.noise.gather>AI.CONFIG.noise.walk,"gunfire is the loudest noise source");
-assert(source.includes("LastLightOpenWorld.randomSpawnPoint") && source.includes("LastLightOpenWorld.chooseSpecial"),"random world spawn and weighted special selection are integrated");
+assert(source.includes("ow?ow.randomSpawnPoint") && source.includes("ow?ow.chooseSpecial"),"random world spawn and weighted special selection are integrated");
 assert(source.includes("state.zombies.length>=(ow?ow.CONFIG.maxZombies:100)") && source.includes("Math.min(cfg.cap,typeof LastLightOpenWorld"),"ordinary and event spawns respect shared population cap");
 assert(source.includes("LastLightOpenWorld.updateZombie") && source.includes("LastLightOpenWorld.emitNoise(p.x,p.y,gun?'gun':'melee')"),"perception AI and gun/melee noise are wired into gameplay");
 assert(source.includes("camera.x=clamp(camera.x+") && source.includes("camera.y=clamp(camera.y+"),"camera is clamped to map boundaries");
