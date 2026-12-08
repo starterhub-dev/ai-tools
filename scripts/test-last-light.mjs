@@ -347,7 +347,7 @@ const poisonedLethal=runPoisonAttack(20);
 assert.equal(poisonedLethal.kills.length,1,"lethal poison weapon strike uses the common kill path");
 assert.equal(poisonedLethal.target.poisonTimer,undefined,"already lethal target is not assigned a useless poison timer");
 
-const saveStart=source.indexOf("function save(){"),saveEnd=source.indexOf("\\nfunction resetTransient",saveStart);
+const saveStart=source.indexOf("function save(){"),saveEnd=source.indexOf("\nfunction resetTransient",saveStart);
 assert(saveStart>=0&&saveEnd>saveStart,"save() can be isolated for runtime serialization verification");
 const saveFunction=source.slice(saveStart,saveEnd);
 let savedJson="";
@@ -358,7 +358,7 @@ const savedState=JSON.parse(savedJson);
 assert.equal(savedState.zombies[0].anim,undefined,"saved infected omit runtime animation state");
 assert.equal(savedState.p.anim,undefined,"saved player omits runtime animation state");
 
-const beginStart=source.indexOf("function begin(s){"),beginEnd=source.indexOf("\\nfunction modal",beginStart);
+const beginStart=source.indexOf("function begin(s){"),beginEnd=source.indexOf("\nfunction modal",beginStart);
 assert(beginStart>=0&&beginEnd>beginStart,"begin() can be isolated for save migration verification");
 const beginFunction=source.slice(beginStart,beginEnd);
 function runBeginProbe(probeState){
@@ -387,7 +387,7 @@ const fullMagazineContext=runBeginProbe(fullMagazineSave);
 assert.equal(fullMagazineSave.reloadTimer,0,"stale reload timer is cleared when the magazine is full");
 assert.equal(fullMagazineContext.ammoSystem.reloading,false,"AmmoSystem does not remain stuck in a reload state with a full magazine");
 
-const damageStart=source.indexOf("function damageBarricade("),damageEnd=source.indexOf("\\nfunction resolveZombieBite",damageStart);
+const damageStart=source.indexOf("function damageBarricade("),damageEnd=source.indexOf("\nfunction resolveZombieBite",damageStart);
 assert(damageStart>=0&&damageEnd>damageStart,"barricade damage helper can be isolated for feedback verification");
 const damageFunction=source.slice(damageStart,damageEnd);
 const barricadeEvents=[];
