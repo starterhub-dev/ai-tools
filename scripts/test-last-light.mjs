@@ -480,6 +480,15 @@ assert(source.includes("LastLightAnimation.trigger(target,'hurt')") && source.in
 assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.includes("gunRecoil=4"), "firearm action applies four-pixel recoil");
 assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && !characterSource.includes("ctx.filter"), "character renderer leaves hit flash to the single JuiceFX boundary");
 assert(source.includes("function drawSpitCharge(c,o)") && source.includes("drawSpitCharge(ctx,o)"), "acid spitter renders a charge outline during spit windup");
+const spitChargeFunction=source.match(/function drawSpitCharge\\(c,o\\)\\{[^\\n]*\\}/)?.[0];
+assert(spitChargeFunction,"acid charge outline function can be isolated for visual timing test");
+const chargeCalls=[];
+const chargeContext={window:{LastLightAnimation:{config:{acid:{spitWindup:.18}}}},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),Math};
+new vm.Script(spitChargeFunction+"\\nglobalThis.__drawSpitCharge=drawSpitCharge;").runInNewContext(chargeContext);
+const chargeCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(...args){chargeCalls.push(["ellipse",...args]);},arc(...args){chargeCalls.push(["arc",...args]);},stroke(){}};
+assert.equal(chargeContext.__drawSpitCharge(chargeCanvas,{type:"acid",x:10,y:20,spitWindup:.09}),true,"acid windup draws its outline while charging");
+assert(chargeCalls.some(c=>c[0]==="ellipse")&&chargeCalls.some(c=>c[0]==="arc"),"acid charge draws both a body ring and a filling progress arc");
+assert.equal(chargeContext.__drawSpitCharge(chargeCanvas,{type:"acid",x:10,y:20,spitWindup:0}),false,"acid charge outline disappears after projectile release");
 assert(walkFrameSource.includes("assets/walk-v2/manifest.json") && walkFrameSource.includes("player-sheet.webp") && walkFrameSource.includes("ctx.scale(-1,1)"),
   "walk-v3 player sheet, legacy manifest and mirrored side fallback remain wired");
 assert(isWebP(playerWalkSheet), "player walk-v3 sheet is a valid WebP asset");
