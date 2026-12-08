@@ -168,7 +168,7 @@ const checks = [
   ["ESC toggles pause and resume", source.includes("sessionStarted&&paused&&!dead")],
   ["full needs block consumable use", source.includes("p.hp>=99&&p.food>=99")],
   ["stamina sprint uses a persistent toggle", source.includes("sprintToggle&&p.en>8") && source.includes("sprintToggle=!sprintToggle")],
-  ["food drain is configured at 0.30 per second", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.30],
+  ["food drain is slowed to 0.18 per second so one full meter lasts beyond the first daylight", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.18 && 100-Ember.CONSTANTS.HUNGER_RATE*270>50],
   ["fixed crafting recipe disclosure", source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
   ["handgun recipe is fixed at scrap 7 + wood 4 and damage 48", source.includes("cost:{scrap:7,wood:4}") && source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
   ["barricade recipe and durability are fixed at 90", source.includes("cost:{wood:5,stone:2}") && source.includes("固定配方：木材 5、石料 2 · 耐久 90") && source.includes("BARRICADE_HP") && Ember.CONSTANTS.BARRICADE_HP === 90],
@@ -201,7 +201,7 @@ const checks = [
 
   ["day health curve is 48, 48, 58, 64, 70", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).hp === [48,48,58,64,70][i])],
   ["speed multiplier curve is 100, 102, 105, 108, 110 percent", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).speedMul === [1,1.02,1.05,1.08,1.10][i])],
-  ["food kill drop probability is ten percent", emberSource.includes("r() < 0.10") && Ember.CONSTANTS.FOOD_DROP_CHANCE === 0.10],
+  ["food kill drop probability is raised to twenty-five percent", emberSource.includes("r() < 0.25") && Ember.CONSTANTS.FOOD_DROP_CHANCE === 0.25],
   ["enemy and crate ammo drops are fixed at one round", Ember.rollDrops("normal",()=>0.99)[0].amount === 1 && Ember.rollDrops("bomber",()=>0)[0].amount === 1 && source.includes("let a=1+Math.floor(rand(0,3)),b=1;")],
   ["base magazine starts at seven and legacy eight-round saves migrate", source.includes("magazine:7,magCapacity:7") && source.includes("state.magCapacity===8") && Ember.CONSTANTS.MAG_SIZE === 7],
   ["reload duration is 1.2 seconds and consumes reserve through AmmoSystem", source.includes("Ember.CONSTANTS.RELOAD_TIME") && source.includes("state.magazine+=take;state.inv.ammo-=take")],
@@ -250,7 +250,7 @@ const checks = [
   ["death animation uses one actor deathElapsed clock for fall, corpse fade and removal", source.includes("deathProgress:anim.deathProgress||0") && source.includes("deathAlpha:anim.deathAlpha??1") && source.includes("corpses=corpses.filter(c=>c.actor&&(c.actor.anim?.deathAlpha??1)>0)") && !source.includes("c.life-=dt") && characterSource.includes("death*Math.PI/2")],
   ["new visual effects stay outside the version-1 saved state", source.includes("hitSquashValues=new WeakMap()") && source.includes("playerFlashTimer=0") && !source.includes("p.flash") && !source.includes("p.hitSquash") && !source.includes("o.hitSquash")],
   ["sprite loader and gameplay modules load before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./sprite-atlas.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
-  ["Ember day five is the intended peak", Ember.getDayConfig(5).maxOnScreen === 7 && Ember.getDayConfig(5).hp === 70 && Ember.getDayConfig(5).dmgNight === 7 && Ember.getDayConfig(5).speedMul === 1.10 && JSON.stringify(Ember.getDayConfig(5).specialCaps) === JSON.stringify({bomber:2,crawler:4,spitter:2})],
+  ["Ember day five retains its health and speed curve while contact damage stays at thirteen", Ember.getDayConfig(5).maxOnScreen === 7 && Ember.getDayConfig(5).hp === 70 && Ember.getDayConfig(5).dmgDay === 13 && Ember.getDayConfig(5).dmgNight === 13 && Ember.getDayConfig(5).speedMul === 1.10 && JSON.stringify(Ember.getDayConfig(5).specialCaps) === JSON.stringify({bomber:2,crawler:4,spitter:2})],
   ["day six extrapolates beyond the fixed table", Ember.getDayConfig(6).maxOnScreen === 8 && Ember.getDayConfig(6).hp === 76],
   ["spitter uses 200px range, 6 damage, 2.8s interval and 0.4s acid resistance", Ember.SPECIAL_TYPES.spitter.range === 200 && Ember.SPECIAL_TYPES.spitter.acidDamage === 6 && Ember.SPECIAL_TYPES.spitter.fireInterval === 2.8 && Ember.SPECIAL_TYPES.spitter.acidResistTime === 0.4 && source.includes("acidResistTimer=Ember.SPECIAL_TYPES.spitter.acidResistTime")],
   ["crawler vault slows to 110 percent for half a second", Ember.SPECIAL_TYPES.crawler.vaultSpeedMul === 1.10 && Ember.SPECIAL_TYPES.crawler.vaultDuration === 0.5 && source.includes("z.vaultTimer=Ember.SPECIAL_TYPES.crawler.vaultDuration")],
@@ -291,10 +291,10 @@ const checks = [
   ["six zombie classes have original 4x4 directional walk sprite sheets", zombieWalkTypes.length===6 && zombieWalkTypes.every(type=>zombieWalkSheets[type].includes('width="256" height="256"') && (zombieWalkSheets[type].match(/<g transform=/g)||[]).length===32)],
   ["walk-frame loader uses four-phase zombie sheets before legacy fallback", fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("zombieTypes=['walker','runner','suicide','crawler','acid','brute']") && fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("phase*64,row*64,64,64") && fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("zombieSheetStatus")],
   ["all six infected classes have a four-phase loader route", fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("if(zombieTypes.includes(type))return 4") && ["walker","runner","suicide","crawler","acid","brute"].every(type=>fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("'"+type+"'"))],
-  ["first-day daylight lasts 4.5 real minutes and first night spans six minutes", source.includes("11*60/270") && source.includes("11*60/360") && source.includes("day()===1?firstDayRate:6")],
-  ["first night is exactly two waves of three non-elite infected", source.includes("if(day()===1)return{waves:2,cap:3,total:6}") && source.includes("firstNightStarted=true;state.hordeEventActive=true") && source.includes("elite:dayNumber>1&&w.wave===cfg.waves&&i===count-1")],
+  ["first-day daylight lasts 4.5 real minutes and first night remains six minutes across midnight", source.includes("11*60/270") && source.includes("11*60/360") && source.includes("day()===1||firstNightActive()") && source.includes("wasNight&&!night()")],
+  ["first night is two waves with three total infected and a two-enemy active cap", source.includes("if(day()===1||firstNightActive())return{waves:2,cap:2,total:3}") && source.includes("firstNightStarted=true;state.firstNightComplete=false;state.firstNightWarning=false;state.hordeEventActive=true") && source.includes("waveDay=firstNightActive()?1:day()") && source.includes("elite:dayNumber>1&&w.wave===cfg.waves&&i===count-1")],
   ["legacy day-one saves still trigger the first night when they reach 19:00", source.includes("state.firstNightStarted=day()>1")],
-  ["all day-one contact types use 13 damage including crawler bonus suppression", source.includes("cfg.dmgNight+(day()===1?0:Ember.SPECIAL_TYPES.crawler.nightBonusDmg)") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13],
+  ["first night contact damage is seven, while daytime and later contact damage stay thirteen", source.includes("firstNightActive()?7:13") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13 && Ember.SPECIAL_TYPES.crawler.nightBonusDmg===0],
   ["visible gunfire sound-wave ring is drawn from AI noise events", source.includes("LastLightOpenWorld?.getNoises") && source.includes("n.kind==='gun'") && source.includes("ctx.arc(n.x,n.y,n.radius*progress")],
   ["building generator provides two of each of four types with interior loot", buildingSource.includes("const types=['house','shop','warehouse','clinic','house','shop','warehouse','clinic']") && buildingSource.includes("function drawInterior") && buildingSource.includes("function takeLoot")],
   ["building enter and exit keep indoor infected scoped to their building", buildingSource.includes("function enter(state,id)") && buildingSource.includes("function exit(state)") && buildingSource.includes("z.dormant=z.buildingId!==b.id")],
@@ -492,7 +492,7 @@ let daySpawnCalls = 0;
 const dayRoamerContext = {
   state: { spawn: 39.99, elapsed: 100, zombies: [], insideBuildingId: null },
   activeZombies: () => [],
-  night: () => false, spawn() { daySpawnCalls++; }
+  day: () => 2, night: () => false, spawn() { daySpawnCalls++; }
 };
 new vm.Script(dayRoamerFunction + "\nglobalThis.__updateDayRoamers=updateDayRoamers;").runInNewContext(dayRoamerContext);
 dayRoamerContext.__updateDayRoamers(0.02);
@@ -663,12 +663,12 @@ assert(source.includes("ctx.ellipse(p.x,p.y+2,26,8") &&
 
 
 /* P0: execute the same interaction selector used by the HUD and both input routes. */
-const p0Fns=["interactionTarget","interactionHint","interact","interactRadio"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+const p0Fns=["nearestBerryBush","interactionTarget","interactionHint","interact","interactRadio"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
 assert(p0Fns.every(Boolean),"P0 interaction functions are present");
 const p0Calls=[],p0Buttons={},p0Home={x:1000,y:1000};
 const p0Context={
   window:{LastLightBuildings:{getInteractionTarget:()=>null}},
-  state:{p:{x:1108,y:1034},camp:true,campLevel:1,dailyTask:{day:1,status:"available",type:"scrap",goal:5,progress:0}},
+  state:{p:{x:1108,y:1034},nodes:[],camp:true,campLevel:1,dailyTask:{day:1,status:"available",type:"scrap",goal:5,progress:0}},
   home:p0Home,paused:false,dead:false,
   dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
   nearestNode:()=>({type:"tree"}),kinds:{tree:{name:"木材"}},
@@ -872,7 +872,8 @@ const biteEnd = source.indexOf("\nfunction attack(", biteStart);
 const biteFn = biteStart >= 0 && biteEnd > biteStart ? source.slice(biteStart, biteEnd) : "";
 assert(biteFn, "bite resolver can be isolated for timing test");
 const biteContext = {
- Ember:{getDayConfig:()=>({dmgDay:2,dmgNight:4}),SPECIAL_TYPES:{crawler:{nightBonusDmg:2}},CONSTANTS:{PLAYER_IFRAME:1.05}},
+ Ember:{getDayConfig:()=>({dmgDay:13,dmgNight:13}),SPECIAL_TYPES:{crawler:{nightBonusDmg:0}},CONSTANTS:{PLAYER_IFRAME:1.05}},
+ firstNightActive:()=>false,
  hurtTimer:0,playerFlashTimer:0,night:()=>false,day:()=>1,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
  LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},window:{LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}}},
  juice:{triggerDamageVignette(){}},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
@@ -882,7 +883,7 @@ const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
 biteContext.__bite(biter,victim,.016);
 assert.equal(victim.hp,100,"melee does not damage on windup frame");
 biteContext.__bite(biter,victim,.17);
-assert.equal(victim.hp,98,"melee damage resolves on the delayed hit frame");
+assert.equal(victim.hp,87,"daytime contact damage resolves at thirteen on the delayed hit frame");
 assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
 
 const openWorldSource = fs.readFileSync(new URL("../games/last-light/open-world-ai.js", import.meta.url), "utf8");
