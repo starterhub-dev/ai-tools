@@ -171,7 +171,7 @@ const checks = [
   ["acid infected emits animated toxic gas particles", source.includes("z.type==='acid'&&Math.random()<dt*5") && source.includes("color:'#a8df73'")],
   ["explosions trigger their own impact sound", source.includes("sound(75,.22,'sawtooth')")],
   ["environment objects use the supplied tree, rock, bush, crate and ruin sprites", ["env-tree-green","env-rock","env-bush","env-crate","env-ruin-wall"].every(name=>environmentSource.includes(name))],
-  ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("Math.sin(phase)*2.4") && characterSource.includes("el(-8,-5-step,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-step")],
+  ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("anim.bob||0") && characterSource.includes("el(-8,-5-step,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-step")],
   ["hit squash uses a damped spring and bounded 1.12 by 0.88 scale", source.includes("w=55,zeta=.9") && characterSource.includes("1+.12*squash") && characterSource.includes("1-.12*squash")],
   ["2.5D weapon sprite receives recoil from the existing combat state", characterSource.includes("24-(anim.recoil||0)") && source.includes("recoil:gunRecoil")],
   ["gather tool swings at 10Hz through the 2.5D renderer", characterSource.includes("Math.sin((.3-anim.gather)*Math.PI*20)*.61") && source.includes("gather:gatherAnim")],
