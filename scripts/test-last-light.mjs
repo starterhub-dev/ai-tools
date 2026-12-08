@@ -124,7 +124,7 @@ const checks = [
   ["berry bushes use the supplied environment sprite", environmentSource.includes("env-bush")],
   ["safe prep warning replaces enemy warning", source.includes("安全准备期")],
   ["tutorial enemy spawns nearby with speed fallback", source.includes("Math.cos(a)*82") && source.includes("zombieSpeed(z.type)*2.4") && source.includes("s.elapsed-(z.born||s.elapsed)>12")],
-  ["hit flash and individual damage labels are visible", source.includes("target.flash=.06") && source.includes("单次 -")],
+  ["hit flash and individual damage labels are visible", source.includes("target.flash=.11") && source.includes("单次 -")],
   ["normal floaters persist for 1.8 seconds and damage popups use JuiceFX", source.includes("life:1.8,maxLife:1.8") && juiceSource.includes("life: 0.75") && source.includes("juice.spawnDamageNumber")],
   ["camp ring matches revised 150px base radius plus level-two bonus", source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS+(state.campLevel>=2?20:0)")],
   ["barricade recipe disclosure matches 90 durability", source.includes("基础路障耐久 90")],
