@@ -72,7 +72,15 @@ function getProfile(tool,profiles){
   ];
 }
 
-const BUILD_DATE=new Date().toISOString().slice(0,10);
+const legacySitemapXml=fs.readFileSync(path.join(ROOT,"sitemap.xml"),"utf8");
+const legacySitemapEntries=[...legacySitemapXml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)]
+  .map(match=>({loc:match[1],lastmod:match[2]}));
+const legacyLastmodByLoc=new Map(legacySitemapEntries.map(entry=>[entry.loc,entry.lastmod]));
+function controlLastmod(loc){
+  const value=legacyLastmodByLoc.get(loc);
+  if(!value) throw new Error("Split sitemap URL is missing from legacy control sitemap: "+loc);
+  return value;
+}
 const tools=parseTools(APP);
 if(!tools.length) throw new Error("No tools found");
 const profiles=parseProfiles(DATA);
@@ -84,11 +92,11 @@ fs.mkdirSync(outRoot,{recursive:true});
 const used=new Set();
 // Keep the legacy sitemap.xml as an untouched control. Generate two independent
 // sitemaps: tool detail pages + the tutorial directory, and base landing pages.
-const sitemapTools=[{loc:SITE+"tutorials/",lastmod:BUILD_DATE}];
+const sitemapTools=[{loc:SITE+"tutorials/",lastmod:controlLastmod(SITE+"tutorials/")}];
 const sitemapBase=[
-  {loc:SITE,lastmod:BUILD_DATE},
-  {loc:SITE+"ai-lab/",lastmod:BUILD_DATE},
-  {loc:SITE+"news/",lastmod:BUILD_DATE}
+  {loc:SITE,lastmod:controlLastmod(SITE)},
+  {loc:SITE+"ai-lab/",lastmod:controlLastmod(SITE+"ai-lab/")},
+  {loc:SITE+"news/",lastmod:controlLastmod(SITE+"news/")}
 ];
 
 for(const tool of tools){
@@ -150,7 +158,7 @@ for(const tool of tools){
   const dir=path.join(outRoot,slug);
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,"index.html"),html);
-  sitemapTools.push({loc:canonical,lastmod:BUILD_DATE});
+  sitemapTools.push({loc:canonical,lastmod:controlLastmod(canonical)});
 }
 
 function renderSitemap(items){
