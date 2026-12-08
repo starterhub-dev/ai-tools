@@ -959,7 +959,7 @@ const biteContext = {
  firstNightActive:()=>false,
  hurtTimer:0,playerFlashTimer:0,night:()=>false,day:()=>1,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
  LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},window:{LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}}},
- juice:{triggerDamageVignette(){}},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
+ juice:{triggerDamageVignette(){}},showDamageDirection(){},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
 };
 new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
 const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
