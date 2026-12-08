@@ -398,5 +398,16 @@ assert(source.includes("$('near').textContent=interactionHint(interactionTarget(
 assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div><div id="resources"><\/div><\/div>/.test(html),"hints and resources share one flow container");
 assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
 
+
+assert(source.includes('./animation-system.js') && source.includes('./walk-frames.js'), "animation and walk-frame modules are loaded before character rendering");
+assert(source.includes('LastLightAnimation.update(p,dt,"player",true)') && source.includes('LastLightAnimation.update(z,dt,z.type||"walker",false)'), "player and every zombie receive dt-driven animation updates");
+assert(source.includes('LastLightAnimation.trigger(p,"attack",gun?"gun":"melee")') && source.includes('LastLightAnimation.trigger(target,"hurt")'), "combat triggers player attack and enemy hurt animation");
+assert(source.includes("life:1.4,maxLife:1.4,type:target.type"), "dead enemy remains as a fading corpse for 1.4 seconds");
+const animationSource = readFileSync(new URL("../games/last-light/animation-system.js", import.meta.url), "utf8");
+assert(animationSource.includes("multiplier:1.5") && animationSource.includes("stepHz:2.0") && animationSource.includes("attackLunge:10"), "ANIM config centralizes visible gait and attack tuning");
+assert(animationSource.includes("function update(actor,dt,type,player)") && animationSource.includes("Math.hypot(dx,dy)/Math.max(dt,.001)"), "animation phase is updated from delta time and actor movement");
+const walkSource = readFileSync(new URL("../games/last-light/walk-frames.js", import.meta.url), "utf8");
+assert(walkSource.includes("./assets/walk-v2/manifest.json") && walkSource.includes("acid") && walkSource.includes("ctx.scale(-1,1)"), "walk-frame loader supports the manifest and mirrored acid-left fallback");
+
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
