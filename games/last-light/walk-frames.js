@@ -103,7 +103,7 @@ function count(type,dir){
  return source.names.length?4:0;
 }
 function draw(ctx,type,dir,index,x,y,w,h){
- load();const phase=((index%4)+4)%4;
+ load();const safeIndex=Number.isFinite(index)?Math.floor(index):0,phase=((safeIndex%4)+4)%4;
  if(type==='player'&&playerSheetReady&&playerSheetValid&&playerRows[dir]!==undefined){
   try{ctx.drawImage(playerSheet,phase*PLAYER_FRAME_SIZE,playerRows[dir]*PLAYER_FRAME_SIZE,PLAYER_FRAME_SIZE,PLAYER_FRAME_SIZE,x,y,w,h);return true}
   catch(e){playerSheetValid=false;playerSheetFailed=true;try{console.warn('[LastLight] player walk-v3 frame draw failed; using walk-v2 fallback',e)}catch(ignore){}}
