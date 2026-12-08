@@ -196,6 +196,11 @@ const checks = [
   ["food drain is slowed to 0.18 per second so one full meter lasts beyond the first daylight", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.18 && 100-Ember.CONSTANTS.HUNGER_RATE*270>50],
 ["handgun copy reflects the locked 4 scrap + 3 wood recipe", source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
 ["handgun recipe is fixed at scrap 4 + wood 3 and damage 48", source.includes("cost:{scrap:4,wood:3}") && source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
+  ["stone axe recipe is 4 wood + 2 stone", source.includes("cost:{wood:4,stone:2}") && source.includes("石斧")],
+  ["campfire recipe is 5 wood + 3 stone", source.includes("cost:{wood:5,stone:3}") && source.includes("范围内脱战每 5 秒恢复 2 生命")],
+  ["wood fence recipe is 4 wood with 120 durability", source.includes("woodFence:{name:'木围栏',cost:{wood:4},hp:120}")],
+  ["defense tower recipe is 12 wood + 6 scrap", source.includes("tower:{name:'防御塔',cost:{wood:12,scrap:6},hp:0}")],
+  ["all five locked recipe values are displayed from the same recipe data", source.includes("Object.entries(r.cost).map") && source.includes("Object.entries(cfg.cost).map")],
   ["barricade recipe and durability are fixed at 90", source.includes("cost:{wood:5,stone:2}") && source.includes("固定配方：木材 5、石料 2 · 耐久 90") && source.includes("BARRICADE_HP") && Ember.CONSTANTS.BARRICADE_HP === 90],
   ["mobile sprint hold control and heal priority are visible", html.includes('id="sprint"') && source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true") && source.includes("['pointerup','pointercancel','lostpointercapture']") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
   ["depleted resource states rendered", source.includes("n.stock<=0")],
@@ -207,6 +212,7 @@ const checks = [
 ["food and camp recovery use exact delayed interval timers", source.includes("function updateRecovery(dt)") && source.includes("FOOD_REGEN_DELAY") && source.includes("FOOD_REGEN_INTERVAL") && source.includes("CAMPFIRE_HEAL_INTERVAL") && source.includes("营火恢复 +2")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
 ["food restores 5 HP, 28 food and 20 stamina", source.includes("p.hp=Math.min(100,p.hp+5)") && source.includes("p.food=Math.min(100,p.food+28)") && source.includes("p.en=Math.min(100,p.en+20)") && source.includes("食物微回血 +5、饱食 +28、体力 +20")],
+  ["death report displays a concrete cause and all known damage sources are attributed", source.includes("死因：<b>'+cause+'</b>") && source.includes("state.deathCause='饥饿'") && source.includes("applyPlayerDamage(hit,'被感染者击杀')") && source.includes("applyPlayerDamage(bomber.explodeDamage,'自爆')") && source.includes("applyPlayerDamage(shot.damage,'酸液'")],
   ["depleted trees use the dead-tree sprite with procedural fallback", source.includes("n.stock<=0") && environmentSource.includes("env-tree-dead")],
   ["living and depleted trees use distinct sprite variants", environmentSource.includes("env-tree-green") && environmentSource.includes("env-tree-dead")],
   ["berry bushes use the supplied environment sprite", environmentSource.includes("env-bush")],
@@ -751,6 +757,29 @@ assert(source.includes("食物来源：红色浆果丛（每次 +2）、物资�
 assert(source.includes("cost:{food:1,wood:1}"),"medkit recipe uses one food and one wood instead of two food");
 
 const warningFns=["formatCountdown","secondsUntilFirstNight","updateNightWarning"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+const recoveryStart=source.indexOf("function updateRecovery(dt){"),recoveryEnd=source.indexOf("\\nfunction resolveZombieBite",recoveryStart);
+assert(recoveryStart>=0&&recoveryEnd>recoveryStart,"recovery helper is independently testable");
+const recoveryFn=source.slice(recoveryStart,recoveryEnd);
+function makeRecoveryContext({food=80,camp=false,zombies=[]}={}) {
+ const p={x:1200,y:950,hp:50,food},ctx={state:{p,camp,zombies,insideBuildingId:null},home:{x:1173,y:942},hurtTimer:0,combatQuiet:0,foodRegenTimer:0,campRegenTimer:0,Ember:{CONSTANTS:{FOOD_REGEN_DELAY:5,FOOD_REGEN_THRESHOLD:70,FOOD_REGEN_INTERVAL:3,FOOD_REGEN_AMOUNT:1,CAMPFIRE_HEAL_RADIUS:130,CAMPFIRE_HEAL_INTERVAL:5,CAMPFIRE_HEAL_AMOUNT:2}},dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),floating(){}};
+ new vm.Script(recoveryFn+"\\nglobalThis.__recover=updateRecovery;").runInNewContext(ctx);return ctx;
+}
+const foodRecovery=makeRecoveryContext();
+for(let i=0;i<79;i++)foodRecovery.__recover(.1);
+assert.equal(foodRecovery.state.p.hp,50,"food regeneration waits the full five-second combat delay plus three-second interval");
+foodRecovery.__recover(.1);
+assert.equal(foodRecovery.state.p.hp,51,"food at 70 or above restores one HP every three seconds after five seconds out of combat");
+const campRecovery=makeRecoveryContext({camp:true});
+for(let i=0;i<99;i++)campRecovery.__recover(.1);
+assert.equal(campRecovery.state.p.hp,51,"campfire healing does not trigger before its five-second interval after the combat delay");
+campRecovery.__recover(.1);
+assert.equal(campRecovery.state.p.hp,53,"campfire restores two HP every five seconds while nearby and out of combat");
+const hungryRecovery=makeRecoveryContext({food:69});
+for(let i=0;i<80;i++)hungryRecovery.__recover(.1);
+assert.equal(hungryRecovery.state.p.hp,50,"food regeneration is disabled below 70 hunger");
+const threatenedRecovery=makeRecoveryContext({zombies:[{x:1230,y:950,buildingId:null}]});
+for(let i=0;i<120;i++)threatenedRecovery.__recover(.1);
+assert.equal(threatenedRecovery.state.p.hp,50,"nearby infected keep the survivor in combat and suppress passive recovery");
 assert(warningFns.every(Boolean),"first-night warning helpers must exist");
 const warningElement={hidden:true,textContent:""},warningToasts=[];
 const warningContext={state:{minutes:1020,firstNightStarted:false,firstNightWarning:false},day:()=>1,night:()=>false,
@@ -980,17 +1009,31 @@ const biteContext = {
  juice:{triggerDamageVignette(){}},showDamageDirection(){},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
 };
 new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
-const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
+const biter={x:0,y:0,type:"walker",cd:0}, victim={x:40,y:0,hp:100};
+biteContext.testVictim=victim;
+biteContext.applyPlayerDamage=(amount,cause)=>{if(biteContext.hurtTimer>0)return 0;const applied=Math.min(biteContext.testVictim.hp,amount);biteContext.testVictim.hp-=applied;biteContext.hurtTimer=1.05;biteContext.deathCause=cause;return applied};
 biteContext.__bite(biter,victim,.016);
 assert.equal(victim.hp,100,"melee does not damage on windup frame");
 biteContext.__bite(biter,victim,.17);
-assert.equal(victim.hp,87,"daytime contact damage resolves at thirteen on the delayed hit frame");
+assert.equal(victim.hp,87,"a zombie at 40px resolves the delayed contact hit for exactly thirteen");
+assert.equal(biteContext.deathCause,"被感染者击杀","melee damage records the infected kill cause");
+const secondBiter={x:1,y:0,type:"walker",cd:0};biteContext.__bite(secondBiter,victim,.016);biteContext.__bite(secondBiter,victim,.17);
+assert.equal(victim.hp,87,"a second zombie cannot stack another melee hit inside the same invulnerability window");
+const nightVictim={x:40,y:0,hp:100};biteContext.testVictim=nightVictim;biteContext.hurtTimer=0;biteContext.firstNightActive=()=>true;
+const nightBiter={x:0,y:0,type:"walker",cd:0};biteContext.__bite(nightBiter,nightVictim,.016);biteContext.__bite(nightBiter,nightVictim,.17);
+assert.equal(nightVictim.hp,87,"first-night standard infected melee damage is also exactly thirteen");
 assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
 
 const openWorldSource = fs.readFileSync(new URL("../games/last-light/open-world-ai.js", import.meta.url), "utf8");
 const aiContext = { window: {}, Math };
 new vm.Script(openWorldSource).runInNewContext(aiContext);
 const AI = aiContext.window.LastLightOpenWorld;
+const wallPath=AI.findPath({x:40,y:120},{x:280,y:120},{width:320,height:240,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>x>=120&&x<=180&&y<180});
+assert(wallPath.length>0,"A* finds a route around a warehouse-like blocking wall");
+assert(wallPath.some(point=>point.y>=180)&&wallPath.every(point=>!(point.x>=120&&point.x<=180&&point.y<180)),"path routes around the wall through the clear southern lane without cutting corners");
+const shelfPath=AI.findPath({x:40,y:100},{x:220,y:100},{width:280,height:200,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>Math.hypot(x-140,y-100)<30});
+assert(shelfPath.length>0&&shelfPath.every(point=>Math.hypot(point.x-140,point.y-100)>=30),"indoor path routes around a central shelf obstacle");
+assert(source.includes("function zombieWaypoint")&&source.includes("ai.findPath(z,target")&&source.includes("awareness.state==='chase'&&d<=44"),"zombie movement uses cached obstacle paths and can attack at the 40px stalemate distance");
 const wallPath=AI.findPath({x:40,y:120},{x:280,y:120},{width:320,height:240,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>x>=120&&x<=180&&y<180});
 assert(wallPath.length>0,"A* finds a route around a warehouse-like blocking wall");
 assert(wallPath.some(point=>point.y>=180)&&wallPath.every(point=>!(point.x>=120&&point.x<=180&&point.y<180)),"path routes around the wall through the clear southern lane without cutting corners");
