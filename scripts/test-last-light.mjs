@@ -212,7 +212,7 @@ const checks = [
 ["food and camp recovery use exact delayed interval timers", source.includes("function updateRecovery(dt)") && source.includes("FOOD_REGEN_DELAY") && source.includes("FOOD_REGEN_INTERVAL") && source.includes("CAMPFIRE_HEAL_INTERVAL") && source.includes("营火恢复 +2")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
 ["food restores 5 HP, 28 food and 20 stamina", source.includes("p.hp=Math.min(100,p.hp+5)") && source.includes("p.food=Math.min(100,p.food+28)") && source.includes("p.en=Math.min(100,p.en+20)") && source.includes("食物微回血 +5、饱食 +28、体力 +20")],
-  ["death report displays a concrete cause and all known damage sources are attributed", source.includes("死因：<b>'+cause+'</b>") && source.includes("state.deathCause='饥饿'") && source.includes("applyPlayerDamage(hit,'被感染者击杀')") && source.includes("applyPlayerDamage(bomber.explodeDamage,'自爆')") && source.includes("applyPlayerDamage(shot.damage,'酸液'")],
+  ["death report displays a concrete cause and all known damage sources are attributed", source.includes("死因：<b>'+cause+'</b>") && source.includes("state.deathCause='饿死'") && source.includes("applyPlayerDamage(hit,'被感染者击杀')") && source.includes("applyPlayerDamage(bomber.explodeDamage,'自爆')") && source.includes("applyPlayerDamage(shot.damage,'酸液'")],
   ["depleted trees use the dead-tree sprite with procedural fallback", source.includes("n.stock<=0") && environmentSource.includes("env-tree-dead")],
   ["living and depleted trees use distinct sprite variants", environmentSource.includes("env-tree-green") && environmentSource.includes("env-tree-dead")],
   ["berry bushes use the supplied environment sprite", environmentSource.includes("env-bush")],
