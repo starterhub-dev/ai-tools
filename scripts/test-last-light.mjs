@@ -129,6 +129,13 @@ const checks = [
   ["camp ring matches revised 150px base radius plus level-two bonus", source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS+(state.campLevel>=2?20:0)")],
   ["barricade recipe disclosure matches 90 durability", source.includes("基础路障耐久 90")],
 
+  ["construction cards are disabled when materials are missing and show exact deficits", source.includes("function buildMenu()") && source.includes("missing.length?'disabled':'')") && source.includes("缺少：'+missing.map")],
+  ["field crafting sheet has a visible close button wired to resume", source.includes('id="craftClose"') && source.includes("$('craftClose').onclick=resume")],
+  ["modal scrollbar uses a thin dark custom theme", html.includes("scrollbar-width:thin") && html.includes(".sheet::-webkit-scrollbar-thumb")],
+  ["new-save button is visually secondary and clearly labeled", source.includes('<button id="newGame">重新开始（新存档）</button>') && !source.includes('<button class="primary" id="newGame">')],
+  ["opening instructions include R reload and B construction", source.includes("R 换弹") && source.includes("B 建造")],
+
+
   ["day health curve is 48, 48, 58, 64, 70", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).hp === [48,48,58,64,70][i])],
   ["speed multiplier curve is 100, 102, 105, 108, 110 percent", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).speedMul === [1,1.02,1.05,1.08,1.10][i])],
   ["food kill drop probability is ten percent", emberSource.includes("r() < 0.10") && Ember.CONSTANTS.FOOD_DROP_CHANCE === 0.10],
