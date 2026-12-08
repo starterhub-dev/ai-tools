@@ -15,7 +15,7 @@ function loadAtlas(){
  const img=new Image();
  img.onload=function(){atlas=img;atlasReady=true;};
  img.onerror=function(){atlasFailed=true;};
- img.src='./assets/buildings-v1/buildings.webp';
+ img.src='./assets/buildings-v1/buildings.svg';
 }
 loadAtlas();
 function random(seed){
@@ -28,17 +28,17 @@ function overlapsRect(x,y,w,h,b,pad=0){
 }
 function makeObstacles(b){
  const x=b.x,y=b.y,w=b.w,h=b.h;
- if(b.type==='house')return[{x:x-w*.27,y:y-h*.12,r:15},{x:x+w*.25,y:y-h*.12,r:13}];
- if(b.type==='shop')return[{x:x-w*.27,y:y-h*.16,r:15},{x:x+w*.22,y:y-h*.18,r:18}];
- if(b.type==='warehouse')return[{x:x-w*.28,y:y-h*.2,r:18},{x:x+w*.28,y:y-h*.2,r:18}];
- return[{x:x-w*.27,y:y-h*.14,r:16},{x:x+w*.27,y:y-h*.14,r:16}];
+ if(b.type==='house')return[{x:x-w*.31,y:y-h*.18,r:13},{x:x+w*.31,y:y-h*.18,r:13}];
+ if(b.type==='shop')return[{x:x-w*.31,y:y-h*.18,r:14},{x:x+w*.31,y:y-h*.18,r:16}];
+ if(b.type==='warehouse')return[{x:x-w*.32,y:y-h*.18,r:16},{x:x+w*.32,y:y-h*.18,r:16}];
+ return[{x:x-w*.31,y:y-h*.18,r:14},{x:x+w*.31,y:y-h*.18,r:14}];
 }
 function makeLoot(b,rng){
  const cfg=CONFIG[b.type],slots=b.type==='house'?2:3;
  const positions=[
-  {x:b.x-b.w*.24,y:b.y+b.h*.16},
-  {x:b.x+b.w*.24,y:b.y+b.h*.16},
-  {x:b.x,y:b.y-b.h*.22}
+  {x:b.x-b.w*.22,y:b.y+b.h*.05},
+  {x:b.x+b.w*.22,y:b.y+b.h*.05},
+  {x:b.x,y:b.y-b.h*.28}
  ];
  const loot=[];
  for(let i=0;i<slots;i++){
@@ -172,7 +172,7 @@ function drawFallback(ctx,b){
  ctx.fillStyle='#b9a982';ctx.fillRect(x-b.w/2+16,y-b.h/2+24,24,18);ctx.fillRect(x+b.w/2-40,y-b.h/2+24,24,18);
 }
 function drawExterior(ctx,b,inside=false){
- ctx.save();ctx.globalAlpha*=inside?.16:1;
+ ctx.save();ctx.globalAlpha*=inside ? 0.16 : 1;
  if(atlasReady&&atlas){
   const index=SPRITES[b.type]||0,sx=(index%2)*CELL,sy=Math.floor(index/2)*CELL;
   const width=b.type==='warehouse'?204:192,height=192;
@@ -187,6 +187,6 @@ function drawMini(ctx,buildings,sx,sy,insideId){
   if(b.id===insideId){ctx.strokeStyle='#fff1b8';ctx.strokeRect(b.x*sx-4,b.y*sy-4,8,8);}
  }
 }
-function assetStatus(){return{loaded:atlasReady,failed:atlasFailed,url:'./assets/buildings-v1/buildings.webp',cellSize:CELL};}
+function assetStatus(){return{loaded:atlasReady,failed:atlasFailed,url:'./assets/buildings-v1/buildings.svg',cellSize:CELL};}
 g.LastLightBuildings={CONFIG,TYPE_NAMES,generate,ensure,get,getInteractionTarget,enter,exit,takeLoot,blocks,drawInterior,drawExterior,drawMini,assetStatus};
 })(window);
