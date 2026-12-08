@@ -1,0 +1,164 @@
+{
+  "player": {
+    "up": [
+      "player-walk-up-0.png",
+      "player-walk-up-1.png"
+    ],
+    "down": [
+      "player-walk-down-0.png",
+      "player-walk-down-1.png"
+    ],
+    "left": [
+      "player-walk-left-0.png",
+      "player-walk-left-1.png"
+    ],
+    "right": [
+      "player-walk-right-1.png",
+      "player-walk-right-0.png"
+    ]
+  },
+  "walker": {
+    "right": [
+      "walker-walk-right-0.png",
+      "walker-walk-right-3.png",
+      "walker-walk-right-1.png",
+      "walker-walk-right-2.png"
+    ],
+    "down": [
+      "walker-walk-down-2.png",
+      "walker-walk-down-0.png",
+      "walker-walk-down-1.png"
+    ],
+    "up": [
+      "walker-walk-up-1.png",
+      "walker-walk-up-0.png",
+      "walker-walk-up-2.png"
+    ],
+    "left": [
+      "walker-walk-left-0.png",
+      "walker-walk-left-1.png"
+    ]
+  },
+  "runner": {
+    "up": [
+      "runner-walk-up-0.png",
+      "runner-walk-up-4.png",
+      "runner-walk-up-1.png",
+      "runner-walk-up-2.png",
+      "runner-walk-up-3.png"
+    ],
+    "down": [
+      "runner-walk-down-0.png",
+      "runner-walk-down-2.png",
+      "runner-walk-down-1.png"
+    ],
+    "right": [
+      "runner-walk-right-0.png",
+      "runner-walk-right-3.png",
+      "runner-walk-right-2.png",
+      "runner-walk-right-1.png"
+    ],
+    "left": [
+      "runner-walk-left-2.png",
+      "runner-walk-left-0.png",
+      "runner-walk-left-1.png",
+      "runner-walk-left-3.png"
+    ]
+  },
+  "suicide": {
+    "down": [
+      "suicide-walk-down-0.png",
+      "suicide-walk-down-3.png",
+      "suicide-walk-down-1.png",
+      "suicide-walk-down-2.png"
+    ],
+    "up": [
+      "suicide-walk-up-0.png",
+      "suicide-walk-up-2.png",
+      "suicide-walk-up-3.png",
+      "suicide-walk-up-1.png"
+    ],
+    "left": [
+      "suicide-walk-left-1.png",
+      "suicide-walk-left-0.png"
+    ],
+    "right": [
+      "suicide-walk-right-0.png",
+      "suicide-walk-right-1.png"
+    ]
+  },
+  "crawler": {
+    "down": [
+      "crawler-walk-down-0.png",
+      "crawler-walk-down-1.png",
+      "crawler-walk-down-2.png",
+      "crawler-walk-down-3.png"
+    ],
+    "up": [
+      "crawler-walk-up-0.png",
+      "crawler-walk-up-1.png",
+      "crawler-walk-up-3.png",
+      "crawler-walk-up-2.png"
+    ],
+    "left": [
+      "crawler-walk-left-2.png",
+      "crawler-walk-left-0.png",
+      "crawler-walk-left-1.png",
+      "crawler-walk-left-3.png"
+    ],
+    "right": [
+      "crawler-walk-right-1.png",
+      "crawler-walk-right-2.png",
+      "crawler-walk-right-3.png",
+      "crawler-walk-right-0.png"
+    ]
+  },
+  "acid": {
+    "down": [
+      "acid-walk-down-1.png",
+      "acid-walk-down-2.png",
+      "acid-walk-down-0.png"
+    ],
+    "right": [
+      "acid-walk-right-0.png",
+      "acid-walk-right-1.png",
+      "acid-walk-right-3.png",
+      "acid-walk-right-2.png"
+    ],
+    "up": [
+      "acid-walk-up-0.png",
+      "acid-walk-up-1.png",
+      "acid-walk-up-2.png",
+      "acid-walk-up-3.png"
+    ],
+    "left": [
+      "acid-walk-left-0.png"
+    ]
+  },
+  "brute": {
+    "down": [
+      "brute-walk-down-2.png",
+      "brute-walk-down-0.png",
+      "brute-walk-down-1.png"
+    ],
+    "up": [
+      "brute-walk-up-0.png",
+      "brute-walk-up-1.png",
+      "brute-walk-up-2.png",
+      "brute-walk-up-4.png",
+      "brute-walk-up-3.png"
+    ],
+    "left": [
+      "brute-walk-left-1.png",
+      "brute-walk-left-2.png",
+      "brute-walk-left-0.png",
+      "brute-walk-left-3.png"
+    ],
+    "right": [
+      "brute-walk-right-0.png",
+      "brute-walk-right-3.png",
+      "brute-walk-right-1.png",
+      "brute-walk-right-2.png"
+    ]
+  }
+}
