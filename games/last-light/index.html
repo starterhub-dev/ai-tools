@@ -4,6 +4,11 @@
 /* v0.2 visual pass */
 /* v0.3 first-night balance and onboarding */ #hud .panel{background:linear-gradient(145deg,#17241fe8,#101916ef);border-color:#85927a60;box-shadow:0 5px 18px #0006}#actions button{background:linear-gradient(150deg,#34473a,#17271f);border-color:#a4b39a66}#attack{background:linear-gradient(145deg,#855847,#4c332c)!important}#stick{background:radial-gradient(circle,#7c9a7620,#17271e88);border:2px solid #b2c6a84d}#objective{background:#17261dbc;padding:7px 10px;border-left:2px solid #d6bd86;border-radius:3px;font-size:11px}#resources .res{background:#0b1412f5;border-color:#9aa98b88;box-shadow:0 2px 8px #0009}#clock{font-variant-numeric:tabular-nums}.sheet{background:linear-gradient(155deg,#2e4134,#111c17 72%);border-color:#b8b38a77}.sheet h1{text-shadow:0 4px 18px #0008}.sheet .primary{background:linear-gradient(135deg,#ecd6a5,#b89c65)}@media(max-width:380px){#resources{gap:3px}.res{padding:5px 7px;font-size:11px}#actions{grid-template-columns:repeat(2,59px)}}
 /* P0: flow layout keeps both hints above the actual wrapped resource rows. */
+/* P1: keep the operation guide above touch controls and make its hit target unobstructed. */
+#keyhelp{z-index:30;bottom:calc(148px + env(safe-area-inset-bottom));pointer-events:auto}
+#keyhelpToggle{min-height:32px;min-width:104px;touch-action:manipulation}
+#controls{z-index:5}
+
 #bottomHud{position:absolute;left:12px;right:12px;bottom:calc(212px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 #bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static;transform:none;max-width:100%;white-space:normal;text-align:center}
 #bottomHud #near:empty{display:none}
