@@ -451,7 +451,7 @@ assert(biteFn, "bite resolver can be isolated for timing test");
 const biteContext = {
  Ember:{getDayConfig:()=>({dmgDay:2,dmgNight:4}),SPECIAL_TYPES:{crawler:{nightBonusDmg:2}},CONSTANTS:{PLAYER_IFRAME:1.05}},
  hurtTimer:0,playerFlashTimer:0,night:()=>false,day:()=>1,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
- LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},
+ LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},window:{LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}}},
  juice:{triggerDamageVignette(){}},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
 };
 new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
