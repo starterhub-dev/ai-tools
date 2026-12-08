@@ -57,6 +57,15 @@ function readSitemap(xml,label){
 const legacyUrls=readSitemap(legacyXml,"Legacy sitemap.xml");
 const toolsUrls=readSitemap(toolsXml,"sitemap-tools.xml");
 const baseUrls=readSitemap(baseXml,"sitemap-base.xml");
+function readLastmods(xml,label){
+  const entries=[...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)]
+    .map(match=>({loc:match[1],lastmod:match[2]}));
+  assert.equal(entries.length,(xml.match(/<loc>/g)||[]).length,label+" must include exactly one lastmod for every URL");
+  return new Map(entries.map(entry=>[entry.loc,entry.lastmod]));
+}
+const legacyLastmods=readLastmods(legacyXml,"Legacy sitemap.xml");
+const toolsLastmods=readLastmods(toolsXml,"sitemap-tools.xml");
+const baseLastmods=readLastmods(baseXml,"sitemap-base.xml");
 const toolDetails=[...slugMap.keys()].map(s=>SITE+"tools/"+s+"/");
 const expectedLegacy=[SITE,SITE+"tutorials/",SITE+"ai-lab/",SITE+"news/",...toolDetails].sort();
 const expectedTools=[SITE+"tutorials/",...toolDetails].sort();
@@ -66,6 +75,8 @@ assert.deepEqual([...toolsUrls].sort(),expectedTools,"sitemap-tools.xml must con
 assert.deepEqual([...baseUrls].sort(),expectedBase,"sitemap-base.xml must contain homepage and base pages only");
 assert.equal(toolsUrls.filter(u=>baseUrls.includes(u)).length,0,"Split sitemaps must be disjoint");
 assert.deepEqual([...toolsUrls,...baseUrls].sort(),expectedLegacy,"Split sitemap union must equal the legacy control sitemap URL set");
+for(const url of toolsUrls) assert.equal(toolsLastmods.get(url),legacyLastmods.get(url),"sitemap-tools.xml must preserve legacy lastmod for "+url);
+for(const url of baseUrls) assert.equal(baseLastmods.get(url),legacyLastmods.get(url),"sitemap-base.xml must preserve legacy lastmod for "+url);
 for(const slug of slugMap.keys()){
  const html=fs.readFileSync(path.join(toolsDir,slug,"index.html"),"utf8");
  assert(html.includes('<link rel="canonical" href="'+SITE+"tools/"+slug+'/">'),"Canonical mismatch: "+slug);
