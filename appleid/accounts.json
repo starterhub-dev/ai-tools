@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09T04:56:27+08:00",
+ "fetched_at": "2026-12-09T05:11:22+08:00",
  "sources": [
   "starcoreid",
   "jichangba",
@@ -12,261 +12,171 @@
   {
    "region": "us",
    "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "brandonghunter1@hotmail.com",
-   "password": "7jqbWgjy5ncU",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
    "account": "callumxydhughesyar@gmail.com",
    "password": "y6jUeaY2yP",
    "software": "",
    "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "lxiaowei2012@163.com",
-   "password": "V9DHu8m12nqG",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "mzl1357924680@163.com",
-   "password": "UEDZ8unpuz3J",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "whwh111213@163.com",
-   "password": "jJFJCr6MVGqN",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "chenbk123456@163.com",
-   "password": "6Eg6q6r5NgHE",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "a13916123018@163.com",
-   "password": "dfrY3Nq2dkNX",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "dmq1123123@163.com",
-   "password": "1XheRDufrXsP",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "ymq4321@163.com",
-   "password": "Cy77Cv34wEAb",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "liguobin1314521@163.com",
-   "password": "5SA1EBPf7Hws",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "yj66889@163.com",
-   "password": "yQpjtM441Ucy",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "caiboss1234@163.com",
-   "password": "x4VtUjAvjQEV",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "datoudatou2015@163.com",
-   "password": "YDWd4Aqg3hss",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "sonatawang@163.com",
-   "password": "p52xzscKQ7tp",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "ymz123654@163.com",
-   "password": "cVrSEx1WVG9e",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "jiege201509@163.com",
-   "password": "Y5JjGuSewKb1",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "lijingyi6868@163.com",
-   "password": "Grf3NYrKdGPZ",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "qrr4619@163.com",
-   "password": "8HPx4pUMbZBS",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "wdh13736488490@163.com",
-   "password": "P7XYanpeE3zp",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "lovehh5845201314@163.com",
-   "password": "Trjyzqd72D2z",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "n111442@163.com",
-   "password": "6eMjWEzv6j8f",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "us",
-   "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "zhangshuhui186@163.com",
-   "password": "mmqh26cGwmHf",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
+   "checked_at": "2026-12-09 05:10:44",
    "source": "starcoreid"
   },
   {
    "region": "us",
    "region_label": "🇺🇸 美国区 · 状态：正常",
    "account": "ruyaqi123456@163.com",
-   "password": "FYX1N3FEsqnt",
+   "password": "cYyf61qZbjd4",
    "software": "",
    "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
+   "checked_at": "2026-12-09 05:10:44",
    "source": "starcoreid"
   },
   {
    "region": "us",
    "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "chenbayan123@163.com",
-   "password": "E2Qj2xbQS1p7",
+   "account": "sonatawang@163.com",
+   "password": "FxwJ9XazeZzk",
    "software": "",
    "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
+   "checked_at": "2026-12-09 05:10:44",
    "source": "starcoreid"
   },
   {
    "region": "us",
    "region_label": "🇺🇸 美国区 · 状态：正常",
-   "account": "jiangyongshen123@163.com",
-   "password": "BSg22bc3t6kU",
+   "account": "ymq4321@163.com",
+   "password": "X8p9KurChnZC",
    "software": "",
    "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "wangyong66845716@163.com",
+   "password": "K3KM53eMZz1u",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "n111442@163.com",
+   "password": "qCdv6Jfvq78g",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "ymz123654@163.com",
+   "password": "y6FUm4EsRpbC",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "datoudatou2015@163.com",
+   "password": "FyKeUTq5jaxF",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "lovehh5845201314@163.com",
+   "password": "q3jSZVARZu9u",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "liguobin1314521@163.com",
+   "password": "mE3KpnVeMSn9",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "wdh13736488490@163.com",
+   "password": "rypqEmSg3ZTg",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "qrr4619@163.com",
+   "password": "r8DQbz1J3a7K",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "caiboss1234@163.com",
+   "password": "kXrvd5G2WbUx",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "zhangshuhui186@163.com",
+   "password": "yYXB3V8reCNY",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
    "source": "starcoreid"
   },
   {
    "region": "us",
    "region_label": "🇺🇸 美国区 · 状态：正常",
    "account": "ljh59168@163.com",
-   "password": "ZSs2U2vKm6Zc",
+   "password": "F1E3kwKd5F2s",
    "software": "",
    "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "jiege201509@163.com",
+   "password": "DgB5ANfn2Kjw",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
+   "source": "starcoreid"
+  },
+  {
+   "region": "us",
+   "region_label": "🇺🇸 美国区 · 状态：正常",
+   "account": "zheng634491@163.com",
+   "password": "PgQABnYkdu8T",
+   "software": "",
+   "status": "正常",
+   "checked_at": "2026-12-09 05:10:44",
    "source": "starcoreid"
   },
   {
@@ -276,47 +186,27 @@
    "password": "yVgTDh5PQP",
    "software": "",
    "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "hk",
-   "region_label": "🇭🇰 港区 · 状态：正常",
-   "account": "WinesickleUreno0006@hotmail.com",
-   "password": "EjqvhM8Dvx",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
-   "source": "starcoreid"
-  },
-  {
-   "region": "hk",
-   "region_label": "🇭🇰 港区 · 状态：正常",
-   "account": "lienbay1988@gmail.com",
-   "password": "qgnhXYz8q1",
-   "software": "",
-   "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
+   "checked_at": "2026-12-09 05:10:44",
    "source": "starcoreid"
   },
   {
    "region": "tw",
    "region_label": "🇹🇼 台湾区 · 状态：正常",
    "account": "covarrubia7558f@icloud.com",
-   "password": "Tx6kacuBHb",
+   "password": "eN1BwzZXMs",
    "software": "",
    "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
+   "checked_at": "2026-12-09 05:10:44",
    "source": "starcoreid"
   },
   {
    "region": "kr",
    "region_label": "🇰🇷 韩国区 · 状态：正常",
    "account": "JoelWoodrqu@outlook.com",
-   "password": "f56hMZE1jx",
+   "password": "V1DMmXaMqY",
    "software": "",
    "status": "正常",
-   "checked_at": "2026-12-09 04:55:45",
+   "checked_at": "2026-12-09 05:10:44",
    "source": "starcoreid"
   },
   {
@@ -326,18 +216,8 @@
    "password": "JcBa@2026Us#81",
    "software": "已购 Shadowrocket ChatGPT / TikTok",
    "status": "🟢 正常可用 · 4分钟前解锁",
-   "checked_at": "2026-12-09 04:51:46",
+   "checked_at": "2026-12-09 05:06:45",
    "source": "jichangba"
-  },
-  {
-   "region": "us",
-   "region_label": "美区",
-   "account": "infmnmm3550y85@cairua.com",
-   "password": "5ApVqzXsZvR6",
-   "software": "",
-   "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
-   "source": "wwkejishe"
   },
   {
    "region": "us",
@@ -346,7 +226,17 @@
    "password": "M6Zvc4uUNmZq",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
+   "checked_at": "2026-12-09 05:10:46",
+   "source": "wwkejishe"
+  },
+  {
+   "region": "us",
+   "region_label": "美区",
+   "account": "infmnmm3550y85@cairua.com",
+   "password": "2dqAGbTqTn2s",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:46",
    "source": "wwkejishe"
   },
   {
@@ -356,47 +246,17 @@
    "password": "Cdp5VZy4PSt5",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
-   "source": "wwkejishe"
-  },
-  {
-   "region": "hk",
-   "region_label": "香港",
-   "account": "MesserPatriciaNSOA78@galaxyhit.com",
-   "password": "SxzGzzd5Rqac",
-   "software": "",
-   "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
-   "source": "wwkejishe"
-  },
-  {
-   "region": "hk",
-   "region_label": "香港",
-   "account": "IvorBabbel471477@hotmail.com",
-   "password": "61nntywHceqe",
-   "software": "",
-   "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
+   "checked_at": "2026-12-09 05:10:46",
    "source": "wwkejishe"
   },
   {
    "region": "tw",
    "region_label": "台湾",
    "account": "13811339363@163.com",
-   "password": "h8vrJshRxC",
+   "password": "Bs37ZSQZq1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
-   "source": "wwkejishe"
-  },
-  {
-   "region": "tw",
-   "region_label": "台湾",
-   "account": "15038260122@163.com",
-   "password": "Hw7Gu25gVX",
-   "software": "",
-   "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
+   "checked_at": "2026-12-09 05:10:46",
    "source": "wwkejishe"
   },
   {
@@ -406,7 +266,37 @@
    "password": "drFpryPv382f",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
+   "checked_at": "2026-12-09 05:10:46",
+   "source": "wwkejishe"
+  },
+  {
+   "region": "hk",
+   "region_label": "香港",
+   "account": "MesserPatriciaNSOA78@galaxyhit.com",
+   "password": "gfksbG4m1jGn",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:46",
+   "source": "wwkejishe"
+  },
+  {
+   "region": "hk",
+   "region_label": "香港",
+   "account": "IvorBabbel471477@hotmail.com",
+   "password": "61nntywHceqe",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:46",
+   "source": "wwkejishe"
+  },
+  {
+   "region": "tw",
+   "region_label": "台湾",
+   "account": "15038260122@163.com",
+   "password": "Hw7Gu25gVX",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:46",
    "source": "wwkejishe"
   },
   {
@@ -416,7 +306,7 @@
    "password": "C1u2aBfErF",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:48",
+   "checked_at": "2026-12-09 05:10:46",
    "source": "wwkejishe"
   },
   {
@@ -426,67 +316,117 @@
    "password": "ff2HE7grh63c",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:50",
+   "checked_at": "2026-12-09 05:10:48",
    "source": "ccbaohe"
   },
   {
-   "region": "us",
-   "region_label": "美区",
-   "account": "winesickleureno0006@hotmail.com",
+   "region": "hk",
+   "region_label": "香港",
+   "account": "lienbay1988@gmail.com",
+   "password": "qgnhXYz8q1",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:48",
+   "source": "ccbaohe"
+  },
+  {
+   "region": "hk",
+   "region_label": "香港",
+   "account": "WinesickleUreno0006@hotmail.com",
    "password": "EjqvhM8Dvx",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:50",
-   "source": "ccbaohe"
-  },
-  {
-   "region": "us",
-   "region_label": "美区",
-   "account": "joelwoodrqu@outlook.com",
-   "password": "UMXVX7j8VC",
-   "software": "",
-   "status": "可用",
-   "checked_at": "2026-12-09 04:55:50",
+   "checked_at": "2026-12-09 05:10:48",
    "source": "ccbaohe"
   },
   {
    "region": "us",
    "region_label": "美国",
-   "account": "zheng634491@163.com",
-   "password": "PgQABnYkdu8T",
+   "account": "yj66889@163.com",
+   "password": "X8a3nQZfzNRV",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:50",
+   "checked_at": "2026-12-09 05:10:48",
    "source": "ccbaohe"
   },
   {
    "region": "us",
    "region_label": "美国",
-   "account": "lwiiku@163.com",
-   "password": "BJXYMBG7cwRS",
+   "account": "lijingyi6868@163.com",
+   "password": "V1jAH9ZysjZ2",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:50",
+   "checked_at": "2026-12-09 05:10:48",
    "source": "ccbaohe"
   },
   {
    "region": "us",
    "region_label": "美国",
-   "account": "wangyong66845716@163.com",
-   "password": "K3KM53eMZz1u",
+   "account": "lxiaowei2012@163.com",
+   "password": "cXy1MDw2k4cX",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:50",
+   "checked_at": "2026-12-09 05:10:48",
    "source": "ccbaohe"
   },
   {
    "region": "us",
    "region_label": "美国",
-   "account": "yf90112@163.com",
-   "password": "bF1A8F8szt3U",
+   "account": "mzl1357924680@163.com",
+   "password": "fJYUJCAC55p3",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:50",
+   "checked_at": "2026-12-09 05:10:48",
+   "source": "ccbaohe"
+  },
+  {
+   "region": "us",
+   "region_label": "美国",
+   "account": "jiangyongshen123@163.com",
+   "password": "XWKpWPFDu8bY",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:48",
+   "source": "ccbaohe"
+  },
+  {
+   "region": "us",
+   "region_label": "美国",
+   "account": "soonjjj@163.com",
+   "password": "9P1cvqRPSA6y",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:48",
+   "source": "ccbaohe"
+  },
+  {
+   "region": "us",
+   "region_label": "美国",
+   "account": "zhanglin101011@163.com",
+   "password": "cW4TagCVmgFJ",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:48",
+   "source": "ccbaohe"
+  },
+  {
+   "region": "us",
+   "region_label": "美国",
+   "account": "whwh111213@163.com",
+   "password": "4RF3Vp3G1ax4",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:48",
+   "source": "ccbaohe"
+  },
+  {
+   "region": "us",
+   "region_label": "美国",
+   "account": "a13916123018@163.com",
+   "password": "YSPUEGNX4k3U",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:48",
    "source": "ccbaohe"
   },
   {
@@ -496,7 +436,7 @@
    "password": "PaVEw3XD8N",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -506,7 +446,7 @@
    "password": "h57uNFjSD3",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -516,7 +456,7 @@
    "password": "VBmHzu5154",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -526,17 +466,7 @@
    "password": "nvynZ4uj5J",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
-   "source": "taozi"
-  },
-  {
-   "region": "us",
-   "region_label": "美国",
-   "account": "yz9856@163.com",
-   "password": "5TSAfD7G34TE",
-   "software": "",
-   "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -546,7 +476,7 @@
    "password": "qkTJh2QEGF",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -556,7 +486,7 @@
    "password": "kePwT6E5MP",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -566,7 +496,7 @@
    "password": "Z7c8KyWmP2N+UAgpwUYWFg==",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -576,7 +506,7 @@
    "password": "n61HYUtnY9",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -586,7 +516,7 @@
    "password": "q8Ff617kDK",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -596,7 +526,7 @@
    "password": "v8r9GdDZ74",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -606,17 +536,7 @@
    "password": "AvQ4YawSTr",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
-   "source": "taozi"
-  },
-  {
-   "region": "us",
-   "region_label": "美国",
-   "account": "wc520827@163.com",
-   "password": "AhqWhscKB5Ma",
-   "software": "",
-   "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -626,7 +546,7 @@
    "password": "TDPywJ7Sd4sw",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -636,7 +556,7 @@
    "password": "6vR5e8XUrN",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -646,7 +566,7 @@
    "password": "Kw/F6wMdWr1xygCi/PMiwA==",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -656,7 +576,7 @@
    "password": "DkDAY9KxRB",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -666,7 +586,7 @@
    "password": "wmPja7rvbe",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -676,7 +596,7 @@
    "password": "q7B6y2ktE9",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -686,7 +606,7 @@
    "password": "M6NJrzKU29",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -696,7 +616,7 @@
    "password": "Dd10096da",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -706,7 +626,7 @@
    "password": "K3hAdhJdsF",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -716,7 +636,7 @@
    "password": "vU4RrgJxnS",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -726,7 +646,7 @@
    "password": "5PwHX9QCjT",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -736,7 +656,7 @@
    "password": "PAZP7Pke9p",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -746,7 +666,7 @@
    "password": "wKDYHB@1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:51",
+   "checked_at": "2026-12-09 05:10:49",
    "source": "taozi"
   },
   {
@@ -756,7 +676,7 @@
    "password": "dyuJSykT5N7S",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -766,7 +686,7 @@
    "password": "4v5nJeVZHXg4",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -776,7 +696,7 @@
    "password": "WP9UAP25ec9v",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -786,7 +706,7 @@
    "password": "EC4p7xjvDxCs",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -796,7 +716,7 @@
    "password": "bvtAzKADcj4J",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -806,7 +726,7 @@
    "password": "Gav9rHacM69z",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -816,7 +736,7 @@
    "password": "Qxcvne2542",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -826,7 +746,7 @@
    "password": "sZAM69E1c68P",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -836,7 +756,7 @@
    "password": "NQthHZAUXDS3",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -846,7 +766,17 @@
    "password": "1yhbxhp1mNGb",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
+   "source": "zhandu"
+  },
+  {
+   "region": "us",
+   "region_label": "美国区",
+   "account": "dmq1123123@163.com",
+   "password": "9sDetfBPa6Wu",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -856,7 +786,7 @@
    "password": "NJdZRFWxT4vE",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -866,7 +796,7 @@
    "password": "hfCbnhAmU7qH",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -876,7 +806,7 @@
    "password": "FJB6XE6rKExt",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -886,7 +816,7 @@
    "password": "6jQ4NycJFxfY",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -896,7 +826,7 @@
    "password": "J8TKzHbyZCxp",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -906,7 +836,7 @@
    "password": "djH2DMqQ7ZEy",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -916,7 +846,7 @@
    "password": "94buAauZ64Yc",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -926,7 +856,7 @@
    "password": "Km8Vw3c3xSbE",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -936,7 +866,7 @@
    "password": "4PmusTEzcM8u",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -946,7 +876,7 @@
    "password": "wwkHJM72Mu3Y",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -956,7 +886,17 @@
    "password": "SR7fb3NS8Jga",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
+   "source": "zhandu"
+  },
+  {
+   "region": "us",
+   "region_label": "美国区",
+   "account": "yf90112@163.com",
+   "password": "1N4vXCg8KjX2",
+   "software": "",
+   "status": "可用",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -966,7 +906,7 @@
    "password": "z3JSMGQYKXcz",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   },
   {
@@ -976,7 +916,7 @@
    "password": "eA2xSZabfyH7",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-09 04:55:53",
+   "checked_at": "2026-12-09 05:10:51",
    "source": "zhandu"
   }
  ]
