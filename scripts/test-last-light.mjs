@@ -19,7 +19,9 @@ const spriteManifest = JSON.parse(fs.readFileSync("games/last-light/assets/sprit
 const spriteSheets = Array.from({length:8}, (_,i) => fs.readFileSync(`games/last-light/assets/sprites-${i}.webp`));
 const playerWalkSheet = fs.readFileSync("games/last-light/assets/walk-v3/player-sheet.webp");
 const walkManifest = JSON.parse(fs.readFileSync("games/last-light/assets/walk-v2/manifest.json", "utf8"));
+const groundTileAssets = ["asphalt","concrete","dirt","grass"].map(name => fs.readFileSync(`games/last-light/assets/tiles/ground-v3/${name}.webp`));
 const isWebP = bytes => bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
+assert(groundTileAssets.every(isWebP),"four high-detail ground textures are valid WebP assets");
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
 new vm.Script(characterSource, { filename: "character-2p5d.js" });
@@ -31,10 +33,18 @@ new vm.Script(emberSource).runInNewContext(emberContext);
 const Ember = emberContext.EmberSystem;
 assert(Ember, "EmberSystem must be exported to the browser global");
 
+let radialGradientCalls=0,patternCreateCalls=0,offscreenDrawCalls=0,lastDrawImageArgs=null;
+const transformCalls=[];
 const canvasContext = {
-  save() {}, restore() {}, clearRect() {}, fillRect() {}, beginPath() {},
-  ellipse() {}, fill() {}, arc() {}, drawImage() {}, translate() {}, scale() {},
-  strokeText() {}, fillText() {}, createRadialGradient() { return { addColorStop() {} }; }
+  globalAlpha:1,filter:"none",
+  save() {}, restore() {}, clearRect() {}, fillRect() {}, beginPath() {}, rect() {}, clip() {},
+  ellipse() {}, fill() {}, arc() {}, closePath() {}, moveTo() {}, lineTo() {}, stroke() {},
+  drawImage(...args) { offscreenDrawCalls++; lastDrawImageArgs=args; }, translate() {}, scale() {},
+  setTransform(...args) { transformCalls.push(args); },
+  createPattern() { patternCreateCalls++; return {}; },
+  strokeText() {}, fillText() {},
+  createRadialGradient() { radialGradientCalls++; return { addColorStop() {} }; },
+  createLinearGradient() { return { addColorStop() {} }; }
 };
 const juiceContext = {
   document: {
@@ -58,9 +68,28 @@ juice.spawnDamageNumber(10, 20, "-6");
 assert.equal(juice.damageNumbers.length, 1);
 juice.update(0.8);
 assert.equal(juice.damageNumbers.length, 0, "damage numbers expire after 0.4 seconds");
-juice.resizeViewport(640, 480);
-assert.equal(juice.nightCanvas.width, 640);
-assert.equal(juice.nightCanvas.height, 480);
+juice.resizeViewport(640, 480, 2);
+assert.equal(juice.nightCanvas.width, 1280, "night mask backing store scales with DPR");
+assert.equal(juice.nightCanvas.height, 960, "night mask backing store scales with DPR");
+assert(transformCalls.some(t=>t[0]===2&&t[3]===2),"night mask context receives the DPR transform");
+const mainLightContext={...canvasContext};
+juice.drawNightMask(mainLightContext,640,480,[{x:100,y:120,r:145},{x:300,y:220,r:190}],.85);
+assert.equal(lastDrawImageArgs[0],juice.nightCanvas,"DPR-sized night mask is drawn back to the main canvas");
+assert.deepEqual(lastDrawImageArgs.slice(1),[0,0,640,480],"night mask source pixels map to CSS viewport dimensions");
+juice.drawCampfireLight(mainLightContext,200,220,1);
+juice.drawLightBeam(mainLightContext,240,240,145,.24);
+juice.vignetteTimer=.25;
+juice.drawVignette(mainLightContext,640,480);
+juice.drawScreenVignette(mainLightContext,640,480);
+const gradientsAfterWarmup=radialGradientCalls;
+for(let frame=0;frame<12;frame++){
+  juice.drawNightMask(mainLightContext,640,480,[{x:100+frame,y:120,r:145},{x:300,y:220,r:190}],.85);
+  juice.drawCampfireLight(mainLightContext,200,220,frame/60);
+  juice.drawLightBeam(mainLightContext,240,240,145,.24);
+  juice.drawVignette(mainLightContext,640,480);
+  juice.drawScreenVignette(mainLightContext,640,480);
+}
+assert.equal(radialGradientCalls,gradientsAfterWarmup,"radial gradients are cached and not recreated on subsequent frames");
 let flashFilterSeen = "";
 const flashCanvas = {
   filter:"none",
@@ -180,13 +209,13 @@ const checks = [
   ["player red damage vignette fades from hurtTimer instead of being cleared every frame", source.includes("$('damage').style.opacity=String(Math.min(.3,hurtTimer*.28))") && !source.includes("$('damage').style.opacity='0'")],
   ["acid spitter has a visible charge outline before projectile release", source.includes("function drawSpitCharge(c,o)") && source.includes("drawSpitCharge(ctx,o)") && source.includes("c.ellipse(o.x,o.y-28")],
   ["damage numbers pop at 1.35x and rise 34px over 0.75s", juiceSource.includes("life: 0.75") && juiceSource.includes("d.y -= (34 / d.maxLife)") && juiceSource.includes("1.35 - 0.35 * progress")],
-  ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
+  ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* .35") && juiceSource.includes("getViewportGradient('vignette'")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
   ["night mask cuts camp and headlamp holes then restores source-over", source.includes("juice.drawNightMask(ctx,vw,vh,holes,dark)") && juiceSource.includes("destination-out") && juiceSource.includes("source-over")],
   ["2.5D actor renderer anchors an independent foot shadow and keeps squash response", characterSource.includes("ctx.ellipse(o.x,o.y+1,15*scale,6*scale") && characterSource.indexOf("ctx.ellipse(o.x,o.y+1") < characterSource.indexOf("ctx.translate(") && characterSource.includes("1+.12*squash") && source.includes("squash:Math.max(anim.squash||0,clamp(hitSquashValues.get(o)||0,0,1))")],
   ["grass dirt and stone use cached low-noise patterns", source.includes("materialPatterns={grass:makePattern") && source.includes("dirt:makePattern") && source.includes("stone:makePattern")],
   ["footstep particles vary by grass dirt and stone surface", source.includes("function stepParticle(p)") && source.includes("road?'#aab5b0':dirt?'#a58b69':'#9aa77c'")],
-  ["player headlamp has a blue beam and blue night pool", characterSource.includes("rgba(74,145,255,.28)") && source.includes("rgba(93,166,255,.24)")],
+  ["player headlamp has a blue beam and blue night pool", characterSource.includes("rgba(74,145,255,.28)") && characterSource.includes("getHeadlampCanvas") && juiceSource.includes("rgba(120,185,255,.24)") && source.includes("juice.drawLightBeam(ctx,fx,fy,145,.24)")],
   ["suicide crawler and acid silhouettes are distinct in the new renderer", characterSource.includes("type==='suicide'") && characterSource.includes("type==='crawler'") && characterSource.includes("type==='acid'")],
   ["acid infected emits animated toxic gas particles", source.includes("z.type==='acid'&&Math.random()<dt*5") && source.includes("color:'#a8df73'")],
   ["explosions trigger their own impact sound", source.includes("sound(75,.22,'sawtooth')")],
@@ -236,7 +265,7 @@ const checks = [
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("let scale=n<=0?.55") && environmentSource.includes("if(n<=0){this.ellipse") && environmentSource.includes("this.spriteSquare(c,'env-crate',x,y,48,n>0?1:.38)")],
   ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
-  ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
+  ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
 ];
 
 assert(source.includes('id="confirmNewGame"') && !source.includes("confirm('开始新游戏"),
@@ -401,6 +430,58 @@ assert.deepEqual(envShadowCalls[0].slice(0,4), [120,240,10,5],
 assert(environmentSource.includes("shadow(c,x,y,rx,ry){this.ellipse(c,x,y,rx,ry") &&
   !environmentSource.includes("x+3,y+4"),
   "environment shadows must not be offset south of the foot anchor");
+
+let groundPatternCalls=0,groundAtlasDrawCalls=0,groundOffscreenBuilds=0,groundOffscreenDraws=0;
+const groundTileContext={drawImage(){groundOffscreenDraws++}};
+class GroundImageMock{constructor(){this.complete=false;this.naturalWidth=0;this.onload=null;this.onerror=null}set src(value){this._src=value;this.complete=true;this.naturalWidth=128;if(this.onload)this.onload()}}
+const groundEnvContext={
+  window:{LastLightSprites:{manifest(){return {}},draw(){groundAtlasDrawCalls++;return true}}},
+  Image:GroundImageMock,
+  document:{createElement(){groundOffscreenBuilds++;return {width:0,height:0,getContext(){return groundTileContext}}}}
+};
+new vm.Script(environmentSource).runInNewContext(groundEnvContext);
+const groundMainContext={save(){},restore(){},beginPath(){},rect(){},clip(){},fillRect(){},createPattern(){groundPatternCalls++;return {}}};
+const GroundEnv=groundEnvContext.window.LastLightEnvironment;
+GroundEnv.ground(groundMainContext,{x:0,y:0},640,480);
+const groundFirstFrame=GroundEnv.getGroundRenderStats();
+GroundEnv.ground(groundMainContext,{x:20,y:20},640,480);
+const groundSecondFrame=GroundEnv.getGroundRenderStats();
+assert(groundFirstFrame.patternFills>=9&&groundSecondFrame.patternFills>=9,
+  "high-detail ground uses clipped CanvasPattern fills instead of per-tile blits");
+assert.equal(groundAtlasDrawCalls,0,"loaded high-detail ground textures bypass the old sprite-atlas tile loop");
+assert.equal(groundOffscreenBuilds,4,"four ground textures are prepared once");
+assert.equal(groundOffscreenDraws,4,"ground atlas crops are drawn only once, not every frame");
+assert.equal(groundSecondFrame.tileBuilds,4,"ground tile canvases remain cached across frames");
+assert(source.includes("dpr=Math.max(1,devicePixelRatio||1)")&&source.includes("juice.resizeViewport(vw,vh,dpr)"),
+  "main canvas and night mask both receive the uncapped device DPR");
+assert(source.includes("ctx.fillStyle='#a69e7228'")&&source.includes("line(x,853,x+18,851")&&source.includes("line(1113,y,1111,y+18"),
+  "road center grid is softened and curb-edge wear details are drawn");
+assert.equal((source.match(/createRadialGradient/g)||[]).length,0,
+  "main draw loop no longer allocates radial gradients");
+
+let atlasReadyEvents=0;
+class AtlasImageMock{constructor(){this.complete=false;this.naturalWidth=0;this.onload=null;this.onerror=null}set src(value){this._src=value;this.complete=true;this.naturalWidth=160;if(this.onload)this.onload()}}
+const atlasContext={window:{dispatchEvent(){atlasReadyEvents++}},Image:AtlasImageMock,Event:class{},fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve({sprites:{}})})};
+new vm.Script(spriteSource).runInNewContext(atlasContext);
+await new Promise(resolve=>setImmediate(resolve));
+assert.equal(atlasReadyEvents,1,"sprite atlas emits one ready event after all eight sheets settle");
+assert.equal(atlasContext.window.LastLightSprites.loadState().settled,8,"sprite atlas waits for every sheet before notifying");
+
+let headlampGradientCalls=0,headlampDrawCalls=0,headlampTransformCalls=[];
+const headlampOffscreenContext={setTransform(...args){headlampTransformCalls.push(args)},createRadialGradient(){headlampGradientCalls++;return {addColorStop(){}}},beginPath(){},moveTo(){},arc(){},closePath(){},fill(){}};
+const headlampCanvases=[];
+const headlampContext={window:{devicePixelRatio:2,LastLightSprites:{draw(){return true}}},document:{createElement(){const canvas={width:0,height:0,getContext(){return headlampOffscreenContext}};headlampCanvases.push(canvas);return canvas}}};
+new vm.Script(characterSource).runInNewContext(headlampContext);
+const headlampMainCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(){},fill(){},translate(){},rotate(){},scale(){},drawImage(){headlampDrawCalls++},arc(){},moveTo(){},lineTo(){},stroke(){}};
+for(let frame=0;frame<60;frame++){
+  headlampContext.window.LastLightCharacter.draw(headlampMainCanvas,{x:400,y:400,angle:0,type:"player"},true,{});
+  for(let zombie=0;zombie<100;zombie++)headlampContext.window.LastLightCharacter.draw(headlampMainCanvas,{x:300+zombie,y:500,type:"walker",angle:0},false,{});
+}
+assert.equal(headlampGradientCalls,1,"100-zombie render loop reuses one cached player headlamp gradient");
+assert(headlampCanvases[0].width===600&&headlampCanvases[0].height===600&&headlampTransformCalls.some(t=>t[0]===2),
+  "cached headlamp texture is rendered at full device DPR");
+assert(headlampDrawCalls>=60&&headlampContext.window.LastLightCharacter.headlampCacheReady(),
+  "player headlamp cache is reused throughout 60 frames with 100 infected actors");
 
 const characterProbeContext = { window: { LastLightSprites: { draw() { return true; } } } };
 new vm.Script(characterSource).runInNewContext(characterProbeContext);
