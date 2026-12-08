@@ -18,18 +18,20 @@ function randomSpawnPoint(ctx){
 function chooseSpecial(ctx){
  const picked=ctx.pickSpawnType(ctx.day,ctx.counts)||'normal';
  if(ctx.day>=5&&ctx.band==='ruins'&&Math.random()<.12)return'brute';
+ const bandWeight={near:.2,mid:.55,far:1,ruins:1.3}[ctx.band]||.2;
+ if(picked!=='normal'&&Math.random()>bandWeight)return'walker';
  return picked==='bomber'?'suicide':picked==='spitter'?'acid':picked==='crawler'?'crawler':'walker';
 }
 function markAttacked(z,p){z.ai=z.ai||{state:'chase'};z.ai.state='chase';z.ai.alert=1;z.ai.lastKnown={x:p.x,y:p.y};z.ai.search=CONFIG.searchSeconds}
 function updateZombie(z,p,dt,options={}){
  tickNoises(0);
- const ai=z.ai||(z.ai={state:'wander',alert:0,search:0,lastKnown:null,wander:null,wanderTimer:0});
+ const ai=z.ai||(z.ai={state:'wander',alert:0,search:0,lastKnown:null,wander:null,wanderTimer:0,seenGrace:0});
  const dx=p.x-z.x,dy=p.y-z.y,d=Math.hypot(dx,dy),sight=options.night?CONFIG.sightNight:CONFIG.sightDay;
  const sees=d<=sight&&(!options.lineOfSight||options.lineOfSight(z,p));
  let heard=null;for(const n of noises){const nd=Math.hypot(n.x-z.x,n.y-z.y);if(nd<=n.radius){heard=n;break}}
- if(sees){ai.lastKnown={x:p.x,y:p.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}
+ if(sees){ai.seenGrace=.35;ai.lastKnown={x:p.x,y:p.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}else ai.seenGrace=Math.max(0,(ai.seenGrace||0)-dt);
  else if(heard){ai.lastKnown={x:heard.x,y:heard.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}
- if(ai.state==='chase'&&!sees&&!heard){ai.search=Math.max(0,(ai.search||CONFIG.searchSeconds)-dt);if(ai.search<=0){ai.state='wander';ai.alert=0;ai.wander=null}}
+ if(ai.state==='chase'&&!sees&&!heard&&ai.seenGrace<=0){ai.search=Math.max(0,(ai.search||CONFIG.searchSeconds)-dt);if(ai.search<=0){ai.state='wander';ai.alert=0;ai.wander=null}}
  if(ai.state==='alert'&&!sees&&!heard){ai.alert=Math.max(0,ai.alert-dt*.6);if(ai.alert<=0)ai.state='wander'}
  if(ai.state==='chase'&&(sees||heard))ai.search=CONFIG.searchSeconds;
  let target=null;
