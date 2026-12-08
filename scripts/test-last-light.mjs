@@ -444,7 +444,9 @@ Anim.update(actor, .2, "walker", false);
 assert(actor.anim.deathProgress > 0 && actor.anim.deathProgress < 1, "death pose progresses through a 400ms fall");
 Anim.update(actor, 1.2, "walker", false);
 assert.equal(actor.anim.deathProgress, 1, "death pose reaches prone state");
-const biteFn = source.match(/function resolveZombieBite\\(z,p,dt\\)\\{[\\s\\S]*?\\nfunction attack\\(/)?.[0]?.replace(/\\nfunction attack\\([\\s\\S]*$/, "");
+const biteStart = source.indexOf("function resolveZombieBite(");
+const biteEnd = source.indexOf("\\nfunction attack(", biteStart);
+const biteFn = biteStart >= 0 && biteEnd > biteStart ? source.slice(biteStart, biteEnd) : "";
 assert(biteFn, "bite resolver can be isolated for timing test");
 const biteContext = {
  Ember:{getDayConfig:()=>({dmgDay:2,dmgNight:4}),SPECIAL_TYPES:{crawler:{nightBonusDmg:2}}},
