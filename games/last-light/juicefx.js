@@ -57,6 +57,7 @@ class JuiceFX {
         this.campfireCanvas = null;
         this.lightBeamCanvas = null;
         this.lightBeamRadius = 0;
+        this.lightBeamDpr = 0;
         this.vignetteCanvas = null;
         this.vignetteKey = '';
         this.screenVignetteCanvas = null;
@@ -386,7 +387,7 @@ class JuiceFX {
 
     /** 全局暗角 (缓存纹理) */
     drawScreenVignette(ctx, w = this.width, h = this.height, alpha = 1) {
-        const canvas = this.getViewportGradient('screenVignette', w, h, 'rgba(0,0,0,0)', 'rgba(0,0,0,.35)');
+        const canvas = this.getViewportGradient('screenVignette', w, h, 'rgba(0,0,0,0)', 'rgba(0,0,0,.27)');
         if (!canvas) return;
         ctx.save();
         ctx.globalAlpha *= alpha;
@@ -397,17 +398,18 @@ class JuiceFX {
     /** 手电筒蓝色光晕 (缓存纹理) */
     drawLightBeam(ctx, x, y, radius = 145, alpha = .24) {
         const r = Math.max(1, Math.round(radius));
-        if (!this.lightBeamCanvas || this.lightBeamRadius !== r) {
+        if (!this.lightBeamCanvas || this.lightBeamRadius !== r || this.lightBeamDpr !== this.nightDpr) {
             const canvas = document.createElement('canvas');
-            canvas.width = r * 2; canvas.height = r * 2;
+            canvas.width = Math.ceil(r * 2 * this.nightDpr); canvas.height = Math.ceil(r * 2 * this.nightDpr);
             const c = canvas.getContext('2d');
             if (!c) return;
+            if (c.setTransform) c.setTransform(this.nightDpr, 0, 0, this.nightDpr, 0, 0);
             const grad = c.createRadialGradient(r, r, 4, r, r, r);
             grad.addColorStop(0, 'rgba(120,185,255,.24)');
             grad.addColorStop(.55, 'rgba(80,150,255,.10)');
             grad.addColorStop(1, 'rgba(0,0,0,0)');
             c.fillStyle = grad; c.fillRect(0, 0, r * 2, r * 2);
-            this.lightBeamCanvas = canvas; this.lightBeamRadius = r;
+            this.lightBeamCanvas = canvas; this.lightBeamRadius = r; this.lightBeamDpr = this.nightDpr;
         }
         ctx.save(); ctx.globalAlpha *= alpha;
         ctx.drawImage(this.lightBeamCanvas, x - r, y - r, r * 2, r * 2);
