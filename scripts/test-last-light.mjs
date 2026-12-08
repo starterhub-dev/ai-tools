@@ -1019,7 +1019,7 @@ assert(source.includes("function modal(content){paused=true;sprintHeld=false;res
 assert(source.includes("function inventoryMenu(){if(!state)return;paused=true;sprintHeld=false;"),"opening inventory explicitly pauses game time");
 assert(source.includes("if(!paused&&!dead){if(hitstop>0)")&&source.includes("updateWarning();draw();requestAnimationFrame(loop)"),"simulation update is gated while any modal is open");
 assert(source.includes('id="saveStatus"')&&source.includes("已保存 · '+stamp")&&source.includes("保存失败"),"manual save reports success or failure in a persistent pause-menu status line");
-assert(source.includes("#keyhelp{")&&source.includes("pointer-events:auto;z-index:4")&&source.includes("$('keyhelpToggle').onclick"),"operation help control is clickable above the HUD and exposes an expanded state");
+assert(html.includes("#keyhelp{")&&html.includes("pointer-events:auto;z-index:4")&&source.includes("$('keyhelpToggle').onclick"),"operation help control is clickable above the HUD and exposes an expanded state");
 assert(source.includes("sprintHeld=false;updateSprintButton()")&&source.includes("sprintHeld=true;updateSprintButton()"),"sprint state resets on pause and is activated only while a hold is active");
 assert(source.includes("if(k==='shift'&&!paused&&!dead){sprintHeld=true")&&source.includes("if(k==='shift'&&sprintHeld){sprintHeld=false"),"keyboard Shift starts sprint on keydown and stops on keyup");
 assert(source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true")&&source.includes("['pointerup','pointercancel','lostpointercapture']"),"mobile sprint button uses press-and-hold pointer lifecycle");
