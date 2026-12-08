@@ -12,7 +12,49 @@
 @media(min-width:750px){#bottomHud{bottom:calc(228px + env(safe-area-inset-bottom))}}
 @media(max-height:500px) and (min-width:600px){#bottomHud{left:calc(150px + env(safe-area-inset-left));right:calc(180px + env(safe-area-inset-right));bottom:calc(34px + env(safe-area-inset-bottom));gap:6px}#bottomHud .res{padding:4px 5px}}
 #keyhelp{white-space:normal;max-width:min(88vw,520px);background:#0a1210ed;border:1px solid #75846b88}#keyhelp button{border:0;background:transparent;padding:2px 7px;color:#e5d4a7;font-size:10px;font-weight:700}#keyhelpText{display:block;padding:4px 7px 2px;color:#d9ddc9;font-size:10px;line-height:1.5}#keyhelpText[hidden]{display:none}#aiFallbackWarning{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 24px);padding:9px 13px;border:1px solid #a96b58;border-radius:10px;background:#2b1714ed;color:#ffd5c4;font:600 12px/1.45 system-ui,sans-serif;box-shadow:0 8px 24px #0008;pointer-events:none;text-align:center}#aiFallbackWarning[hidden]{display:none}#nightAlert{max-width:min(92vw,560px);padding:8px 12px;border:1px solid #df8069;border-radius:9px;background:#491f1eef;color:#ffe0d4;font-size:11px;font-weight:850;line-height:1.45;text-align:center;box-shadow:0 4px 16px #0008}#nightAlert[hidden]{display:none}#waveHud{max-width:min(92vw,560px);padding:6px 10px;border:1px solid #9aa98b66;border-radius:8px;background:#101a17ed;color:#e8d8b5;font-size:10px;font-weight:750;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}#bottomHud #nightAlert,#bottomHud #waveHud{position:static;transform:none;white-space:normal;text-align:center}
-</style></head><body><div id="aiFallbackWarning" role="alert" aria-live="assertive" hidden>AI 感知模块加载失败，感染者将使用基础追击逻辑。</div><canvas id="game" aria-label="末日生存地图"></canvas><div id="hud"><div class="panel stats"><div class="eyebrow">SURVIVOR / 01</div><div class="line"><span>生命</span><b id="hpT">100</b></div><div class="bar hp"><i id="hpB"></i></div><div class="line"><span>饱食度</span><b id="foodT">100</b></div><div class="bar food"><i id="foodB"></i></div><div class="line"><span>体力</span><b id="enT">100</b></div><div class="bar energy"><i id="enB"></i></div></div><div class="panel"><div class="eyebrow">EXCLUSION ZONE</div><div id="clock">第 1 天 08:00</div><div id="score" class="line">击杀 0</div><canvas id="minimap" width="168" height="128"></canvas></div></div><div id="ammoHud" hidden>弹匣 0/7 · 备用 0</div><div id="durabilityHud" hidden></div><button id="menu" aria-label="暂停">Ⅱ 暂停</button><button id="bagBtn" aria-label="打开背包">背包</button><div id="objective"></div><div id="keyhelp"><button id="keyhelpToggle" aria-expanded="false">操作说明 ▾</button><span id="keyhelpText" hidden>WASD / 摇杆移动 · Shift 按住疾跑 · Space 攻击 · E 互动/搜刮 · R 换弹 · H 补给 · C 制作 · B 建造 · I 背包 · Esc 暂停</span></div><div id="warning">⚠ 感染者接近</div><div id="damage"></div><div id="bottomHud"><div id="nightAlert" role="alert" aria-live="assertive" hidden></div><div id="waveHud" role="status" aria-live="polite"></div><div id="near"></div><div id="healhelp">H 补给：生命低于 85 优先急救包，否则使用食物</div><div id="resources"></div></div><div id="controls"><div id="stick" aria-label="移动摇杆"><div id="knob"></div></div><button id="sprint" aria-label="疾跑">疾跑</button><div id="actions"><button id="attack"><strong>⊕</strong>攻击</button><button id="gather"><strong>◇</strong>互动</button><button id="heal"><strong>✚</strong>补给</button><button id="reloadBtn"><strong>↻</strong>换弹</button><button id="craft"><strong>▦</strong>制作</button><button id="buildBtn"><strong>⌂</strong>建造</button></div></div><div id="toast" role="status"></div>
+
+/* P2 readability and touch targets */
+#minimap{width:clamp(124px,28vw,190px);height:auto;aspect-ratio:4/3;image-rendering:auto}
+#mapZoom{display:block;margin:6px auto 0;padding:4px 9px;border:1px solid #9aa88a88;border-radius:7px;background:#17251f;color:#e8d6a5;font-size:10px;font-weight:750;pointer-events:auto}
+#hud>.panel:last-child{min-width:136px}
+#stick{z-index:3;touch-action:none;overscroll-behavior:contain;user-select:none}
+#knob{pointer-events:none}
+#actions{z-index:3;touch-action:none}
+#objective{z-index:2;max-width:min(72vw,620px);line-height:1.55}
+#warning{z-index:3}
+#bottomHud{max-width:calc(100vw - 24px)}
+#damageDirection{position:absolute;z-index:4;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:23px solid #ff6d60;filter:drop-shadow(0 0 5px #ff392f) drop-shadow(0 2px 5px #000);opacity:0;pointer-events:none;transform:translate(-50%,-50%);transition:opacity .08s}
+#damageDirection.show{opacity:1}
+@media(min-width:750px){
+ #hud .stats{width:220px}
+ #hud>.panel:last-child{min-width:218px;padding:10px 12px}
+ #minimap{width:190px;height:142px}
+ #menu,#bagBtn{top:calc(236px + env(safe-area-inset-top))}
+ #ammoHud{top:calc(236px + env(safe-area-inset-top))}
+ #durabilityHud{top:calc(272px + env(safe-area-inset-top))}
+ #objective{top:calc(236px + env(safe-area-inset-top));max-width:calc(100vw - 290px)}
+}
+@media(max-width:749px){
+ #hud .stats{width:min(43vw,180px);padding:7px}
+ #hud>.panel:last-child{min-width:126px;padding:7px}
+ #minimap{width:clamp(116px,34vw,150px);height:auto}
+ #menu,#bagBtn{top:calc(194px + env(safe-area-inset-top))}
+ #ammoHud{top:calc(236px + env(safe-area-inset-top))}
+ #durabilityHud{top:calc(270px + env(safe-area-inset-top))}
+ #objective{top:calc(194px + env(safe-area-inset-top));max-width:calc(100vw - 190px);font-size:10px}
+ #bottomHud{bottom:calc(220px + env(safe-area-inset-bottom));gap:6px}
+ #bottomHud #waveHud,#bottomHud #nightAlert{max-width:min(92vw,460px)}
+}
+@media(max-height:500px){
+ #mapZoom{display:none}
+ #objective{top:110px;max-width:52vw}
+ #menu{top:78px}
+ #bagBtn{top:78px}
+ #ammoHud{top:114px}
+ #durabilityHud{top:148px}
+ #bottomHud{bottom:calc(34px + env(safe-area-inset-bottom));left:calc(150px + env(safe-area-inset-left));right:calc(180px + env(safe-area-inset-right))}
+}
+</style></head><body><div id="aiFallbackWarning" role="alert" aria-live="assertive" hidden>AI 感知模块加载失败，感染者将使用基础追击逻辑。</div><canvas id="game" aria-label="末日生存地图"></canvas><div id="hud"><div class="panel stats"><div class="eyebrow">SURVIVOR / 01</div><div class="line"><span>生命</span><b id="hpT">100</b></div><div class="bar hp"><i id="hpB"></i></div><div class="line"><span>饱食度</span><b id="foodT">100</b></div><div class="bar food"><i id="foodB"></i></div><div class="line"><span>体力</span><b id="enT">100</b></div><div class="bar energy"><i id="enB"></i></div></div><div class="panel"><div class="eyebrow">EXCLUSION ZONE</div><div id="clock">第 1 天 08:00</div><div id="score" class="line">击杀 0</div><canvas id="minimap" width="224" height="168"></canvas><button id="mapZoom" type="button" aria-label="切换小地图缩放">地图 ×1</button></div></div><div id="ammoHud" hidden>弹匣 0/7 · 备用 0</div><div id="durabilityHud" hidden></div><button id="menu" aria-label="暂停">Ⅱ 暂停</button><button id="bagBtn" aria-label="打开背包">背包</button><div id="objective"></div><div id="keyhelp"><button id="keyhelpToggle" aria-expanded="false">操作说明 ▾</button><span id="keyhelpText" hidden>WASD / 摇杆移动 · Shift 按住疾跑 · Space 攻击 · E 互动/搜刮 · R 换弹 · H 补给 · C 制作 · B 建造 · I 背包 · Esc 暂停</span></div><div id="warning">⚠ 感染者接近</div><div id="damage"></div><div id="damageDirection" aria-hidden="true"></div><div id="bottomHud"><div id="nightAlert" role="alert" aria-live="assertive" hidden></div><div id="waveHud" role="status" aria-live="polite"></div><div id="near"></div><div id="healhelp">H 补给：生命低于 85 优先急救包，否则使用食物</div><div id="resources"></div></div><div id="controls"><div id="stick" aria-label="移动摇杆"><div id="knob"></div></div><button id="sprint" aria-label="疾跑">疾跑</button><div id="actions"><button id="attack"><strong>⊕</strong>攻击</button><button id="gather"><strong>◇</strong>互动</button><button id="heal"><strong>✚</strong>补给</button><button id="reloadBtn"><strong>↻</strong>换弹</button><button id="craft"><strong>▦</strong>制作</button><button id="buildBtn"><strong>⌂</strong>建造</button></div></div><div id="toast" role="status"></div>
 <div id="overlay" class="overlay"><div class="sheet" id="sheet"></div></div>
 <script src="./juicefx.js"></script><script src="./sprite-atlas.js"></script>
 <script src="./ember-system.js"></script><script src="./open-world-ai.js" onerror="window.__lastLightAiFailed=true;var w=document.getElementById('aiFallbackWarning');if(w){w.hidden=false;w.textContent='AI 感知模块加载失败，感染者将使用基础追击逻辑。请刷新或检查网络。';}console.error('[LastLight] open-world-ai.js failed to load; fallback chase AI is active')"></script><script src="./animation-system.js"></script><script src="./walk-frames.js"></script><script src="./character-2p5d.js"></script><script src="./environment-2p5d.js"></script><script src="./building-system.js"></script>
