@@ -1044,12 +1044,6 @@ assert(wallPath.some(point=>point.y>=180)&&wallPath.every(point=>!(point.x>=120&
 const shelfPath=AI.findPath({x:40,y:100},{x:220,y:100},{width:280,height:200,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>Math.hypot(x-140,y-100)<30});
 assert(shelfPath.length>0&&shelfPath.every(point=>Math.hypot(point.x-140,point.y-100)>=30),"indoor path routes around a central shelf obstacle");
 assert(source.includes("function zombieWaypoint")&&source.includes("ai.findPath(z,target")&&source.includes("awareness.state==='chase'&&d<=44"),"zombie movement uses cached obstacle paths and can attack at the 40px stalemate distance");
-const wallPath=AI.findPath({x:40,y:120},{x:280,y:120},{width:320,height:240,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>x>=120&&x<=180&&y<180});
-assert(wallPath.length>0,"A* finds a route around a warehouse-like blocking wall");
-assert(wallPath.some(point=>point.y>=180)&&wallPath.every(point=>!(point.x>=120&&point.x<=180&&point.y<180)),"path routes around the wall through the clear southern lane without cutting corners");
-const shelfPath=AI.findPath({x:40,y:100},{x:220,y:100},{width:280,height:200,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>Math.hypot(x-140,y-100)<30});
-assert(shelfPath.length>0&&shelfPath.every(point=>Math.hypot(point.x-140,point.y-100)>=30),"indoor path routes around a central shelf obstacle");
-assert(source.includes("function zombieWaypoint")&&source.includes("ai.findPath(z,target")&&source.includes("awareness.state==='chase'&&d<=44"),"zombie movement uses cached obstacle paths and can attack at the 40px stalemate distance");
 assert.equal(AI.CONFIG.maxZombies, 100, "world population cap must be 100");
 assert.equal(AI.CONFIG.sightNight, Math.round(AI.CONFIG.sightDay * .55), "night sight must be about 55 percent of daytime sight");
 assert.deepEqual(JSON.parse(JSON.stringify(AI.CONFIG.noise)), {walk:60,gather:140,melee:180,gun:520}, "noise radii must match synthesis pack");
