@@ -23,8 +23,8 @@
       day: 2,
       maxOnScreen: 4,
       hp: 48,
-      dmgDay: 2,
-      dmgNight: 4,
+      dmgDay: 13,
+      dmgNight: 13,
       speedMul: 1.02,
       specialCaps: { bomber: 0, crawler: 0, spitter: 0 }
     },
@@ -32,8 +32,8 @@
       day: 3,
       maxOnScreen: 5,
       hp: 58,
-      dmgDay: 3,
-      dmgNight: 5,
+      dmgDay: 13,
+      dmgNight: 13,
       speedMul: 1.05,
       specialCaps: { bomber: 1, crawler: 2, spitter: 0 }
     },
@@ -41,8 +41,8 @@
       day: 4,
       maxOnScreen: 6,
       hp: 64,
-      dmgDay: 3,
-      dmgNight: 6,
+      dmgDay: 13,
+      dmgNight: 13,
       speedMul: 1.08,
       specialCaps: { bomber: 1, crawler: 2, spitter: 0 }
     },
@@ -50,8 +50,8 @@
       day: 5,
       maxOnScreen: 7,
       hp: 70,
-      dmgDay: 4,
-      dmgNight: 7,
+      dmgDay: 13,
+      dmgNight: 13,
       speedMul: 1.10,
       specialCaps: { bomber: 2, crawler: 4, spitter: 2 }
     }
@@ -90,7 +90,7 @@
       vaultDuration: 0.5,        // 越障持续秒数
       contactDamage: 0,
       touch: true,               // 有接触伤害（夜伤+2，由主程序叠加）
-      nightBonusDmg: 2,          // 夜间接触伤害额外 +2
+      nightBonusDmg: 0,          // 接触伤害由主程序统一控制，不叠加夜间额外伤害
       drops: [
         { type: 'food', amount: 1, chance: 0.20 }
       ]
@@ -140,9 +140,9 @@
     // 速度：保持第 5 天系数（题面未给外推公式，沿用 110%）
     const speedMul = base.speedMul;
 
-    // 接触伤害：昼伤保持第 5 天（题面未给外推公式）；夜伤 +1/两天
-    const dmgDay = base.dmgDay;
-    const dmgNight = base.dmgNight + Math.floor(extra / 2);
+    // 接触伤害统一为 13；首夜减伤由主游戏状态覆盖为 7
+    const dmgDay = 13;
+    const dmgNight = 13;
 
     // 特种感染者上限：按第 5 天为基准线性外推（每 2 天 +1，封顶同屏上限）
     const specialCaps = {
@@ -171,11 +171,11 @@
     const r = typeof rng === 'function' ? rng : Math.random;
     const out = [];
 
-    // 普通感染者：击杀固定掉落 1 发弹药，10% 掉食物 +40
+    // 普通感染者：击杀固定掉落 1 发弹药，25% 掉食物 +40
     if (enemyType === 'normal' || enemyType === 'infected') {
       const ammo = 1;
       out.push({ type: 'ammo', amount: ammo });
-      if (r() < 0.10) out.push({ type: 'food', amount: 40 });
+      if (r() < 0.25) out.push({ type: 'food', amount: 40 });
       return out;
     }
 
@@ -329,8 +329,8 @@
       PISTOL_DAMAGE: 48,
       MAG_SIZE: 7,
       RELOAD_TIME: 1.2,
-      HUNGER_RATE: 0.30,
-      FOOD_DROP_CHANCE: 0.10,
+      HUNGER_RATE: 0.18,
+      FOOD_DROP_CHANCE: 0.25,
       FOOD_HUNGER_VALUE: 40,
       CAMPFIRE_REPEL_RADIUS: 150,
       CAMPFIRE_HEAL_RADIUS: 130,
