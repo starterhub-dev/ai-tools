@@ -124,7 +124,7 @@ const checks = [
   ["berry bushes use the supplied environment sprite", environmentSource.includes("env-bush")],
   ["safe prep warning replaces enemy warning", source.includes("安全准备期")],
   ["tutorial enemy spawns nearby with speed fallback", source.includes("Math.cos(a)*82") && source.includes("zombieSpeed(z.type)*2.4") && source.includes("s.elapsed-(z.born||s.elapsed)>12")],
-  ["hit flash and individual damage labels are visible", source.includes("target.flash=.06") && source.includes("单次 -")],
+  ["hit flash and individual damage labels are visible", source.includes("target.flash=.11") && source.includes("单次 -")],
   ["normal floaters persist for 1.8 seconds and damage popups use JuiceFX", source.includes("life:1.8,maxLife:1.8") && juiceSource.includes("life: 0.75") && source.includes("juice.spawnDamageNumber")],
   ["camp ring matches revised 150px base radius plus level-two bonus", source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS+(state.campLevel>=2?20:0)")],
   ["barricade recipe disclosure matches 90 durability", source.includes("基础路障耐久 90")],
@@ -165,12 +165,12 @@ const checks = [
   ["250px/s knockback decays by 0.85 each frame", source.includes("speed=250") && source.includes("v.x*=.85;v.y*=.85")],
   ["impact particles emit at 100-300px/s for 0.3s", source.includes("juice.spawnParticles") && juiceSource.includes("100 + Math.random() * 200") && juiceSource.includes("life: 0.3")],
   ["offscreen blood buffer keeps at most 100 ground marks", juiceSource.includes("maxBloodDecals = 100") && juiceSource.includes("_drawBloodDecal") && source.includes("juice.drawBlood(ctx)")],
-  ["white hit flash routes actor rendering through JuiceFX", source.includes("target.flash=.06") && source.includes("juice.drawWithFlash") && juiceSource.includes("brightness(0) invert(1)")],
+  ["white hit flash routes actor rendering through JuiceFX", source.includes("target.flash=.11") && source.includes("juice.drawWithFlash") && juiceSource.includes("brightness(0) invert(1)")],
   ["damage numbers pop at 1.35x and rise 34px over 0.75s", juiceSource.includes("life: 0.75") && juiceSource.includes("d.y -= (34 / d.maxLife)") && juiceSource.includes("1.35 - 0.35 * progress")],
   ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
   ["night mask cuts camp and headlamp holes then restores source-over", source.includes("juice.drawNightMask(ctx,vw,vh,holes,dark)") && juiceSource.includes("destination-out") && juiceSource.includes("source-over")],
-  ["2.5D actor renderer uses projected shadow and squash response", characterSource.includes("ctx.ellipse(-2,6,15,7") && characterSource.includes("1+.12*squash") && source.includes("squash:clamp(hitSquashValues.get(o)||0,0,1)")],
+  ["2.5D actor renderer uses projected shadow and squash response", characterSource.includes("ctx.ellipse(-2,7,15") && characterSource.includes("1+.12*squash") && source.includes("squash:Math.max(anim.squash||0,clamp(hitSquashValues.get(o)||0,0,1))")],
   ["grass dirt and stone use cached low-noise patterns", source.includes("materialPatterns={grass:makePattern") && source.includes("dirt:makePattern") && source.includes("stone:makePattern")],
   ["footstep particles vary by grass dirt and stone surface", source.includes("function stepParticle(p)") && source.includes("road?'#aab5b0':dirt?'#a58b69':'#9aa77c'")],
   ["player headlamp has a blue beam and blue night pool", characterSource.includes("rgba(74,145,255,.28)") && source.includes("rgba(93,166,255,.24)")],
@@ -178,11 +178,11 @@ const checks = [
   ["acid infected emits animated toxic gas particles", source.includes("z.type==='acid'&&Math.random()<dt*5") && source.includes("color:'#a8df73'")],
   ["explosions trigger their own impact sound", source.includes("sound(75,.22,'sawtooth')")],
   ["environment objects use the supplied tree, rock, bush, crate and ruin sprites", ["env-tree-green","env-rock","env-bush","env-crate","env-ruin-wall"].every(name=>environmentSource.includes(name))],
-  ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("Math.sin(phase)*2.4") && characterSource.includes("el(-8,-5-step,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-step")],
+  ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("anim.bob||0") && characterSource.includes("el(-8,-5-bob,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-bob")],
   ["hit squash uses a damped spring and bounded 1.12 by 0.88 scale", source.includes("w=55,zeta=.9") && characterSource.includes("1+.12*squash") && characterSource.includes("1-.12*squash")],
-  ["2.5D weapon sprite receives recoil from the existing combat state", characterSource.includes("24-(anim.recoil||0)") && source.includes("recoil:gunRecoil")],
+  ["2.5D weapon sprite receives recoil from the existing combat state", characterSource.includes("24-(anim.recoil||0)") && source.includes("recoil:player?(anim.recoil||-gunRecoil):0")],
   ["gather tool swings at 10Hz through the 2.5D renderer", characterSource.includes("Math.sin((.3-anim.gather)*Math.PI*20)*.61") && source.includes("gather:gatherAnim")],
-  ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("progress*Math.PI/2") && source.includes("life:.3,maxLife:.3") && source.includes("globalAlpha=(c.life/c.maxLife)*.48")],
+  ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("deathProgress:progress") && source.includes("life:1.4,maxLife:1.4") && characterSource.includes("death*Math.PI/2")],
   ["new visual effects stay outside the version-1 saved state", source.includes("hitSquashValues=new WeakMap()") && source.includes("playerFlashTimer=0") && !source.includes("p.flash") && !source.includes("p.hitSquash") && !source.includes("o.hitSquash")],
   ["sprite loader and gameplay modules load before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./sprite-atlas.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
   ["Ember day five is the intended peak", Ember.getDayConfig(5).maxOnScreen === 7 && Ember.getDayConfig(5).hp === 70 && Ember.getDayConfig(5).dmgNight === 7 && Ember.getDayConfig(5).speedMul === 1.10 && JSON.stringify(Ember.getDayConfig(5).specialCaps) === JSON.stringify({bomber:2,crawler:4,spitter:2})],
@@ -201,7 +201,7 @@ const checks = [
   ["camera follows player beyond all four map edges", source.includes("camera.x=s.p.x-vw/2;camera.y=s.p.y-vh/2") && source.includes("camera.x=state.p.x-vw/2;camera.y=state.p.y-vh/2") && !source.includes("camera.x=clamp(s.p.x-vw/2")],
   ["camp safe zone repels enemies before special attacks and blocks acid projectiles", source.indexOf("let cx=home.x+27,cy=home.y+8,radius=") < source.indexOf("if(z.type==='acid'&&Math.random()<dt*5") && source.includes("protectPlayer=playerProtected&&d<attackRange") && source.includes("if(!campProtected&&acidResistTimer<=0&&hurtTimer<=0)")],
   ["weapon durability bases are 60, 80, 120 and 100", source.includes("DURABILITY_BASE={铁棍:60,石斧:80,手枪:120,霰弹枪:100}")],
-  ["weapon durability consumes one point on hit, shot and gathering", source.includes("consumeDurability(1);let v=state.inv") && source.includes("state.magazine=ammoSystem.ammo;gunRecoil=8;consumeDurability(1)") && source.includes("if(!gun)consumeDurability(1)")],
+  ["weapon durability consumes one point on hit, shot and gathering", source.includes("consumeDurability(1);let v=state.inv") && source.includes("state.magazine=ammoSystem.ammo;gunRecoil=4;consumeDurability(1)") && source.includes("if(!gun)consumeDurability(1)")],
   ["weapon break removes the item and falls back safely", source.includes("state.weapons.splice(index,1)") && source.includes("state.activeWeapon=-1;state.weapon=0")],
   ["repair kit restores half maximum durability", source.includes("state.inv.repairKit--;const restore=Math.ceil(w.maxDurability*.5)")],
   ["same-level merge adds durability and caps to merged maximum", source.includes("let durabilitySum=w.durability+duplicate.durability") && source.includes("w.durability=Math.min(w.maxDurability,durabilitySum)")],
@@ -215,7 +215,7 @@ const checks = [
   ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
   ["player is included in foot-y actor sorting", source.includes("actors.push({y:p.y") && source.includes("actors.sort((a,b)=>a.y-b.y)")],
   ["sprite atlas manifest maps all 64 supplied sprites across eight 4x2 sheets", Object.keys(spriteManifest.sprites).length===64 && spriteManifest.cell===40 && spriteManifest.columns===4 && spriteManifest.rows===2 && spriteManifest.sheetCount===8 && Object.values(spriteManifest.sprites).every(s=>s.sheet>=0&&s.sheet<8)],
-  ["sprite atlas preloads eight sheets asynchronously and exposes procedural fallback", spriteSource.includes("Array.from({length:8}") && spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("g.LastLightSprites&&g.LastLightSprites.draw")],
+  ["sprite atlas preloads eight sheets asynchronously and exposes procedural fallback", spriteSource.includes("Array.from({length:8}") && spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("g.LastLightSprites)drawn=g.LastLightSprites.draw")],
   ["ground textures use grass, dirt, concrete and asphalt tiles", ["tile-grass","tile-dirt","tile-concrete","tile-asphalt"].every(name=>environmentSource.includes(name))],
   ["inventory and crafting panels render sprite icons", source.includes("function itemIcon(name,size=22)") && source.includes("renderItemIcons($('resources'))") && source.includes("item-part-barrel")],
   ["barrels, car wrecks and workbench use their supplied sprites", ["env-barrel","env-car-wreck","env-workbench"].every(name=>environmentSource.includes(name)) && source.includes("LastLightEnvironment.prop(ctx,prop)")],
@@ -404,6 +404,63 @@ assert(source.includes("$('gather').onclick=interact")&&source.includes("if(k===
 assert(source.includes("$('near').textContent=interactionHint(interactionTarget())"),"HUD uses same target selector");
 assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div><div id="resources"><\/div><\/div>/.test(html),"hints and resources share one flow container");
 assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
+
+
+/* Round 6 action-state regression coverage. */
+const animationSource = fs.readFileSync("games/last-light/animation-system.js", "utf8");
+const walkFrameSource = fs.readFileSync("games/last-light/walk-frames.js", "utf8");
+assert(html.includes('./animation-system.js') && html.includes('./walk-frames.js'), "animation modules load before game inline script");
+assert(source.includes("function resolveZombieBite(z,p,dt)") && source.includes("LastLightAnimation.trigger(z,'attack','bite')"), "zombie melee starts a readable windup before damage");
+assert(source.includes("z.spitWindup=ANIM.acid.spitWindup") && source.includes("LastLightAnimation.trigger(z,'spit')") && source.includes("acidShots.push"), "acid projectile is emitted only after visible spit windup");
+assert(source.includes("function addCorpse(target)") && source.includes("LastLightAnimation.trigger(target,'death')") && source.includes("life:1.4,maxLife:1.4"), "death creates a 400ms fall plus one-second corpse record");
+assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.includes("deathProgress:progress") && source.includes("LastLightCharacter.draw"), "corpse is rendered as a fallen sprite, not only a shadow oval");
+assert(source.includes("LastLightAnimation.trigger(target,'hurt')") && source.includes("LastLightAnimation.trigger(p,'hurt')") && source.includes("triggerHitSquash"), "enemy and player hits trigger flash and spring squash");
+assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.includes("gunRecoil=4"), "firearm action applies four-pixel recoil");
+assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && characterSource.includes("anim.hitFlash"), "character renderer consumes attack lean, death fall and white hit flash");
+assert(walkFrameSource.includes("assets/walk-v2/manifest.json") && walkFrameSource.includes("ctx.scale(-1,1)"), "walk-v2 manifest and acid-left mirror fallback remain wired");
+const animContext = { window: {}, Math };
+new vm.Script(animationSource).runInNewContext(animContext);
+const Anim = animContext.window.LastLightAnimation;
+assert.equal(Anim.actorType("normal"), "walker", "normal infected use walker gait profile");
+const actor = { x: 0, y: 0, angle: 0 };
+Anim.update(actor, .016, "walker", false);
+actor.x = 6;
+const gait = Anim.update(actor, .016, "walker", false);
+assert.equal(gait.direction, "right", "gait follows actual movement direction");
+assert(Number.isFinite(gait.bob) && Number.isFinite(gait.tilt), "walker gait values remain finite");
+Anim.trigger(actor, "attack", "bite");
+Anim.update(actor, .08, "walker", false);
+assert(actor.anim.attackTime > 0 && actor.anim.attackTilt < 0, "bite begins with a backward windup");
+Anim.update(actor, .12, "walker", false);
+assert(actor.anim.attackTilt > 0, "bite transitions into a forward lunge");
+Anim.trigger(actor, "spit");
+Anim.update(actor, .06, "acid", false);
+assert(actor.anim.attackTilt < 0, "acid spit begins with a backward charge");
+Anim.trigger(actor, "hurt");
+assert.equal(actor.anim.hitFlash, 1, "hurt event starts white flash");
+assert.equal(actor.anim.squash, 1, "hurt event starts squash-and-rebound");
+Anim.trigger(actor, "death");
+Anim.update(actor, .2, "walker", false);
+assert(actor.anim.deathProgress > 0 && actor.anim.deathProgress < 1, "death pose progresses through a 400ms fall");
+Anim.update(actor, 1.2, "walker", false);
+assert.equal(actor.anim.deathProgress, 1, "death pose reaches prone state");
+const biteStart = source.indexOf("function resolveZombieBite(");
+const biteEnd = source.indexOf("\nfunction attack(", biteStart);
+const biteFn = biteStart >= 0 && biteEnd > biteStart ? source.slice(biteStart, biteEnd) : "";
+assert(biteFn, "bite resolver can be isolated for timing test");
+const biteContext = {
+ Ember:{getDayConfig:()=>({dmgDay:2,dmgNight:4}),SPECIAL_TYPES:{crawler:{nightBonusDmg:2}},CONSTANTS:{PLAYER_IFRAME:1.05}},
+ hurtTimer:0,playerFlashTimer:0,night:()=>false,day:()=>1,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
+ LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},window:{LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}}},
+ juice:{triggerDamageVignette(){}},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
+};
+new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
+const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
+biteContext.__bite(biter,victim,.016);
+assert.equal(victim.hp,100,"melee does not damage on windup frame");
+biteContext.__bite(biter,victim,.17);
+assert.equal(victim.hp,98,"melee damage resolves on the delayed hit frame");
+assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
 
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");

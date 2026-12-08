@@ -17,7 +17,7 @@ const checks=[
 ["2.5D character renderer exports draw",typeof C.draw==="function"],
 ["2.5D environment exports resource and set-piece renderers",["tree","rock","bush","crate","camp","tent","ruin","drop","barricade","ground"].every(k=>typeof E[k]==="function")],
 ["old long backward arm anatomy removed",!source.includes("line(-6,-7,-24,-11-armSwing*8")&&source.includes("LastLightCharacter.draw")],
-["character uses short rear feet and forward arms",characterSource.includes("el(-8,-5-step,4,2.7")&&characterSource.includes("ln(-1,-7,7,-10-step")],
+["character uses short rear feet and forward arms",characterSource.includes("el(-8,-5-bob,4,2.7")&&characterSource.includes("ln(-1,-7,7,-10-bob")],
 ["character has distinct crawler, suicide, acid, runner and brute shapes",["crawler","suicide","acid","runner","brute"].every(k=>characterSource.includes("type==='"+k+"'"))],
 ["headlamp and hit squash preserved",characterSource.includes("rgba(74,145,255,.28)")&&characterSource.includes("1+.12*squash")],
 ["player walk and sprint values",source.includes("speed=(sprint?165:110)")],
