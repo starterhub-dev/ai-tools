@@ -629,6 +629,7 @@ const p0Fns=["interactionTarget","interactionHint","interact","interactRadio"].m
 assert(p0Fns.every(Boolean),"P0 interaction functions are present");
 const p0Calls=[],p0Buttons={},p0Home={x:1000,y:1000};
 const p0Context={
+  window:{LastLightBuildings:{getInteractionTarget:()=>null}},
   state:{p:{x:1108,y:1034},camp:true,campLevel:1,dailyTask:{day:1,status:"available",type:"scrap",goal:5,progress:0}},
   home:p0Home,paused:false,dead:false,
   dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
