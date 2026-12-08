@@ -1,7 +1,7 @@
 (function(g){
 'use strict';
 let manifest=null,frames={},loading=false,failed=false,playerSheet=null,playerSheetReady=false,playerSheetFailed=false,playerSheetValid=false,playerSheetInspection={valid:false,missing:[],reason:'not-loaded'};
-const PLAYER_SHEET_WIDTH=256,PLAYER_SHEET_HEIGHT=256,PLAYER_FRAME_SIZE=64,PLAYER_FRAME_MIN_ALPHA=24;
+const PLAYER_SHEET_WIDTH=256,PLAYER_SHEET_HEIGHT=256,PLAYER_FRAME_SIZE=64,PLAYER_FRAME_MIN_ALPHA=180;
 const playerDirections=['down','left','right','up'];
 const zombieTypes=['walker','runner','suicide','crawler','acid','brute'],zombieSheets=Object.create(null),zombieSheetStatus=Object.create(null);
 const directionRows={down:0,left:1,right:2,up:3};
