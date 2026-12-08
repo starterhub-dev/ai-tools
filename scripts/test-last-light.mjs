@@ -354,5 +354,49 @@ assert(source.includes("LastLightEnvironment.tent(ctx,-30,-30)") && source.inclu
 assert(!source.includes("ellipse(27,8,15,12") && !source.includes("poly([[-59,4]"),
   "old procedural tent and campfire icon overlays must be removed");
 
+
+/* P0: execute the same interaction selector used by the HUD and both input routes. */
+const p0Fns=["interactionTarget","interactionHint","interact","interactRadio"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+assert(p0Fns.every(Boolean),"P0 interaction functions are present");
+const p0Calls=[],p0Buttons={},p0Home={x:1000,y:1000};
+const p0Context={
+  state:{p:{x:1108,y:1034},camp:true,campLevel:1,dailyTask:{day:1,status:"available",type:"scrap",goal:5,progress:0}},
+  home:p0Home,paused:false,dead:false,
+  dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
+  nearestNode:()=>({type:"tree"}),kinds:{tree:{name:"木材"}},
+  upgradeCamp:()=>p0Calls.push("upgrade"),craft:()=>p0Calls.push("craft"),
+  gather:()=>p0Calls.push("gather"),completeDailyTask:()=>p0Calls.push("medical"),
+  day:()=>1,arrowTo:()=>"→",newDailyTask(){throw Error("unexpected new task")},
+  modal:html=>p0Calls.push(html),save:()=>p0Calls.push("save"),resume:()=>p0Calls.push("resume"),toast:msg=>p0Calls.push(msg),
+  $:id=>p0Buttons[id]||(p0Buttons[id]={})
+};
+new vm.Script(p0Fns.join("\n")+"\nglobalThis.p0Target=interactionTarget;globalThis.p0Hint=interactionHint;globalThis.p0Interact=interact;").runInNewContext(p0Context);
+assert.equal(p0Context.p0Target().kind,"radio","radio at 54px must outrank resource gathering");
+assert(p0Context.p0Hint(p0Context.p0Target()).includes("收音机"),"displayed radio prompt must match dispatch");
+p0Context.p0Interact();
+assert(p0Calls.some(x=>x.includes("营地收音机")&&x.includes("接取今日任务")),"E opens actual radio panel");
+assert(!p0Calls.includes("gather"),"radio must not fall through to gathering");
+assert.equal(p0Context.state.dailyTask.status,"available","opening radio does not automatically accept");
+p0Buttons.radioAccept.onclick();
+assert.equal(p0Context.state.dailyTask.status,"active","explicit accept updates task");
+p0Context.p0Interact();
+assert.equal(p0Context.state.dailyTask.status,"active","reopening radio must not auto abandon");
+p0Buttons.radioAbandon.onclick();
+assert.equal(p0Context.state.dailyTask.status,"abandoned","explicit abandon updates task");
+p0Context.state.p={x:994,y:1034};
+assert.equal(p0Context.p0Target().kind,"upgrade","upgrade prompt range and dispatch agree at 46px");
+p0Context.p0Interact();
+assert(p0Calls.includes("upgrade"),"upgrade wins over resource gathering");
+p0Context.state.camp=false;
+p0Context.p0Interact();
+assert(p0Calls.includes("craft"),"unbuilt camp workbench opens crafting");
+p0Context.state.p={x:1300,y:1300};
+p0Context.p0Interact();
+assert(p0Calls.includes("gather"),"normal gathering remains available outside facilities");
+assert(source.includes("$('gather').onclick=interact")&&source.includes("if(k==='e')interact()"),"touch and E key use the same dispatch");
+assert(source.includes("$('near').textContent=interactionHint(interactionTarget())"),"HUD uses same target selector");
+assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div><div id="resources"><\/div><\/div>/.test(html),"hints and resources share one flow container");
+assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
+
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
