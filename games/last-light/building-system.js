@@ -2,6 +2,7 @@
 'use strict';
 const CELL=160,SPRITES={house:0,shop:1,warehouse:2,clinic:3};
 const TYPE_NAMES={house:'民居',shop:'商店',warehouse:'仓库',clinic:'诊所'};
+const INTERACTION_RADIUS=Object.freeze({enter:64,exit:56,loot:39});
 const CONFIG={
  house:{w:144,h:104,loot:[['food',.38],['wood',.30],['scrap',.20],['med',.12]],zombies:['walker']},
  shop:{w:152,h:104,loot:[['food',.42],['scrap',.28],['ammo',.22],['med',.08]],zombies:['walker']},
@@ -51,7 +52,7 @@ function makeLoot(b,rng){
  return loot;
 }
 function makeBuilding(id,type,x,y,rng){
- const cfg=CONFIG[type],b={id,type,x,y,w:cfg.w,h:cfg.h,door:{x,y:y+cfg.h/2+20},doorInside:{x,y:y+cfg.h/2-24},discovered:false,zombiesSpawned:false,looted:false,loot:[],zombieTypes:cfg.zombies.slice()};
+ const cfg=CONFIG[type],b={id,type,x,y,w:cfg.w,h:cfg.h,door:{x,y:y+cfg.h/2+20},doorInside:{x,y:y+cfg.h/2-32},discovered:false,zombiesSpawned:false,looted:false,loot:[],zombieTypes:cfg.zombies.slice()};
  b.obstacles=makeObstacles(b);
  b.loot=makeLoot(b,rng);
  return b;
@@ -89,13 +90,17 @@ function getInteractionTarget(state){
  if(!state||!state.p)return null;
  const p=state.p,inside=get(state,state.insideBuildingId);
  if(inside){
-  let best=null,bestD=39;
-  inside.loot.forEach((item,index)=>{if(item.claimed)return;const d=dist(p,item);if(d<bestD){bestD=d;best={kind:'buildingLoot',buildingId:inside.id,lootIndex:index,item:item.item,amount:item.amount};}});
-  if(best)return best;
-  if(dist(p,inside.doorInside)<42)return{kind:'buildingExit',buildingId:inside.id};
-  return null;
+  let best=null,bestD=Infinity;
+  const exitDistance=dist(p,inside.doorInside);
+  if(exitDistance<INTERACTION_RADIUS.exit){bestD=exitDistance;best={kind:'buildingExit',buildingId:inside.id};}
+  inside.loot.forEach((item,index)=>{
+   if(item.claimed)return;
+   const d=dist(p,item);
+   if(d<INTERACTION_RADIUS.loot&&d<bestD){bestD=d;best={kind:'buildingLoot',buildingId:inside.id,lootIndex:index,item:item.item,amount:item.amount};}
+  });
+  return best;
  }
- let best=null,bestD=48;
+ let best=null,bestD=INTERACTION_RADIUS.enter;
  for(const b of state.worldBuildings||[]){const d=dist(p,b.door);if(d<bestD){bestD=d;best={kind:'buildingEnter',buildingId:b.id,buildingType:b.type};}}
  return best;
 }
@@ -118,9 +123,23 @@ function enter(state,id){
  }
  return{ok:true,building:b,spawn};
 }
+function outsideExitBlocked(state,x,y,r=14){
+ if(blocks(state,x,y,r,null))return true;
+ if((state.ruins||[]).some(b=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(y-b.y)<b.h/2+r))return true;
+ if((state.walls||[]).some(b=>Math.hypot(x-b.x,y-b.y)<r+19))return true;
+ if((state.buildings||[]).some(b=>b.type!=='tower'&&Math.hypot(x-b.x,y-b.y)<r+22))return true;
+ return false;
+}
 function exit(state){
  const b=get(state,state.insideBuildingId);if(!b)return false;
- state.p.x=b.door.x;state.p.y=b.door.y+8;state.insideBuildingId=null;
+ const base={x:b.door.x,y:b.door.y+8},candidates=[base];
+ for(let radius=40;radius<=160;radius+=40)for(let i=0;i<8;i++){
+  const angle=i*Math.PI/4;
+  candidates.push({x:base.x+Math.cos(angle)*radius,y:base.y+Math.sin(angle)*radius});
+ }
+ const destination=candidates.find(point=>!outsideExitBlocked(state,point.x,point.y));
+ if(!destination)return false;
+ state.p.x=destination.x;state.p.y=destination.y;state.insideBuildingId=null;
  for(const z of state.zombies||[])if(z.buildingId)z.dormant=true;
  return true;
 }
@@ -148,7 +167,7 @@ function drawInterior(ctx,b,state,sprites){
  for(let gx=left+24;gx<left+w;gx+=24){ctx.beginPath();ctx.moveTo(gx,top);ctx.lineTo(gx,top+h);ctx.stroke();}
  for(let gy=top+24;gy<top+h;gy+=24){ctx.beginPath();ctx.moveTo(left,gy);ctx.lineTo(left+w,gy);ctx.stroke();}
  ctx.globalAlpha=1;
- ctx.fillStyle='#302f29';ctx.fillRect(left,top,w,8);ctx.fillRect(left,top,8,h);ctx.fillRect(left+w-8,top,8,h);ctx.fillRect(left,top+h-8,w,8);
+ ctx.fillStyle='#302f29';ctx.fillRect(left,top,w,8);ctx.fillRect(left,top,8,h);ctx.fillRect(left+w-8,top,8,h);const doorwayWidth=44,doorwayLeft=x-doorwayWidth/2;ctx.fillRect(left,top+h-8,Math.max(0,doorwayLeft-left),8);ctx.fillRect(doorwayLeft+doorwayWidth,top+h-8,Math.max(0,left+w-doorwayLeft-doorwayWidth),8);ctx.fillStyle='#c8ad7b';ctx.fillRect(doorwayLeft,top+h-8,doorwayWidth,8);
  ctx.strokeStyle='#9c9279';ctx.lineWidth=2;ctx.strokeRect(left+8,top+8,w-16,h-16);
  const furniture=(fx,fy,fw,fh,color,edge)=>{ctx.fillStyle='#090d0c66';ctx.fillRect(fx+3,fy+4,fw,fh);ctx.fillStyle=color;ctx.fillRect(fx,fy,fw,fh);ctx.strokeStyle=edge||'#b3a58a';ctx.lineWidth=2;ctx.strokeRect(fx,fy,fw,fh);};
  if(b.type==='house'){
