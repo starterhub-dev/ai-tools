@@ -17,6 +17,8 @@ const environmentSource = fs.readFileSync("games/last-light/environment-2p5d.js"
 const spriteSource = fs.readFileSync("games/last-light/sprite-atlas.js", "utf8");
 const spriteManifest = JSON.parse(fs.readFileSync("games/last-light/assets/sprites.json", "utf8"));
 const spriteSheets = Array.from({length:8}, (_,i) => fs.readFileSync(`games/last-light/assets/sprites-${i}.webp`));
+const playerWalkSheet = fs.readFileSync("games/last-light/assets/walk-v3/player-sheet.webp");
+const walkManifest = JSON.parse(fs.readFileSync("games/last-light/assets/walk-v2/manifest.json", "utf8"));
 const isWebP = bytes => bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
@@ -465,7 +467,25 @@ assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.in
 assert(source.includes("LastLightAnimation.trigger(target,'hurt')") && source.includes("LastLightAnimation.trigger(p,'hurt')") && source.includes("triggerHitSquash"), "enemy and player hits trigger flash and spring squash");
 assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.includes("gunRecoil=4"), "firearm action applies four-pixel recoil");
 assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && characterSource.includes("anim.hitFlash"), "character renderer consumes attack lean, death fall and white hit flash");
-assert(walkFrameSource.includes("assets/walk-v2/manifest.json") && walkFrameSource.includes("ctx.scale(-1,1)"), "walk-v2 manifest and acid-left mirror fallback remain wired");
+assert(walkFrameSource.includes("assets/walk-v2/manifest.json") && walkFrameSource.includes("player-sheet.webp") && walkFrameSource.includes("ctx.scale(-1,1)"),
+  "walk-v3 player sheet, legacy manifest and mirrored side fallback remain wired");
+assert(isWebP(playerWalkSheet), "player walk-v3 sheet is a valid WebP asset");
+const walkContext = { window: {}, Image:function(){this.complete=false;this.naturalWidth=0;}, fetch:()=>new Promise(()=>{}), console:{warn(){},error(){}} };
+new vm.Script(walkFrameSource).runInNewContext(walkContext);
+const WalkFrames = walkContext.window.LastLightWalkFrames;
+const gaitRoles = ["player","walker","runner","crawler","suicide","acid","brute"];
+const gaitDirections = ["down","left","right","up"];
+for (const role of gaitRoles) {
+  assert(walkManifest[role], `walk manifest includes ${role}`);
+  for (const dir of gaitDirections) {
+    const frames = walkManifest[role][dir] || [];
+    assert(frames.length > 0, `${role} has a ${dir} directional source`);
+    assert.equal(Array.from(WalkFrames.phaseIndices(frames.length)).length, 4,
+      `${role}/${dir} normalizes to four gait phases`);
+  }
+}
+assert.deepEqual(Array.from(WalkFrames.phaseIndices(2)), [0,1,0,1], "two-frame sources use a stable four-phase stride map");
+assert.deepEqual(Array.from(WalkFrames.phaseIndices(3)), [0,1,2,1], "three-frame sources use a stable four-phase stride map");
 const animContext = { window: {}, Math };
 new vm.Script(animationSource).runInNewContext(animContext);
 const Anim = animContext.window.LastLightAnimation;
@@ -476,6 +496,21 @@ actor.x = 6;
 const gait = Anim.update(actor, .016, "walker", false);
 assert.equal(gait.direction, "right", "gait follows actual movement direction");
 assert(Number.isFinite(gait.bob) && Number.isFinite(gait.tilt), "walker gait values remain finite");
+const gaitCycleActor = {x:0,y:0};
+Anim.update(gaitCycleActor,.016,"walker",false);
+const observedPhases = new Set();
+for(let i=0;i<100;i++){gaitCycleActor.x+=6;const step=Anim.update(gaitCycleActor,.016,"walker",false);observedPhases.add(step.walkFrame)}
+assert.deepEqual([...observedPhases].sort(),[0,1,2,3],"all four gait phases are exercised during movement");
+assert(gaitCycleActor.anim.walkStretch!==0 && Number.isFinite(gaitCycleActor.anim.dragTilt),
+  "walking adds squash-stretch and asymmetric infected torso drag");
+const sprintActor={x:0,y:0};
+Anim.update(sprintActor,.016,"player",true);
+sprintActor.x=3;
+const sprintGait=Anim.update(sprintActor,.016,"player",true);
+assert(sprintGait.forwardLean>0.1,"player sprint applies a visible forward lean");
+const idleActor={x:0,y:0},idleScales=[];
+for(let i=0;i<60;i++)idleScales.push(Anim.update(idleActor,.016,"walker",false).scaleY);
+assert(Math.max(...idleScales)-Math.min(...idleScales)>.01,"idle animation includes visible breathing scale");
 Anim.trigger(actor, "attack", "bite");
 Anim.update(actor, .08, "walker", false);
 assert(actor.anim.attackTime > 0 && actor.anim.attackTilt < 0, "bite begins with a backward windup");
