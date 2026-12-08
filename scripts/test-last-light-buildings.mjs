@@ -74,7 +74,8 @@ function makeInteractionHarness(testState){
  return{context,calls};
 }
 assert(source.includes("$('gather').onclick=interact")&&source.includes("if(k==='e')interact()"),"keyboard E and the mobile interaction button share one dispatcher");
-for(const building of buildings){
+const cycleBuildings=Buildings.generate({W,H,home,ruins,nodes,props,seed:90512});
+for(const building of cycleBuildings){
  const cycleState={
   p:{x:building.door.x+56,y:building.door.y},worldBuildings:[building],zombies:[],insideBuildingId:null,
   dailyTask:{status:"active",type:"medical",x:building.door.x,y:building.door.y},ruins:[],walls:[],buildings:[]
@@ -104,7 +105,7 @@ for(const building of buildings){
  run.__interact();
  assert.equal(cycleState.insideBuildingId,null,building.type+" completes the second enter-to-exit cycle");
 }
-const blockedExitBuilding=buildings[0],blockedExitBase={x:blockedExitBuilding.door.x,y:blockedExitBuilding.door.y+8};
+const blockedExitBuilding=cycleBuildings[0],blockedExitBase={x:blockedExitBuilding.door.x,y:blockedExitBuilding.door.y+8};
 const blockedExitState={p:{x:blockedExitBuilding.doorInside.x,y:blockedExitBuilding.doorInside.y},worldBuildings:[blockedExitBuilding],zombies:[],insideBuildingId:blockedExitBuilding.id,ruins:[],walls:[{x:blockedExitBase.x,y:blockedExitBase.y}],buildings:[]};
 assert.equal(Buildings.exit(blockedExitState),true,"exit finds a safe adjacent outdoor position when its default landing point is blocked");
 assert(Math.hypot(blockedExitState.p.x-blockedExitBase.x,blockedExitState.p.y-blockedExitBase.y)>=40,"blocked default landing point is not reused");
