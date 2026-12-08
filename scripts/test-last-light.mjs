@@ -129,6 +129,13 @@ const checks = [
   ["camp ring matches revised 150px base radius plus level-two bonus", source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS+(state.campLevel>=2?20:0)")],
   ["barricade recipe disclosure matches 90 durability", source.includes("基础路障耐久 90")],
 
+  ["construction cards are disabled when materials are missing and show exact deficits", source.includes("function buildMenu()") && source.includes("missing.length?'disabled':'')") && source.includes("缺少：'+missing.map")],
+  ["field crafting sheet has a visible close button wired to resume", source.includes('id="craftClose"') && source.includes("$('craftClose').onclick=resume")],
+  ["modal scrollbar uses a thin dark custom theme", html.includes("scrollbar-width:thin") && html.includes(".sheet::-webkit-scrollbar-thumb")],
+  ["new-save button is visually secondary and clearly labeled", source.includes('<button id="newGame">重新开始（新存档）</button>') && !source.includes('<button class="primary" id="newGame">')],
+  ["opening instructions include R reload and B construction", source.includes("R 换弹") && source.includes("B 建造")],
+
+
   ["day health curve is 48, 48, 58, 64, 70", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).hp === [48,48,58,64,70][i])],
   ["speed multiplier curve is 100, 102, 105, 108, 110 percent", [1,2,3,4,5].every((d,i)=>Ember.getDayConfig(d).speedMul === [1,1.02,1.05,1.08,1.10][i])],
   ["food kill drop probability is ten percent", emberSource.includes("r() < 0.10") && Ember.CONSTANTS.FOOD_DROP_CHANCE === 0.10],
@@ -171,11 +178,11 @@ const checks = [
   ["acid infected emits animated toxic gas particles", source.includes("z.type==='acid'&&Math.random()<dt*5") && source.includes("color:'#a8df73'")],
   ["explosions trigger their own impact sound", source.includes("sound(75,.22,'sawtooth')")],
   ["environment objects use the supplied tree, rock, bush, crate and ruin sprites", ["env-tree-green","env-rock","env-bush","env-crate","env-ruin-wall"].every(name=>environmentSource.includes(name))],
-  ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("anim.bob||0") && characterSource.includes("el(-8,-5-step,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-step")],
+  ["2.5D walk animation alternates compact rear feet and forward arms", characterSource.includes("Math.sin(phase)*2.4") && characterSource.includes("el(-8,-5-step,4,2.7") && characterSource.includes("ln(-1,-7,7,-10-step")],
   ["hit squash uses a damped spring and bounded 1.12 by 0.88 scale", source.includes("w=55,zeta=.9") && characterSource.includes("1+.12*squash") && characterSource.includes("1-.12*squash")],
   ["2.5D weapon sprite receives recoil from the existing combat state", characterSource.includes("24-(anim.recoil||0)") && source.includes("recoil:gunRecoil")],
   ["gather tool swings at 10Hz through the 2.5D renderer", characterSource.includes("Math.sin((.3-anim.gather)*Math.PI*20)*.61") && source.includes("gather:gatherAnim")],
-  ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("fall*Math.PI/2") && source.includes("life:1.4,maxLife:1.4") && source.includes("globalAlpha=(c.life/c.maxLife)*.48")],
+  ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("progress*Math.PI/2") && source.includes("life:.3,maxLife:.3") && source.includes("globalAlpha=(c.life/c.maxLife)*.48")],
   ["new visual effects stay outside the version-1 saved state", source.includes("hitSquashValues=new WeakMap()") && source.includes("playerFlashTimer=0") && !source.includes("p.flash") && !source.includes("p.hitSquash") && !source.includes("o.hitSquash")],
   ["sprite loader and gameplay modules load before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./sprite-atlas.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
   ["Ember day five is the intended peak", Ember.getDayConfig(5).maxOnScreen === 7 && Ember.getDayConfig(5).hp === 70 && Ember.getDayConfig(5).dmgNight === 7 && Ember.getDayConfig(5).speedMul === 1.10 && JSON.stringify(Ember.getDayConfig(5).specialCaps) === JSON.stringify({bomber:2,crawler:4,spitter:2})],
@@ -399,15 +406,59 @@ assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div
 assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
 
 
-assert(html.includes('./animation-system.js') && html.includes('./walk-frames.js'), "animation and walk-frame modules are loaded before character rendering");
-assert(source.includes('LastLightAnimation.update(p,dt,"player",true)') && source.includes('LastLightAnimation.update(z,dt,z.type||"walker",false)'), "player and every zombie receive dt-driven animation updates");
-assert(source.includes('LastLightAnimation.trigger(p,"attack",gun?"gun":"melee")') && source.includes('LastLightAnimation.trigger(target,"hurt")'), "combat triggers player attack and enemy hurt animation");
-assert(source.includes("life:1.4,maxLife:1.4,type:target.type"), "dead enemy remains as a fading corpse for 1.4 seconds");
-const animationSource = fs.readFileSync(new URL("../games/last-light/animation-system.js", import.meta.url), "utf8");
-assert(animationSource.includes("multiplier:1.5") && animationSource.includes("stepHz:2.0") && animationSource.includes("attackLunge:10"), "ANIM config centralizes visible gait and attack tuning");
-assert(animationSource.includes("function update(actor,dt,type,player)") && animationSource.includes("Math.hypot(dx,dy)/Math.max(dt,.001)"), "animation phase is updated from delta time and actor movement");
-const walkSource = fs.readFileSync(new URL("../games/last-light/walk-frames.js", import.meta.url), "utf8");
-assert(walkSource.includes("./assets/walk-v2/manifest.json") && walkSource.includes("acid") && walkSource.includes("ctx.scale(-1,1)"), "walk-frame loader supports the manifest and mirrored acid-left fallback");
+/* Round 6 action-state regression coverage. */
+const animationSource = fs.readFileSync("games/last-light/animation-system.js", "utf8");
+const walkFrameSource = fs.readFileSync("games/last-light/walk-frames.js", "utf8");
+assert(html.includes('./animation-system.js') && html.includes('./walk-frames.js'), "animation modules load before game inline script");
+assert(source.includes("function resolveZombieBite(z,p,dt)") && source.includes("LastLightAnimation.trigger(z,'attack','bite')"), "zombie melee starts a readable windup before damage");
+assert(source.includes("z.spitWindup=ANIM.acid.spitWindup") && source.includes("LastLightAnimation.trigger(z,'spit')") && source.includes("acidShots.push"), "acid projectile is emitted only after visible spit windup");
+assert(source.includes("function addCorpse(target)") && source.includes("LastLightAnimation.trigger(target,'death')") && source.includes("life:1.4,maxLife:1.4"), "death creates a 400ms fall plus one-second corpse record");
+assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.includes("deathProgress:progress") && source.includes("LastLightCharacter.draw"), "corpse is rendered as a fallen sprite, not only a shadow oval");
+assert(source.includes("LastLightAnimation.trigger(target,'hurt')") && source.includes("LastLightAnimation.trigger(p,'hurt')") && source.includes("triggerHitSquash"), "enemy and player hits trigger flash and spring squash");
+assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.includes("gunRecoil=4"), "firearm action applies four-pixel recoil");
+assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && characterSource.includes("anim.hitFlash"), "character renderer consumes attack lean, death fall and white hit flash");
+assert(walkFrameSource.includes("assets/walk-v2/manifest.json") && walkFrameSource.includes("ctx.scale(-1,1)"), "walk-v2 manifest and acid-left mirror fallback remain wired");
+const animContext = { window: {}, Math };
+new vm.Script(animationSource).runInNewContext(animContext);
+const Anim = animContext.window.LastLightAnimation;
+assert.equal(Anim.actorType("normal"), "walker", "normal infected use walker gait profile");
+const actor = { x: 0, y: 0, angle: 0 };
+Anim.update(actor, .016, "walker", false);
+actor.x = 6;
+const gait = Anim.update(actor, .016, "walker", false);
+assert.equal(gait.direction, "right", "gait follows actual movement direction");
+assert(Number.isFinite(gait.bob) && Number.isFinite(gait.tilt), "walker gait values remain finite");
+Anim.trigger(actor, "attack", "bite");
+Anim.update(actor, .08, "walker", false);
+assert(actor.anim.attackTime > 0 && actor.anim.attackTilt < 0, "bite begins with a backward windup");
+Anim.update(actor, .12, "walker", false);
+assert(actor.anim.attackTilt > 0, "bite transitions into a forward lunge");
+Anim.trigger(actor, "spit");
+Anim.update(actor, .06, "acid", false);
+assert(actor.anim.attackTilt < 0, "acid spit begins with a backward charge");
+Anim.trigger(actor, "hurt");
+assert.equal(actor.anim.hitFlash, 1, "hurt event starts white flash");
+assert.equal(actor.anim.squash, 1, "hurt event starts squash-and-rebound");
+Anim.trigger(actor, "death");
+Anim.update(actor, .2, "walker", false);
+assert(actor.anim.deathProgress > 0 && actor.anim.deathProgress < 1, "death pose progresses through a 400ms fall");
+Anim.update(actor, 1.2, "walker", false);
+assert.equal(actor.anim.deathProgress, 1, "death pose reaches prone state");
+const biteFn = source.match(/function resolveZombieBite\\(z,p,dt\\)\\{[\\s\\S]*?\\nfunction attack\\(/)?.[0]?.replace(/\\nfunction attack\\([\\s\\S]*$/, "");
+assert(biteFn, "bite resolver can be isolated for timing test");
+const biteContext = {
+ Ember:{getDayConfig:()=>({dmgDay:2,dmgNight:4}),SPECIAL_TYPES:{crawler:{nightBonusDmg:2}}},
+ hurtTimer:0,playerFlashTimer:0,night:()=>false,day:()=>1,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
+ LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},
+ juice:{triggerDamageVignette(){}},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
+};
+new vm.Script(biteFn+"\\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
+const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
+biteContext.__bite(biter,victim,.016);
+assert.equal(victim.hp,100,"melee does not damage on windup frame");
+biteContext.__bite(biter,victim,.17);
+assert.equal(victim.hp,98,"melee damage resolves on the delayed hit frame");
+assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
 
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
