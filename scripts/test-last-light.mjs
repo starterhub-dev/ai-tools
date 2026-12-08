@@ -17,6 +17,7 @@ const environmentSource = fs.readFileSync("games/last-light/environment-2p5d.js"
 const spriteSource = fs.readFileSync("games/last-light/sprite-atlas.js", "utf8");
 const spriteManifest = JSON.parse(fs.readFileSync("games/last-light/assets/sprites.json", "utf8"));
 const spriteSheets = Array.from({length:8}, (_,i) => fs.readFileSync(`games/last-light/assets/sprites-${i}.webp`));
+const groundTiles = ["asphalt","concrete","dirt","grass"].map(name=>fs.readFileSync(`games/last-light/assets/tiles/ground-v3/${name}.webp`));
 const playerWalkSheet = fs.readFileSync("games/last-light/assets/walk-v3/player-sheet.webp");
 const walkManifest = JSON.parse(fs.readFileSync("games/last-light/assets/walk-v2/manifest.json", "utf8"));
 const isWebP = bytes => bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
@@ -31,10 +32,15 @@ new vm.Script(emberSource).runInNewContext(emberContext);
 const Ember = emberContext.EmberSystem;
 assert(Ember, "EmberSystem must be exported to the browser global");
 
+let radialGradientCalls=0;
+const transformCalls=[];
 const canvasContext = {
   save() {}, restore() {}, clearRect() {}, fillRect() {}, beginPath() {},
   ellipse() {}, fill() {}, arc() {}, drawImage() {}, translate() {}, scale() {},
-  strokeText() {}, fillText() {}, createRadialGradient() { return { addColorStop() {} }; }
+  strokeText() {}, fillText() {}, rect() {}, clip() {},
+  setTransform(...args) { transformCalls.push(args); },
+  createPattern() { return {}; },
+  createRadialGradient() { radialGradientCalls++; return { addColorStop() {} }; }
 };
 const juiceContext = {
   document: {
@@ -61,11 +67,16 @@ assert.equal(juice.damageNumbers.length, 0, "damage numbers expire after 0.4 sec
 juice.resizeViewport(640, 480);
 assert.equal(juice.nightCanvas.width, 640);
 assert.equal(juice.nightCanvas.height, 480);
+juice.resizeViewport(640, 480, 2);
+assert.equal(juice.nightCanvas.width, 1280, "night mask backing width follows DPR");
+assert.equal(juice.nightCanvas.height, 960, "night mask backing height follows DPR");
+assert.deepEqual(transformCalls.at(-1), [2,0,0,2,0,0], "night mask offscreen context uses the same DPR transform");
 let flashFilterSeen = "";
 const flashCanvas = {
   filter:"none",
   save(){this.savedFilter=this.filter;},
-  restore(){this.filter=this.savedFilter;}
+  restore(){this.filter=this.savedFilter;},
+  drawImage(){}, globalAlpha:1
 };
 juice.drawWithFlash(flashCanvas, c=>{flashFilterSeen=c.filter;}, 100);
 assert.equal(flashFilterSeen,"brightness(0) invert(1)","JuiceFX flash filter stays active for the entire draw callback, including procedural fallback");
