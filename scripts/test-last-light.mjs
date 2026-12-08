@@ -167,12 +167,12 @@ const checks = [
   ["empty gun attack does not consume ammo", source.includes("hasGun&&!target")],
   ["ESC toggles pause and resume", source.includes("sessionStarted&&paused&&!dead")],
   ["full needs block consumable use", source.includes("p.hp>=99&&p.food>=99")],
-  ["stamina sprint uses a persistent toggle", source.includes("sprintToggle&&p.en>8") && source.includes("sprintToggle=!sprintToggle")],
+  ["hold-to-sprint uses a pressed state and drains stamina", source.includes("sprintHeld&&p.en>8") && source.includes("sprintHeld=true") && source.includes("sprintHeld=false")],
   ["food drain is slowed to 0.18 per second so one full meter lasts beyond the first daylight", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.18 && 100-Ember.CONSTANTS.HUNGER_RATE*270>50],
   ["fixed crafting recipe disclosure", source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
   ["handgun recipe is fixed at scrap 7 + wood 4 and damage 48", source.includes("cost:{scrap:7,wood:4}") && source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
   ["barricade recipe and durability are fixed at 90", source.includes("cost:{wood:5,stone:2}") && source.includes("固定配方：木材 5、石料 2 · 耐久 90") && source.includes("BARRICADE_HP") && Ember.CONSTANTS.BARRICADE_HP === 90],
-  ["mobile sprint toggle and heal priority are visible", html.includes('id="sprint"') && source.includes("$('sprint').onclick=()=>{sprintToggle=!sprintToggle") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
+  ["mobile sprint hold control and heal priority are visible", html.includes('id="sprint"') && source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true") && source.includes("['pointerup','pointercancel','lostpointercapture']") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
   ["depleted resource states rendered", source.includes("n.stock<=0")],
   ["enemy approach warning names special infected", source.includes("names[enemyTarget.type]") && source.includes(" 接近")],
   ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
@@ -985,6 +985,46 @@ assert(source.includes("LastLightOpenWorld.updateZombie") && source.includes("La
 assert(source.includes("camera.x=clamp(camera.x+") && source.includes("camera.y=clamp(camera.y+"),"camera is clamped to map boundaries");
 assert(source.includes("state.hordeWarningTimer=8") && source.includes("state.hordeEventActive=true"),"horde event has an advance warning");
 
+
+
+/* P1 regressions: atomic crafting, controls, help, and pause/save invariants. */
+const recipeHelperStart=source.indexOf("function recipeReason("),recipeHelperEnd=source.indexOf("\nfunction canWall(",recipeHelperStart);
+assert(recipeHelperStart>=0&&recipeHelperEnd>recipeHelperStart,"recipe validation and transaction helpers exist");
+const recipeHelperSource=source.slice(recipeHelperStart,recipeHelperEnd);
+const recipeState={inv:{food:0,wood:6,med:2},builds:0,crafts:0};
+const recipeMessages=[];let recipeRefreshes=0,recipeSaves=0;
+const recipeContext={dead:false,state:recipeState,recipes:[{name:"急救包 ×1",cost:{food:1,wood:1},ok:()=>true,apply(){recipeState.inv.med++},scoreType:"craft"}],
+ labels:{food:"食物",wood:"木材"},RESOURCE_SPRITES:{food:"food",wood:"wood"},itemIcon:()=>"",toast:m=>recipeMessages.push(m),craft:()=>{recipeRefreshes++},sound(){},save(){recipeSaves++},updateHud(){},ammoSystem:null};
+new vm.Script(recipeHelperSource+"\nglobalThis.__recipeReason=recipeReason;globalThis.__recipeButton=recipeButton;globalThis.__craftRecipe=craftRecipe;").runInNewContext(recipeContext);
+assert(recipeContext.__recipeReason(recipeContext.recipes[0],0).includes("食物 缺 1"),"recipe panel reports the exact missing food amount");
+assert(recipeContext.__recipeButton(recipeContext.recipes[0],0).includes("disabled"),"recipe button is disabled when any required material is missing");
+assert.equal(recipeContext.__craftRecipe(0),false,"server-side-equivalent click guard rejects insufficient recipe materials");
+assert.deepEqual(recipeState.inv,{food:0,wood:6,med:2},"failed medkit craft leaves every ingredient and output unchanged");
+assert(recipeMessages.some(m=>m.includes("食物 缺 1")),"failed craft gives a clear second-check message");
+recipeState.inv.food=1;
+assert.equal(recipeContext.__craftRecipe(0),true,"medkit craft succeeds when all required materials exist");
+assert.deepEqual(recipeState.inv,{food:0,wood:5,med:3},"successful medkit craft deducts exactly one food and one wood and grants exactly one medkit");
+assert.equal(recipeState.crafts,1,"successful recipe increments crafting count exactly once");
+
+const reloadStart=source.indexOf("function reload("),reloadEnd=source.indexOf("\nfunction finishReload(",reloadStart);
+assert(reloadStart>=0&&reloadEnd>reloadStart,"reload handler exists");
+const reloadContext={paused:false,dead:false,state:{weapon:1,magazine:7,inv:{ammo:12}},toast:m=>recipeMessages.push(m)};
+new vm.Script(source.slice(reloadStart,reloadEnd)+"\nglobalThis.__reload=reload;").runInNewContext(reloadContext);
+reloadContext.__reload();
+assert.equal(reloadContext.state.magazine,7,"melee reload attempt never changes ammunition");
+assert.equal(reloadContext.state.inv.ammo,12,"melee reload attempt never consumes reserve ammunition");
+assert(recipeMessages.some(m=>m.includes("近战武器，无需换弹")),"melee reload attempt explains that melee weapons do not reload");
+
+assert(source.includes("function modal(content){paused=true;sprintHeld=false;resetTransient();"),"all modal panels explicitly pause the simulation before resetting controls");
+assert(source.includes("function inventoryMenu(){if(!state)return;paused=true;sprintHeld=false;"),"opening inventory explicitly pauses game time");
+assert(source.includes("if(!paused&&!dead){if(hitstop>0)")&&source.includes("updateWarning();draw();requestAnimationFrame(loop)"),"simulation update is gated while any modal is open");
+assert(source.includes('id="saveStatus"')&&source.includes("已保存 · '+stamp")&&source.includes("保存失败"),"manual save reports success or failure in a persistent pause-menu status line");
+assert(html.includes("#keyhelp{")&&html.includes("pointer-events:auto;z-index:4")&&source.includes("$('keyhelpToggle').onclick"),"operation help control is clickable above the HUD and exposes an expanded state");
+assert(source.includes("sprintHeld=false;updateSprintButton()")&&source.includes("sprintHeld=true;updateSprintButton()"),"sprint state resets on pause and is activated only while a hold is active");
+assert(source.includes("if(k==='shift'&&!paused&&!dead){sprintHeld=true")&&source.includes("if(k==='shift'&&sprintHeld){sprintHeld=false"),"keyboard Shift starts sprint on keydown and stops on keyup");
+assert(source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true")&&source.includes("['pointerup','pointercancel','lostpointercapture']"),"mobile sprint button uses press-and-hold pointer lifecycle");
+assert(source.includes("let sprint=!!sprintHeld&&p.en>8,speed=(sprint?165:110)")&&source.includes("p.en=sprint?Math.max(0,p.en-dt*17)"),"held sprint increases movement speed and drains stamina");
+assert(source.includes("function resetTransient(){")&&source.includes("sprintHeld=false;updateSprintButton()"),"death and return-to-title transient reset clears sprint state");
 
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
