@@ -736,7 +736,7 @@ const warningFns=["formatCountdown","secondsUntilFirstNight","updateNightWarning
 assert(warningFns.every(Boolean),"first-night warning helpers must exist");
 const warningElement={hidden:true,textContent:""},warningToasts=[];
 const warningContext={state:{minutes:1020,firstNightStarted:false,firstNightWarning:false},day:()=>1,night:()=>false,
-  $:id=>id==="nightAlert"?warningElement:{},toast:msg=>warningToasts.push(msg),Math};
+  $:id=>id==="nightAlert"?warningElement:{},toast:msg=>warningToasts.push(msg),sound(){},Math};
 new vm.Script(warningFns.join("\n")+"\nglobalThis.__updateNightWarning=updateNightWarning;globalThis.__untilNight=secondsUntilFirstNight;").runInNewContext(warningContext);
 assert(warningContext.__untilNight()>0&&warningContext.__untilNight()<=60,"night warning begins within the final sixty seconds before 19:00");
 warningContext.__updateNightWarning();
