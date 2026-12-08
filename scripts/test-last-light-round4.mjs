@@ -23,7 +23,7 @@ const checks=[
 ["player walk and sprint values",source.includes("speed=(sprint?165:110)")],
 ["infected base speeds",source.includes("type==='runner'?112")&&source.includes(":78")&&source.includes("type==='crawler'?55")],
 ["daily speed escalation is one percent",source.includes("[1,1.01,1.02,1.03,1.04]")],
-["day one has two three-infected waves; day two retains two waves and later nights use three",source.includes("if(day()===1)return{waves:2,cap:3,total:6}")&&source.includes("waves:day()===2?2:3")],
+["day one and its overnight continuation use two waves with three total infected; day two retains two waves and later nights use three",source.includes("if(day()===1||firstNightActive())return{waves:2,cap:2,total:3}")&&source.includes("waveDay=firstNightActive()?1:day()")&&source.includes("waves:day()===2?2:3")],
 ["wave caps scale from five to nine",source.includes("cap:Math.min(9,4+day())")],
 ["wave queues have 25 second inter-wave timing",source.includes("w.nextAt=state.elapsed+25")],
 ["wave composition uses 60/25/15",source.includes("q<.60?'walker':q<.85?'runner':'crawler'")],
