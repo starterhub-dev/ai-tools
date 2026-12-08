@@ -177,9 +177,9 @@ const checks = [
   ["ESC toggles pause and resume", source.includes("sessionStarted&&paused&&!dead")],
   ["full needs block consumable use", source.includes("p.hp>=99&&p.food>=99")],
   ["hold-to-sprint uses a pressed state and drains stamina", source.includes("sprintHeld&&p.en>8") && source.includes("sprintHeld=true") && source.includes("sprintHeld=false")],
-  ["food drain is slowed to 0.18 per second so one full meter lasts beyond the first daylight", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.18 && 100-Ember.CONSTANTS.HUNGER_RATE*270>50],
-  ["fixed crafting recipe disclosure", source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
-  ["handgun recipe is fixed at scrap 7 + wood 4 and damage 48", source.includes("cost:{scrap:7,wood:4}") && source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
+  ["food drain is slowed to 0.10 per second", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.10 && 100-Ember.CONSTANTS.HUNGER_RATE*270>70],
+  ["fixed crafting recipe disclosure", source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
+  ["handgun recipe is fixed at scrap 4 + wood 3 and damage 48", source.includes("cost:{scrap:4,wood:3}") && source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
   ["barricade recipe and durability are fixed at 90", source.includes("cost:{wood:5,stone:2}") && source.includes("固定配方：木材 5、石料 2 · 耐久 90") && source.includes("BARRICADE_HP") && Ember.CONSTANTS.BARRICADE_HP === 90],
   ["mobile sprint hold control and heal priority are visible", html.includes('id="sprint"') && source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true") && source.includes("['pointerup','pointercancel','lostpointercapture']") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
   ["depleted resource states rendered", source.includes("n.stock<=0")],
@@ -283,7 +283,7 @@ const checks = [
   ["durability HUD warns in red below twenty percent", source.includes("durability/equipped.maxDurability<=.2") && html.includes('id="durabilityHud"')],
   ["three independent weapon part slots are rendered", source.includes("Array.from({length:3}") && source.includes("class=\"part-slot\"")],
   ["base building placement snaps to a 40px grid", source.includes("Math.round((worldX)/40)*40") || source.includes("Math.round((e.clientX-r.left+camera.x)/40)*40")],
-  ["wood and stone fences use 150 and 300 durability", source.includes("woodFence:{name:'木围栏',cost:{wood:8},hp:150}") && source.includes("stoneFence:{name:'石围栏',cost:{stone:10},hp:300}")],
+  ["wood fence and tower recipes match the locked package", source.includes("woodFence:{name:'木围栏',cost:{wood:4},hp:120}") && source.includes("tower:{name:'防御塔',cost:{wood:12,scrap:6},hp:0}")],
   ["defense tower deals twelve damage per second through an inclusive 160px radius", source.includes("let target=null,best=160") && source.includes("target.hp-=12*dt") && source.includes("if(d<=best)")],
   ["building mode supports continuous placement and Esc exit", source.includes("buildMode=true") && source.includes("placeBuildingAt(buildCursor.x,buildCursor.y)") && source.includes("if(buildMode){buildMode=false;paused=false")],
   ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
@@ -303,7 +303,7 @@ const checks = [
   ["first-day daylight lasts 4.5 real minutes and first night remains six minutes across midnight", source.includes("11*60/270") && source.includes("11*60/360") && source.includes("day()===1||firstNightActive()") && source.includes("wasNight&&!night()")],
   ["first night is two waves with three total infected and a two-enemy active cap", source.includes("if(day()===1||firstNightActive())return{waves:2,cap:2,total:3}") && source.includes("firstNightStarted=true;state.firstNightComplete=false;state.firstNightWarning=false;state.hordeEventActive=true") && source.includes("waveDay=firstNightActive()?1:day()") && source.includes("makeWaveQueue(count,w,cfg,firstNightActive()?1:day(),activeZombies())") && source.includes("elite:dayNumber>1&&w.wave===cfg.waves&&i===count-1")],
   ["legacy day-one saves still trigger the first night when they reach 19:00", source.includes("state.firstNightStarted=day()>1")],
-  ["first night contact damage is seven, while daytime and later contact damage stay thirteen", source.includes("firstNightActive()?7:13") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13 && Ember.SPECIAL_TYPES.crawler.nightBonusDmg===0],
+  ["all regular zombie contact hits are fixed at thirteen", source.includes("let hit=13;") && !source.includes("firstNightActive()?7:13") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13],
   ["visible gunfire sound-wave ring is drawn from AI noise events", source.includes("LastLightOpenWorld?.getNoises") && source.includes("n.kind==='gun'") && source.includes("ctx.arc(n.x,n.y,n.radius*progress")],
   ["building generator provides two of each of four types with interior loot", buildingSource.includes("const types=['house','shop','warehouse','clinic','house','shop','warehouse','clinic']") && buildingSource.includes("function drawInterior") && buildingSource.includes("function takeLoot")],
   ["building enter and exit keep indoor infected scoped to their building", buildingSource.includes("function enter(state,id)") && buildingSource.includes("function exit(state)") && buildingSource.includes("z.dormant=z.buildingId!==b.id")],
@@ -1035,6 +1035,23 @@ assert(source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault
 assert(source.includes("let sprint=!!sprintHeld&&p.en>8,speed=(sprint?165:110)")&&source.includes("p.en=sprint?Math.max(0,p.en-dt*17)"),"held sprint increases movement speed and drains stamina");
 assert(source.includes("function resetTransient(){")&&source.includes("sprintHeld=false;updateSprintButton()"),"death and return-to-title transient reset clears sprint state");
 
+
+
+// Round-two P0 regressions: locked recipes, food healing, passive regeneration, damage, death cause and obstacle escape.
+assert(source.includes("cost:{wood:4,stone:2}"),"stone axe recipe is wood 4 + stone 2");
+assert(source.includes("cost:{wood:5,stone:3}"),"campfire recipe is wood 5 + stone 3");
+assert(source.includes("cost:{scrap:4,wood:3}"),"pistol recipe is scrap 4 + wood 3");
+assert(source.includes("woodFence:{name:'木围栏',cost:{wood:4},hp:120}"),"wood fence recipe is wood 4 with 120 durability");
+assert(source.includes("tower:{name:'防御塔',cost:{wood:12,scrap:6},hp:0}"),"defense tower recipe is wood 12 + scrap 6");
+assert(source.includes("p.hp=Math.min(100,p.hp+5)")&&source.includes("p.food=Math.min(100,p.food+28)")&&source.includes("p.en=Math.min(100,p.en+20)"),"food restores 5 HP, 28 hunger and 20 stamina");
+assert(source.includes("p.food>=70&&quiet")&&source.includes("p.passiveHealTimer>=3")&&source.includes("p.hp+1"),"hunger 70+ and five seconds out of combat restores one HP every three seconds");
+assert(source.includes("p.campHealTimer>=5")&&source.includes("p.hp+2"),"campfire restores two HP every five seconds outside combat");
+assert(source.includes("if(paused||dead||!state)return;let s=state,p=s.p;"),"simulation has a hard pause guard before every update");
+assert(source.includes("const cause=state.p.food<=0?'饿死':state.lastDamageSource")&&source.includes("死因：'+causeText"),"death settlement reports the actual cause");
+assert(source.includes("state.lastDamageSource='自爆者'")&&source.includes("state.lastDamageSource='喷酸者'")&&source.includes("state.lastDamageSource=z.type"),"damage sources are recorded for death attribution");
+assert(source.includes("let hit=13;")&&source.includes("p.lastDamageAt=state.elapsed"),"regular zombie melee hit is always thirteen and resets healing quiet timer");
+assert(source.includes("z.stuckTime>1.1")&&source.includes("for(const turn of [-1.35,1.35,-.82,.82,-1.9,1.9,Math.PI])"),"zombies try multiple obstacle bypass angles and recover after being stuck");
+assert(source.includes("escapeD=Infinity")&&source.includes("for(const radius of [28,42,58,76])"),"stuck zombies search nearby free positions to escape corners");
 
 /* P2 regressions: HUD layout, continuous controls, night readability, sound and tutorial. */
 assert(html.includes('id="minimap" width="224" height="168"')&&html.includes('id="mapZoom"'),"minimap backing resolution is increased and a zoom control is present");
