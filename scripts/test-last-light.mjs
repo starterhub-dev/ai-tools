@@ -170,7 +170,7 @@ const checks = [
   ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
   ["night mask cuts camp and headlamp holes then restores source-over", source.includes("juice.drawNightMask(ctx,vw,vh,holes,dark)") && juiceSource.includes("destination-out") && juiceSource.includes("source-over")],
-  ["2.5D actor renderer uses projected shadow and squash response", characterSource.includes("ctx.ellipse(-2,6,15,7") && characterSource.includes("1+.12*squash") && source.includes("squash:clamp(hitSquashValues.get(o)||0,0,1)")],
+  ["2.5D actor renderer uses projected shadow and squash response", characterSource.includes("ctx.ellipse(-2,7,15") && characterSource.includes("1+.12*squash") && source.includes("squash:Math.max(anim.squash||0,clamp(hitSquashValues.get(o)||0,0,1))")],
   ["grass dirt and stone use cached low-noise patterns", source.includes("materialPatterns={grass:makePattern") && source.includes("dirt:makePattern") && source.includes("stone:makePattern")],
   ["footstep particles vary by grass dirt and stone surface", source.includes("function stepParticle(p)") && source.includes("road?'#aab5b0':dirt?'#a58b69':'#9aa77c'")],
   ["player headlamp has a blue beam and blue night pool", characterSource.includes("rgba(74,145,255,.28)") && source.includes("rgba(93,166,255,.24)")],
