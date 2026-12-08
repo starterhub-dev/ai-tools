@@ -22,8 +22,9 @@ function draw(ctx,o,player,state,anim={}){
  ctx.fillStyle='#080d0d66';ctx.beginPath();ctx.ellipse(o.x,o.y+1,15*scale,6*scale,0,0,Math.PI*2);ctx.fill();ctx.restore();
  ctx.save();ctx.globalAlpha*=anim.dead?(anim.deathAlpha??1):1;
  ctx.translate(o.x+Math.cos(angle)*lunge+(anim.recoil||0)*Math.cos(angle)+dragX,o.y+Math.sin(angle)*lunge-bob+(anim.dead?death*8:0)+(anim.recoil||0)*Math.sin(angle));
- ctx.rotate((anim.tilt||0)+(anim.attackTilt||0)-(anim.forwardLean||0)+(anim.dead?death*Math.PI/2:0));
- const squash=anim.squash||0;ctx.scale(scale*(anim.scaleX||1)*(1+.12*squash),scale*(anim.scaleY||1)*(1-.12*squash)*(anim.dead?1-death*.22:1));
+ const lean=anim.forwardLean||0,leanAngle=dir==='left'?-lean*.68:dir==='right'?lean*.68:dir==='down'?lean*.42:-lean*.42;
+ ctx.rotate((anim.tilt||0)+(anim.attackTilt||0)+leanAngle+(anim.dead?death*Math.PI/2:0));
+ const squash=anim.squash||0;ctx.scale(scale*(anim.scaleX||1)*(1+.15*squash),scale*(anim.scaleY||1)*(1-.15*squash)*(anim.dead?1-death*.22:1));
  let drawn=false;lastDrawPath='procedural-fallback';
  if((anim.moving||anim.dead)&&g.LastLightWalkFrames){drawn=g.LastLightWalkFrames.draw(ctx,type,dir,anim.walkFrame||0,-28,-56,56,56);if(drawn)lastDrawPath='walk-frames'}
  if(!drawn&&g.LastLightSprites){drawn=g.LastLightSprites.draw(ctx,type+'-'+dir,-28,-56,56,56);if(drawn)lastDrawPath='sprite-atlas'}
