@@ -703,7 +703,7 @@ p0Context.p0Interact();
 assert(p0Calls.includes("gather"),"normal gathering remains available outside facilities");
 assert(source.includes("$('gather').onclick=interact")&&source.includes("if(k==='e')interact()"),"touch and E key use the same dispatch");
 assert(source.includes("$('near').textContent=interactionHint(interactionTarget())"),"HUD uses same target selector");
-assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div><div id="resources"><\/div><\/div>/.test(html),"hints and resources share one flow container");
+assert(/<div id="bottomHud"><div id="nightAlert" role="alert" aria-live="assertive" hidden><\/div><div id="waveHud" role="status" aria-live="polite"><\/div><div id="near"><\/div><div id="healhelp">[^<]*<\/div><div id="resources"><\/div><\/div>/.test(html),"night warning, wave HUD, hints and resources share one flow container");
 assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
 
 
