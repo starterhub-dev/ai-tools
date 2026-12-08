@@ -467,9 +467,10 @@ await Promise.resolve();await Promise.resolve();
 assert.equal(atlasReadyEvents,1,"sprite atlas emits one ready event after all eight sheets settle");
 assert.equal(atlasContext.window.LastLightSprites.loadState().settled,8,"sprite atlas waits for every sheet before notifying");
 
-let headlampGradientCalls=0,headlampDrawCalls=0;
-const headlampOffscreenContext={createRadialGradient(){headlampGradientCalls++;return {addColorStop(){}}},beginPath(){},moveTo(){},arc(){},closePath(){},fill(){}};
-const headlampContext={window:{LastLightSprites:{draw(){return true}}},document:{createElement(){return {width:0,height:0,getContext(){return headlampOffscreenContext}}}}};
+let headlampGradientCalls=0,headlampDrawCalls=0,headlampTransformCalls=[];
+const headlampOffscreenContext={setTransform(...args){headlampTransformCalls.push(args)},createRadialGradient(){headlampGradientCalls++;return {addColorStop(){}}},beginPath(){},moveTo(){},arc(){},closePath(){},fill(){}};
+const headlampCanvases=[];
+const headlampContext={window:{devicePixelRatio:2,LastLightSprites:{draw(){return true}}},document:{createElement(){const canvas={width:0,height:0,getContext(){return headlampOffscreenContext}};headlampCanvases.push(canvas);return canvas}}};
 new vm.Script(characterSource).runInNewContext(headlampContext);
 const headlampMainCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(){},fill(){},translate(){},rotate(){},scale(){},drawImage(){headlampDrawCalls++},arc(){},moveTo(){},lineTo(){},stroke(){}};
 for(let frame=0;frame<60;frame++){
@@ -477,6 +478,8 @@ for(let frame=0;frame<60;frame++){
   for(let zombie=0;zombie<100;zombie++)headlampContext.window.LastLightCharacter.draw(headlampMainCanvas,{x:300+zombie,y:500,type:"walker",angle:0},false,{});
 }
 assert.equal(headlampGradientCalls,1,"100-zombie render loop reuses one cached player headlamp gradient");
+assert(headlampCanvases[0].width===600&&headlampCanvases[0].height===600&&headlampTransformCalls.some(t=>t[0]===2),
+  "cached headlamp texture is rendered at full device DPR");
 assert(headlampDrawCalls>=60&&headlampContext.window.LastLightCharacter.headlampCacheReady(),
   "player headlamp cache is reused throughout 60 frames with 100 infected actors");
 
