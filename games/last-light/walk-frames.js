@@ -1,9 +1,54 @@
 (function(g){
 'use strict';
-let manifest=null,frames={},loading=false,failed=false;
-function load(){if(loading||manifest)return;loading=true;fetch('./assets/walk-v2/manifest.json').then(r=>{if(!r.ok)throw Error('walk manifest '+r.status);return r.json()}).then(m=>{manifest=m;const names=new Set();Object.values(m).forEach(d=>Object.values(d).forEach(list=>list.forEach(n=>names.add(n))));names.forEach(name=>{const img=new Image();img.onload=()=>{};img.onerror=()=>{failed=true};img.src='./assets/walk-v2/'+name;frames[name]=img})}).catch(()=>{failed=true})}
+let manifest=null,frames={},loading=false,failed=false,playerSheet=null,playerSheetReady=false,playerSheetFailed=false;
+const playerRows={down:0,left:1,right:2,up:3},opposite={left:'right',right:'left'};
+function load(){
+ if(loading||manifest)return;
+ loading=true;
+ playerSheet=new Image();
+ playerSheet.onload=()=>{playerSheetReady=true};
+ playerSheet.onerror=()=>{playerSheetFailed=true;try{console.warn('[LastLight] player walk-v3 sheet failed; using walk-v2 fallback')}catch(e){}};
+ playerSheet.src='./assets/walk-v3/player-sheet.webp';
+ fetch('./assets/walk-v2/manifest.json').then(r=>{if(!r.ok)throw Error('walk manifest '+r.status);return r.json()}).then(m=>{
+  manifest=m;const names=new Set();Object.values(m).forEach(d=>Object.values(d).forEach(list=>list.forEach(n=>names.add(n))));
+  names.forEach(name=>{const img=new Image();img.onload=()=>{};img.onerror=()=>{failed=true};img.src='./assets/walk-v2/'+name;frames[name]=img});
+ }).catch(e=>{failed=true;try{console.error('[LastLight] walk manifest failed',e)}catch(ignore){}});
+}
 function list(type,dir){return manifest?.[type]?.[dir]||[]}
-function count(type,dir){return list(type,dir).length}
-function draw(ctx,type,dir,index,x,y,w,h){load();let names=list(type,dir);let mirrored=type==='acid'&&dir==='left'&&names.length<2;if(mirrored)names=list(type,'right');if(!names.length)return false;let name=names[((index%names.length)+names.length)%names.length],img=frames[name];if(!img||!img.complete||!img.naturalWidth)return false;ctx.save();if(mirrored){ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(img,0,0,w,h)}else ctx.drawImage(img,x,y,w,h);ctx.restore();return true}
-g.LastLightWalkFrames={load,draw,count,ready:()=>!!manifest&&!failed,failed:()=>failed,manifest:()=>manifest};load();
+function resolve(type,dir){
+ const direct=list(type,dir),otherDir=opposite[dir],other=otherDir?list(type,otherDir):[];
+ if(other.length>=4&&direct.length<4)return {names:other,mirrored:true};
+ return {names:direct,mirrored:false};
+}
+function phaseIndices(length){
+ if(length>=4)return [0,1,2,3].map(i=>Math.round(i*(length-1)/3));
+ if(length===3)return [0,1,2,1];
+ if(length===2)return [0,1,0,1];
+ if(length===1)return [0,0,0,0];
+ return [];
+}
+function count(type,dir){
+ if(type==='player')return 4;
+ const source=resolve(type,dir);
+ return source.names.length?4:0;
+}
+function draw(ctx,type,dir,index,x,y,w,h){
+ load();const phase=((index%4)+4)%4;
+ if(type==='player'&&playerSheetReady&&playerRows[dir]!==undefined){
+  ctx.drawImage(playerSheet,(phase)*64,playerRows[dir]*64,64,64,x,y,w,h);return true;
+ }
+ const source=resolve(type,dir),names=source.names;
+ if(!names.length)return false;
+ const indices=phaseIndices(names.length),name=names[indices[phase]],img=frames[name];
+ if(!img||!img.complete||!img.naturalWidth)return false;
+ ctx.save();
+ const lean=names.length<4?[-.035,0,.035,0][phase]:0;
+ const stretch=names.length<4?[-.018,.025,-.018,.025][phase]:0;
+ ctx.translate(x+w/2,y+h);ctx.rotate(lean);ctx.scale(1-stretch,1+stretch);
+ if(source.mirrored)ctx.scale(-1,1);
+ ctx.drawImage(img,-w/2,-h,w,h);
+ ctx.restore();return true;
+}
+g.LastLightWalkFrames={load,draw,count,phaseIndices,ready:()=>!!manifest&&!failed,failed:()=>failed||playerSheetFailed,manifest:()=>manifest,playerSheetReady:()=>playerSheetReady};
+load();
 })(window);
