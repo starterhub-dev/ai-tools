@@ -42,7 +42,6 @@ for(const [name,record] of Object.entries(lifecycle)){
 const toolsDir=path.join(ROOT,"tools");
 const detailSlugs=fs.existsSync(toolsDir)?fs.readdirSync(toolsDir).filter(s=>fs.existsSync(path.join(toolsDir,s,"index.html"))):[];
 assert.deepEqual([...detailSlugs].sort(),[...slugMap.keys()].sort(),"Generated detail-page set differs from valid catalog set");
-const legacyXml=fs.readFileSync(path.join(ROOT,"sitemap.xml"),"utf8");
 const toolsXml=fs.readFileSync(path.join(ROOT,"sitemap-tools.xml"),"utf8");
 const baseXml=fs.readFileSync(path.join(ROOT,"sitemap-base.xml"),"utf8");
 function readSitemap(xml,label){
@@ -54,36 +53,43 @@ function readSitemap(xml,label){
   assert(urls.every(u=>u.startsWith(SITE)),label+" contains non-canonical domain");
   return urls;
 }
-const legacyUrls=readSitemap(legacyXml,"Legacy sitemap.xml");
 const toolsUrls=readSitemap(toolsXml,"sitemap-tools.xml");
 const baseUrls=readSitemap(baseXml,"sitemap-base.xml");
 function readLastmods(xml,label){
   const entries=[...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)]
     .map(match=>({loc:match[1],lastmod:match[2]}));
   assert.equal(entries.length,(xml.match(/<loc>/g)||[]).length,label+" must include exactly one lastmod for every URL");
+  for(const entry of entries) assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.lastmod),label+" has invalid lastmod for "+entry.loc);
   return new Map(entries.map(entry=>[entry.loc,entry.lastmod]));
 }
-const legacyLastmods=readLastmods(legacyXml,"Legacy sitemap.xml");
 const toolsLastmods=readLastmods(toolsXml,"sitemap-tools.xml");
 const baseLastmods=readLastmods(baseXml,"sitemap-base.xml");
 const toolDetails=[...slugMap.keys()].map(s=>SITE+"tools/"+s+"/");
-const expectedLegacy=[SITE,SITE+"tutorials/",SITE+"ai-lab/",SITE+"news/",...toolDetails].sort();
 const expectedTools=[SITE+"tutorials/",...toolDetails].sort();
 const expectedBase=[SITE,SITE+"ai-lab/",SITE+"news/"].sort();
-assert.deepEqual([...legacyUrls].sort(),expectedLegacy,"Legacy control sitemap URL set differs from the existing full set");
+const expectedAll=[...expectedTools,...expectedBase].sort();
 assert.deepEqual([...toolsUrls].sort(),expectedTools,"sitemap-tools.xml must contain the tutorial directory and all tool detail pages only");
 assert.deepEqual([...baseUrls].sort(),expectedBase,"sitemap-base.xml must contain homepage and base pages only");
 assert.equal(toolsUrls.filter(u=>baseUrls.includes(u)).length,0,"Split sitemaps must be disjoint");
-assert.deepEqual([...toolsUrls,...baseUrls].sort(),expectedLegacy,"Split sitemap union must equal the legacy control sitemap URL set");
-for(const url of toolsUrls) assert.equal(toolsLastmods.get(url),legacyLastmods.get(url),"sitemap-tools.xml must preserve legacy lastmod for "+url);
-for(const url of baseUrls) assert.equal(baseLastmods.get(url),legacyLastmods.get(url),"sitemap-base.xml must preserve legacy lastmod for "+url);
+assert.deepEqual([...toolsUrls,...baseUrls].sort(),expectedAll,"The two active sitemaps must cover the complete expected URL set");
+assert.equal(toolsUrls.length,150,"sitemap-tools.xml must contain 150 URLs");
+assert.equal(baseUrls.length,3,"sitemap-base.xml must contain 3 URLs");
+assert.equal(expectedAll.length,153,"The two active sitemaps must contain 153 URLs in total");
+for(const url of toolsUrls) assert(toolsLastmods.has(url),"sitemap-tools.xml missing lastmod for "+url);
+for(const url of baseUrls) assert(baseLastmods.has(url),"sitemap-base.xml missing lastmod for "+url);
+const robots=fs.readFileSync(path.join(ROOT,"robots.txt"),"utf8");
+const sitemapDirectives=robots.split(/\r?\n/).map(line=>line.trim()).filter(line=>/^Sitemap:/i.test(line)).sort();
+assert.deepEqual(sitemapDirectives,[
+  "Sitemap: https://id-share.xyz/sitemap-base.xml",
+  "Sitemap: https://id-share.xyz/sitemap-tools.xml"
+].sort(),"robots.txt must advertise exactly the two active split sitemaps and not the retired sitemap.xml");
 for(const slug of slugMap.keys()){
  const html=fs.readFileSync(path.join(toolsDir,slug,"index.html"),"utf8");
  assert(html.includes('<link rel="canonical" href="'+SITE+"tools/"+slug+'/">'),"Canonical mismatch: "+slug);
 }
 const index=fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
 assert(index.includes('<link rel="canonical" href="'+SITE+'">'),"Homepage canonical mismatch");
-console.log("Sitemap isolation passed:",tools.length,"catalog tools,",detailSlugs.length,"detail pages; legacy control",legacyUrls.length,"URLs; tools/tutorial",toolsUrls.length,"URLs; base",baseUrls.length,"URLs; domain",new URL(SITE).host);
+console.log("Active sitemap consistency passed:",tools.length,"catalog tools,",detailSlugs.length,"detail pages; tools/tutorial",toolsUrls.length,"URLs; base",baseUrls.length,"URLs; total",expectedAll.length,"URLs; domain",new URL(SITE).host);
 if(process.argv.includes("--self-test")){
  const corruptedTools=toolsXml.replace(SITE+"tools/"+[...slugMap.keys()][0]+"/",SITE+"tools/__intentional-mismatch__/");
  assert.notEqual(corruptedTools,toolsXml,"Split sitemap self-test mutation failed");
