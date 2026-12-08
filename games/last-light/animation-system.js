@@ -34,13 +34,13 @@ function update(actor,dt,type,player){
  const moving=speed>(player?4:2.5),kind=actorType(type),speedRef=player?105:kind==='runner'?130:kind==='brute'?42:kind==='crawler'?58:62;
  const speedScale=clamp(speed/speedRef,.55,1.8);
  a.phase=(a.phase||0)+dt*p.stepHz*speedScale*Math.PI*2;a.moving=moving;a.speed=speed;actor.animClock=(actor.animClock||0)+dt;
+ a.direction=updateDirection(a,dx,dy,moving,actor.angle||0);
  const amp=ANIM.multiplier,breath=Math.sin(actor.animClock*p.idleHz*Math.PI*2),stride=Math.sin(a.phase),compression=Math.cos(a.phase*2);
  a.breath=breath;
  a.bob=moving?stride*p.bob*amp:breath*(player?1.15:1.5);
  a.walkStretch=moving?compression*.052:0;
  a.scaleY=1+(moving?compression*.045:breath*(p.idleScale||.02));
  a.scaleX=1-(a.walkStretch||0)*.42;
- a.direction=updateDirection(a,dx,dy,moving,actor.angle||0);
  const drag=p.drag||0,dragPhase=a.phase*.5+(kind==='walker'?.9:kind==='acid'?1.35:kind==='suicide'?.55:.25);
  a.dragTilt=moving?Math.sin(dragPhase)*drag:Math.sin(actor.animClock*1.3)*drag*.18;
  const gaitTilt=moving?stride*p.tilt:breath*(player?1.4:p.tilt*.22);
