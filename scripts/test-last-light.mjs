@@ -78,6 +78,9 @@ assert.equal(lastDrawImageArgs[0],juice.nightCanvas,"DPR-sized night mask is dra
 assert.deepEqual(lastDrawImageArgs.slice(1),[0,0,640,480],"night mask source pixels map to CSS viewport dimensions");
 juice.drawCampfireLight(mainLightContext,200,220,1);
 juice.drawLightBeam(mainLightContext,240,240,145,.24);
+assert.equal(juice.lightBeamCanvas.width,580,"flashlight texture backing store follows DPR");
+assert.equal(juice.lightBeamCanvas.height,580,"flashlight texture backing store follows DPR");
+assert.equal(juice.lightBeamDpr,2,"flashlight texture cache is keyed by DPR");
 juice.vignetteTimer=.25;
 juice.drawVignette(mainLightContext,640,480);
 juice.drawScreenVignette(mainLightContext,640,480);
@@ -449,6 +452,8 @@ const groundSecondFrame=GroundEnv.getGroundRenderStats();
 assert(groundFirstFrame.patternFills>=9&&groundSecondFrame.patternFills>=9,
   "high-detail ground uses clipped CanvasPattern fills instead of per-tile blits");
 assert.equal(groundAtlasDrawCalls,0,"loaded high-detail ground textures bypass the old sprite-atlas tile loop");
+assert.equal(groundPatternCalls,4,"ground renderer creates only one CanvasPattern for each of four materials");
+assert.equal(groundSecondFrame.patternBuilds,4,"ground patterns remain cached across subsequent frames");
 assert.equal(groundOffscreenBuilds,4,"four ground textures are prepared once");
 assert.equal(groundOffscreenDraws,4,"ground atlas crops are drawn only once, not every frame");
 assert.equal(groundSecondFrame.tileBuilds,4,"ground tile canvases remain cached across frames");
