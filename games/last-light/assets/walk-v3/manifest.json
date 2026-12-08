@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "cellSize": 64,
+  "columns": 4,
+  "rows": 4,
+  "directions": ["down", "left", "right", "up"],
+  "phases": 4,
+  "roles": {
+    "player": { "sheet": "player-sheet.png", "description": "survivor with backpack and flashlight" },
+    "walker": { "sheet": "walker-sheet.png", "description": "slow asymmetric shambler" },
+    "runner": { "sheet": "runner-sheet.png", "description": "lean fast infected" },
+    "crawler": { "sheet": "crawler-sheet.png", "description": "low crawling infected" },
+    "suicide": { "sheet": "suicide-sheet.png", "description": "heavy bloated infected" },
+    "acid": { "sheet": "acid-sheet.png", "description": "hunched acid spitter" },
+    "brute": { "sheet": "brute-sheet.png", "description": "large heavy infected" }
+  }
+}
