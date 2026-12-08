@@ -405,5 +405,62 @@ assert(source.includes("$('near').textContent=interactionHint(interactionTarget(
 assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div><div id="resources"><\/div><\/div>/.test(html),"hints and resources share one flow container");
 assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
 
+
+/* Round 6 action-state regression coverage. */
+const animationSource = fs.readFileSync("games/last-light/animation-system.js", "utf8");
+const walkFrameSource = fs.readFileSync("games/last-light/walk-frames.js", "utf8");
+assert(html.includes('./animation-system.js') && html.includes('./walk-frames.js'), "animation modules load before game inline script");
+assert(source.includes("function resolveZombieBite(z,p,dt)") && source.includes("LastLightAnimation.trigger(z,'attack','bite')"), "zombie melee starts a readable windup before damage");
+assert(source.includes("z.spitWindup=ANIM.acid.spitWindup") && source.includes("LastLightAnimation.trigger(z,'spit')") && source.includes("acidShots.push"), "acid projectile is emitted only after visible spit windup");
+assert(source.includes("function addCorpse(target)") && source.includes("LastLightAnimation.trigger(target,'death')") && source.includes("life:1.4,maxLife:1.4"), "death creates a 400ms fall plus one-second corpse record");
+assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.includes("deathProgress:progress") && source.includes("LastLightCharacter.draw"), "corpse is rendered as a fallen sprite, not only a shadow oval");
+assert(source.includes("LastLightAnimation.trigger(target,'hurt')") && source.includes("LastLightAnimation.trigger(p,'hurt')") && source.includes("triggerHitSquash"), "enemy and player hits trigger flash and spring squash");
+assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.includes("gunRecoil=4"), "firearm action applies four-pixel recoil");
+assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && characterSource.includes("anim.hitFlash"), "character renderer consumes attack lean, death fall and white hit flash");
+assert(walkFrameSource.includes("assets/walk-v2/manifest.json") && walkFrameSource.includes("ctx.scale(-1,1)"), "walk-v2 manifest and acid-left mirror fallback remain wired");
+const animContext = { window: {}, Math };
+new vm.Script(animationSource).runInNewContext(animContext);
+const Anim = animContext.window.LastLightAnimation;
+assert.equal(Anim.actorType("normal"), "walker", "normal infected use walker gait profile");
+const actor = { x: 0, y: 0, angle: 0 };
+Anim.update(actor, .016, "walker", false);
+actor.x = 6;
+const gait = Anim.update(actor, .016, "walker", false);
+assert.equal(gait.direction, "right", "gait follows actual movement direction");
+assert(Number.isFinite(gait.bob) && Number.isFinite(gait.tilt), "walker gait values remain finite");
+Anim.trigger(actor, "attack", "bite");
+Anim.update(actor, .08, "walker", false);
+assert(actor.anim.attackTime > 0 && actor.anim.attackTilt < 0, "bite begins with a backward windup");
+Anim.update(actor, .12, "walker", false);
+assert(actor.anim.attackTilt > 0, "bite transitions into a forward lunge");
+Anim.trigger(actor, "spit");
+Anim.update(actor, .06, "acid", false);
+assert(actor.anim.attackTilt < 0, "acid spit begins with a backward charge");
+Anim.trigger(actor, "hurt");
+assert.equal(actor.anim.hitFlash, 1, "hurt event starts white flash");
+assert.equal(actor.anim.squash, 1, "hurt event starts squash-and-rebound");
+Anim.trigger(actor, "death");
+Anim.update(actor, .2, "walker", false);
+assert(actor.anim.deathProgress > 0 && actor.anim.deathProgress < 1, "death pose progresses through a 400ms fall");
+Anim.update(actor, 1.2, "walker", false);
+assert.equal(actor.anim.deathProgress, 1, "death pose reaches prone state");
+const biteStart = source.indexOf("function resolveZombieBite(");
+const biteEnd = source.indexOf("\nfunction attack(", biteStart);
+const biteFn = biteStart >= 0 && biteEnd > biteStart ? source.slice(biteStart, biteEnd) : "";
+assert(biteFn, "bite resolver can be isolated for timing test");
+const biteContext = {
+ Ember:{getDayConfig:()=>({dmgDay:2,dmgNight:4}),SPECIAL_TYPES:{crawler:{nightBonusDmg:2}}},
+ hurtTimer:0,playerFlashTimer:0,night:()=>false,day:()=>1,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
+ LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},
+ juice:{triggerDamageVignette(){}},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
+};
+new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
+const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
+biteContext.__bite(biter,victim,.016);
+assert.equal(victim.hp,100,"melee does not damage on windup frame");
+biteContext.__bite(biter,victim,.17);
+assert.equal(victim.hp,98,"melee damage resolves on the delayed hit frame");
+assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
+
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
