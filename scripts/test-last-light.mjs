@@ -292,7 +292,9 @@ const checks = [
   ["walk-frame loader uses four-phase zombie sheets before legacy fallback", fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("zombieTypes=['walker','runner','suicide','crawler','acid','brute']") && fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("phase*64,row*64,64,64") && fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("zombieSheetStatus")],
   ["all six infected classes have a four-phase loader route", fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("if(zombieTypes.includes(type))return 4") && ["walker","runner","suicide","crawler","acid","brute"].every(type=>fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("'"+type+"'"))],
   ["first-day daylight lasts 4.5 real minutes and first night spans six minutes", source.includes("11*60/270") && source.includes("11*60/360") && source.includes("day()===1?firstDayRate:6")],
-  ["first night is exactly two waves of three infected", source.includes("if(day()===1)return{waves:2,cap:3,total:6}") && source.includes("firstNightStarted=true;state.hordeEventActive=true")],
+  ["first night is exactly two waves of three non-elite infected", source.includes("if(day()===1)return{waves:2,cap:3,total:6}") && source.includes("firstNightStarted=true;state.hordeEventActive=true") && source.includes("elite:dayNumber>1&&w.wave===cfg.waves&&i===count-1")],
+  ["legacy day-one saves still trigger the first night when they reach 19:00", source.includes("state.firstNightStarted=day()>1")],
+  ["all day-one contact types use 13 damage including crawler bonus suppression", source.includes("cfg.dmgNight+(day()===1?0:Ember.SPECIAL_TYPES.crawler.nightBonusDmg)") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13],
   ["visible gunfire sound-wave ring is drawn from AI noise events", source.includes("LastLightOpenWorld?.getNoises") && source.includes("n.kind==='gun'") && source.includes("ctx.arc(n.x,n.y,n.radius*progress")],
   ["building generator provides two of each of four types with interior loot", buildingSource.includes("const types=['house','shop','warehouse','clinic','house','shop','warehouse','clinic']") && buildingSource.includes("function drawInterior") && buildingSource.includes("function takeLoot")],
   ["building enter and exit keep indoor infected scoped to their building", buildingSource.includes("function enter(state,id)") && buildingSource.includes("function exit(state)") && buildingSource.includes("z.dormant=z.buildingId!==b.id")],
@@ -843,6 +845,8 @@ target = {x:1000,y:0};
 p = AI.updateZombie(probe,target,3.6,{night:false});
 assert.equal(p.state,"wander","lost target returns to wandering after 3.5 seconds");
 AI.emitNoise(0,0,"walk");
+AI.emitNoise(10,10,"gun");
+assert(AI.getNoises().some(n=>n.kind==="gun"&&n.radius===520),"AI exposes live gunfire noise events for the expanding sound-wave renderer");
 assert(AI.CONFIG.noise.gun>AI.CONFIG.noise.melee && AI.CONFIG.noise.melee>AI.CONFIG.noise.gather && AI.CONFIG.noise.gather>AI.CONFIG.noise.walk,"gunfire is the loudest noise source");
 assert(source.includes("ow?ow.randomSpawnPoint") && source.includes("ow?ow.chooseSpecial"),"random world spawn and weighted special selection are integrated");
 assert(source.includes("activeZombies().length>=(ow?ow.CONFIG.maxZombies:100)") && source.includes("Math.min(cfg.cap,typeof LastLightOpenWorld"),"ordinary and event spawns respect shared population cap");
