@@ -1,5 +1,6 @@
 (function(g){
 'use strict';
+let lastDrawPath='none';
 function draw(ctx,o,player,state,anim={}){
  const type=player?'player':o.type||'walker',angle=o.angle||0;
  const dir=anim.direction||((Math.abs(Math.cos(angle))>Math.abs(Math.sin(angle)))?(Math.cos(angle)>=0?'right':'left'):(Math.sin(angle)>=0?'down':'up'));
@@ -10,9 +11,9 @@ function draw(ctx,o,player,state,anim={}){
  ctx.translate(o.x+Math.cos(angle)*lunge+(anim.recoil||0)*Math.cos(angle)+dragX,o.y+Math.sin(angle)*lunge-bob+(anim.dead?death*8:0)+(anim.recoil||0)*Math.sin(angle));
  ctx.rotate((anim.tilt||0)+(anim.attackTilt||0)-(anim.forwardLean||0)+(anim.dead?death*Math.PI/2:0));
  const squash=anim.squash||0;ctx.scale(scale*(anim.scaleX||1)*(1+.12*squash),scale*(anim.scaleY||1)*(1-.12*squash)*(anim.dead?1-death*.22:1));
- let drawn=false;
- if((anim.moving||anim.dead)&&g.LastLightWalkFrames)drawn=g.LastLightWalkFrames.draw(ctx,type,dir,anim.walkFrame||0,-28,-56,56,56);
- if(!drawn&&g.LastLightSprites)drawn=g.LastLightSprites.draw(ctx,type+'-'+dir,-28,-56,56,56);
+ let drawn=false;lastDrawPath='procedural-fallback';
+ if((anim.moving||anim.dead)&&g.LastLightWalkFrames){drawn=g.LastLightWalkFrames.draw(ctx,type,dir,anim.walkFrame||0,-28,-56,56,56);if(drawn)lastDrawPath='walk-frames'}
+ if(!drawn&&g.LastLightSprites){drawn=g.LastLightSprites.draw(ctx,type+'-'+dir,-28,-56,56,56);if(drawn)lastDrawPath='sprite-atlas'}
  // White flash is owned by JuiceFX around the entire character draw, including this procedural fallback.
  if(player){ctx.save();ctx.rotate(angle);ctx.globalAlpha*=.22;ctx.beginPath();ctx.moveTo(8,0);ctx.arc(8,0,150,-.55,.55);ctx.closePath();const beam=ctx.createRadialGradient(8,0,8,8,0,150);beam.addColorStop(0,'rgba(74,145,255,.28)');beam.addColorStop(1,'rgba(74,145,255,0)');ctx.fillStyle=beam;ctx.fill();ctx.restore();}
  if(!drawn){
@@ -24,5 +25,5 @@ function draw(ctx,o,player,state,anim={}){
  if(player&&anim.actionType==='melee'&&anim.attackTime>0){ctx.save();ctx.globalAlpha*=Math.max(0,Math.sin(anim.attackProgress*Math.PI))*.8;ctx.strokeStyle='#f3dfad';ctx.lineWidth=3;ctx.beginPath();ctx.arc(24,0,27,-.95,.95);ctx.stroke();ctx.restore()}
  ctx.restore();
 }
-g.LastLightCharacter={draw};
+g.LastLightCharacter={draw,getLastDrawPath:()=>lastDrawPath};
 })(window);
