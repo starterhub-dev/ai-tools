@@ -62,6 +62,7 @@ assert.equal(state.p.x,b.doorInside.x,"player is placed at the interior doorway"
 assert(entered.spawn.length>=1,"first entry creates indoor infected");
 assert(entered.spawn.every(z=>!Buildings.blocks(state,z.x,z.y,12,b.id)),"indoor infected spawn positions are walkable and not embedded in shelves");
 for(const warehouse of buildings.filter(building=>building.type==="warehouse")){
+ warehouse.zombiesSpawned=false;
  const warehouseState={p:{x:warehouse.doorInside.x,y:warehouse.doorInside.y},worldBuildings:buildings,zombies:[],insideBuildingId:null};
  const warehouseEntry=Buildings.enter(warehouseState,warehouse.id);
  assert(warehouseEntry.spawn.length>0,"warehouse entry spawns its indoor threat group");
