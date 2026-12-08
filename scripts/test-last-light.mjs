@@ -445,7 +445,7 @@ assert(actor.anim.deathProgress > 0 && actor.anim.deathProgress < 1, "death pose
 Anim.update(actor, 1.2, "walker", false);
 assert.equal(actor.anim.deathProgress, 1, "death pose reaches prone state");
 const biteStart = source.indexOf("function resolveZombieBite(");
-const biteEnd = source.indexOf("\\nfunction attack(", biteStart);
+const biteEnd = source.indexOf("\nfunction attack(", biteStart);
 const biteFn = biteStart >= 0 && biteEnd > biteStart ? source.slice(biteStart, biteEnd) : "";
 assert(biteFn, "bite resolver can be isolated for timing test");
 const biteContext = {
@@ -454,7 +454,7 @@ const biteContext = {
  LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},
  juice:{triggerDamageVignette(){}},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
 };
-new vm.Script(biteFn+"\\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
+new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
 const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
 biteContext.__bite(biter,victim,.016);
 assert.equal(victim.hp,100,"melee does not damage on windup frame");
