@@ -366,6 +366,7 @@ function runBeginProbe(probeState){
   const buildingStub={generate:()=>[],ensure(save){if(!Array.isArray(save.worldBuildings))save.worldBuildings=[];if(typeof save.insideBuildingId!=="string")save.insideBuildingId=null;return save.worldBuildings;}};
   const context={
     window:{LastLightBuildings:buildingStub},
+    W:2400,H:1900,home:{x:1200,y:950},
     state:null,ammoSystem:null,dead:false,sessionStarted:false,paused:true,
     Ember,labels:{wood:"木材",stone:"石料",scrap:"废铁",food:"食物",med:"急救包",ammo:"弹药",repairKit:"修理工具"},
     day:()=>1,newDailyTask:()=>({id:"probe"}),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
