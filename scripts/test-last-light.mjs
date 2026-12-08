@@ -399,7 +399,7 @@ assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div
 assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
 
 
-assert(source.includes('./animation-system.js') && source.includes('./walk-frames.js'), "animation and walk-frame modules are loaded before character rendering");
+assert(html.includes('./animation-system.js') && html.includes('./walk-frames.js'), "animation and walk-frame modules are loaded before character rendering");
 assert(source.includes('LastLightAnimation.update(p,dt,"player",true)') && source.includes('LastLightAnimation.update(z,dt,z.type||"walker",false)'), "player and every zombie receive dt-driven animation updates");
 assert(source.includes('LastLightAnimation.trigger(p,"attack",gun?"gun":"melee")') && source.includes('LastLightAnimation.trigger(target,"hurt")'), "combat triggers player attack and enemy hurt animation");
 assert(source.includes("life:1.4,maxLife:1.4,type:target.type"), "dead enemy remains as a fading corpse for 1.4 seconds");
