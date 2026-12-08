@@ -185,7 +185,7 @@ const checks = [
   ["depleted resource states rendered", source.includes("n.stock<=0")],
   ["enemy approach warning names special infected", source.includes("names[enemyTarget.type]") && source.includes(" 接近")],
   ["tutorial steps present", source.includes("教学 1/9") && source.includes("教学 4/9") && source.includes("教学 9/9")],
-  ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")],
+  ["camp objective navigates toward missing wood or stone and reports exact deficits", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("let missingWood=Math.max(0,8-(s.inv.wood||0)),missingStone=Math.max(0,5-(s.inv.stone||0))") && source.includes("营火材料：木材缺 '+missingWood+' 份")],
   ["day two active infected cap is six", source.includes("cap:Math.min(9,4+day())") && Math.min(9,4+2) === 6],
   ["daytime roamers use the 40-second timer and special-aware spawn path", source.includes("state.spawn<(ow?ow.CONFIG.spawnEvery:40)") && source.includes("updateDayRoamers(dt)")],
   ["camp heals at revised rate and shows visible feedback", source.includes("CAMPFIRE_HEAL_RADIUS") && source.includes("CAMPFIRE_HEAL_RATE") && source.includes("regen.toFixed(1)")],
