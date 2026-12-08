@@ -480,7 +480,9 @@ assert(source.includes("LastLightAnimation.trigger(target,'hurt')") && source.in
 assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.includes("gunRecoil=4"), "firearm action applies four-pixel recoil");
 assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && !characterSource.includes("ctx.filter"), "character renderer leaves hit flash to the single JuiceFX boundary");
 assert(source.includes("function drawSpitCharge(c,o)") && source.includes("drawSpitCharge(ctx,o)"), "acid spitter renders a charge outline during spit windup");
-const spitChargeFunction=source.match(/function drawSpitCharge\\(c,o\\)\\{[^\\n]*\\}/)?.[0];
+const chargeStart=source.indexOf("function drawSpitCharge(c,o){");
+const chargeEnd=source.indexOf("\\nfunction character",chargeStart);
+const spitChargeFunction=chargeStart>=0&&chargeEnd>chargeStart?source.slice(chargeStart,chargeEnd):"";
 assert(spitChargeFunction,"acid charge outline function can be isolated for visual timing test");
 const chargeCalls=[];
 const chargeContext={window:{LastLightAnimation:{config:{acid:{spitWindup:.18}}}},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),Math};
