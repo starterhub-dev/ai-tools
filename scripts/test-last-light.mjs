@@ -19,7 +19,9 @@ const spriteManifest = JSON.parse(fs.readFileSync("games/last-light/assets/sprit
 const spriteSheets = Array.from({length:8}, (_,i) => fs.readFileSync(`games/last-light/assets/sprites-${i}.webp`));
 const playerWalkSheet = fs.readFileSync("games/last-light/assets/walk-v3/player-sheet.webp");
 const walkManifest = JSON.parse(fs.readFileSync("games/last-light/assets/walk-v2/manifest.json", "utf8"));
+const groundTileAssets = ["asphalt","concrete","dirt","grass"].map(name => fs.readFileSync(`games/last-light/assets/tiles/ground-v3/${name}.webp`));
 const isWebP = bytes => bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
+assert(groundTileAssets.every(isWebP),"four high-detail ground textures are valid WebP assets");
 new vm.Script(juiceSource, { filename: "juicefx.js" });
 new vm.Script(emberSource, { filename: "ember-system.js" });
 new vm.Script(characterSource, { filename: "character-2p5d.js" });
@@ -450,6 +452,12 @@ assert.equal(groundAtlasDrawCalls,0,"loaded high-detail ground textures bypass t
 assert.equal(groundOffscreenBuilds,4,"four ground textures are prepared once");
 assert.equal(groundOffscreenDraws,4,"ground atlas crops are drawn only once, not every frame");
 assert.equal(groundSecondFrame.tileBuilds,4,"ground tile canvases remain cached across frames");
+assert(source.includes("dpr=Math.max(1,devicePixelRatio||1)")&&source.includes("juice.resizeViewport(vw,vh,dpr)"),
+  "main canvas and night mask both receive the uncapped device DPR");
+assert(source.includes("ctx.fillStyle='#a69e7228'")&&source.includes("line(x,853,x+18,851")&&source.includes("line(1113,y,1111,y+18"),
+  "road center grid is softened and curb-edge wear details are drawn");
+assert.equal((source.match(/createRadialGradient/g)||[]).length,0,
+  "main draw loop no longer allocates radial gradients");
 
 let atlasReadyEvents=0;
 class AtlasImageMock{constructor(){this.complete=false;this.naturalWidth=0;this.onload=null;this.onerror=null}set src(value){this._src=value;this.complete=true;this.naturalWidth=160;if(this.onload)this.onload()}}
