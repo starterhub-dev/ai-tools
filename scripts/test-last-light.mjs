@@ -201,7 +201,7 @@ const checks = [
   ["camera follows player beyond all four map edges", source.includes("camera.x=s.p.x-vw/2;camera.y=s.p.y-vh/2") && source.includes("camera.x=state.p.x-vw/2;camera.y=state.p.y-vh/2") && !source.includes("camera.x=clamp(s.p.x-vw/2")],
   ["camp safe zone repels enemies before special attacks and blocks acid projectiles", source.indexOf("let cx=home.x+27,cy=home.y+8,radius=") < source.indexOf("if(z.type==='acid'&&Math.random()<dt*5") && source.includes("protectPlayer=playerProtected&&d<attackRange") && source.includes("if(!campProtected&&acidResistTimer<=0&&hurtTimer<=0)")],
   ["weapon durability bases are 60, 80, 120 and 100", source.includes("DURABILITY_BASE={铁棍:60,石斧:80,手枪:120,霰弹枪:100}")],
-  ["weapon durability consumes one point on hit, shot and gathering", source.includes("consumeDurability(1);let v=state.inv") && source.includes("state.magazine=ammoSystem.ammo;gunRecoil=8;consumeDurability(1)") && source.includes("if(!gun)consumeDurability(1)")],
+  ["weapon durability consumes one point on hit, shot and gathering", source.includes("consumeDurability(1);let v=state.inv") && source.includes("state.magazine=ammoSystem.ammo;gunRecoil=4;consumeDurability(1)") && source.includes("if(!gun)consumeDurability(1)")],
   ["weapon break removes the item and falls back safely", source.includes("state.weapons.splice(index,1)") && source.includes("state.activeWeapon=-1;state.weapon=0")],
   ["repair kit restores half maximum durability", source.includes("state.inv.repairKit--;const restore=Math.ceil(w.maxDurability*.5)")],
   ["same-level merge adds durability and caps to merged maximum", source.includes("let durabilitySum=w.durability+duplicate.durability") && source.includes("w.durability=Math.min(w.maxDurability,durabilitySum)")],
