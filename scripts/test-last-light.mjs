@@ -988,14 +988,14 @@ assert(source.includes("state.hordeWarningTimer=8") && source.includes("state.ho
 
 
 /* P1 regressions: atomic crafting, controls, help, and pause/save invariants. */
-const recipeHelperStart=source.indexOf("function recipeReason("),recipeHelperEnd=source.indexOf("\\nfunction canWall(",recipeHelperStart);
+const recipeHelperStart=source.indexOf("function recipeReason("),recipeHelperEnd=source.indexOf("\nfunction canWall(",recipeHelperStart);
 assert(recipeHelperStart>=0&&recipeHelperEnd>recipeHelperStart,"recipe validation and transaction helpers exist");
 const recipeHelperSource=source.slice(recipeHelperStart,recipeHelperEnd);
 const recipeState={inv:{food:0,wood:6,med:2},builds:0,crafts:0};
 const recipeMessages=[];let recipeRefreshes=0,recipeSaves=0;
 const recipeContext={state:recipeState,recipes:[{name:"急救包 ×1",cost:{food:1,wood:1},ok:()=>true,apply(){recipeState.inv.med++},scoreType:"craft"}],
  labels:{food:"食物",wood:"木材"},toast:m=>recipeMessages.push(m),craft:()=>{recipeRefreshes++},sound(){},save(){recipeSaves++},updateHud(){},ammoSystem:null};
-new vm.Script(recipeHelperSource+"\\nglobalThis.__recipeReason=recipeReason;globalThis.__recipeButton=recipeButton;globalThis.__craftRecipe=craftRecipe;").runInNewContext(recipeContext);
+new vm.Script(recipeHelperSource+"\nglobalThis.__recipeReason=recipeReason;globalThis.__recipeButton=recipeButton;globalThis.__craftRecipe=craftRecipe;").runInNewContext(recipeContext);
 assert(recipeContext.__recipeReason(recipeContext.recipes[0],0).includes("食物 缺 1"),"recipe panel reports the exact missing food amount");
 assert(recipeContext.__recipeButton(recipeContext.recipes[0],0).includes("disabled"),"recipe button is disabled when any required material is missing");
 assert.equal(recipeContext.__craftRecipe(0),false,"server-side-equivalent click guard rejects insufficient recipe materials");
@@ -1006,10 +1006,10 @@ assert.equal(recipeContext.__craftRecipe(0),true,"medkit craft succeeds when all
 assert.deepEqual(recipeState.inv,{food:0,wood:5,med:3},"successful medkit craft deducts exactly one food and one wood and grants exactly one medkit");
 assert.equal(recipeState.crafts,1,"successful recipe increments crafting count exactly once");
 
-const reloadStart=source.indexOf("function reload("),reloadEnd=source.indexOf("\\nfunction finishReload(",reloadStart);
+const reloadStart=source.indexOf("function reload("),reloadEnd=source.indexOf("\nfunction finishReload(",reloadStart);
 assert(reloadStart>=0&&reloadEnd>reloadStart,"reload handler exists");
 const reloadContext={paused:false,dead:false,state:{weapon:1,magazine:7,inv:{ammo:12}},toast:m=>recipeMessages.push(m)};
-new vm.Script(source.slice(reloadStart,reloadEnd)+"\\nglobalThis.__reload=reload;").runInNewContext(reloadContext);
+new vm.Script(source.slice(reloadStart,reloadEnd)+"\nglobalThis.__reload=reload;").runInNewContext(reloadContext);
 reloadContext.__reload();
 assert.equal(reloadContext.state.magazine,7,"melee reload attempt never changes ammunition");
 assert.equal(reloadContext.state.inv.ammo,12,"melee reload attempt never consumes reserve ammunition");
