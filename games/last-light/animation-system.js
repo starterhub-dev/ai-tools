@@ -1,14 +1,14 @@
 (function(g){
 'use strict';
 const ANIM={
- multiplier:1.5,
- player:{stepHz:2,bob:4.4,tilt:4.5,idleHz:.65,idleScale:.01,attackLunge:10,meleeOut:.08,meleeReturn:.12,gunRecoil:4},
- walker:{stepHz:1.05,bob:3.8,tilt:6,idleHz:.42,lurchChance:.12},
- runner:{stepHz:3,bob:2.7,tilt:9,lean:8,idleHz:.8},
- crawler:{stepHz:2.8,bob:1.3,tilt:5,crawl:5,idleHz:.6},
- suicide:{stepHz:1.35,bob:3.5,tilt:7,idleHz:.4},
- acid:{stepHz:1.25,bob:3.2,tilt:6,spitWindup:.15,idleHz:.4},
- brute:{stepHz:.72,bob:5.2,tilt:4,stepTrauma:.035,idleHz:.3},
+ multiplier:1.68,
+ player:{stepHz:2.2,bob:5.2,tilt:6.5,idleHz:.65,idleScale:.018,sprintLean:.13,attackLunge:10,meleeOut:.08,meleeReturn:.12,gunRecoil:4},
+ walker:{stepHz:1.12,bob:4.5,tilt:8,idleHz:.42,idleScale:.022,drag:.11,lurchChance:.12},
+ runner:{stepHz:3.2,bob:3.5,tilt:10,lean:.08,idleHz:.8,idleScale:.02,drag:.035},
+ crawler:{stepHz:3,bob:1.7,tilt:6,crawl:7,idleHz:.6,idleScale:.02,drag:.075},
+ suicide:{stepHz:1.5,bob:4.1,tilt:8,idleHz:.4,idleScale:.022,drag:.12},
+ acid:{stepHz:1.4,bob:3.8,tilt:7,spitWindup:.18,idleHz:.4,idleScale:.022,drag:.1},
+ brute:{stepHz:.78,bob:5.7,tilt:5,stepTrauma:.035,idleHz:.3,idleScale:.025,drag:.08},
  hurt:{squash:.92,duration:.14,flash:.11},death:{fall:.4,corpse:1}
 };
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -21,14 +21,22 @@ function update(actor,dt,type,player){
  const moving=speed>(player?4:2.5),kind=actorType(type),speedRef=player?105:kind==='runner'?130:kind==='brute'?42:kind==='crawler'?58:62;
  const speedScale=clamp(speed/speedRef,.55,1.8);
  a.phase=(a.phase||0)+dt*p.stepHz*speedScale*Math.PI*2;a.moving=moving;a.speed=speed;actor.animClock=(actor.animClock||0)+dt;
- const amp=ANIM.multiplier;
- a.bob=moving?Math.sin(a.phase)*p.bob*amp:Math.sin(actor.animClock*p.idleHz*Math.PI*2)*(player?.65:1.2);
+ const amp=ANIM.multiplier,breath=Math.sin(actor.animClock*p.idleHz*Math.PI*2),stride=Math.sin(a.phase),compression=Math.cos(a.phase*2);
+ a.breath=breath;
+ a.bob=moving?stride*p.bob*amp:breath*(player?1.15:1.5);
+ a.walkStretch=moving?compression*.052:0;
+ a.scaleY=1+(moving?compression*.045:breath*(p.idleScale||.02));
+ a.scaleX=1-(a.walkStretch||0)*.42;
  const facing=moving?Math.atan2(dy,dx):(actor.angle||0);
  a.direction=moving?(Math.abs(dx)>Math.abs(dy)?(dx>=0?'right':'left'):(dy>=0?'down':'up')):(Math.abs(Math.cos(facing))>Math.abs(Math.sin(facing))?(Math.cos(facing)>=0?'right':'left'):(Math.sin(facing)>=0?'down':'up'));
- const sway=kind==='crawler'?Math.sin(a.phase*.5)*p.tilt:p.tilt;
- a.tilt=(moving?Math.sin(a.phase)*sway:Math.sin(actor.animClock*2.1)*(player?1.2:sway))*(Math.PI/180);
- a.scaleY=1+(moving?Math.cos(a.phase*2)*.025:Math.sin(actor.animClock*1.4)*(player?.01:.018));
- const count=g.LastLightWalkFrames?.count(kind,a.direction)||2;a.walkFrame=moving?Math.floor((a.phase/(Math.PI*2))*count)%count:0;
+ const drag=p.drag||0,dragPhase=a.phase*.5+(kind==='walker'?.9:kind==='acid'?1.35:kind==='suicide'?.55:.25);
+ a.dragTilt=moving?Math.sin(dragPhase)*drag:Math.sin(actor.animClock*1.3)*drag*.18;
+ const gaitTilt=moving?stride*p.tilt:breath*(player?1.4:p.tilt*.22);
+ a.tilt=gaitTilt*(Math.PI/180)+a.dragTilt;
+ a.forwardLean=moving?(player&&speed>135?(p.sprintLean||0):kind==='runner'?(p.lean||0):0):0;
+ a.dragX=moving&&drag?Math.sin(dragPhase+1.1)*drag*4:0;
+ const count=g.LastLightWalkFrames?.count(kind,a.direction)||4;
+ a.walkFrame=moving?Math.floor((a.phase/(Math.PI*2))*count)%count:0;
  a.attackTime=Math.max(0,(a.attackTime||0)-dt);a.attackProgress=a.attackDuration?1-a.attackTime/a.attackDuration:1;
  a.attackTilt=0;a.lunge=0;a.recoil=0;a.swing=0;
  if(a.attackTime>0){const q=a.attackProgress,action=a.actionType;
