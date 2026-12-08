@@ -1055,7 +1055,7 @@ assert(source.includes("营火已免费点燃，升级需木材 20 + 石料 10")
 assert(source.includes("完成后空投补给自动到账")&&source.includes("任务奖励自动到账"),"radio and tutorial explicitly explain automatic task reward delivery");
 
 assert(source.includes("function drawNightThreats()")&&source.includes("dist(z,light)>145")&&source.includes("dist(z,camp)>190")&&source.includes("drawNightThreats()}"),"night outlines and health bars are restricted to the existing 145px player light or 190px camp light");
-assert(source.includes("ctx.createRadialGradient(cx,cy,8,cx,cy,190)")&&source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)"),"campfire gets a stronger glow without increasing its existing light radius");
+assert(source.includes("ctx.arc(cx,cy,190,0,Math.PI*2)")&&source.includes("ctx.arc(cx,cy,132,0,Math.PI*2)")&&source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)"),"campfire gets a stronger cached-cost glow without increasing its existing light radius");
 assert(source.includes("ctx.fillRect(o.x-22,o.y-47,44,7)")&&source.includes("42*Math.max(0,o.hp/o.max)"),"infected health bars are larger and higher contrast");
 assert(html.includes('id="damageDirection"')&&source.includes("function showDamageDirection")&&source.includes("showDamageDirection(z.x,z.y)")&&source.includes("showDamageDirection(shot.x,shot.y)"),"melee, acid and explosion hits show the incoming damage direction");
 assert(source.includes("damageDirectionTimer=1.15")&&source.includes("damageDirectionTimer===0)$('damageDirection').classList.remove('show')"),"damage direction indicator expires cleanly");
