@@ -844,7 +844,7 @@ assert.equal(partialPlayerCoverage.missing.length,15,"all fifteen empty cells ar
 assert.equal(partialPlayerCoverage.missing[0].direction,"down");
 assert.equal(partialPlayerCoverage.missing[0].phase,1);
 const completePlayerPixels=new Uint8ClampedArray(256*256*4);
-for(let row=0;row<4;row++)for(let col=0;col<4;col++)for(let i=0;i<32;i++){
+for(let row=0;row<4;row++)for(let col=0;col<4;col++)for(let i=0;i<256;i++){
  const x=col*64+(i%64),y=row*64+Math.floor(i/64);
  completePlayerPixels[(y*256+x)*4+3]=255;
 }
@@ -1037,7 +1037,7 @@ assert(source.includes("function resetTransient(){")&&source.includes("sprintHel
 
 
 
-assert(fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("PLAYER_FRAME_MIN_ALPHA=24"),"walk-v3 player frames with nearly transparent cells are rejected before rendering");
+assert(fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("PLAYER_FRAME_MIN_ALPHA=180"),"walk-v3 player frames with nearly transparent cells are rejected before rendering");
 assert(fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("Number.isFinite(index)?Math.floor(index):0"),"non-finite walk-frame indices fall back to frame zero rather than passing NaN to drawImage");
 assert(source.includes("function character(o,player)")&&source.includes("LastLightCharacter.draw(ctx,o,player,state"),"player rendering continues through the guarded character renderer with procedural fallback");
 // Round-two P0 regressions: locked recipes, food healing, passive regeneration, damage, death cause and obstacle escape.
