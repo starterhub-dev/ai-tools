@@ -431,11 +431,11 @@ assert(fallbackFills>0,"procedural fallback emits visible body primitives when s
 const freshLine=source.split("\n").find(line=>line.startsWith("function fresh("));
 assert(freshLine&&freshLine.includes("p:{x:home.x,y:home.y+120"),
   "new-game spawn is moved below the camp pad texture");
-const spawnContext={W:2400,H:1900,home:{x:1200,y:950},seeded:()=>()=>.5};
-new vm.Script(freshLine+"\nglobalThis.__fresh=fresh;").runInNewContext(spawnContext);
-const freshState=spawnContext.__fresh();
-assert.equal(freshState.p.y,spawnContext.home.y+120,"new game starts south of the camp pad");
-assert(freshState.p.y-56>spawnContext.home.y+54,"the full player sprite clears the camp pad's bottom edge");
+const spawnProbeContext={W:2400,H:1900,home:{x:1200,y:950},seeded:()=>()=>.5};
+new vm.Script(freshLine+"\nglobalThis.__fresh=fresh;").runInNewContext(spawnProbeContext);
+const freshState=spawnProbeContext.__fresh();
+assert.equal(freshState.p.y,spawnProbeContext.home.y+120,"new game starts south of the camp pad");
+assert(freshState.p.y-56>spawnProbeContext.home.y+54,"the full player sprite clears the camp pad's bottom edge");
 assert(source.includes("actors.push({footY:n.y")&&source.includes("actors.push({footY:b.y")&&source.includes("actors.push({footY:prop.y")&&source.includes("actors.push({footY:c.y")&&source.includes("actors.push({footY:z.y")&&source.includes("actors.push({footY:p.y")&&source.includes("actors.sort((a,b)=>a.footY-b.footY)"),
   "resources, barriers, structures, props, corpses, infected and player sort by their ground-foot anchors");
 assert(source.includes("ctx.ellipse(p.x,p.y+2,26,8") &&
