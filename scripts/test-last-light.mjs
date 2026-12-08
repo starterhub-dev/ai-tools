@@ -668,7 +668,7 @@ const animationSource = fs.readFileSync("games/last-light/animation-system.js", 
 const walkFrameSource = fs.readFileSync("games/last-light/walk-frames.js", "utf8");
 assert(html.includes('./animation-system.js') && html.includes('./walk-frames.js'), "animation modules load before game inline script");
 assert(source.includes("function resolveZombieBite(z,p,dt)") && source.includes("LastLightAnimation.trigger(z,'attack','bite')"), "zombie melee starts a readable windup before damage");
-assert(source.includes("z.spitWindup=ANIM.acid.spitWindup") && source.includes("LastLightAnimation.trigger(z,'spit')") && source.includes("acidShots.push"), "acid projectile is emitted only after visible spit windup");
+assert(source.includes("z.spitWindup=window.ANIM?.acid?.spitWindup??.18") && source.includes("LastLightAnimation.trigger(z,'spit')") && source.includes("acidShots.push"), "acid projectile is emitted only after visible spit windup");
 assert(source.includes("function addCorpse(target)") && source.includes("LastLightAnimation.trigger(target,'death')") && !source.includes("life:1.4,maxLife:1.4"), "death starts one actor-owned timer without a second corpse lifetime clock");
 assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.includes("deathProgress:anim.deathProgress||0") && source.includes("deathAlpha:anim.deathAlpha??1") && source.includes("LastLightCharacter.draw"), "corpse renderer consumes the same actor death timer");
 assert(source.includes("corpses=corpses.filter(c=>c.actor&&(c.actor.anim?.deathAlpha??1)>0)") && !source.includes("c.life-=dt"), "corpse removal follows the actor's single death fade timer");
