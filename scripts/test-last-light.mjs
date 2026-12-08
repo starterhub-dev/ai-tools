@@ -288,7 +288,24 @@ const checks = [
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("let scale=n<=0?.55") && environmentSource.includes("if(n<=0){this.ellipse") && environmentSource.includes("this.spriteSquare(c,'env-crate',x,y,48,n>0?1:.38)")],
   ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
-  ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
+  ["all four ground material tiles are valid WebP binaries", groundTiles.length===4 && groundTiles.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
+  ["JuiceFX updates viewport canvas independently from world blood canvas at DPR 2", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900],
+  ["open-world AI load failure is explicitly logged before fallback chase", html.includes("open-world-ai.js failed to load") && source.includes("open-world-ai.js unavailable; fallback chase AI is active")],
+  ["acid windup reads the exported ANIM object explicitly", source.includes("window.ANIM?.acid?.spitWindup??.18") && !source.includes("ANIM.acid.spitWindup")],
+  ["night mask receives DPR and caches per-radius radial masks", source.includes("juice.resizeViewport(vw,vh,dpr)") && juiceSource.includes("nightHoleCache") && juiceSource.includes("getNightHoleAssets")],
+  ["screen beam and vignette use cached textures rather than per-frame radial gradients", source.includes("juice.drawLightBeam(ctx,fx,fy,145,1)") && source.includes("juice.drawScreenVignette(ctx,vw,vh,1)") && characterSource.includes("getPlayerBeamCanvas") && !characterSource.includes("const beam=ctx.createRadialGradient")],
+  ["ground pattern cache reuses four material patterns across frames", environmentSource.includes("groundPatternCache=new WeakMap()") && environmentSource.includes("groundStats.patternBuilds++") && groundRenderer.getGroundRenderStats().patternBuilds===4],
+  ["sprite atlas sends one ready event only after all sheets settle", spriteSource.includes("settled<sheets.length") && spriteSource.includes("if(notified||") && atlasEvents.length===1],
+  ["save serializer excludes runtime animation state", source.includes("JSON.stringify(state,(key,value)=>key==='anim'?undefined:value)")],
+  ["reload restore keeps AmmoSystem and saved timer synchronized", source.includes("ammoSystem.reloading=true") && source.includes("state.reloadTimer=ammoSystem.reloadTimer") && source.includes("ammoSystem.reloading=false")],
+  ["legacy inventory migration fills every HUD resource key", source.includes("for(const key of Object.keys(labels))if(!Number.isFinite(state.inv[key]))state.inv[key]=0")],
+  ["begin has one legacy weapon migration branch, not duplicate initialization", (source.match(/if\(!Array\.isArray\(state\.weapons\)\)/g)||[]).length===1],
+  ["crafted melee and firearm weapons synchronize the active weapon index", source.includes("name:'石斧'") && source.includes("name:'手枪'") && source.includes("state.activeWeapon=state.weapons.length-1;syncActiveWeapon()")],
+  ["poison is applied to surviving targets before lethal removal", source.includes("if(ws.poison&&state.weapon!==2&&target.hp>0)target.poisonTimer=3") && !source.includes("source==='player'&&ws.poison")],
+  ["lethal poison calls the common kill path and skips later special attacks", source.includes("if(z.hp<=0){killEnemy(z,'poison');continue}")],
+  ["spike barricades kill infected when their health reaches zero", source.includes("if(z.hp<=0)killEnemy(z,'spike')")],
+  ["destroyed barricades emit particles, floating feedback and sound", source.includes("function damageBarricade(") && source.includes("'路障被摧毁'") && source.includes("damageBarricade(w,bomber.explodeDamageBarricade") && source.includes("damageBarricade(wall,z.type==='brute'?24:12")],
+  ["walk-frame count has a four-phase fallback when manifest lookup is empty", source.includes("const count=g.LastLightWalkFrames?.count(kind,a.direction)||4") && walkFrameSource.includes("return source.names.length?4:0")]
 ];
 
 assert(source.includes('id="confirmNewGame"') && !source.includes("confirm('开始新游戏"),
