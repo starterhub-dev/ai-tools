@@ -321,6 +321,84 @@ assert.equal(meleeProbe.damageNumbers.length, 1, "actual melee attack must creat
 assert.equal(gunProbe.damageNumbers.length, 1, "actual firearm attack must create a damage-number object");
 assert.equal(meleeProbe.damageNumbers[0].val, "-25", "melee popup must contain the actual damage value");
 assert.equal(gunProbe.damageNumbers[0].val, "-25", "firearm popup must contain the actual damage value");
+
+function runPoisonAttack(targetHp) {
+  const target={x:24,y:0,hp:targetHp,max:100},kills=[];
+  const deterministicMath=Object.create(Math);deterministicMath.random=()=>.99;
+  const context={
+    state:{p:{x:0,y:0,en:100,angle:0},inv:{ammo:10},weapon:1,magazine:7,magCapacity:7,reloadTimer:0,zombies:[target]},
+    paused:false,dead:false,attackCd:0,ammoSystem:null,floaters:[],particles:[],
+    juice:{spawnDamageNumber(){}},
+    weaponStats:()=>({damage:25,crit:0,rate:1,poison:true}),
+    dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),blocked:()=>false,
+    consumeDurability(){},triggerHitSquash(){},triggerHitstop(){},addImpulse(){},impactBurst(){},addTrauma(){},sound(){},burst(){},
+    killEnemy(t){kills.push(t);t.dead=true;},
+    Math:deterministicMath,
+    Ember:{CONSTANTS:{RELOAD_TIME:1.2},AmmoSystem:class{constructor(o){this.magSize=o.magSize;this.ammo=o.startAmmo;}fire(){if(this.ammo<=0)return false;this.ammo--;return true;}}}
+  };
+  new vm.Script(floatingFunction+"\\n"+attackFunction+"\\nglobalThis.__attack=attack;").runInNewContext(context);
+  context.__attack();
+  return {target,kills};
+}
+const poisonedSurvivor=runPoisonAttack(100);
+assert.equal(poisonedSurvivor.target.hp,75,"poison melee strike damages the surviving infected");
+assert.equal(poisonedSurvivor.target.poisonTimer,3,"poison is attached before the target is removed");
+const poisonedLethal=runPoisonAttack(20);
+assert.equal(poisonedLethal.kills.length,1,"lethal poison weapon strike uses the common kill path");
+assert.equal(poisonedLethal.target.poisonTimer,undefined,"already lethal target is not assigned a useless poison timer");
+
+const saveStart=source.indexOf("function save(){"),saveEnd=source.indexOf("\\nfunction resetTransient",saveStart);
+assert(saveStart>=0&&saveEnd>saveStart,"save() can be isolated for runtime serialization verification");
+const saveFunction=source.slice(saveStart,saveEnd);
+let savedJson="";
+const saveContext={state:{p:{anim:{walkFrame:2}},zombies:[{hp:10,anim:{deathElapsed:1}}]},dead:false,sessionStarted:true,SAVE:"audit-save",localStorage:{setItem(key,value){savedJson=value;}}};
+new vm.Script(saveFunction+"\\nglobalThis.__save=save;").runInNewContext(saveContext);
+assert.equal(saveContext.__save(),true,"save() succeeds for a valid active session");
+const savedState=JSON.parse(savedJson);
+assert.equal(savedState.zombies[0].anim,undefined,"saved infected omit runtime animation state");
+assert.equal(savedState.p.anim,undefined,"saved player omits runtime animation state");
+
+const beginStart=source.indexOf("function begin(s){"),beginEnd=source.indexOf("\\nfunction modal",beginStart);
+assert(beginStart>=0&&beginEnd>beginStart,"begin() can be isolated for save migration verification");
+const beginFunction=source.slice(beginStart,beginEnd);
+function runBeginProbe(probeState){
+  const element={style:{},classList:{remove(){}},textContent:"",hidden:false};
+  const context={
+    state:null,ammoSystem:null,dead:false,sessionStarted:false,paused:true,
+    Ember,labels:{wood:"木材",stone:"石料",scrap:"废铁",food:"食物",med:"急救包",ammo:"弹药",repairKit:"修理工具"},
+    day:()=>1,newDailyTask:()=>({id:"probe"}),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
+    normalizeWeapon(){},syncActiveWeapon(){},resetTransient(){},$(){return element;},
+    camera:{x:0,y:0},vw:640,vh:480,updateHud(){},save(){},sound(){}
+  };
+  new vm.Script(beginFunction+"\\nglobalThis.__begin=begin;").runInNewContext(context);
+  context.__begin(probeState);
+  return context;
+}
+const legacySave={weapon:2,magazine:3,magCapacity:7,reloadTimer:.6,p:{x:100,y:200}};
+const legacyContext=runBeginProbe(legacySave);
+assert.equal(legacySave.weapons[0].name,"手枪","legacy weapon kind survives the single migration branch");
+assert(Object.keys(legacyContext.labels).every(key=>Number.isFinite(legacySave.inv[key])),"every inventory HUD field is migrated to a finite number");
+assert.equal(legacyContext.ammoSystem.reloading,true,"restored AmmoSystem is marked as reloading");
+assert.equal(legacyContext.ammoSystem.reloadTimer,.6,"AmmoSystem remaining time matches the save");
+assert.equal(legacySave.reloadTimer,.6,"saved reload timer is synchronized to AmmoSystem");
+assert.equal(legacyContext.ammoSystem.reloadProgress,.5,"reload progress is restored from remaining time");
+const fullMagazineSave={weapon:2,magazine:7,magCapacity:7,reloadTimer:8,p:{x:100,y:200},inv:{}};
+const fullMagazineContext=runBeginProbe(fullMagazineSave);
+assert.equal(fullMagazineSave.reloadTimer,0,"stale reload timer is cleared when the magazine is full");
+assert.equal(fullMagazineContext.ammoSystem.reloading,false,"AmmoSystem does not remain stuck in a reload state with a full magazine");
+
+const damageStart=source.indexOf("function damageBarricade("),damageEnd=source.indexOf("\\nfunction resolveZombieBite",damageStart);
+assert(damageStart>=0&&damageEnd>damageStart,"barricade damage helper can be isolated for feedback verification");
+const damageFunction=source.slice(damageStart,damageEnd);
+const barricadeEvents=[];
+const damageContext={Math,impactBurst(){barricadeEvents.push("particles")},burst(){barricadeEvents.push("burst")},floating(){barricadeEvents.push("text")},sound(){barricadeEvents.push("sound")}};
+new vm.Script(damageFunction+"\\nglobalThis.__damage=damageBarricade;").runInNewContext(damageContext);
+const testBarricade={x:10,y:10,hp:8};
+damageContext.__damage(testBarricade,12,20,20);
+damageContext.__damage(testBarricade,12,20,20);
+assert.equal(testBarricade.hp,0,"barricade HP clamps at zero");
+assert.deepEqual(barricadeEvents,["particles","burst","text","sound"],"barricade destruction feedback fires once and does not repeat");
+
 const drawProbe = new JuiceFX(800, 600);
 drawProbe.spawnDamageNumber(300, 200, "-25");
 const drawCalls = [];
