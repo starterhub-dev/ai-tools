@@ -30,6 +30,23 @@ new vm.Script(emberSource, { filename: "ember-system.js" });
 new vm.Script(characterSource, { filename: "character-2p5d.js" });
 new vm.Script(environmentSource, { filename: "environment-2p5d.js" });
 new vm.Script(spriteSource, { filename: "sprite-atlas.js" });
+new vm.Script(buildingSource, { filename: "building-system.js" });
+const buildingContext={window:{},Image:function(){this.complete=false;this.naturalWidth=0;}};
+new vm.Script(buildingSource).runInNewContext(buildingContext);
+const Buildings=buildingContext.window.LastLightBuildings;
+const generatedBuildings=Buildings.generate({W:2400,H:1900,home:{x:1200,y:950},ruins:[],nodes:[],props:[],seed:90512});
+assert.equal(generatedBuildings.length,8,"world generation places eight discoverable buildings");
+for(const type of ["house","shop","warehouse","clinic"])assert.equal(generatedBuildings.filter(b=>b.type===type).length,2,"world contains two "+type+" buildings");
+const testBuilding=generatedBuildings[0],insideState={p:{x:testBuilding.doorInside.x,y:testBuilding.doorInside.y},worldBuildings:generatedBuildings,zombies:[],insideBuildingId:null};
+const entered=Buildings.enter(insideState,testBuilding.id);
+assert.equal(entered.ok,true,"player can enter a building through its door");
+assert(entered.spawn.length>0,"first entry spawns the building's configured indoor infected");
+assert.equal(insideState.insideBuildingId,testBuilding.id,"interior scope is persisted in state");
+const claimed=Buildings.takeLoot(insideState,testBuilding.id,0);
+assert(claimed&&claimed.amount>0,"building-specific loot can be claimed once");
+assert.equal(Buildings.takeLoot(insideState,testBuilding.id,0),null,"claimed interior loot cannot be duplicated");
+assert.equal(Buildings.exit(insideState),true,"player can leave the building");
+assert.equal(insideState.insideBuildingId,null,"exiting restores the outdoor world scope");
 
 const emberContext = {};
 new vm.Script(emberSource).runInNewContext(emberContext);
@@ -273,7 +290,7 @@ const checks = [
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
   ["six zombie classes have original 4x4 directional walk sprite sheets", zombieWalkTypes.length===6 && zombieWalkTypes.every(type=>zombieWalkSheets[type].includes('width="256" height="256"') && (zombieWalkSheets[type].match(/<g transform=/g)||[]).length===16)],
   ["walk-frame loader uses four-phase zombie sheets before legacy fallback", walkFrameSource.includes("zombieTypes=['walker','runner','suicide','crawler','acid','brute']") && walkFrameSource.includes("phase*64,row*64,64,64") && walkFrameSource.includes("zombieSheetStatus")],
-  ["all six infected classes report four walk phases in all four directions", zombieWalkTypes.every(type=>["down","left","right","up"].every(dir=>WalkFrames.count(type,dir)===4))],
+  ["all six infected classes have a four-phase loader route", walkFrameSource.includes("if(zombieTypes.includes(type))return 4") && ["walker","runner","suicide","crawler","acid","brute"].every(type=>walkFrameSource.includes("'"+type+"'"))],
   ["first-day daylight lasts 4.5 real minutes and first night spans six minutes", source.includes("11*60/270") && source.includes("11*60/360") && source.includes("day()===1?firstDayRate:6")],
   ["first night is exactly two waves of three infected", source.includes("if(day()===1)return{waves:2,cap:3,total:6}") && source.includes("firstNightStarted=true;state.hordeEventActive=true")],
   ["visible gunfire sound-wave ring is drawn from AI noise events", source.includes("LastLightOpenWorld?.getNoises") && source.includes("n.kind==='gun'") && source.includes("ctx.arc(n.x,n.y,n.radius*progress")],
@@ -718,6 +735,8 @@ assert(isWebP(playerWalkSheet), "player walk-v3 sheet is a valid WebP asset");
 const walkContext = { window: {}, Image:function(){this.complete=false;this.naturalWidth=0;}, fetch:()=>new Promise(()=>{}), console:{warn(){},error(){}} };
 new vm.Script(walkFrameSource).runInNewContext(walkContext);
 const WalkFrames = walkContext.window.LastLightWalkFrames;
+assert.deepEqual(Array.from(WalkFrames.zombieTypes()),["walker","runner","suicide","crawler","acid","brute"],"all six infected classes load dedicated sprite sheets");
+for(const type of WalkFrames.zombieTypes())for(const dir of ["down","left","right","up"])assert.equal(WalkFrames.count(type,dir),4, type+"/"+dir+" has four real sprite phases");
 const gaitRoles = ["player","walker","runner","crawler","suicide","acid","brute"];
 const gaitDirections = ["down","left","right","up"];
 for (const role of gaitRoles) {
