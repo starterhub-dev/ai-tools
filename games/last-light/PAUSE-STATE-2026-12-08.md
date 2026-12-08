@@ -1,8 +1,8 @@
 # 《余烬·最后防线》暂停状态清单
 
 - 记录日期：2026-12-08
-- 状态：阶段性收尾后暂停
-- 当前主干：`2ab458e41762c7e674f5e93280e6aabee6ff86d4`
+- 状态：代码收尾已完成；等待宝宝实机验收回传后正式暂停
+- 游戏代码基线（PR #111 合并后）：`2ab458e41762c7e674f5e93280e6aabee6ff86d4`
 - 线上入口：https://id-share.xyz/games/last-light/
 - 源码入口：`games/last-light/index.html`
 
