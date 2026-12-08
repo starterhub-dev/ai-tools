@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+<defs>
+ <linearGradient id="wallFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#88816e"/><stop offset="1" stop-color="#4b4c43"/></linearGradient>
+ <linearGradient id="wallSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#62665c"/><stop offset="1" stop-color="#343d38"/></linearGradient>
+ <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777266"/><stop offset=".55" stop-color="#494a43"/><stop offset="1" stop-color="#282f2c"/></linearGradient>
+ <linearGradient id="rust" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#946b4d"/><stop offset="1" stop-color="#4d3b31"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ba99b"/><stop offset=".55" stop-color="#3e5955"/><stop offset="1" stop-color="#1c302e"/></linearGradient>
+ <pattern id="tiles" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M0 8L6 1L12 8M-6 8L0 1L6 8" fill="none" stroke="#c0b49a" stroke-opacity=".16" stroke-width="1"/></pattern>
+ <pattern id="metal" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M1 0V8M5 0V8" stroke="#d1c7ad" stroke-opacity=".18" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<!-- 01 民居 -->
+<g transform="translate(0 0)">
+ <ellipse cx="80" cy="145" rx="58" ry="10" fill="#0b100d" opacity=".55" filter="url(#shadow)"/>
+ <path d="M29 83L80 105V145L29 123Z" fill="url(#wallFront)" stroke="#252e29" stroke-width="2"/>
+ <path d="M80 105L132 82V122L80 145Z" fill="url(#wallSide)" stroke="#252e29" stroke-width="2"/>
+ <path d="M20 81L79 43L141 72L80 108Z" fill="url(#roof)" stroke="#242a26" stroke-width="3"/>
+ <path d="M20 81L79 43L141 72L80 108Z" fill="url(#tiles)"/>
+ <path d="M80 108L141 72L138 82L80 119L22 90L20 81Z" fill="#262c28" opacity=".72"/>
+ <path d="M46 91L62 97V115L46 109Z" fill="url(#glass)" stroke="#2b3530" stroke-width="2"/>
+ <path d="M46 99L62 105M54 94V112" stroke="#b6b8a1" stroke-opacity=".5" stroke-width="1.4"/>
+ <path d="M92 112L108 105V127L92 134Z" fill="#382f27" stroke="#b09a75" stroke-width="1.5"/>
+ <circle cx="104" cy="119" r="1.5" fill="#d3bd87"/>
+ <path d="M110 57L121 51L121 73L110 79Z" fill="#4a4b43" stroke="#272d29" stroke-width="2"/>
+ <path d="M108 56L121 50L125 53L112 60Z" fill="#8a765c"/>
+ <path d="M25 80L19 78L79 39L145 69L139 73L79 47Z" fill="#9a8a6c" opacity=".32"/>
+ <path d="M31 125L80 146L132 123" fill="none" stroke="#c3ad83" stroke-opacity=".3" stroke-width="2"/>
+</g>
+<!-- 02 商店 -->
+<g transform="translate(160 0)">
+ <ellipse cx="80" cy="145" rx="61" ry="10" fill="#0b100d" opacity=".55" filter="url(#shadow)"/>
+ <path d="M22 81L80 103V145L22 123Z" fill="url(#wallFront)" stroke="#252e29" stroke-width="2"/>
+ <path d="M80 103L139 80V122L80 145Z" fill="url(#wallSide)" stroke="#252e29" stroke-width="2"/>
+ <path d="M16 80L79 43L145 71L80 107Z" fill="url(#rust)" stroke="#242a26" stroke-width="3"/>
+ <path d="M16 80L79 43L145 71L80 107Z" fill="url(#metal)"/>
+ <path d="M26 84L80 105L80 116L26 95Z" fill="#b17c4d" stroke="#44382e" stroke-width="1.5"/>
+ <path d="M26 84L80 105L80 116L26 95Z" fill="url(#tiles)" opacity=".7"/>
+ <path d="M26 96L80 117L80 123L26 102Z" fill="#51483c"/>
+ <path d="M35 94L75 109V129L35 114Z" fill="url(#glass)" stroke="#2a332e" stroke-width="2"/>
+ <path d="M35 104L75 119M54 101V122" stroke="#b9c2ad" stroke-opacity=".55" stroke-width="1.5"/>
+ <path d="M89 110L106 103V128L89 135Z" fill="#392f27" stroke="#c0a579" stroke-width="1.5"/>
+ <circle cx="101" cy="119" r="1.5" fill="#d3bd87"/>
+ <path d="M34 67L99 40L126 52L62 82Z" fill="#7a6148" stroke="#2a302b" stroke-width="2"/>
+ <path d="M39 69L99 44L121 54L61 80Z" fill="#b28b5e" opacity=".8"/>
+ <path d="M41 70L48 67L48 82L41 85ZM55 64L62 61L62 89L55 92ZM69 58L76 55L76 94L69 97Z" fill="#4a5147" opacity=".85"/>
+ <path d="M26 81L80 101L145 70" fill="none" stroke="#c2a77d" stroke-opacity=".45" stroke-width="2"/>
+ <path d="M112 87L130 80V92L112 99Z" fill="#39423a" stroke="#a98c63" stroke-width="1.5"/>
+</g>
+<!-- 03 仓库 -->
+<g transform="translate(0 160)">
+ <ellipse cx="80" cy="145" rx="66" ry="11" fill="#0b100d" opacity=".6" filter="url(#shadow)"/>
+ <path d="M17 78L80 101V148L17 124Z" fill="#696c62" stroke="#252d28" stroke-width="2"/>
+ <path d="M80 101L145 76V124L80 148Z" fill="#454d48" stroke="#252d28" stroke-width="2"/>
+ <path d="M12 78L79 39L150 68L80 106Z" fill="#555d58" stroke="#202925" stroke-width="3"/>
+ <path d="M12 78L79 39L150 68L80 106Z" fill="url(#metal)"/>
+ <path d="M24 82L80 103L80 112L24 91Z" fill="#3d4741"/>
+ <path d="M24 82L80 103L80 112L24 91Z" fill="url(#metal)"/>
+ <path d="M80 112L140 87V96L80 121Z" fill="#333d38"/>
+ <path d="M80 121L140 96V128L80 151Z" fill="#3b4540" stroke="#222a26" stroke-width="2"/>
+ <path d="M91 116L129 101V128L91 143Z" fill="#262e2a" stroke="#9b9a83" stroke-width="2"/>
+ <path d="M95 117L125 105V127L95 139Z" fill="#6c7169" stroke="#a49b82" stroke-width="1"/>
+ <path d="M99 117V137M105 115V135M111 113V133M117 110V131" stroke="#c0b69a" stroke-opacity=".38" stroke-width="1.4"/>
+ <path d="M24 96L53 107V128L24 117Z" fill="#3d352b" stroke="#aa9068" stroke-width="1.5"/>
+ <path d="M24 96L53 107V128L24 117Z" fill="url(#tiles)" opacity=".5"/>
+ <path d="M57 121L75 128V142L57 135Z" fill="#725a3e" stroke="#282e29" stroke-width="1.5"/>
+ <path d="M57 121L66 117L84 124L75 128Z" fill="#a07c50"/>
+ <path d="M17 78L80 101L150 68" fill="none" stroke="#c1b99f" stroke-opacity=".3" stroke-width="2"/>
+</g>
+<!-- 04 诊所 -->
+<g transform="translate(160 160)">
+ <ellipse cx="80" cy="145" rx="60" ry="10" fill="#0b100d" opacity=".55" filter="url(#shadow)"/>
+ <path d="M23 81L80 103V145L23 123Z" fill="#858678" stroke="#252e29" stroke-width="2"/>
+ <path d="M80 103L138 80V122L80 145Z" fill="#59645b" stroke="#252e29" stroke-width="2"/>
+ <path d="M16 80L79 43L145 72L80 107Z" fill="#7d8276" stroke="#252a26" stroke-width="3"/>
+ <path d="M16 80L79 43L145 72L80 107Z" fill="url(#metal)"/>
+ <path d="M27 85L80 105L80 114L27 94Z" fill="#525b53"/>
+ <path d="M31 92L48 98V115L31 109Z" fill="url(#glass)" stroke="#303b34" stroke-width="1.5"/>
+ <path d="M31 100L48 106M39 95V112" stroke="#d2d1bb" stroke-opacity=".5" stroke-width="1.2"/>
+ <path d="M90 111L107 104V128L90 135Z" fill="#3c352d" stroke="#b6a783" stroke-width="1.5"/>
+ <circle cx="103" cy="120" r="1.5" fill="#d3bd87"/>
+ <path d="M88 57L115 45L133 53L106 66Z" fill="#b8b8a6" stroke="#353d36" stroke-width="2"/>
+ <path d="M101 50L109 47L109 61L101 64Z" fill="#9e3e35"/>
+ <path d="M96 55L114 48L114 56L96 63Z" fill="#b94c40"/>
+ <path d="M102 48L109 45L109 62L102 65Z" fill="#b94c40"/>
+ <path d="M24 80L80 101L145 72" fill="none" stroke="#d0c6a5" stroke-opacity=".45" stroke-width="2"/>
+ <path d="M52 63L75 50L86 55L63 69Z" fill="#4b524b" opacity=".85"/>
+</g>
+</svg>
