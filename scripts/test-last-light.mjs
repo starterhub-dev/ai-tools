@@ -781,17 +781,17 @@ const characterFallbackContext={
  }}}}}
 };
 new vm.Script(characterSource).runInNewContext(characterFallbackContext);
-const fallbackCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(){},fill(){},translate(){},rotate(){},scale(){},drawImage(){},moveTo(){},lineTo(){},stroke(){},arc(){}};
+const spriteFallbackCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(){},fill(){},translate(){},rotate(){},scale(){},drawImage(){},moveTo(){},lineTo(){},stroke(){},arc(){}};
 const fallbackCharacter=characterFallbackContext.window.LastLightCharacter;
-fallbackCharacter.draw(fallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:3,direction:"down"});
+fallbackCharacter.draw(spriteFallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:3,direction:"down"});
 assert.deepEqual(atlasFallbackCalls,["player-down"],"a failed walk frame falls back to the static player atlas");
 assert.equal(fallbackCharacter.getLastDrawPath(),"sprite-atlas","static atlas fallback is recorded as the active draw path");
 characterFallbackContext.window.LastLightWalkFrames.draw=()=>{throw new Error("invalid walk frame")};
-fallbackCharacter.draw(fallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:2,direction:"down"});
+fallbackCharacter.draw(spriteFallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:2,direction:"down"});
 assert.deepEqual(atlasFallbackCalls,["player-down","player-down"],"a thrown walk-frame draw also falls back to the static atlas");
 assert.equal(fallbackCharacter.getLastDrawPath(),"sprite-atlas");
 characterFallbackContext.window.LastLightSprites.draw=()=>false;
-fallbackCharacter.draw(fallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:1,direction:"down"});
+fallbackCharacter.draw(spriteFallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:1,direction:"down"});
 assert.equal(fallbackCharacter.getLastDrawPath(),"procedural-fallback","procedural player rendering remains the final non-empty fallback");
 assert.deepEqual(Array.from(WalkFrames.zombieTypes()),["walker","runner","suicide","crawler","acid","brute"],"all six infected classes load dedicated sprite sheets");
 for(const type of WalkFrames.zombieTypes())for(const dir of ["down","left","right","up"])assert.equal(WalkFrames.count(type,dir),4, type+"/"+dir+" has four real sprite phases");
