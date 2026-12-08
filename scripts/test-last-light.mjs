@@ -61,6 +61,15 @@ assert.equal(juice.damageNumbers.length, 0, "damage numbers expire after 0.4 sec
 juice.resizeViewport(640, 480);
 assert.equal(juice.nightCanvas.width, 640);
 assert.equal(juice.nightCanvas.height, 480);
+let flashFilterSeen = "";
+const flashCanvas = {
+  filter:"none",
+  save(){this.savedFilter=this.filter;},
+  restore(){this.filter=this.savedFilter;}
+};
+juice.drawWithFlash(flashCanvas, c=>{flashFilterSeen=c.filter;}, 100);
+assert.equal(flashFilterSeen,"brightness(0) invert(1)","JuiceFX flash filter stays active for the entire draw callback, including procedural fallback");
+assert.equal(flashCanvas.filter,"none","JuiceFX restores the caller's canvas filter after flashing");
 
 const ammoProbe = new Ember.AmmoSystem();
 const sevenShotsFire = Array.from({ length: 7 }, () => ammoProbe.fire()).every(Boolean);
@@ -167,7 +176,9 @@ const checks = [
   ["250px/s knockback decays by 0.85 each frame", source.includes("speed=250") && source.includes("v.x*=.85;v.y*=.85")],
   ["impact particles emit at 100-300px/s for 0.3s", source.includes("juice.spawnParticles") && juiceSource.includes("100 + Math.random() * 200") && juiceSource.includes("life: 0.3")],
   ["offscreen blood buffer keeps at most 100 ground marks", juiceSource.includes("maxBloodDecals = 100") && juiceSource.includes("_drawBloodDecal") && source.includes("juice.drawBlood(ctx)")],
-  ["white hit flash routes actor rendering through JuiceFX", source.includes("target.flash=.11") && source.includes("juice.drawWithFlash") && juiceSource.includes("brightness(0) invert(1)")],
+  ["white hit flash has one JuiceFX boundary around the complete sprite and fallback draw", source.includes("juice.drawWithFlash(ctx,()=>LastLightCharacter.draw") && juiceSource.includes("brightness(0) invert(1)") && juiceSource.includes("finally") && !characterSource.includes("oldFilter")],
+  ["player red damage vignette fades from hurtTimer instead of being cleared every frame", source.includes("$('damage').style.opacity=String(Math.min(.3,hurtTimer*.28))") && !source.includes("$('damage').style.opacity='0'")],
+  ["acid spitter has a visible charge outline before projectile release", source.includes("function drawSpitCharge(c,o)") && source.includes("drawSpitCharge(ctx,o)") && source.includes("c.ellipse(o.x,o.y-28")],
   ["damage numbers pop at 1.35x and rise 34px over 0.75s", juiceSource.includes("life: 0.75") && juiceSource.includes("d.y -= (34 / d.maxLife)") && juiceSource.includes("1.35 - 0.35 * progress")],
   ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
@@ -184,7 +195,7 @@ const checks = [
   ["hit squash uses a damped spring and bounded 1.12 by 0.88 scale", source.includes("w=55,zeta=.9") && characterSource.includes("1+.12*squash") && characterSource.includes("1-.12*squash")],
   ["2.5D weapon sprite receives recoil from the existing combat state", characterSource.includes("24-(anim.recoil||0)") && source.includes("recoil:player?(anim.recoil||-gunRecoil):0")],
   ["gather tool swings at 10Hz through the 2.5D renderer", characterSource.includes("Math.sin((.3-anim.gather)*Math.PI*20)*.61") && source.includes("gather:gatherAnim")],
-  ["death animation rotates 90 degrees, shrinks and fades over 0.3 seconds", source.includes("deathProgress:progress") && source.includes("life:1.4,maxLife:1.4") && characterSource.includes("death*Math.PI/2")],
+  ["death animation uses one actor deathElapsed clock for fall, corpse fade and removal", source.includes("deathProgress:anim.deathProgress||0") && source.includes("deathAlpha:anim.deathAlpha??1") && source.includes("corpses=corpses.filter(c=>c.actor&&(c.actor.anim?.deathAlpha??1)>0)") && !source.includes("c.life-=dt") && characterSource.includes("death*Math.PI/2")],
   ["new visual effects stay outside the version-1 saved state", source.includes("hitSquashValues=new WeakMap()") && source.includes("playerFlashTimer=0") && !source.includes("p.flash") && !source.includes("p.hitSquash") && !source.includes("o.hitSquash")],
   ["sprite loader and gameplay modules load before the inline game", html.includes('<script src="./juicefx.js"></script>') && html.includes('<script src="./sprite-atlas.js"></script>') && html.includes('<script src="./ember-system.js"></script>')],
   ["Ember day five is the intended peak", Ember.getDayConfig(5).maxOnScreen === 7 && Ember.getDayConfig(5).hp === 70 && Ember.getDayConfig(5).dmgNight === 7 && Ember.getDayConfig(5).speedMul === 1.10 && JSON.stringify(Ember.getDayConfig(5).specialCaps) === JSON.stringify({bomber:2,crawler:4,spitter:2})],
@@ -462,11 +473,24 @@ const walkFrameSource = fs.readFileSync("games/last-light/walk-frames.js", "utf8
 assert(html.includes('./animation-system.js') && html.includes('./walk-frames.js'), "animation modules load before game inline script");
 assert(source.includes("function resolveZombieBite(z,p,dt)") && source.includes("LastLightAnimation.trigger(z,'attack','bite')"), "zombie melee starts a readable windup before damage");
 assert(source.includes("z.spitWindup=ANIM.acid.spitWindup") && source.includes("LastLightAnimation.trigger(z,'spit')") && source.includes("acidShots.push"), "acid projectile is emitted only after visible spit windup");
-assert(source.includes("function addCorpse(target)") && source.includes("LastLightAnimation.trigger(target,'death')") && source.includes("life:1.4,maxLife:1.4"), "death creates a 400ms fall plus one-second corpse record");
-assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.includes("deathProgress:progress") && source.includes("LastLightCharacter.draw"), "corpse is rendered as a fallen sprite, not only a shadow oval");
+assert(source.includes("function addCorpse(target)") && source.includes("LastLightAnimation.trigger(target,'death')") && !source.includes("life:1.4,maxLife:1.4"), "death starts one actor-owned timer without a second corpse lifetime clock");
+assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.includes("deathProgress:anim.deathProgress||0") && source.includes("deathAlpha:anim.deathAlpha??1") && source.includes("LastLightCharacter.draw"), "corpse renderer consumes the same actor death timer");
+assert(source.includes("corpses=corpses.filter(c=>c.actor&&(c.actor.anim?.deathAlpha??1)>0)") && !source.includes("c.life-=dt"), "corpse removal follows the actor's single death fade timer");
 assert(source.includes("LastLightAnimation.trigger(target,'hurt')") && source.includes("LastLightAnimation.trigger(p,'hurt')") && source.includes("triggerHitSquash"), "enemy and player hits trigger flash and spring squash");
 assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.includes("gunRecoil=4"), "firearm action applies four-pixel recoil");
-assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && characterSource.includes("anim.hitFlash"), "character renderer consumes attack lean, death fall and white hit flash");
+assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && !characterSource.includes("ctx.filter"), "character renderer leaves hit flash to the single JuiceFX boundary");
+assert(source.includes("function drawSpitCharge(c,o)") && source.includes("drawSpitCharge(ctx,o)"), "acid spitter renders a charge outline during spit windup");
+const chargeStart=source.indexOf("function drawSpitCharge(c,o){");
+const chargeEnd=source.indexOf("\nfunction character",chargeStart);
+const spitChargeFunction=chargeStart>=0&&chargeEnd>chargeStart?source.slice(chargeStart,chargeEnd):"";
+assert(spitChargeFunction,"acid charge outline function can be isolated for visual timing test");
+const chargeCalls=[];
+const chargeContext={window:{LastLightAnimation:{config:{acid:{spitWindup:.18}}}},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),Math};
+new vm.Script(spitChargeFunction+"\nglobalThis.__drawSpitCharge=drawSpitCharge;").runInNewContext(chargeContext);
+const chargeCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(...args){chargeCalls.push(["ellipse",...args]);},arc(...args){chargeCalls.push(["arc",...args]);},stroke(){}};
+assert.equal(chargeContext.__drawSpitCharge(chargeCanvas,{type:"acid",x:10,y:20,spitWindup:.09}),true,"acid windup draws its outline while charging");
+assert(chargeCalls.some(c=>c[0]==="ellipse")&&chargeCalls.some(c=>c[0]==="arc"),"acid charge draws both a body ring and a filling progress arc");
+assert.equal(chargeContext.__drawSpitCharge(chargeCanvas,{type:"acid",x:10,y:20,spitWindup:0}),false,"acid charge outline disappears after projectile release");
 assert(walkFrameSource.includes("assets/walk-v2/manifest.json") && walkFrameSource.includes("player-sheet.webp") && walkFrameSource.includes("ctx.scale(-1,1)"),
   "walk-v3 player sheet, legacy manifest and mirrored side fallback remain wired");
 assert(isWebP(playerWalkSheet), "player walk-v3 sheet is a valid WebP asset");
