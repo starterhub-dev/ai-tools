@@ -399,7 +399,7 @@ assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div
 assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
 
 
-const openWorldSource = fs.readFileSync(new URL("../games/last-light/open-world-ai.js", import.meta.url), "utf8");
+const openWorldSource = fs.fs.readFileSync(new URL("../games/last-light/open-world-ai.js", import.meta.url), "utf8");
 const aiContext = { window: {}, Math };
 new vm.Script(openWorldSource).runInNewContext(aiContext);
 const AI = aiContext.window.LastLightOpenWorld;
