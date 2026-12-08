@@ -19,6 +19,9 @@ const spriteManifest = JSON.parse(fs.readFileSync("games/last-light/assets/sprit
 const spriteSheets = Array.from({length:8}, (_,i) => fs.readFileSync(`games/last-light/assets/sprites-${i}.webp`));
 const playerWalkSheet = fs.readFileSync("games/last-light/assets/walk-v3/player-sheet.webp");
 const walkManifest = JSON.parse(fs.readFileSync("games/last-light/assets/walk-v2/manifest.json", "utf8"));
+const zombieWalkTypes = ["walker","runner","suicide","crawler","acid","brute"];
+const zombieWalkSheets = Object.fromEntries(zombieWalkTypes.map(type=>[type,fs.readFileSync(`games/last-light/assets/walk-v3/zombies/${type}.svg`, "utf8")]));
+const buildingSource = fs.readFileSync("games/last-light/building-system.js", "utf8");
 const groundTileAssets = ["asphalt","concrete","dirt","grass"].map(name => fs.readFileSync(`games/last-light/assets/tiles/ground-v3/${name}.webp`));
 const isWebP = bytes => bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
 assert(groundTileAssets.every(isWebP),"four high-detail ground textures are valid WebP assets");
@@ -139,20 +142,20 @@ const checks = [
   ["save schema remains version 1", source.includes("return {version:1,tutorialStep:0")],
   ["old saves migrate missing tutorial state", source.includes("if(!Number.isInteger(state.tutorialStep))state.tutorialStep=0")],
   ["60-second first-day safe period", source.includes("s.elapsed>=60")],
-  ["round-four day 1-5 active caps are 5/6/7/8/9", source.includes("cap:Math.min(9,4+day())") && [1,2,3,4,5].every((d,i)=>Math.min(9,4+d)===[5,6,7,8,9][i])],
-  ["first-day contact damage is reduced", Ember.DIFFICULTY[1].dmgDay === 2 && Ember.DIFFICULTY[1].dmgNight === 4],
+  ["day 2-5 active caps remain 6/7/8/9", source.includes("cap:Math.min(9,4+day())") && [2,3,4,5].every((d,i)=>Math.min(9,4+d)===[6,7,8,9][i])],
+  ["first-day contact damage is explicitly 13", Ember.DIFFICULTY[1].dmgDay === 13 && Ember.DIFFICULTY[1].dmgNight === 13],
   ["player hurt invulnerability exists", source.includes("hurtTimer=Ember.CONSTANTS.PLAYER_IFRAME") && Ember.CONSTANTS.PLAYER_IFRAME === 1.05],
   ["camp repels enemies within revised safety radius", source.includes("CAMPFIRE_REPEL_RADIUS+(s.campLevel>=2?20:0)") && Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS === 150 && source.includes("let cx=home.x+27,cy=home.y+8")],
   ["camp regeneration uses 130px radius and 1.4hp/s", source.includes("CAMPFIRE_HEAL_RADIUS") && Ember.CONSTANTS.CAMPFIRE_HEAL_RADIUS === 130 && Ember.CONSTANTS.CAMPFIRE_HEAL_RATE === 1.4],
   ["empty gun attack does not consume ammo", source.includes("hasGun&&!target")],
   ["ESC toggles pause and resume", source.includes("sessionStarted&&paused&&!dead")],
   ["full needs block consumable use", source.includes("p.hp>=99&&p.food>=99")],
-  ["stamina sprint implemented", source.includes("keys.shift&&p.en>8")],
+  ["stamina sprint uses a persistent toggle", source.includes("sprintToggle&&p.en>8") && source.includes("sprintToggle=!sprintToggle")],
   ["food drain is configured at 0.30 per second", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.30],
   ["fixed crafting recipe disclosure", source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
   ["handgun recipe is fixed at scrap 7 + wood 4 and damage 48", source.includes("cost:{scrap:7,wood:4}") && source.includes("固定配方：废铁 7、木材 4 · 伤害 48")],
   ["barricade recipe and durability are fixed at 90", source.includes("cost:{wood:5,stone:2}") && source.includes("固定配方：木材 5、石料 2 · 耐久 90") && source.includes("BARRICADE_HP") && Ember.CONSTANTS.BARRICADE_HP === 90],
-  ["mobile sprint control and heal priority are visible", html.includes('id="sprint"') && source.includes("keys.shift=true") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
+  ["mobile sprint toggle and heal priority are visible", html.includes('id="sprint"') && source.includes("$('sprint').onclick=()=>{sprintToggle=!sprintToggle") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
   ["depleted resource states rendered", source.includes("n.stock<=0")],
   ["enemy approach warning names special infected", source.includes("names[enemyTarget.type]") && source.includes(" 接近")],
   ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
@@ -268,6 +271,22 @@ const checks = [
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("let scale=n<=0?.55") && environmentSource.includes("if(n<=0){this.ellipse") && environmentSource.includes("this.spriteSquare(c,'env-crate',x,y,48,n>0?1:.38)")],
   ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
+  ["six zombie classes have original 4x4 directional walk sprite sheets", zombieWalkTypes.length===6 && zombieWalkTypes.every(type=>zombieWalkSheets[type].includes('width="256" height="256"') && (zombieWalkSheets[type].match(/<g transform=/g)||[]).length===16)],
+  ["walk-frame loader uses four-phase zombie sheets before legacy fallback", walkFrameSource.includes("zombieTypes=['walker','runner','suicide','crawler','acid','brute']") && walkFrameSource.includes("phase*64,row*64,64,64") && walkFrameSource.includes("zombieSheetStatus")],
+  ["all six infected classes report four walk phases in all four directions", zombieWalkTypes.every(type=>["down","left","right","up"].every(dir=>WalkFrames.count(type,dir)===4))],
+  ["first-day daylight lasts 4.5 real minutes and first night spans six minutes", source.includes("11*60/270") && source.includes("11*60/360") && source.includes("day()===1?firstDayRate:6")],
+  ["first night is exactly two waves of three infected", source.includes("if(day()===1)return{waves:2,cap:3,total:6}") && source.includes("firstNightStarted=true;state.hordeEventActive=true")],
+  ["visible gunfire sound-wave ring is drawn from AI noise events", source.includes("LastLightOpenWorld?.getNoises") && source.includes("n.kind==='gun'") && source.includes("ctx.arc(n.x,n.y,n.radius*progress")],
+  ["building generator provides two of each of four types with interior loot", buildingSource.includes("const types=['house','shop','warehouse','clinic','house','shop','warehouse','clinic']") && buildingSource.includes("function drawInterior") && buildingSource.includes("function takeLoot")],
+  ["building enter and exit keep indoor infected scoped to their building", buildingSource.includes("function enter(state,id)") && buildingSource.includes("function exit(state)") && buildingSource.includes("z.dormant=z.buildingId!==b.id")],
+  ["roof fades while player is inside a building", buildingSource.includes("ctx.globalAlpha*=inside ? 0.16 : 1") && source.includes("drawExterior(ctx,activeInterior,true)")],
+  ["backpack is reachable from HUD and keyboard", html.includes('id="bagBtn"') && source.includes("if(k==='i')inventoryMenu()") && source.includes("function inventoryMenu()")],
+  ["five core recipes are shown with advanced blueprints folded", source.includes("五项基础配方") && source.includes("recipes.slice(0,5)") && source.includes("<details><summary>营地与高级蓝图")],
+  ["bottom controls include collapsible help and opaque resource tiles", html.includes('id="keyhelpToggle"') && html.includes('id="keyhelpText" hidden') && html.includes("#resources .res{background:#0b1412f5")],
+  ["minimap is scaled up for legibility", html.includes("width:112px;height:84px")],
+  ["death report includes survival, kills, exploration and score", source.includes("SIGNAL LOST / FINAL REPORT") && source.includes("结算积分") && source.includes("探索建筑")],
+  ["overhead infected health bars sit above the head silhouette", source.includes("o.y-43,34,5") && source.includes("o.y-42,32*Math.max")],
+  ["AI load failures are visibly reported both by script error and missing module guard", html.includes('id="aiFallbackWarning" role="alert"') && html.includes("open-world-ai.js failed to load") && source.includes("AI 感知模块未初始化")],
   ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900],
   ["open-world AI load failure is explicitly logged while fallback remains available", html.includes("open-world-ai.js failed to load") && source.includes("open-world-ai.js unavailable; fallback chase AI is active")],
   ["acid windup reads the exported ANIM object explicitly", source.includes("window.ANIM?.acid?.spitWindup??.18") && !source.includes("ANIM.acid.spitWindup")],
