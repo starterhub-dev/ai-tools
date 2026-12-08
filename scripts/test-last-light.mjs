@@ -452,7 +452,8 @@ assert.equal(waveQueue.at(-1).type, "brute", "final wave's last queued enemy mus
 assert.equal(waveQueue.at(-1).elite, true, "final wave brute must retain elite metadata");
 let daySpawnCalls = 0;
 const dayRoamerContext = {
-  state: { spawn: 39.99, elapsed: 100, zombies: [] },
+  state: { spawn: 39.99, elapsed: 100, zombies: [], insideBuildingId: null },
+  activeZombies: () => [],
   night: () => false, spawn() { daySpawnCalls++; }
 };
 new vm.Script(dayRoamerFunction + "\nglobalThis.__updateDayRoamers=updateDayRoamers;").runInNewContext(dayRoamerContext);
@@ -460,7 +461,8 @@ dayRoamerContext.__updateDayRoamers(0.02);
 assert.equal(daySpawnCalls, 1, "daytime spawn scheduler must fire at 40 seconds");
 const specialSpawnContext = {
   vw: 800, vh: 600,
-  state: { p: { x: 1000, y: 1000 }, zombies: [] },
+  activeZombies: () => [],
+  state: { p: { x: 1000, y: 1000 }, zombies: [], insideBuildingId: null },
   findSpawnPoint: () => ({ x: 1400, y: 1000 }),
   specialCounts: () => ({ bomber: 2, crawler: 4, spitter: 0 }),
   day: () => 5,
