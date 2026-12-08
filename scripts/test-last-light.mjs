@@ -264,7 +264,7 @@ const checks = [
   ["ground textures use grass, dirt, concrete and asphalt tiles", ["tile-grass","tile-dirt","tile-concrete","tile-asphalt"].every(name=>environmentSource.includes(name))],
   ["inventory and crafting panels render sprite icons", source.includes("function itemIcon(name,size=22)") && source.includes("renderItemIcons($('resources'))") && source.includes("item-part-barrel")],
   ["barrels, car wrecks and workbench use their supplied sprites", ["env-barrel","env-car-wreck","env-workbench"].every(name=>environmentSource.includes(name)) && source.includes("LastLightEnvironment.prop(ctx,prop)")],
-  ["map props are saved and migrated for legacy saves", /nodes,ruins,props,zombies:\[\]/.test(source) && source.includes("if(!Array.isArray(state.props))state.props=[]")],
+  ["map props are saved and migrated for legacy saves", source.includes("nodes,ruins,props,worldBuildings:") && source.includes("insideBuildingId:null,zombies:[]") && source.includes("if(!Array.isArray(state.props))state.props=[]")],
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("let scale=n<=0?.55") && environmentSource.includes("if(n<=0){this.ellipse") && environmentSource.includes("this.spriteSquare(c,'env-crate',x,y,48,n>0?1:.38)")],
   ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
@@ -363,7 +363,10 @@ assert(beginStart>=0&&beginEnd>beginStart,"begin() can be isolated for save migr
 const beginFunction=source.slice(beginStart,beginEnd);
 function runBeginProbe(probeState){
   const element={style:{},classList:{remove(){}},textContent:"",hidden:false};
+  const buildingStub={generate:()=>[],ensure(save){if(!Array.isArray(save.worldBuildings))save.worldBuildings=[];if(typeof save.insideBuildingId!=="string")save.insideBuildingId=null;return save.worldBuildings;}};
   const context={
+    window:{LastLightBuildings:buildingStub},
+    W:2400,H:1900,home:{x:1200,y:950},
     state:null,ammoSystem:null,dead:false,sessionStarted:false,paused:true,
     Ember,labels:{wood:"木材",stone:"石料",scrap:"废铁",food:"食物",med:"急救包",ammo:"弹药",repairKit:"修理工具"},
     day:()=>1,newDailyTask:()=>({id:"probe"}),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
@@ -449,7 +452,8 @@ assert.equal(waveQueue.at(-1).type, "brute", "final wave's last queued enemy mus
 assert.equal(waveQueue.at(-1).elite, true, "final wave brute must retain elite metadata");
 let daySpawnCalls = 0;
 const dayRoamerContext = {
-  state: { spawn: 39.99, elapsed: 100, zombies: [] },
+  state: { spawn: 39.99, elapsed: 100, zombies: [], insideBuildingId: null },
+  activeZombies: () => [],
   night: () => false, spawn() { daySpawnCalls++; }
 };
 new vm.Script(dayRoamerFunction + "\nglobalThis.__updateDayRoamers=updateDayRoamers;").runInNewContext(dayRoamerContext);
@@ -457,7 +461,8 @@ dayRoamerContext.__updateDayRoamers(0.02);
 assert.equal(daySpawnCalls, 1, "daytime spawn scheduler must fire at 40 seconds");
 const specialSpawnContext = {
   vw: 800, vh: 600,
-  state: { p: { x: 1000, y: 1000 }, zombies: [] },
+  activeZombies: () => [],
+  state: { p: { x: 1000, y: 1000 }, zombies: [], insideBuildingId: null },
   findSpawnPoint: () => ({ x: 1400, y: 1000 }),
   specialCounts: () => ({ bomber: 2, crawler: 4, spitter: 0 }),
   day: () => 5,
@@ -607,7 +612,7 @@ assert(fallbackFills>0,"procedural fallback emits visible body primitives when s
 const freshLine=source.split("\n").find(line=>line.startsWith("function fresh("));
 assert(freshLine&&freshLine.includes("p:{x:home.x,y:home.y+120"),
   "new-game spawn is moved below the camp pad texture");
-const spawnProbeContext={W:2400,H:1900,home:{x:1200,y:950},seeded:()=>()=>.5};
+const spawnProbeContext={W:2400,H:1900,home:{x:1200,y:950},seeded:()=>()=>.5,window:{LastLightBuildings:{generate:()=>[]}}};
 new vm.Script(freshLine+"\nglobalThis.__fresh=fresh;").runInNewContext(spawnProbeContext);
 const freshState=spawnProbeContext.__fresh();
 assert.equal(freshState.p.y,spawnProbeContext.home.y+120,"new game starts south of the camp pad");
@@ -624,6 +629,7 @@ const p0Fns=["interactionTarget","interactionHint","interact","interactRadio"].m
 assert(p0Fns.every(Boolean),"P0 interaction functions are present");
 const p0Calls=[],p0Buttons={},p0Home={x:1000,y:1000};
 const p0Context={
+  window:{LastLightBuildings:{getInteractionTarget:()=>null}},
   state:{p:{x:1108,y:1034},camp:true,campLevel:1,dailyTask:{day:1,status:"available",type:"scrap",goal:5,progress:0}},
   home:p0Home,paused:false,dead:false,
   dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
@@ -801,7 +807,7 @@ assert.equal(p.state,"wander","lost target returns to wandering after 3.5 second
 AI.emitNoise(0,0,"walk");
 assert(AI.CONFIG.noise.gun>AI.CONFIG.noise.melee && AI.CONFIG.noise.melee>AI.CONFIG.noise.gather && AI.CONFIG.noise.gather>AI.CONFIG.noise.walk,"gunfire is the loudest noise source");
 assert(source.includes("ow?ow.randomSpawnPoint") && source.includes("ow?ow.chooseSpecial"),"random world spawn and weighted special selection are integrated");
-assert(source.includes("state.zombies.length>=(ow?ow.CONFIG.maxZombies:100)") && source.includes("Math.min(cfg.cap,typeof LastLightOpenWorld"),"ordinary and event spawns respect shared population cap");
+assert(source.includes("activeZombies().length>=(ow?ow.CONFIG.maxZombies:100)") && source.includes("Math.min(cfg.cap,typeof LastLightOpenWorld"),"ordinary and event spawns respect shared population cap");
 assert(source.includes("LastLightOpenWorld.updateZombie") && source.includes("LastLightOpenWorld.emitNoise(p.x,p.y,gun?'gun':'melee')"),"perception AI and gun/melee noise are wired into gameplay");
 assert(source.includes("camera.x=clamp(camera.x+") && source.includes("camera.y=clamp(camera.y+"),"camera is clamped to map boundaries");
 assert(source.includes("state.hordeWarningTimer=8") && source.includes("state.hordeEventActive=true"),"horde event has an advance warning");
