@@ -363,7 +363,9 @@ assert(beginStart>=0&&beginEnd>beginStart,"begin() can be isolated for save migr
 const beginFunction=source.slice(beginStart,beginEnd);
 function runBeginProbe(probeState){
   const element={style:{},classList:{remove(){}},textContent:"",hidden:false};
+  const buildingStub={generate:()=>[],ensure(save){if(!Array.isArray(save.worldBuildings))save.worldBuildings=[];if(typeof save.insideBuildingId!=="string")save.insideBuildingId=null;return save.worldBuildings;}};
   const context={
+    window:{LastLightBuildings:buildingStub},
     state:null,ammoSystem:null,dead:false,sessionStarted:false,paused:true,
     Ember,labels:{wood:"木材",stone:"石料",scrap:"废铁",food:"食物",med:"急救包",ammo:"弹药",repairKit:"修理工具"},
     day:()=>1,newDailyTask:()=>({id:"probe"}),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
