@@ -17,7 +17,11 @@ on:
       - "games/last-light/ember-system.js"
       - "games/last-light/character-2p5d.js"
       - "games/last-light/environment-2p5d.js"
+      - "games/last-light/building-system.js"
+      - "games/last-light/assets/buildings-v1/buildings.svg"
+      - "games/last-light/assets/buildings-v1/manifest.json"
       - "scripts/test-last-light.mjs"
+      - "scripts/test-last-light-buildings.mjs"
       - "scripts/test-last-light-round4.mjs"
       - "scripts/test-search.mjs"
       - "scripts/test-starter-cards.mjs"
@@ -41,7 +45,11 @@ on:
       - "games/last-light/ember-system.js"
       - "games/last-light/character-2p5d.js"
       - "games/last-light/environment-2p5d.js"
+      - "games/last-light/building-system.js"
+      - "games/last-light/assets/buildings-v1/buildings.svg"
+      - "games/last-light/assets/buildings-v1/manifest.json"
       - "scripts/test-last-light.mjs"
+      - "scripts/test-last-light-buildings.mjs"
       - "scripts/test-last-light-round4.mjs"
       - "scripts/test-search.mjs"
       - "scripts/test-starter-cards.mjs"
@@ -71,6 +79,7 @@ jobs:
           node --check games/last-light/ember-system.js
           node --check games/last-light/character-2p5d.js
           node --check games/last-light/environment-2p5d.js
+          node --check games/last-light/building-system.js
       - name: Test search and homepage synchronization
         run: node scripts/test-search.mjs
       - name: Test START HERE card labels and task state
@@ -82,5 +91,7 @@ jobs:
         run: |
           node scripts/test-last-light.mjs
           node scripts/test-last-light-round4.mjs
+      - name: Test Last Light buildings, interior loot and visible AI fallback
+        run: node scripts/test-last-light-buildings.mjs
       - name: Test tutorial metadata count
         run: node scripts/test-tutorial-count.mjs
