@@ -30,7 +30,7 @@ async function probe(endpoint, agentName, userAgent) {
       row.productionDomainCount = (body.match(/https:\/\/id-share\.xyz\//g) || []).length;
     } else {
       const body = bytes.toString("utf8");
-      row.sitemapDirective = body.split(/\r?\n/).find(line => /^Sitemap:/i.test(line)) || null;
+      row.sitemapDirectives = body.split(/\r?\n/).map(line => line.trim()).filter(line => /^Sitemap:/i.test(line));
       row.allowAll = /User-agent:\s*\*\s*[\s\S]*?Allow:\s*\//i.test(body);
     }
     return row;
@@ -64,9 +64,13 @@ for (const agentName of Object.keys(agents)) {
   assert.equal(robots.redirected, false, "robots.txt must not redirect for " + agentName);
   assert((robots.headers?.["content-type"] || "").toLowerCase().startsWith("text/plain"), "robots.txt Content-Type must be text/plain for " + agentName);
   assert.equal(robots.allowAll, true, "robots.txt must allow crawling for " + agentName);
-  assert.equal(robots.sitemapDirective, "Sitemap: https://id-share.xyz/sitemap.xml", "robots.txt Sitemap directive must continue pointing to the legacy control for " + agentName);
+  assert.deepEqual([...(robots.sitemapDirectives || [])].sort(), [
+    "Sitemap: https://id-share.xyz/sitemap-tools.xml",
+    "Sitemap: https://id-share.xyz/sitemap-base.xml"
+  ].sort(), "robots.txt must advertise exactly the two active split sitemaps for " + agentName);
+  assert(!(robots.sitemapDirectives || []).includes("Sitemap: https://id-share.xyz/sitemap.xml"), "robots.txt must not advertise retired sitemap.xml for " + agentName);
 }
-console.log("Production legacy + split sitemap and robots HTTP checks passed for browser and Googlebot User-Agent simulations.");
+console.log("Production active split sitemaps, retained legacy archive, and robots HTTP checks passed for browser and Googlebot User-Agent simulations.");
 const lines = ["# Production sitemap / robots HTTP diagnostic","", "- Timestamp: " + new Date().toISOString(),"- Origin: GitHub Actions runner outside the user's browser/network","- User-Agent tests: desktop Chrome and Googlebot UA string (UA simulation, not a verified Googlebot IP)","",...report.map(row => "## " + row.endpoint + " / " + row.agent + "\n\n`" + JSON.stringify(row, null, 2) + "`"),"","## Interpretation","- A 301/302 response is recorded rather than followed; this reveals redirect behavior at the requested URL.","- Googlebot UA simulation tests user-agent-based rules, but cannot prove how Google-origin IP traffic is treated.","- GitHub Pages and CDN response headers are recorded where exposed.",""];
 const out = path.join(outDir, "sitemap-http-diagnostic.md");
 fs.writeFileSync(out, lines.join("\n"));

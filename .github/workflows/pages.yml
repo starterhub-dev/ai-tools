@@ -125,10 +125,17 @@ jobs:
           import xml.etree.ElementTree as ET
 
           try:
-              sitemap_url = "https://id-share.xyz/sitemap.xml"
-              root = ET.fromstring(urllib.request.urlopen(sitemap_url, timeout=30).read())
+              sitemap_urls = [
+                  "https://id-share.xyz/sitemap-tools.xml",
+                  "https://id-share.xyz/sitemap-base.xml",
+              ]
               ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-              urls = [node.text for node in root.findall("sm:url/sm:loc", ns) if node.text]
+              urls = []
+              for sitemap_url in sitemap_urls:
+                  root = ET.fromstring(urllib.request.urlopen(sitemap_url, timeout=30).read())
+                  urls.extend(node.text for node in root.findall("sm:url/sm:loc", ns) if node.text)
+              if len(urls) != 153 or len(set(urls)) != 153:
+                  raise ValueError(f"Active split sitemaps must provide 153 unique URLs; got {len(urls)} entries / {len(set(urls))} unique")
 
               payload = json.dumps({
                   "host": "id-share.xyz",
