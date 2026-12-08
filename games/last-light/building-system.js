@@ -105,8 +105,15 @@ function enter(state,id){
  for(const z of state.zombies||[])if(z.buildingId)z.dormant=z.buildingId!==b.id;
  let spawn=[];
  if(!b.zombiesSpawned){
-  const offsets=b.zombieTypes.length===1?[[0,-8]]:[[-b.w*.2,-b.h*.12],[b.w*.2,-b.h*.1]];
-  spawn=b.zombieTypes.map((type,i)=>({type,x:b.x+offsets[i][0],y:b.y+offsets[i][1],buildingId:b.id,indoor:true}));
+  const offsets=b.zombieTypes.length===1?[[0,.08*b.h],[0,-.08*b.h],[0,.18*b.h]]:[[-.1*b.w,.08*b.h],[.1*b.w,.08*b.h],[-.18*b.w,-.02*b.h],[.18*b.w,-.02*b.h],[0,-.12*b.h]];
+  const chosen=[];
+  spawn=b.zombieTypes.map((type,i)=>{
+   let point=null;
+   for(const [dx,dy] of offsets){const candidate={x:b.x+dx,y:b.y+dy};if(!blocks(state,candidate.x,candidate.y,12,b.id)&&chosen.every(p=>Math.hypot(p.x-candidate.x,p.y-candidate.y)>=26)){point=candidate;break}}
+   if(!point){for(let radius=18;radius<Math.min(b.w,b.h)*.42&&!point;radius+=12)for(let angle=0;angle<Math.PI*2;angle+=Math.PI/4){const candidate={x:b.x+Math.cos(angle)*radius,y:b.y+Math.sin(angle)*radius};if(!blocks(state,candidate.x,candidate.y,12,b.id)&&chosen.every(p=>Math.hypot(p.x-candidate.x,p.y-candidate.y)>=26)){point=candidate;break}}}
+   if(!point)point={x:b.doorInside.x,y:b.doorInside.y-28-i*28};
+   chosen.push(point);return{type,x:point.x,y:point.y,buildingId:b.id,indoor:true};
+  });
   b.zombiesSpawned=true;
  }
  return{ok:true,building:b,spawn};
