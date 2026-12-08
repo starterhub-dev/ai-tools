@@ -28,7 +28,7 @@ function update(actor,dt,type,player){
   const sway=player?p.tilt:type==='crawler'?Math.sin(a.phase*.5)*p.tilt:p.tilt;
   a.tilt=(moving?Math.sin(a.phase)*sway:Math.sin((actor.animClock||0)*2.1)*(player?1.2:sway))*(Math.PI/180);
   a.scaleY=1+(moving?Math.cos(a.phase*2)*.025:Math.sin((actor.animClock||0)*1.4)*(player?.01:.018));
-  a.walkFrame=moving?Math.floor((a.phase/(Math.PI*2))*Math.max(2,(g.LastLightWalkFrames?.count(type,a.direction)||2)))%Math.max(2,(g.LastLightWalkFrames?.count(type,a.direction)||2)):0;
+  a.walkFrame=moving?Math.floor((a.phase/(Math.PI*2))*Math.max(2,(g.LastLightWalkFrames?.count(actorType,a.direction)||2)))%Math.max(2,(g.LastLightWalkFrames?.count(type,a.direction)||2)):0;
   for(const key of ['attack','hurt','death'])a[key]=Math.max(0,(a[key]||0)-dt);
   if(a.attack>0){const total=a.attackMax||.2,progress=1-a.attack/total;a.lunge=progress<.4?Math.sin(progress/.4*Math.PI/2)*(player?ANIM.player.attackLunge:8):Math.cos((progress-.4)/.6*Math.PI/2)*(player?ANIM.player.attackLunge:8)}
   else a.lunge=0;
