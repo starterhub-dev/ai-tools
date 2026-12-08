@@ -336,7 +336,7 @@ function runPoisonAttack(targetHp) {
     Math:deterministicMath,
     Ember:{CONSTANTS:{RELOAD_TIME:1.2},AmmoSystem:class{constructor(o){this.magSize=o.magSize;this.ammo=o.startAmmo;}fire(){if(this.ammo<=0)return false;this.ammo--;return true;}}}
   };
-  new vm.Script(floatingFunction+"\\n"+attackFunction+"\\nglobalThis.__attack=attack;").runInNewContext(context);
+  new vm.Script(floatingFunction+"\n"+attackFunction+"\nglobalThis.__attack=attack;").runInNewContext(context);
   context.__attack();
   return {target,kills};
 }
@@ -352,7 +352,7 @@ assert(saveStart>=0&&saveEnd>saveStart,"save() can be isolated for runtime seria
 const saveFunction=source.slice(saveStart,saveEnd);
 let savedJson="";
 const saveContext={state:{p:{anim:{walkFrame:2}},zombies:[{hp:10,anim:{deathElapsed:1}}]},dead:false,sessionStarted:true,SAVE:"audit-save",localStorage:{setItem(key,value){savedJson=value;}}};
-new vm.Script(saveFunction+"\\nglobalThis.__save=save;").runInNewContext(saveContext);
+new vm.Script(saveFunction+"\nglobalThis.__save=save;").runInNewContext(saveContext);
 assert.equal(saveContext.__save(),true,"save() succeeds for a valid active session");
 const savedState=JSON.parse(savedJson);
 assert.equal(savedState.zombies[0].anim,undefined,"saved infected omit runtime animation state");
@@ -370,7 +370,7 @@ function runBeginProbe(probeState){
     normalizeWeapon(){},syncActiveWeapon(){},resetTransient(){},$(){return element;},
     camera:{x:0,y:0},vw:640,vh:480,updateHud(){},save(){},sound(){}
   };
-  new vm.Script(beginFunction+"\\nglobalThis.__begin=begin;").runInNewContext(context);
+  new vm.Script(beginFunction+"\nglobalThis.__begin=begin;").runInNewContext(context);
   context.__begin(probeState);
   return context;
 }
@@ -392,7 +392,7 @@ assert(damageStart>=0&&damageEnd>damageStart,"barricade damage helper can be iso
 const damageFunction=source.slice(damageStart,damageEnd);
 const barricadeEvents=[];
 const damageContext={Math,impactBurst(){barricadeEvents.push("particles")},burst(){barricadeEvents.push("burst")},floating(){barricadeEvents.push("text")},sound(){barricadeEvents.push("sound")}};
-new vm.Script(damageFunction+"\\nglobalThis.__damage=damageBarricade;").runInNewContext(damageContext);
+new vm.Script(damageFunction+"\nglobalThis.__damage=damageBarricade;").runInNewContext(damageContext);
 const testBarricade={x:10,y:10,hp:8};
 damageContext.__damage(testBarricade,12,20,20);
 damageContext.__damage(testBarricade,12,20,20);
