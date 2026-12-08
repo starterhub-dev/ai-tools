@@ -61,6 +61,15 @@ assert.equal(juice.damageNumbers.length, 0, "damage numbers expire after 0.4 sec
 juice.resizeViewport(640, 480);
 assert.equal(juice.nightCanvas.width, 640);
 assert.equal(juice.nightCanvas.height, 480);
+let flashFilterSeen = "";
+const flashCanvas = {
+  filter:"none",
+  save(){this.savedFilter=this.filter;},
+  restore(){this.filter=this.savedFilter;}
+};
+juice.drawWithFlash(flashCanvas, c=>{flashFilterSeen=c.filter;}, 100);
+assert.equal(flashFilterSeen,"brightness(0) invert(1)","JuiceFX flash filter stays active for the entire draw callback, including procedural fallback");
+assert.equal(flashCanvas.filter,"none","JuiceFX restores the caller's canvas filter after flashing");
 
 const ammoProbe = new Ember.AmmoSystem();
 const sevenShotsFire = Array.from({ length: 7 }, () => ammoProbe.fire()).every(Boolean);
