@@ -313,7 +313,7 @@ const checks = [
   ["bottom controls include collapsible help and opaque resource tiles", html.includes('id="keyhelpToggle"') && html.includes('id="keyhelpText" hidden') && html.includes("#resources .res{background:#0b1412f5")],
   ["minimap is scaled up for legibility", html.includes("width:112px;height:84px")],
   ["death report includes survival, kills, exploration and score", source.includes("SIGNAL LOST / FINAL REPORT") && source.includes("结算积分") && source.includes("探索建筑")],
-  ["overhead infected health bars sit above the head silhouette", source.includes("o.y-43,34,5") && source.includes("o.y-42,32*Math.max")],
+  ["overhead infected health bars sit above the head silhouette", source.includes("o.y-47,44,7") && source.includes("o.y-46,42*Math.max")],
   ["AI load failures are visibly reported both by script error and missing module guard", html.includes('id="aiFallbackWarning" role="alert"') && html.includes("open-world-ai.js failed to load") && source.includes("AI 感知模块未初始化")],
   ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900],
   ["open-world AI load failure is explicitly logged while fallback remains available", html.includes("open-world-ai.js failed to load") && source.includes("open-world-ai.js unavailable; fallback chase AI is active")],
