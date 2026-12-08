@@ -48,6 +48,15 @@ assert.equal(Buildings.takeLoot(insideState,testBuilding.id,0),null,"claimed int
 assert.equal(Buildings.exit(insideState),true,"player can leave the building");
 assert.equal(insideState.insideBuildingId,null,"exiting restores the outdoor world scope");
 
+const clinic=generatedBuildings.find(b=>b.type==='clinic');
+assert(clinic&&clinic.w===210&&clinic.h===158,"clinic interior is enlarged to a walkable 210×158 footprint");
+const clinicState={p:{x:clinic.doorInside.x,y:clinic.doorInside.y},worldBuildings:[clinic],zombies:[],insideBuildingId:null};
+const clinicEntry=Buildings.enter(clinicState,clinic.id);
+assert.equal(clinicEntry.ok,true,"clinic entry succeeds with enlarged interior");
+assert.equal(Buildings.blocks(clinicState,clinic.doorInside.x,clinic.doorInside.y,13,clinic.id),false,"clinic doorway spawn remains clear");
+for(const infected of clinicEntry.spawn)assert.equal(Buildings.blocks(clinicState,infected.x,infected.y,12,clinic.id),false,"clinic infected spawn is not blocked by side furniture/obstacles");
+assert(clinic.obstacles.every(o=>Math.abs(o.x-clinic.x)>clinic.w*.3),"clinic obstacles are moved to the side walls, leaving a central entry lane");
+
 const emberContext = {};
 new vm.Script(emberSource).runInNewContext(emberContext);
 const Ember = emberContext.EmberSystem;
@@ -175,8 +184,8 @@ const checks = [
   ["mobile sprint hold control and heal priority are visible", html.includes('id="sprint"') && source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true") && source.includes("['pointerup','pointercancel','lostpointercapture']") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
   ["depleted resource states rendered", source.includes("n.stock<=0")],
   ["enemy approach warning names special infected", source.includes("names[enemyTarget.type]") && source.includes(" 接近")],
-  ["tutorial steps present", source.includes("教学 1/4") && source.includes("教学 4/4")],
-  ["camp objective navigates toward missing wood or stone", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("营火还缺木材") && source.includes("营火还缺石料")],
+  ["tutorial steps present", source.includes("教学 1/9") && source.includes("教学 4/9") && source.includes("教学 9/9")],
+  ["camp objective navigates toward missing wood or stone and reports exact deficits", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("let missingWood=Math.max(0,8-(s.inv.wood||0)),missingStone=Math.max(0,5-(s.inv.stone||0))") && source.includes("营火材料：木材缺 '+missingWood+' 份")],
   ["day two active infected cap is six", source.includes("cap:Math.min(9,4+day())") && Math.min(9,4+2) === 6],
   ["daytime roamers use the 40-second timer and special-aware spawn path", source.includes("state.spawn<(ow?ow.CONFIG.spawnEvery:40)") && source.includes("updateDayRoamers(dt)")],
   ["camp heals at revised rate and shows visible feedback", source.includes("CAMPFIRE_HEAL_RADIUS") && source.includes("CAMPFIRE_HEAL_RATE") && source.includes("regen.toFixed(1)")],
@@ -187,7 +196,7 @@ const checks = [
   ["berry bushes use the supplied environment sprite", environmentSource.includes("env-bush")],
   ["safe prep warning replaces enemy warning", source.includes("安全准备期")],
   ["tutorial enemy spawns nearby with speed fallback", source.includes("Math.cos(a)*82") && source.includes("zombieSpeed(z.type)*2.4") && source.includes("s.elapsed-(z.born||s.elapsed)>12")],
-  ["hit flash and individual damage labels are visible", source.includes("target.flash=.11") && source.includes("单次 -")],
+  ["hit flash and individual damage labels are visible", source.includes("target.flash=.18") && source.includes("单次 -")],
   ["normal floaters persist for 1.8 seconds and damage popups use JuiceFX", source.includes("life:1.8,maxLife:1.8") && juiceSource.includes("life: 0.75") && source.includes("juice.spawnDamageNumber")],
   ["camp ring matches revised 150px base radius plus level-two bonus", source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS+(state.campLevel>=2?20:0)")],
   ["barricade recipe disclosure matches 90 durability", source.includes("基础路障耐久 90")],
@@ -218,7 +227,7 @@ const checks = [
   ["acid infected launches damaging projectiles", source.includes("喷酸者锁定") && source.includes("acidShots.push") && source.includes("酸液 -")],
   ["special infected have visual labels", source.includes("suicide:'自爆者',crawler:'爬行者',acid:'喷酸者'")],
   ["combat critical and kill trauma tiers are present", source.includes("addTrauma(critical?.8:.3,critical?12:4)") && source.includes("addTrauma(.8,12)")],
-  ["existing four-step tutorial and ESC/C/H controls remain", source.includes("教学 1/4") && source.includes("教学 4/4") && source.includes("k==='escape'") && source.includes("k==='c')craft()") && source.includes("k==='h')heal()")],
+  ["expanded nine-step tutorial and ESC/C/H controls remain", source.includes("教学 1/9") && source.includes("教学 4/9") && source.includes("k==='escape'") && source.includes("k==='c')craft()") && source.includes("k==='h')heal()")],
   ["save key and schema remain unchanged with migration defaults", source.includes("SAVE='last-light-survival-v1'") && source.includes("if(!Number.isFinite(state.magazine))") && source.includes("if(!Number.isInteger(state.campLevel))")],
   ["attack button switches to reload when magazine is empty", source.includes("s.weapon===2?(s.magazine>0?' 射击':' 换弹')")],
   ["camp collision and healing use the exact visible ring center", source.includes("home.x+27,y:home.y+8") && source.includes("ctx.arc(27,8,Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS")],
@@ -304,7 +313,7 @@ const checks = [
   ["bottom controls include collapsible help and opaque resource tiles", html.includes('id="keyhelpToggle"') && html.includes('id="keyhelpText" hidden') && html.includes("#resources .res{background:#0b1412f5")],
   ["minimap is scaled up for legibility", html.includes("width:112px;height:84px")],
   ["death report includes survival, kills, exploration and score", source.includes("SIGNAL LOST / FINAL REPORT") && source.includes("结算积分") && source.includes("探索建筑")],
-  ["overhead infected health bars sit above the head silhouette", source.includes("o.y-43,34,5") && source.includes("o.y-42,32*Math.max")],
+  ["overhead infected health bars sit above the head silhouette", source.includes("o.y-47,44,7") && source.includes("o.y-46,42*Math.max")],
   ["AI load failures are visibly reported both by script error and missing module guard", html.includes('id="aiFallbackWarning" role="alert"') && html.includes("open-world-ai.js failed to load") && source.includes("AI 感知模块未初始化")],
   ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900],
   ["open-world AI load failure is explicitly logged while fallback remains available", html.includes("open-world-ai.js failed to load") && source.includes("open-world-ai.js unavailable; fallback chase AI is active")],
@@ -409,7 +418,7 @@ function runBeginProbe(probeState){
     Ember,labels:{wood:"木材",stone:"石料",scrap:"废铁",food:"食物",med:"急救包",ammo:"弹药",repairKit:"修理工具"},
     day:()=>1,newDailyTask:()=>({id:"probe"}),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
     normalizeWeapon(){},syncActiveWeapon(){},resetTransient(){},$(){return element;},
-    camera:{x:0,y:0},vw:640,vh:480,updateHud(){},save(){},sound(){}
+    camera:{x:0,y:0},vw:640,vh:480,updateHud(){},save(){},sound(){},startMusic(){}
   };
   new vm.Script(beginFunction+"\nglobalThis.__begin=begin;").runInNewContext(context);
   context.__begin(probeState);
@@ -727,7 +736,7 @@ const warningFns=["formatCountdown","secondsUntilFirstNight","updateNightWarning
 assert(warningFns.every(Boolean),"first-night warning helpers must exist");
 const warningElement={hidden:true,textContent:""},warningToasts=[];
 const warningContext={state:{minutes:1020,firstNightStarted:false,firstNightWarning:false},day:()=>1,night:()=>false,
-  $:id=>id==="nightAlert"?warningElement:{},toast:msg=>warningToasts.push(msg),Math};
+  $:id=>id==="nightAlert"?warningElement:{},toast:msg=>warningToasts.push(msg),sound(){},Math};
 new vm.Script(warningFns.join("\n")+"\nglobalThis.__updateNightWarning=updateNightWarning;globalThis.__untilNight=secondsUntilFirstNight;").runInNewContext(warningContext);
 assert(warningContext.__untilNight()>0&&warningContext.__untilNight()<=60,"night warning begins within the final sixty seconds before 19:00");
 warningContext.__updateNightWarning();
@@ -950,7 +959,7 @@ const biteContext = {
  firstNightActive:()=>false,
  hurtTimer:0,playerFlashTimer:0,night:()=>false,day:()=>1,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
  LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},window:{LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}}},
- juice:{triggerDamageVignette(){}},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
+ juice:{triggerDamageVignette(){}},showDamageDirection(){},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
 };
 new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
 const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
@@ -1025,6 +1034,36 @@ assert(source.includes("if(k==='shift'&&!paused&&!dead){sprintHeld=true")&&sourc
 assert(source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true")&&source.includes("['pointerup','pointercancel','lostpointercapture']"),"mobile sprint button uses press-and-hold pointer lifecycle");
 assert(source.includes("let sprint=!!sprintHeld&&p.en>8,speed=(sprint?165:110)")&&source.includes("p.en=sprint?Math.max(0,p.en-dt*17)"),"held sprint increases movement speed and drains stamina");
 assert(source.includes("function resetTransient(){")&&source.includes("sprintHeld=false;updateSprintButton()"),"death and return-to-title transient reset clears sprint state");
+
+
+/* P2 regressions: HUD layout, continuous controls, night readability, sound and tutorial. */
+assert(html.includes('id="minimap" width="224" height="168"')&&html.includes('id="mapZoom"'),"minimap backing resolution is increased and a zoom control is present");
+assert(source.includes("miniZoom=miniZoom===1?1.5:miniZoom===1.5?2:1")&&source.includes("worldW=W/zoom,worldH=H/zoom"),"minimap zoom cycles through full-map, 1.5x and 2x player-centered views");
+assert(buildingSource.includes("offsetX=0,offsetY=0")&&buildingSource.includes("(b.x-offsetX)*sx"),"building pins are offset correctly when the minimap is zoomed");
+assert(html.includes("#minimap{width:clamp(124px,28vw,190px)")&&html.includes("@media(min-width:750px)")&&html.includes("#objective{top:calc(236px"),"desktop HUD uses fixed reserved layout and responsive minimap sizing");
+assert(html.includes("@media(max-width:749px)")&&html.includes("width:clamp(116px,34vw,150px)")&&html.includes("#bottomHud{bottom:calc(220px"),"narrow screens enlarge the minimap within available width and keep prompts above action buttons");
+
+assert(source.includes("window.addEventListener('pointermove',e=>{if(e.pointerId===joy)stickMove(e)}")&&source.includes("window.addEventListener('pointerup',releaseStick)")&&source.includes("window.addEventListener('pointercancel',releaseStick)"),"joystick follows pointer movement globally and releases cleanly when touch ends");
+assert(html.includes("#stick{z-index:3;touch-action:none;overscroll-behavior:contain")&&html.includes("#knob{pointer-events:none}"),"mobile joystick owns its touch gesture without knob hit-testing interference");
+assert(source.includes("keys.w||keys.arrowup")&&source.includes("keys.s||keys.arrowdown")&&source.includes("keys.a||keys.arrowleft")&&source.includes("keys.d||keys.arrowright")&&source.includes("shift(p,mx*speed*dt,my*speed*dt"),"holding WASD continuously moves the player using frame delta");
+assert(source.includes("[' ','arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)")&&source.includes("window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();keys[k]=false"),"WASD keydown prevents browser defaults and keyup stops movement");
+
+assert(source.includes("营火材料：木材缺 '+missingWood+' 份 · 石料缺 '+missingStone+' 份"),"camp construction objective shows exact missing wood and stone quantities");
+assert(source.includes("配方固定；开局物资、每日任务与废墟掉落可能随机变化"),"main-menu copy distinguishes fixed recipes from randomized run content");
+assert(source.includes("教学 5/9：按 C 查看配方并制作石斧")&&source.includes("tutorialStep===5")&&source.includes("补足 8 份木材，按 B 建造一堵木围栏")&&source.includes("tutorialStep===7&&s.tutorialRadioAccepted")&&source.includes("tutorialTaskRewarded"),"guided tutorial covers crafting, returning to camp, building a wall, radio task acceptance and automatic rewards");
+assert(source.includes("营火已免费点燃，升级需木材 20 + 石料 10")&&source.includes("state.tutorialLeftCamp"),"tutorial explains the free campfire and its upgrade costs and requires a return-to-camp step");
+assert(source.includes("完成后空投补给自动到账")&&source.includes("任务奖励自动到账"),"radio and tutorial explicitly explain automatic task reward delivery");
+
+assert(source.includes("function drawNightThreats()")&&source.includes("dist(z,light)>145")&&source.includes("dist(z,camp)>190")&&source.includes("drawNightThreats()}"),"night outlines and health bars are restricted to the existing 145px player light or 190px camp light");
+assert(source.includes("ctx.arc(cx,cy,190,0,Math.PI*2)")&&source.includes("ctx.arc(cx,cy,132,0,Math.PI*2)")&&source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)"),"campfire gets a stronger cached-cost glow without increasing its existing light radius");
+assert(source.includes("ctx.fillRect(o.x-22,o.y-47,44,7)")&&source.includes("42*Math.max(0,o.hp/o.max)"),"infected health bars are larger and higher contrast");
+assert(html.includes('id="damageDirection"')&&source.includes("function showDamageDirection")&&source.includes("showDamageDirection(z.x,z.y)")&&source.includes("showDamageDirection(shot.x,shot.y)"),"melee, acid and explosion hits show the incoming damage direction");
+assert(source.includes("damageDirectionTimer=1.15")&&source.includes("damageDirectionTimer===0)$('damageDirection').classList.remove('show')"),"damage direction indicator expires cleanly");
+
+assert(source.includes("function startMusic()")&&source.includes("setInterval(tick,720)")&&source.includes("function stopMusic()")&&source.includes("function toggleAudio()"),"procedural ambient music can start, loop and stop without audio assets");
+assert(source.includes("id=\"audioToggle\"")&&source.includes("id=\"audioPause\"")&&source.includes("updateAudioButtons()"),"audio toggle is available on the main menu and pause menu");
+assert(source.includes("sound(k==='food'?740:560,.055,'sine')")&&source.includes("sound(185,.24,'sawtooth')")&&source.includes("sound(gun?110:170"),"pickup, night warning and attack events have sound effects");
+assert(source.includes("soundEnabled=true")&&source.includes("if(!soundEnabled)return"),"one audio toggle mutes both music and sound effects");
 
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");

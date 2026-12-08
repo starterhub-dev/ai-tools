@@ -6,7 +6,7 @@ const CONFIG={
  house:{w:144,h:104,loot:[['food',.38],['wood',.30],['scrap',.20],['med',.12]],zombies:['walker']},
  shop:{w:152,h:104,loot:[['food',.42],['scrap',.28],['ammo',.22],['med',.08]],zombies:['walker']},
  warehouse:{w:176,h:118,loot:[['wood',.34],['scrap',.38],['ammo',.24],['food',.04]],zombies:['walker','runner']},
- clinic:{w:156,h:108,loot:[['med',.56],['food',.18],['ammo',.18],['scrap',.08]],zombies:['walker','acid']}
+ clinic:{w:210,h:158,loot:[['med',.56],['food',.18],['ammo',.18],['scrap',.08]],zombies:['walker','acid']}
 };
 const FLOOR={house:'#51483b',shop:'#4b4840',warehouse:'#4c514c',clinic:'#66675d'};
 let atlas=null,atlasReady=false,atlasFailed=false;
@@ -31,6 +31,7 @@ function makeObstacles(b){
  if(b.type==='house')return[{x:x-w*.31,y:y-h*.18,r:13},{x:x+w*.31,y:y-h*.18,r:13}];
  if(b.type==='shop')return[{x:x-w*.31,y:y-h*.18,r:14},{x:x+w*.31,y:y-h*.18,r:16}];
  if(b.type==='warehouse')return[{x:x-w*.32,y:y-h*.18,r:16},{x:x+w*.32,y:y-h*.18,r:16}];
+ if(b.type==='clinic')return[{x:x-w*.38,y:y-h*.23,r:12},{x:x+w*.38,y:y-h*.23,r:12}];
  return[{x:x-w*.31,y:y-h*.18,r:14},{x:x+w*.31,y:y-h*.18,r:14}];
 }
 function makeLoot(b,rng){
@@ -150,7 +151,7 @@ function drawInterior(ctx,b,state,sprites){
  }else if(b.type==='warehouse'){
   furniture(x-b.w*.35,y-b.h*.23,34,30,'#705b3e');furniture(x+b.w*.17,y-b.h*.23,34,30,'#705b3e');
  }else{
-  furniture(x-b.w*.34,y-b.h*.22,32,22,'#9c9b86');furniture(x+b.w*.16,y-b.h*.22,32,22,'#9c9b86');
+  furniture(x-b.w*.36,y-b.h*.32,34,24,'#9c9b86');furniture(x+b.w*.26,y-b.h*.32,34,24,'#9c9b86');
  }
  for(const item of b.loot){
   if(item.claimed)continue;
@@ -180,11 +181,11 @@ function drawExterior(ctx,b,inside=false){
  }else drawFallback(ctx,b);
  ctx.restore();
 }
-function drawMini(ctx,buildings,sx,sy,insideId){
+function drawMini(ctx,buildings,sx,sy,insideId,offsetX=0,offsetY=0){
  const colors={house:'#c7b08a',shop:'#d5a36d',warehouse:'#9ea9a2',clinic:'#c97872'};
  for(const b of buildings||[]){
-  ctx.fillStyle=colors[b.type]||'#aaa';ctx.fillRect(b.x*sx-2,b.y*sy-2,4,4);
-  if(b.id===insideId){ctx.strokeStyle='#fff1b8';ctx.strokeRect(b.x*sx-4,b.y*sy-4,8,8);}
+  ctx.fillStyle=colors[b.type]||'#aaa';ctx.fillRect((b.x-offsetX)*sx-2,(b.y-offsetY)*sy-2,4,4);
+  if(b.id===insideId){ctx.strokeStyle='#fff1b8';ctx.strokeRect((b.x-offsetX)*sx-4,(b.y-offsetY)*sy-4,8,8);}
  }
 }
 function assetStatus(){return{loaded:atlasReady,failed:atlasFailed,url:'./assets/buildings-v1/buildings.svg',cellSize:CELL};}
