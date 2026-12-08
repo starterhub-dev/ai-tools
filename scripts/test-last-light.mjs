@@ -268,7 +268,19 @@ const checks = [
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("let scale=n<=0?.55") && environmentSource.includes("if(n<=0){this.ellipse") && environmentSource.includes("this.spriteSquare(c,'env-crate',x,y,48,n>0?1:.38)")],
   ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
-  ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
+  ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900],
+  ["open-world AI load failure is explicitly logged while fallback remains available", html.includes("open-world-ai.js failed to load") && source.includes("open-world-ai.js unavailable; fallback chase AI is active")],
+  ["acid windup reads the exported ANIM object explicitly", source.includes("window.ANIM?.acid?.spitWindup??.18") && !source.includes("ANIM.acid.spitWindup")],
+  ["save serializer excludes transient actor animation objects", source.includes("JSON.stringify(state,(key,value)=>key==='anim'?undefined:value")],
+  ["begin migrates every inventory HUD key to a finite number", source.includes("for(const key of Object.keys(labels))if(!Number.isFinite(state.inv[key]))state.inv[key]=0")],
+  ["reload restore synchronizes reloading flag, remaining time and progress", source.includes("ammoSystem.reloading=true") && source.includes("state.reloadTimer=ammoSystem.reloadTimer") && source.includes("ammoSystem.reloading=false")],
+  ["begin retains only the legacy-aware weapons migration branch", (source.match(/if\(!Array\.isArray\(state\.weapons\)\)/g)||[]).length===1],
+  ["crafting synchronizes active weapon after both weapon recipes", source.includes("state.activeWeapon=state.weapons.length-1;syncActiveWeapon()") && source.includes("name:'石斧'") && source.includes("name:'手枪'")],
+  ["poison is applied only to surviving melee targets", source.includes("if(ws.poison&&state.weapon!==2&&target.hp>0)target.poisonTimer=3") && !source.includes("source==='player'&&ws.poison")],
+  ["lethal poison uses killEnemy and skips later acid or bomber actions", source.includes("if(z.hp<=0){killEnemy(z,'poison');continue}")],
+  ["spike barricade damage kills infected at zero health", source.includes("if(z.hp<=0)killEnemy(z,'spike')")],
+  ["barricade destruction routes through one feedback helper", source.includes("function damageBarricade(") && source.includes("'路障被摧毁'") && source.includes("damageBarricade(w,bomber.explodeDamageBarricade") && source.includes("damageBarricade(wall,z.type==='brute'?24:12")],
+  ["ground CanvasPatterns are cached per context and material", environmentSource.includes("groundPatternCache=new WeakMap()") && environmentSource.includes("groundStats.patternBuilds++")]
 ];
 
 assert(source.includes('id="confirmNewGame"') && !source.includes("confirm('开始新游戏"),
