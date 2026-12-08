@@ -51,11 +51,21 @@ class JuiceFX {
         this.vignetteTimer = 0;
         this.vignetteMaxDuration = 0.25;
 
-        // 8) 夜幕离屏 Canvas (优化 performance & 避免擦除主画布内容)
+        // 8) DPR-aware night mask and cached radial-light assets.
+        this.nightDpr = 1;
+        this.nightHoleCache = new Map();
+        this.campfireCanvas = null;
+        this.lightBeamCanvas = null;
+        this.lightBeamRadius = 0;
+        this.vignetteCanvas = null;
+        this.vignetteKey = '';
+        this.screenVignetteCanvas = null;
+        this.screenVignetteKey = '';
         this.nightCanvas = document.createElement('canvas');
-        this.nightCanvas.width = Math.max(1, typeof window !== 'undefined' ? window.innerWidth : width);
-        this.nightCanvas.height = Math.max(1, typeof window !== 'undefined' ? window.innerHeight : height);
+        this.nightCanvas.width = Math.max(1, Math.round((typeof window !== 'undefined' ? window.innerWidth : width)));
+        this.nightCanvas.height = Math.max(1, Math.round((typeof window !== 'undefined' ? window.innerHeight : height)));
         this.nightCtx = this.nightCanvas.getContext('2d');
+        if (this.nightCtx && this.nightCtx.setTransform) this.nightCtx.setTransform(1, 0, 0, 1, 0, 0);
     }
 
     /** 重置/调整画布尺寸 */
@@ -64,11 +74,79 @@ class JuiceFX {
         this.height = height;
         this.bloodCanvas.width = width;
         this.bloodCanvas.height = height;
+        this.resizeViewport(width, height, this.nightDpr || 1);
     }
 
-    resizeViewport(width, height) {
-        if (this.nightCanvas.width !== width) this.nightCanvas.width = width;
-        if (this.nightCanvas.height !== height) this.nightCanvas.height = height;
+    resizeViewport(width, height, dpr = 1) {
+        const ratio = Math.max(1, Number(dpr) || 1);
+        const pixelWidth = Math.max(1, Math.round(width * ratio));
+        const pixelHeight = Math.max(1, Math.round(height * ratio));
+        if (this.nightCanvas.width !== pixelWidth || this.nightCanvas.height !== pixelHeight || this.nightDpr !== ratio) {
+            this.nightCanvas.width = pixelWidth;
+            this.nightCanvas.height = pixelHeight;
+            this.nightCtx = this.nightCanvas.getContext('2d');
+            this.nightDpr = ratio;
+            if (this.nightCtx && this.nightCtx.setTransform) this.nightCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            this.nightHoleCache.clear();
+            this.vignetteCanvas = null;
+            this.vignetteKey = '';
+            this.screenVignetteCanvas = null;
+            this.screenVignetteKey = '';
+        }
+        this.width = width;
+        this.height = height;
+    }
+
+    getNightHoleAssets(radius) {
+        const r = Math.max(1, Math.round(radius));
+        const key = r + ':' + this.nightDpr;
+        if (this.nightHoleCache.has(key)) return this.nightHoleCache.get(key);
+        const make = (glow) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.ceil(r * 2 * this.nightDpr);
+            canvas.height = Math.ceil(r * 2 * this.nightDpr);
+            const c = canvas.getContext('2d');
+            if (!c) return null;
+            if (c.setTransform) c.setTransform(this.nightDpr, 0, 0, this.nightDpr, 0, 0);
+            const grad = glow
+                ? c.createRadialGradient(r, r, r * .2, r, r, r)
+                : c.createRadialGradient(r, r, 0, r, r, r);
+            if (glow) {
+                grad.addColorStop(0, 'rgba(255,180,80,.15)');
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+            } else {
+                grad.addColorStop(0, 'rgba(0,0,0,1)');
+                grad.addColorStop(.8, 'rgba(0,0,0,.8)');
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+            }
+            c.fillStyle = grad;
+            c.fillRect(0, 0, r * 2, r * 2);
+            return canvas;
+        };
+        const assets = { mask: make(false), glow: make(true) };
+        this.nightHoleCache.set(key, assets);
+        return assets;
+    }
+
+    getViewportGradient(kind, width, height, innerColor, outerColor) {
+        const key = Math.round(width) + 'x' + Math.round(height) + '@' + this.nightDpr;
+        const canvasKey = kind + 'Canvas', cacheKey = kind + 'Key';
+        if (this[canvasKey] && this[cacheKey] === key) return this[canvasKey];
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(width * this.nightDpr));
+        canvas.height = Math.max(1, Math.round(height * this.nightDpr));
+        const c = canvas.getContext('2d');
+        if (!c) return null;
+        if (c.setTransform) c.setTransform(this.nightDpr, 0, 0, this.nightDpr, 0, 0);
+        const rx = width / 2, ry = height / 2, outer = Math.sqrt(rx * rx + ry * ry);
+        const grad = c.createRadialGradient(rx, ry, outer * .3, rx, ry, outer);
+        grad.addColorStop(0, innerColor);
+        grad.addColorStop(1, outerColor);
+        c.fillStyle = grad;
+        c.fillRect(0, 0, width, height);
+        this[canvasKey] = canvas;
+        this[cacheKey] = key;
+        return canvas;
     }
 
     reset() {
@@ -295,87 +373,104 @@ class JuiceFX {
         ctx.restore();
     }
 
-    /** 6) 绘制受击红屏 */
+    /** 6) 绘制受击红屏 (缓存渐变纹理，逐帧只 drawImage) */
     drawVignette(ctx, w = this.width, h = this.height) {
         if (this.vignetteTimer <= 0) return;
-
-        const alpha = (this.vignetteTimer / this.vignetteMaxDuration) * 0.35;
-        const rx = w / 2;
-        const ry = h / 2;
-        const outerRadius = Math.sqrt(rx * rx + ry * ry);
-
+        const canvas = this.getViewportGradient('vignette', w, h, 'rgba(255,0,0,0)', 'rgba(255,0,0,1)');
+        if (!canvas) return;
         ctx.save();
-        const grad = ctx.createRadialGradient(rx, ry, outerRadius * 0.3, rx, ry, outerRadius);
-        grad.addColorStop(0, 'rgba(255, 0, 0, 0)');
-        grad.addColorStop(1, `rgba(255, 0, 0, ${alpha})`);
-
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha *= Math.max(0, Math.min(1, this.vignetteTimer / this.vignetteMaxDuration)) * .35;
+        ctx.drawImage(canvas, 0, 0, w, h);
         ctx.restore();
+    }
+
+    /** 全局暗角 (缓存纹理) */
+    drawScreenVignette(ctx, w = this.width, h = this.height, alpha = 1) {
+        const canvas = this.getViewportGradient('screenVignette', w, h, 'rgba(0,0,0,0)', 'rgba(0,0,0,.35)');
+        if (!canvas) return;
+        ctx.save();
+        ctx.globalAlpha *= alpha;
+        ctx.drawImage(canvas, 0, 0, w, h);
+        ctx.restore();
+    }
+
+    /** 手电筒蓝色光晕 (缓存纹理) */
+    drawLightBeam(ctx, x, y, radius = 145, alpha = .24) {
+        const r = Math.max(1, Math.round(radius));
+        if (!this.lightBeamCanvas || this.lightBeamRadius !== r) {
+            const canvas = document.createElement('canvas');
+            canvas.width = r * 2; canvas.height = r * 2;
+            const c = canvas.getContext('2d');
+            if (!c) return;
+            const grad = c.createRadialGradient(r, r, 4, r, r, r);
+            grad.addColorStop(0, 'rgba(120,185,255,.24)');
+            grad.addColorStop(.55, 'rgba(80,150,255,.10)');
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            c.fillStyle = grad; c.fillRect(0, 0, r * 2, r * 2);
+            this.lightBeamCanvas = canvas; this.lightBeamRadius = r;
+        }
+        ctx.save(); ctx.globalAlpha *= alpha;
+        ctx.drawImage(this.lightBeamCanvas, x - r, y - r, r * 2, r * 2);
+        ctx.restore();
+    }
+
+    /** 营火径向光晕 (缓存纹理) */
+    getCampfireCanvas() {
+        if (this.campfireCanvas) return this.campfireCanvas;
+        const canvas = document.createElement('canvas');
+        canvas.width = 512; canvas.height = 512;
+        const c = canvas.getContext('2d');
+        if (!c) return null;
+        const grad = c.createRadialGradient(256, 256, 0, 256, 256, 256);
+        grad.addColorStop(0, '#ffaa33');
+        grad.addColorStop(.6, 'rgba(255,68,0,.267)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = grad; c.fillRect(0, 0, 512, 512);
+        this.campfireCanvas = canvas;
+        return canvas;
     }
 
     /** 7) 绘制营火呼吸灯 (t 为累计时间秒) */
     drawCampfireLight(ctx, x, y, t) {
+        const canvas = this.getCampfireCanvas();
+        if (!canvas) return;
+        const radius = 180 + Math.sin(t * 8) * 8;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-
-        const R = 180 + Math.sin(t * 8) * 8 + (Math.random() * 4 - 2);
-        const grad = ctx.createRadialGradient(x, y, 0, x, y, Math.max(0, R));
-        
-        grad.addColorStop(0, '#ffaa33');
-        grad.addColorStop(0.6, 'rgba(255, 68, 0, 0.267)'); // #ff440044
-        grad.addColorStop(1, 'transparent');
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(x, y, Math.max(0, R), 0, Math.PI * 2);
-        ctx.fill();
-
+        ctx.globalAlpha *= .92;
+        ctx.drawImage(canvas, x - radius, y - radius, radius * 2, radius * 2);
         ctx.restore();
     }
 
-    /** 8) 夜幕挖孔 (holes: [{x, y, r}]) */
+    /** 8) 夜幕挖孔 (holes: [{x, y, r}]); mask 按物理 DPR 建图 */
     drawNightMask(ctx, w = this.width, h = this.height, holes = [], opacity = 0.85) {
-        this.resizeViewport(w, h);
+        this.resizeViewport(w, h, this.nightDpr || 1);
         const nCtx = this.nightCtx;
-
-        // 1. 清空并填充夜幕全屏色
         nCtx.clearRect(0, 0, w, h);
         nCtx.save();
+        nCtx.globalCompositeOperation = 'source-over';
+        nCtx.globalAlpha = 1;
         nCtx.fillStyle = `rgba(6, 12, 32, ${Math.max(0, Math.min(0.85, opacity))})`;
         nCtx.fillRect(0, 0, w, h);
-
-        // 2. destination-out 模式挖孔擦除
         nCtx.globalCompositeOperation = 'destination-out';
         for (const hole of holes) {
-            const grad = nCtx.createRadialGradient(hole.x, hole.y, 0, hole.x, hole.y, hole.r);
-            grad.addColorStop(0, 'rgba(0,0,0,1)');
-            grad.addColorStop(0.8, 'rgba(0,0,0,0.8)');
-            grad.addColorStop(1, 'transparent');
-
-            nCtx.fillStyle = grad;
-            nCtx.beginPath();
-            nCtx.arc(hole.x, hole.y, hole.r, 0, Math.PI * 2);
-            nCtx.fill();
+            const r = Math.max(1, hole.r || 1), assets = this.getNightHoleAssets(r);
+            if (assets.mask) nCtx.drawImage(assets.mask, hole.x - r, hole.y - r, r * 2, r * 2);
         }
-
-        // 3. source-over 叠暖光边缘
         nCtx.globalCompositeOperation = 'source-over';
         for (const hole of holes) {
-            const grad = nCtx.createRadialGradient(hole.x, hole.y, hole.r * 0.2, hole.x, hole.y, hole.r);
-            grad.addColorStop(0, 'rgba(255, 180, 80, 0.15)');
-            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-            nCtx.fillStyle = grad;
-            nCtx.beginPath();
-            nCtx.arc(hole.x, hole.y, hole.r, 0, Math.PI * 2);
-            nCtx.fill();
+            const r = Math.max(1, hole.r || 1), assets = this.getNightHoleAssets(r);
+            if (assets.glow) {
+                nCtx.globalAlpha = hole.glow == null ? 1 : hole.glow;
+                nCtx.drawImage(assets.glow, hole.x - r, hole.y - r, r * 2, r * 2);
+            }
         }
+        nCtx.globalAlpha = 1;
         nCtx.restore();
-
-        // 4. 将夜幕图层绘制回主 Canvas
         ctx.drawImage(this.nightCanvas, 0, 0, w, h);
     }
+
+
 
     // =========================================================================
     // 9) 程序化动画辅助函数 (Procedural Animation Helpers)

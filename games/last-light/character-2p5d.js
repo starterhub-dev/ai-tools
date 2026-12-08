@@ -1,6 +1,19 @@
 (function(g){
 'use strict';
-let lastDrawPath='none';
+let lastDrawPath='none',headlampCanvas=null,headlampDpr=0;
+function getHeadlampCanvas(){
+ const dpr=Math.max(1,Number(g.devicePixelRatio)||1);
+ if(headlampCanvas&&headlampDpr===dpr)return headlampCanvas;
+ if(typeof document==='undefined')return null;
+ const canvas=document.createElement('canvas');canvas.width=Math.ceil(300*dpr);canvas.height=Math.ceil(300*dpr);
+ const c=canvas.getContext('2d');if(!c)return null;
+ if(c.setTransform)c.setTransform(dpr,0,0,dpr,0,0);
+ const grad=c.createRadialGradient(158,150,8,158,150,150);
+ grad.addColorStop(0,'rgba(74,145,255,.28)');
+ grad.addColorStop(1,'rgba(74,145,255,0)');
+ c.fillStyle=grad;c.beginPath();c.moveTo(158,150);c.arc(158,150,150,-.55,.55);c.closePath();c.fill();
+ headlampCanvas=canvas;headlampDpr=dpr;return headlampCanvas;
+}
 function draw(ctx,o,player,state,anim={}){
  const type=player?'player':o.type||'walker',angle=o.angle||0;
  const dir=anim.direction||((Math.abs(Math.cos(angle))>Math.abs(Math.sin(angle)))?(Math.cos(angle)>=0?'right':'left'):(Math.sin(angle)>=0?'down':'up'));
@@ -15,7 +28,7 @@ function draw(ctx,o,player,state,anim={}){
  if((anim.moving||anim.dead)&&g.LastLightWalkFrames){drawn=g.LastLightWalkFrames.draw(ctx,type,dir,anim.walkFrame||0,-28,-56,56,56);if(drawn)lastDrawPath='walk-frames'}
  if(!drawn&&g.LastLightSprites){drawn=g.LastLightSprites.draw(ctx,type+'-'+dir,-28,-56,56,56);if(drawn)lastDrawPath='sprite-atlas'}
  // White flash is owned by JuiceFX around the entire character draw, including this procedural fallback.
- if(player){ctx.save();ctx.rotate(angle);ctx.globalAlpha*=.22;ctx.beginPath();ctx.moveTo(8,0);ctx.arc(8,0,150,-.55,.55);ctx.closePath();const beam=ctx.createRadialGradient(8,0,8,8,0,150);beam.addColorStop(0,'rgba(74,145,255,.28)');beam.addColorStop(1,'rgba(74,145,255,0)');ctx.fillStyle=beam;ctx.fill();ctx.restore();}
+ if(player){const beam=getHeadlampCanvas();if(beam){ctx.save();ctx.rotate(angle);ctx.globalAlpha*=.22;ctx.drawImage(beam,-150,-150,300,300);ctx.restore();}}
  if(!drawn){
   ctx.rotate(angle);
   const el=(x,y,rx,ry,c)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()},ln=(x,y,X,Y,c,w)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke()},circ=(x,y,r,c)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()};
@@ -25,5 +38,5 @@ function draw(ctx,o,player,state,anim={}){
  if(player&&anim.actionType==='melee'&&anim.attackTime>0){ctx.save();ctx.globalAlpha*=Math.max(0,Math.sin(anim.attackProgress*Math.PI))*.8;ctx.strokeStyle='#f3dfad';ctx.lineWidth=3;ctx.beginPath();ctx.arc(24,0,27,-.95,.95);ctx.stroke();ctx.restore()}
  ctx.restore();
 }
-g.LastLightCharacter={draw,getLastDrawPath:()=>lastDrawPath};
+g.LastLightCharacter={draw,getLastDrawPath:()=>lastDrawPath,headlampCacheReady:()=>!!headlampCanvas};
 })(window);
