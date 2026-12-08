@@ -31,10 +31,18 @@ new vm.Script(emberSource).runInNewContext(emberContext);
 const Ember = emberContext.EmberSystem;
 assert(Ember, "EmberSystem must be exported to the browser global");
 
+let radialGradientCalls=0,patternCreateCalls=0,offscreenDrawCalls=0,lastDrawImageArgs=null;
+const transformCalls=[];
 const canvasContext = {
-  save() {}, restore() {}, clearRect() {}, fillRect() {}, beginPath() {},
-  ellipse() {}, fill() {}, arc() {}, drawImage() {}, translate() {}, scale() {},
-  strokeText() {}, fillText() {}, createRadialGradient() { return { addColorStop() {} }; }
+  globalAlpha:1,filter:"none",
+  save() {}, restore() {}, clearRect() {}, fillRect() {}, beginPath() {}, rect() {}, clip() {},
+  ellipse() {}, fill() {}, arc() {}, closePath() {}, moveTo() {}, lineTo() {}, stroke() {},
+  drawImage(...args) { offscreenDrawCalls++; lastDrawImageArgs=args; }, translate() {}, scale() {},
+  setTransform(...args) { transformCalls.push(args); },
+  createPattern() { patternCreateCalls++; return {}; },
+  strokeText() {}, fillText() {},
+  createRadialGradient() { radialGradientCalls++; return { addColorStop() {} }; },
+  createLinearGradient() { return { addColorStop() {} }; }
 };
 const juiceContext = {
   document: {
@@ -58,9 +66,28 @@ juice.spawnDamageNumber(10, 20, "-6");
 assert.equal(juice.damageNumbers.length, 1);
 juice.update(0.8);
 assert.equal(juice.damageNumbers.length, 0, "damage numbers expire after 0.4 seconds");
-juice.resizeViewport(640, 480);
-assert.equal(juice.nightCanvas.width, 640);
-assert.equal(juice.nightCanvas.height, 480);
+juice.resizeViewport(640, 480, 2);
+assert.equal(juice.nightCanvas.width, 1280, "night mask backing store scales with DPR");
+assert.equal(juice.nightCanvas.height, 960, "night mask backing store scales with DPR");
+assert(transformCalls.some(t=>t[0]===2&&t[3]===2),"night mask context receives the DPR transform");
+const mainLightContext={...canvasContext};
+juice.drawNightMask(mainLightContext,640,480,[{x:100,y:120,r:145},{x:300,y:220,r:190}],.85);
+assert.equal(lastDrawImageArgs[0],juice.nightCanvas,"DPR-sized night mask is drawn back to the main canvas");
+assert.deepEqual(lastDrawImageArgs.slice(1),[0,0,640,480],"night mask source pixels map to CSS viewport dimensions");
+juice.drawCampfireLight(mainLightContext,200,220,1);
+juice.drawLightBeam(mainLightContext,240,240,145,.24);
+juice.vignetteTimer=.25;
+juice.drawVignette(mainLightContext,640,480);
+juice.drawScreenVignette(mainLightContext,640,480);
+const gradientsAfterWarmup=radialGradientCalls;
+for(let frame=0;frame<12;frame++){
+  juice.drawNightMask(mainLightContext,640,480,[{x:100+frame,y:120,r:145},{x:300,y:220,r:190}],.85);
+  juice.drawCampfireLight(mainLightContext,200,220,frame/60);
+  juice.drawLightBeam(mainLightContext,240,240,145,.24);
+  juice.drawVignette(mainLightContext,640,480);
+  juice.drawScreenVignette(mainLightContext,640,480);
+}
+assert.equal(radialGradientCalls,gradientsAfterWarmup,"radial gradients are cached and not recreated on subsequent frames");
 let flashFilterSeen = "";
 const flashCanvas = {
   filter:"none",
