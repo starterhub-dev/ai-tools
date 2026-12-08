@@ -78,6 +78,9 @@ assert.equal(lastDrawImageArgs[0],juice.nightCanvas,"DPR-sized night mask is dra
 assert.deepEqual(lastDrawImageArgs.slice(1),[0,0,640,480],"night mask source pixels map to CSS viewport dimensions");
 juice.drawCampfireLight(mainLightContext,200,220,1);
 juice.drawLightBeam(mainLightContext,240,240,145,.24);
+assert.equal(juice.lightBeamCanvas.width,580,"flashlight texture backing store follows DPR");
+assert.equal(juice.lightBeamCanvas.height,580,"flashlight texture backing store follows DPR");
+assert.equal(juice.lightBeamDpr,2,"flashlight texture cache is keyed by DPR");
 juice.vignetteTimer=.25;
 juice.drawVignette(mainLightContext,640,480);
 juice.drawScreenVignette(mainLightContext,640,480);
@@ -265,7 +268,19 @@ const checks = [
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("let scale=n<=0?.55") && environmentSource.includes("if(n<=0){this.ellipse") && environmentSource.includes("this.spriteSquare(c,'env-crate',x,y,48,n>0?1:.38)")],
   ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
-  ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
+  ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900],
+  ["open-world AI load failure is explicitly logged while fallback remains available", html.includes("open-world-ai.js failed to load") && source.includes("open-world-ai.js unavailable; fallback chase AI is active")],
+  ["acid windup reads the exported ANIM object explicitly", source.includes("window.ANIM?.acid?.spitWindup??.18") && !source.includes("ANIM.acid.spitWindup")],
+  ["save serializer excludes transient actor animation objects", source.includes("JSON.stringify(state,(key,value)=>key==='anim'?undefined:value")],
+  ["begin migrates every inventory HUD key to a finite number", source.includes("for(const key of Object.keys(labels))if(!Number.isFinite(state.inv[key]))state.inv[key]=0")],
+  ["reload restore synchronizes reloading flag, remaining time and progress", source.includes("ammoSystem.reloading=true") && source.includes("state.reloadTimer=ammoSystem.reloadTimer") && source.includes("ammoSystem.reloading=false")],
+  ["begin retains only the legacy-aware weapons migration branch", (source.match(/if\(!Array\.isArray\(state\.weapons\)\)/g)||[]).length===1],
+  ["crafting synchronizes active weapon after both weapon recipes", source.includes("state.activeWeapon=state.weapons.length-1;syncActiveWeapon()") && source.includes("name:'石斧'") && source.includes("name:'手枪'")],
+  ["poison is applied only to surviving melee targets", source.includes("if(ws.poison&&state.weapon!==2&&target.hp>0)target.poisonTimer=3") && !source.includes("source==='player'&&ws.poison")],
+  ["lethal poison uses killEnemy and skips later acid or bomber actions", source.includes("if(z.hp<=0){killEnemy(z,'poison');continue}")],
+  ["spike barricade damage kills infected at zero health", source.includes("if(z.hp<=0)killEnemy(z,'spike')")],
+  ["barricade destruction routes through one feedback helper", source.includes("function damageBarricade(") && source.includes("'路障被摧毁'") && source.includes("damageBarricade(w,bomber.explodeDamageBarricade") && source.includes("damageBarricade(wall,z.type==='brute'?24:12")],
+  ["ground CanvasPatterns are cached per context and material", environmentSource.includes("groundPatternCache=new WeakMap()") && environmentSource.includes("groundStats.patternBuilds++")]
 ];
 
 assert(source.includes('id="confirmNewGame"') && !source.includes("confirm('开始新游戏"),
@@ -306,6 +321,84 @@ assert.equal(meleeProbe.damageNumbers.length, 1, "actual melee attack must creat
 assert.equal(gunProbe.damageNumbers.length, 1, "actual firearm attack must create a damage-number object");
 assert.equal(meleeProbe.damageNumbers[0].val, "-25", "melee popup must contain the actual damage value");
 assert.equal(gunProbe.damageNumbers[0].val, "-25", "firearm popup must contain the actual damage value");
+
+function runPoisonAttack(targetHp) {
+  const target={x:24,y:0,hp:targetHp,max:100},kills=[];
+  const deterministicMath=Object.create(Math);deterministicMath.random=()=>.99;
+  const context={
+    state:{p:{x:0,y:0,en:100,angle:0},inv:{ammo:10},weapon:1,magazine:7,magCapacity:7,reloadTimer:0,zombies:[target]},
+    paused:false,dead:false,attackCd:0,ammoSystem:null,floaters:[],particles:[],
+    juice:{spawnDamageNumber(){}},
+    weaponStats:()=>({damage:25,crit:0,rate:1,poison:true}),
+    dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),blocked:()=>false,
+    consumeDurability(){},triggerHitSquash(){},triggerHitstop(){},addImpulse(){},impactBurst(){},addTrauma(){},sound(){},burst(){},
+    killEnemy(t){kills.push(t);t.dead=true;},
+    Math:deterministicMath,
+    Ember:{CONSTANTS:{RELOAD_TIME:1.2},AmmoSystem:class{constructor(o){this.magSize=o.magSize;this.ammo=o.startAmmo;}fire(){if(this.ammo<=0)return false;this.ammo--;return true;}}}
+  };
+  new vm.Script(floatingFunction+"\n"+attackFunction+"\nglobalThis.__attack=attack;").runInNewContext(context);
+  context.__attack();
+  return {target,kills};
+}
+const poisonedSurvivor=runPoisonAttack(100);
+assert.equal(poisonedSurvivor.target.hp,75,"poison melee strike damages the surviving infected");
+assert.equal(poisonedSurvivor.target.poisonTimer,3,"poison is attached before the target is removed");
+const poisonedLethal=runPoisonAttack(20);
+assert.equal(poisonedLethal.kills.length,1,"lethal poison weapon strike uses the common kill path");
+assert.equal(poisonedLethal.target.poisonTimer,undefined,"already lethal target is not assigned a useless poison timer");
+
+const saveStart=source.indexOf("function save(){"),saveEnd=source.indexOf("\nfunction resetTransient",saveStart);
+assert(saveStart>=0&&saveEnd>saveStart,"save() can be isolated for runtime serialization verification");
+const saveFunction=source.slice(saveStart,saveEnd);
+let savedJson="";
+const saveContext={state:{p:{anim:{walkFrame:2}},zombies:[{hp:10,anim:{deathElapsed:1}}]},dead:false,sessionStarted:true,SAVE:"audit-save",localStorage:{setItem(key,value){savedJson=value;}}};
+new vm.Script(saveFunction+"\nglobalThis.__save=save;").runInNewContext(saveContext);
+assert.equal(saveContext.__save(),true,"save() succeeds for a valid active session");
+const savedState=JSON.parse(savedJson);
+assert.equal(savedState.zombies[0].anim,undefined,"saved infected omit runtime animation state");
+assert.equal(savedState.p.anim,undefined,"saved player omits runtime animation state");
+
+const beginStart=source.indexOf("function begin(s){"),beginEnd=source.indexOf("\nfunction modal",beginStart);
+assert(beginStart>=0&&beginEnd>beginStart,"begin() can be isolated for save migration verification");
+const beginFunction=source.slice(beginStart,beginEnd);
+function runBeginProbe(probeState){
+  const element={style:{},classList:{remove(){}},textContent:"",hidden:false};
+  const context={
+    state:null,ammoSystem:null,dead:false,sessionStarted:false,paused:true,
+    Ember,labels:{wood:"木材",stone:"石料",scrap:"废铁",food:"食物",med:"急救包",ammo:"弹药",repairKit:"修理工具"},
+    day:()=>1,newDailyTask:()=>({id:"probe"}),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
+    normalizeWeapon(){},syncActiveWeapon(){},resetTransient(){},$(){return element;},
+    camera:{x:0,y:0},vw:640,vh:480,updateHud(){},save(){},sound(){}
+  };
+  new vm.Script(beginFunction+"\nglobalThis.__begin=begin;").runInNewContext(context);
+  context.__begin(probeState);
+  return context;
+}
+const legacySave={weapon:2,magazine:3,magCapacity:7,reloadTimer:.6,p:{x:100,y:200}};
+const legacyContext=runBeginProbe(legacySave);
+assert.equal(legacySave.weapons[0].name,"手枪","legacy weapon kind survives the single migration branch");
+assert(Object.keys(legacyContext.labels).every(key=>Number.isFinite(legacySave.inv[key])),"every inventory HUD field is migrated to a finite number");
+assert.equal(legacyContext.ammoSystem.reloading,true,"restored AmmoSystem is marked as reloading");
+assert.equal(legacyContext.ammoSystem.reloadTimer,.6,"AmmoSystem remaining time matches the save");
+assert.equal(legacySave.reloadTimer,.6,"saved reload timer is synchronized to AmmoSystem");
+assert.equal(legacyContext.ammoSystem.reloadProgress,.5,"reload progress is restored from remaining time");
+const fullMagazineSave={weapon:2,magazine:7,magCapacity:7,reloadTimer:8,p:{x:100,y:200},inv:{}};
+const fullMagazineContext=runBeginProbe(fullMagazineSave);
+assert.equal(fullMagazineSave.reloadTimer,0,"stale reload timer is cleared when the magazine is full");
+assert.equal(fullMagazineContext.ammoSystem.reloading,false,"AmmoSystem does not remain stuck in a reload state with a full magazine");
+
+const damageStart=source.indexOf("function damageBarricade("),damageEnd=source.indexOf("\nfunction resolveZombieBite",damageStart);
+assert(damageStart>=0&&damageEnd>damageStart,"barricade damage helper can be isolated for feedback verification");
+const damageFunction=source.slice(damageStart,damageEnd);
+const barricadeEvents=[];
+const damageContext={Math,impactBurst(){barricadeEvents.push("particles")},burst(){barricadeEvents.push("burst")},floating(){barricadeEvents.push("text")},sound(){barricadeEvents.push("sound")}};
+new vm.Script(damageFunction+"\nglobalThis.__damage=damageBarricade;").runInNewContext(damageContext);
+const testBarricade={x:10,y:10,hp:8};
+damageContext.__damage(testBarricade,12,20,20);
+damageContext.__damage(testBarricade,12,20,20);
+assert.equal(testBarricade.hp,0,"barricade HP clamps at zero");
+assert.deepEqual(barricadeEvents,["particles","burst","text","sound"],"barricade destruction feedback fires once and does not repeat");
+
 const drawProbe = new JuiceFX(800, 600);
 drawProbe.spawnDamageNumber(300, 200, "-25");
 const drawCalls = [];
@@ -449,6 +542,8 @@ const groundSecondFrame=GroundEnv.getGroundRenderStats();
 assert(groundFirstFrame.patternFills>=9&&groundSecondFrame.patternFills>=9,
   "high-detail ground uses clipped CanvasPattern fills instead of per-tile blits");
 assert.equal(groundAtlasDrawCalls,0,"loaded high-detail ground textures bypass the old sprite-atlas tile loop");
+assert.equal(groundPatternCalls,4,"ground renderer creates only one CanvasPattern for each of four materials");
+assert.equal(groundSecondFrame.patternBuilds,4,"ground patterns remain cached across subsequent frames");
 assert.equal(groundOffscreenBuilds,4,"four ground textures are prepared once");
 assert.equal(groundOffscreenDraws,4,"ground atlas crops are drawn only once, not every frame");
 assert.equal(groundSecondFrame.tileBuilds,4,"ground tile canvases remain cached across frames");
@@ -573,7 +668,7 @@ const animationSource = fs.readFileSync("games/last-light/animation-system.js", 
 const walkFrameSource = fs.readFileSync("games/last-light/walk-frames.js", "utf8");
 assert(html.includes('./animation-system.js') && html.includes('./walk-frames.js'), "animation modules load before game inline script");
 assert(source.includes("function resolveZombieBite(z,p,dt)") && source.includes("LastLightAnimation.trigger(z,'attack','bite')"), "zombie melee starts a readable windup before damage");
-assert(source.includes("z.spitWindup=ANIM.acid.spitWindup") && source.includes("LastLightAnimation.trigger(z,'spit')") && source.includes("acidShots.push"), "acid projectile is emitted only after visible spit windup");
+assert(source.includes("z.spitWindup=window.ANIM?.acid?.spitWindup??.18") && source.includes("LastLightAnimation.trigger(z,'spit')") && source.includes("acidShots.push"), "acid projectile is emitted only after visible spit windup");
 assert(source.includes("function addCorpse(target)") && source.includes("LastLightAnimation.trigger(target,'death')") && !source.includes("life:1.4,maxLife:1.4"), "death starts one actor-owned timer without a second corpse lifetime clock");
 assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.includes("deathProgress:anim.deathProgress||0") && source.includes("deathAlpha:anim.deathAlpha??1") && source.includes("LastLightCharacter.draw"), "corpse renderer consumes the same actor death timer");
 assert(source.includes("corpses=corpses.filter(c=>c.actor&&(c.actor.anim?.deathAlpha??1)>0)") && !source.includes("c.life-=dt"), "corpse removal follows the actor's single death fade timer");

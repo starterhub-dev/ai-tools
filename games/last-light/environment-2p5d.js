@@ -1,7 +1,7 @@
 (function(g){
 'use strict';
-const groundAssets=Object.create(null),groundTileCanvases=Object.create(null);
-let groundStats={patternFills:0,atlasDraws:0,tileBuilds:0};
+const groundAssets=Object.create(null),groundTileCanvases=Object.create(null),groundPatternCache=new WeakMap();
+let groundStats={patternFills:0,patternBuilds:0,atlasDraws:0,tileBuilds:0};
 function loadGroundAssets(){
  if(typeof Image==='undefined')return;
  for(const name of ['asphalt','concrete','dirt','grass']){
@@ -22,7 +22,8 @@ function groundTile(name){
 }
 function drawGroundPattern(c,name,x1,y1,x2,y2){
  const tile=groundTile(name);if(!tile||typeof c.createPattern!=='function')return false;
- const pattern=c.createPattern(tile,'repeat');if(!pattern)return false;
+ let cache=groundPatternCache.get(c);if(!cache){cache=new Map();groundPatternCache.set(c,cache)}
+ let pattern=cache.get(name);if(!pattern){pattern=c.createPattern(tile,'repeat');if(!pattern)return false;cache.set(name,pattern);groundStats.patternBuilds++}
  c.save();c.beginPath();c.rect(x1,y1,x2-x1,y2-y1);c.clip();c.fillStyle=pattern;c.fillRect(x1,y1,x2-x1,y2-y1);c.restore();
  groundStats.patternFills++;return true;
 }
