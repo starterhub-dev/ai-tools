@@ -165,7 +165,7 @@ const checks = [
   ["250px/s knockback decays by 0.85 each frame", source.includes("speed=250") && source.includes("v.x*=.85;v.y*=.85")],
   ["impact particles emit at 100-300px/s for 0.3s", source.includes("juice.spawnParticles") && juiceSource.includes("100 + Math.random() * 200") && juiceSource.includes("life: 0.3")],
   ["offscreen blood buffer keeps at most 100 ground marks", juiceSource.includes("maxBloodDecals = 100") && juiceSource.includes("_drawBloodDecal") && source.includes("juice.drawBlood(ctx)")],
-  ["white hit flash routes actor rendering through JuiceFX", source.includes("target.flash=.06") && source.includes("juice.drawWithFlash") && juiceSource.includes("brightness(0) invert(1)")],
+  ["white hit flash routes actor rendering through JuiceFX", source.includes("target.flash=.11") && source.includes("juice.drawWithFlash") && juiceSource.includes("brightness(0) invert(1)")],
   ["damage numbers pop at 1.35x and rise 34px over 0.75s", juiceSource.includes("life: 0.75") && juiceSource.includes("d.y -= (34 / d.maxLife)") && juiceSource.includes("1.35 - 0.35 * progress")],
   ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
