@@ -14,8 +14,8 @@
       day: 1,
       maxOnScreen: 3,
       hp: 48,
-      dmgDay: 2,
-      dmgNight: 4,
+      dmgDay: 13,
+      dmgNight: 13,
       speedMul: 1.00,
       specialCaps: { bomber: 0, crawler: 0, spitter: 0 }
     },
