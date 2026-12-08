@@ -79,6 +79,7 @@ const juiceContext = {
   document: {
     createElement() {
       return { width: 0, height: 0, getContext() { return { ...canvasContext }; } };
+    }
   },
   window: { innerWidth: 1280, innerHeight: 800 }
 };
@@ -119,6 +120,7 @@ for(let frame=0;frame<12;frame++){
   juice.drawLightBeam(mainLightContext,240,240,145,.24);
   juice.drawVignette(mainLightContext,640,480);
   juice.drawScreenVignette(mainLightContext,640,480);
+}
 assert.equal(radialGradientCalls,gradientsAfterWarmup,"radial gradients are cached and not recreated on subsequent frames");
 let flashFilterSeen = "";
 const flashCanvas = {
@@ -363,6 +365,7 @@ function runCombatProbe(weapon) {
   new vm.Script(floatingFunction + "\n" + attackFunction + "\nglobalThis.__attack=attack;").runInNewContext(context);
   context.__attack();
   return { damageNumbers, hp: context.state.zombies[0].hp, magazine: context.state.magazine };
+}
 const meleeProbe = runCombatProbe(0);
 const gunProbe = runCombatProbe(2);
 assert.equal(meleeProbe.hp, 75, "melee probe must apply its 25 damage");
@@ -389,6 +392,7 @@ function runPoisonAttack(targetHp) {
   new vm.Script(floatingFunction+"\n"+attackFunction+"\nglobalThis.__attack=attack;").runInNewContext(context);
   context.__attack();
   return {target,kills};
+}
 const poisonedSurvivor=runPoisonAttack(100);
 assert.equal(poisonedSurvivor.target.hp,75,"poison melee strike damages the surviving infected");
 assert.equal(poisonedSurvivor.target.poisonTimer,3,"poison is attached before the target is removed");
@@ -425,6 +429,7 @@ function runBeginProbe(probeState){
   new vm.Script(beginFunction+"\nglobalThis.__begin=begin;").runInNewContext(context);
   context.__begin(probeState);
   return context;
+}
 const legacySave={weapon:2,magazine:3,magCapacity:7,reloadTimer:.6,p:{x:100,y:200}};
 const legacyContext=runBeginProbe(legacySave);
 assert.equal(legacySave.weapons[0].name,"手枪","legacy weapon kind survives the single migration branch");
@@ -474,6 +479,7 @@ function runTowerProbe(distance) {
   new vm.Script(towerFunction + "\nglobalThis.__updateTowers=updateTowers;").runInNewContext(context);
   context.__updateTowers(1);
   return target.hp;
+}
 assert.equal(runTowerProbe(160), 88, "tower must deal 12 damage over one second at exactly 160px");
 assert.equal(runTowerProbe(160.01), 100, "tower must not hit beyond 160px");
 const specialCountsFunction = source.match(/function specialCounts\([^\n]*\}/)?.[0];
@@ -623,6 +629,7 @@ const headlampMainCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellip
 for(let frame=0;frame<60;frame++){
   headlampContext.window.LastLightCharacter.draw(headlampMainCanvas,{x:400,y:400,angle:0,type:"player"},true,{});
   for(let zombie=0;zombie<100;zombie++)headlampContext.window.LastLightCharacter.draw(headlampMainCanvas,{x:300+zombie,y:500,type:"walker",angle:0},false,{});
+}
 assert.equal(headlampGradientCalls,1,"100-zombie render loop reuses one cached player headlamp gradient");
 assert(headlampCanvases[0].width===600&&headlampCanvases[0].height===600&&headlampTransformCalls.some(t=>t[0]===2),
   "cached headlamp texture is rendered at full device DPR");
@@ -756,6 +763,7 @@ const recoveryFn=source.slice(recoveryStart,recoveryEnd);
 function makeRecoveryContext({food=80,camp=false,zombies=[]}={}) {
  const p={x:1200,y:950,hp:50,food},ctx={state:{p,camp,zombies,insideBuildingId:null},home:{x:1173,y:942},hurtTimer:0,combatQuiet:0,foodRegenTimer:0,campRegenTimer:0,Ember:{CONSTANTS:{FOOD_REGEN_DELAY:5,FOOD_REGEN_THRESHOLD:70,FOOD_REGEN_INTERVAL:3,FOOD_REGEN_AMOUNT:1,CAMPFIRE_HEAL_RADIUS:130,CAMPFIRE_HEAL_INTERVAL:5,CAMPFIRE_HEAL_AMOUNT:2}},dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),floating(){}};
  new vm.Script(recoveryFn+"\nglobalThis.__recover=updateRecovery;").runInNewContext(ctx);return ctx;
+}
 const foodRecovery=makeRecoveryContext();
 for(let i=0;i<79;i++)foodRecovery.__recover(.1);
 assert.equal(foodRecovery.state.p.hp,50,"food regeneration waits the full five-second combat delay plus three-second interval");
@@ -840,6 +848,7 @@ assert(source.includes("function drawCorpse(c){if(!c.actor)return") && source.in
 assert(source.includes("corpses=corpses.filter(c=>c.actor&&(c.actor.anim?.deathAlpha??1)>0)") && !source.includes("c.life-=dt"), "corpse removal follows the actor's single death fade timer");
 assert(source.includes("LastLightAnimation.trigger(target,'hurt')") && source.includes("LastLightAnimation.trigger(p,'hurt')") && source.includes("triggerHitSquash"), "enemy and player hits trigger flash and spring squash");
 assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.includes("gunRecoil=4"), "firearm action applies four-pixel recoil");
+assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && !characterSource.includes("ctx.filter"), "character renderer leaves hit flash to the single JuiceFX boundary");
 assert(source.includes("function drawSpitCharge(c,o)") && source.includes("drawSpitCharge(ctx,o)"), "acid spitter renders a charge outline during spit windup");
 const chargeStart=source.indexOf("function drawSpitCharge(c,o){");
 const chargeEnd=source.indexOf("\nfunction character",chargeStart);
@@ -862,10 +871,14 @@ function readWebpDimensions(bytes){
   if(type==="VP8L"&&bytes[data]===0x2f){
    const bits=bytes.readUInt32LE(data+1);
    return {width:(bits&0x3fff)+1,height:((bits>>>14)&0x3fff)+1,alpha:!!((bits>>>28)&1)};
+  }
   if(type==="VP8X"){
    return {width:1+bytes[data+4]+(bytes[data+5]<<8)+(bytes[data+6]<<16),height:1+bytes[data+7]+(bytes[data+8]<<8)+(bytes[data+9]<<16),alpha:!!(bytes[data]&16)};
+  }
   offset=data+size+(size%2);
+ }
  return null;
+}
 assert.deepEqual(readWebpDimensions(playerWalkSheet),{width:256,height:256,alpha:true},"player walk-v3 sheet is a transparent 4x4 grid of 64px cells");
 const walkContext = { window: {}, Image:function(){this.complete=false;this.naturalWidth=0;}, fetch:()=>new Promise(()=>{}), console:{warn(){},error(){}} };
 new vm.Script(walkFrameSource).runInNewContext(walkContext);
@@ -924,6 +937,8 @@ for (const role of gaitRoles) {
     assert(frames.length > 0, `${role} has a ${dir} directional source`);
     assert.equal(Array.from(WalkFrames.phaseIndices(frames.length)).length, 4,
       `${role}/${dir} normalizes to four gait phases`);
+  }
+}
 assert.deepEqual(Array.from(WalkFrames.phaseIndices(2)), [0,1,0,1], "two-frame sources use a stable four-phase stride map");
 assert.deepEqual(Array.from(WalkFrames.phaseIndices(3)), [0,1,2,1], "three-frame sources use a stable four-phase stride map");
 const animContext = { window: {}, Math };
