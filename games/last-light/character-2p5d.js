@@ -1,16 +1,18 @@
 (function(g){
 'use strict';
-let lastDrawPath='none',headlampCanvas=null;
+let lastDrawPath='none',headlampCanvas=null,headlampDpr=0;
 function getHeadlampCanvas(){
- if(headlampCanvas)return headlampCanvas;
+ const dpr=Math.max(1,Number(g.devicePixelRatio)||1);
+ if(headlampCanvas&&headlampDpr===dpr)return headlampCanvas;
  if(typeof document==='undefined')return null;
- const canvas=document.createElement('canvas');canvas.width=300;canvas.height=300;
+ const canvas=document.createElement('canvas');canvas.width=Math.ceil(300*dpr);canvas.height=Math.ceil(300*dpr);
  const c=canvas.getContext('2d');if(!c)return null;
+ if(c.setTransform)c.setTransform(dpr,0,0,dpr,0,0);
  const grad=c.createRadialGradient(158,150,8,158,150,150);
  grad.addColorStop(0,'rgba(74,145,255,.28)');
  grad.addColorStop(1,'rgba(74,145,255,0)');
  c.fillStyle=grad;c.beginPath();c.moveTo(158,150);c.arc(158,150,150,-.55,.55);c.closePath();c.fill();
- headlampCanvas=canvas;return headlampCanvas;
+ headlampCanvas=canvas;headlampDpr=dpr;return headlampCanvas;
 }
 function draw(ctx,o,player,state,anim={}){
  const type=player?'player':o.type||'walker',angle=o.angle||0;
