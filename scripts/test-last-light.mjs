@@ -170,7 +170,7 @@ const checks = [
   ["60-second first-day safe period", source.includes("s.elapsed>=60")],
   ["day 2-5 active caps remain 6/7/8/9", source.includes("cap:Math.min(9,4+day())") && [2,3,4,5].every((d,i)=>Math.min(9,4+d)===[6,7,8,9][i])],
   ["first-day contact damage is explicitly 13", Ember.DIFFICULTY[1].dmgDay === 13 && Ember.DIFFICULTY[1].dmgNight === 13],
-  ["first-night contact damage is 7 while daytime and later nights remain 13", source.includes("let hit=firstNightActive()?7:13;") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13],
+  ["first-night contact damage is 7 while daytime and later nights remain 13", source.includes("let hit=firstNightDamageActive()?7:13;") && source.includes("function firstNightDamageActive(s=state)") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13],
   ["legacy 16-point tutorial override and crawler night bonus are removed", !source.includes("z.tutorial&&!z.tutorialHit?16") && Ember.SPECIAL_TYPES.crawler.nightBonusDmg===0 && source.includes("hurtTimer>0)return 0")],
   ["player hurt invulnerability exists and all damage routes through one iframe guard", source.includes("iframe=Ember.CONSTANTS.PLAYER_IFRAME") && source.includes("hurtTimer>0)return 0") && Ember.CONSTANTS.PLAYER_IFRAME === 1.05],
   ["camp repels enemies within revised safety radius", source.includes("CAMPFIRE_REPEL_RADIUS+(s.campLevel>=2?20:0)") && Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS === 150 && source.includes("let cx=home.x+27,cy=home.y+8")],
@@ -311,7 +311,7 @@ const checks = [
   ["first-day daylight lasts 4.5 real minutes and first night remains six minutes across midnight", source.includes("11*60/270") && source.includes("11*60/360") && source.includes("day()===1||firstNightActive()") && source.includes("wasNight&&!night()")],
   ["first night is two waves with three total infected and a two-enemy active cap", source.includes("if(day()===1||firstNightActive())return{waves:2,cap:2,total:3}") && source.includes("firstNightStarted=true;state.firstNightComplete=false;state.firstNightWarning=false;state.hordeEventActive=true") && source.includes("waveDay=firstNightActive()?1:day()") && source.includes("makeWaveQueue(count,w,cfg,firstNightActive()?1:day(),activeZombies())") && source.includes("elite:dayNumber>1&&w.wave===cfg.waves&&i===count-1")],
   ["legacy day-one saves still trigger the first night when they reach 19:00", source.includes("state.firstNightStarted=day()>1")],
-["first-night melee damage is 7; daytime and later nights are 13 with iframe de-duplication", source.includes("let hit=firstNightActive()?7:13;") && source.includes("applyPlayerDamage(hit,'被感染者击杀')") && source.includes("hurtTimer>0)return 0") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13 && Ember.SPECIAL_TYPES.crawler.nightBonusDmg===0],
+["first-night melee damage is 7; daytime and later nights are 13 with iframe de-duplication", source.includes("let hit=firstNightDamageActive()?7:13;") && source.includes("function firstNightDamageActive(s=state)") && source.includes("applyPlayerDamage(hit,'被感染者击杀')") && source.includes("hurtTimer>0)return 0") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13 && Ember.SPECIAL_TYPES.crawler.nightBonusDmg===0],
   ["visible gunfire sound-wave ring is drawn from AI noise events", source.includes("LastLightOpenWorld?.getNoises") && source.includes("n.kind==='gun'") && source.includes("ctx.arc(n.x,n.y,n.radius*progress")],
   ["building generator provides two of each of four types with interior loot", buildingSource.includes("const types=['house','shop','warehouse','clinic','house','shop','warehouse','clinic']") && buildingSource.includes("function drawInterior") && buildingSource.includes("function takeLoot")],
   ["building enter and exit keep indoor infected scoped to their building", buildingSource.includes("function enter(state,id)") && buildingSource.includes("function exit(state)") && buildingSource.includes("z.dormant=z.buildingId!==b.id")],
@@ -1009,12 +1009,18 @@ const biteFn = biteStart >= 0 && biteEnd > biteStart ? source.slice(biteStart, b
 assert(biteFn, "bite resolver can be isolated for timing test");
 const biteContext = {
  Ember:{getDayConfig:()=>({dmgDay:13,dmgNight:13}),SPECIAL_TYPES:{crawler:{nightBonusDmg:0}},CONSTANTS:{PLAYER_IFRAME:1.05}},
- firstNightActive:()=>false,
+ state:{minutes:600,firstNightStarted:false,firstNightComplete:false},
  hurtTimer:0,playerFlashTimer:0,night:()=>false,day:()=>1,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
  LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}},window:{LastLightAnimation:{trigger:(a,n,v)=>{a.events=(a.events||[]).concat([[n,v]])}}},
  juice:{triggerDamageVignette(){}},showDamageDirection(){},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
 };
-new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
+const firstNightDamageFn=source.split("\n").find(line=>line.startsWith("function firstNightDamageActive("));
+assert(firstNightDamageFn,"first-night damage window is independently testable");
+new vm.Script(firstNightDamageFn+"\n"+biteFn+"\nglobalThis.__bite=resolveZombieBite;globalThis.__firstNightDamage=firstNightDamageActive;").runInNewContext(biteContext);
+assert.equal(biteContext.__firstNightDamage({minutes:600,firstNightStarted:false,firstNightComplete:false}),false,"daytime on game day one remains thirteen damage");
+assert.equal(biteContext.__firstNightDamage({minutes:1140,firstNightStarted:false,firstNightComplete:false}),true,"first-night clock window remains seven even before the started flag is latched");
+assert.equal(biteContext.__firstNightDamage({minutes:1500,firstNightStarted:true,firstNightComplete:false}),true,"first night remains seven after crossing midnight");
+assert.equal(biteContext.__firstNightDamage({minutes:2580,firstNightStarted:true,firstNightComplete:true}),false,"later nights return to thirteen after first-night completion");
 const biter={x:0,y:0,type:"walker",cd:0}, victim={x:40,y:0,hp:100};
 biteContext.testVictim=victim;
 biteContext.applyPlayerDamage=(amount,cause)=>{if(biteContext.hurtTimer>0)return 0;const applied=Math.min(biteContext.testVictim.hp,amount);biteContext.testVictim.hp-=applied;biteContext.hurtTimer=1.05;biteContext.deathCause=cause;return applied};
@@ -1025,15 +1031,15 @@ assert.equal(victim.hp,87,"a zombie at 40px resolves the delayed contact hit for
 assert.equal(biteContext.deathCause,"被感染者击杀","melee damage records the infected kill cause");
 const secondBiter={x:1,y:0,type:"walker",cd:0};biteContext.__bite(secondBiter,victim,.016);biteContext.__bite(secondBiter,victim,.17);
 assert.equal(victim.hp,87,"a second zombie cannot stack another melee hit inside the same invulnerability window");
-const nightVictim={x:40,y:0,hp:100};biteContext.testVictim=nightVictim;biteContext.hurtTimer=0;biteContext.firstNightActive=()=>true;
+const nightVictim={x:40,y:0,hp:100};biteContext.testVictim=nightVictim;biteContext.hurtTimer=0;biteContext.state={minutes:1140,firstNightStarted:false,firstNightComplete:false};
 const nightBiter={x:0,y:0,type:"walker",cd:0};biteContext.__bite(nightBiter,nightVictim,.016);biteContext.__bite(nightBiter,nightVictim,.17);
 assert.equal(nightVictim.hp,93,"first-night standard infected melee damage is exactly seven");
 const secondFirstNightBiter={x:1,y:0,type:"walker",cd:0};biteContext.__bite(secondFirstNightBiter,nightVictim,.016);biteContext.__bite(secondFirstNightBiter,nightVictim,.17);
 assert.equal(nightVictim.hp,93,"a second first-night infected cannot stack damage inside the same iframe");
-const laterNightVictim={x:40,y:0,hp:100};biteContext.testVictim=laterNightVictim;biteContext.hurtTimer=0;biteContext.firstNightActive=()=>false;biteContext.night=()=>true;
+const laterNightVictim={x:40,y:0,hp:100};biteContext.testVictim=laterNightVictim;biteContext.hurtTimer=0;biteContext.state={minutes:2580,firstNightStarted:true,firstNightComplete:true};biteContext.night=()=>true;
 const laterNightBiter={x:0,y:0,type:"walker",cd:0};biteContext.__bite(laterNightBiter,laterNightVictim,.016);biteContext.__bite(laterNightBiter,laterNightVictim,.17);
 assert.equal(laterNightVictim.hp,87,"second-night and later infected melee damage stays thirteen");
-const tutorialVictim={x:40,y:0,hp:100};biteContext.testVictim=tutorialVictim;biteContext.hurtTimer=0;biteContext.night=()=>false;
+const tutorialVictim={x:40,y:0,hp:100};biteContext.testVictim=tutorialVictim;biteContext.hurtTimer=0;biteContext.state={minutes:600,firstNightStarted:false,firstNightComplete:false};biteContext.night=()=>false;
 const tutorialBiter={x:0,y:0,type:"walker",cd:0,tutorial:true};biteContext.__bite(tutorialBiter,tutorialVictim,.016);biteContext.__bite(tutorialBiter,tutorialVictim,.17);
 assert.equal(tutorialVictim.hp,87,"tutorial infected first hit is thirteen; no special sixteen-point override remains");
 assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
