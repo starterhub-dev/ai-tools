@@ -32,7 +32,8 @@ function updateZombie(z,p,dt,options={}){
  if(sees){ai.seenGrace=.35;ai.lastKnown={x:p.x,y:p.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}
  else if(heard){ai.seenGrace=Math.max(0,(ai.seenGrace||0)-dt);ai.lastKnown={x:heard.x,y:heard.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}
  else ai.seenGrace=Math.max(0,(ai.seenGrace||0)-dt);
- if(ai.state==='chase'&&!sees&&!heard&&ai.seenGrace<=0){ai.search=Math.max(0,(ai.search||CONFIG.searchSeconds)-dt);if(ai.search<=0){ai.state='wander';ai.alert=0;ai.wander=null}}
+ if(options.hordeActive){ai.state='chase';ai.alert=1;ai.lastKnown={x:p.x,y:p.y};ai.search=CONFIG.searchSeconds;ai.seenGrace=.35}
+ if(ai.state==='chase'&&!sees&&!heard&&ai.seenGrace<=0&&!options.hordeActive){ai.search=Math.max(0,(ai.search||CONFIG.searchSeconds)-dt);if(ai.search<=0){ai.state='wander';ai.alert=0;ai.wander=null}}
  if(ai.state==='alert'&&!sees&&!heard){ai.alert=Math.max(0,ai.alert-dt*.6);if(ai.alert<=0)ai.state='wander'}
  if(ai.state==='chase'&&(sees||heard))ai.search=CONFIG.searchSeconds;
  let target=null;
