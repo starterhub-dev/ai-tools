@@ -51,6 +51,65 @@ for(let i=0;i<buildings.length;i++)for(let j=i+1;j<buildings.length;j++){
  assert(!(Math.abs(a.x-b.x)<(a.w+b.w)/2+94&&Math.abs(a.y-b.y)<(a.h+b.h)/2+94),a.id+" and "+b.id+" keep separate footprints");
 }
 
+/* P0 regression: every building type must support the complete E/button enter-loot-exit loop. */
+const interactionNames=["interactionTarget","interactBuilding","interact"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+assert(interactionNames.every(Boolean),"shared interaction selector and dispatcher are present");
+function makeInteractionHarness(testState){
+ const calls=[];
+ const context={
+  state:testState,home:{x:home.x,y:home.y},window:{LastLightBuildings:Buildings},
+  dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
+  nearestBerryBush:()=>({x:testState.p.x,y:testState.p.y,type:"bush",stock:1}),
+  nearestNode:()=>({x:testState.p.x,y:testState.p.y,type:"tree",stock:1}),
+  paused:false,dead:false,
+  labels:{food:"食物",wood:"木材",scrap:"废铁",ammo:"弹药",med:"急救包"},
+  kinds:{tree:{name:"枯木"},rock:{name:"石料"},crate:{name:"物资箱"},bush:{name:"浆果"}},
+  spawnBuildingZombies(specs){testState.zombies.push(...specs);calls.push("spawn")},
+  toast(message){calls.push("toast:"+message)},sound(){},updateHud(){},save(){},
+  gain(){},consumeDurability(){},floating(){},burst(){},
+  completeDailyTask(){calls.push("medical")},gather(){calls.push("gather")},
+  upgradeCamp(){calls.push("upgrade")},craft(){calls.push("craft")},interactRadio(){calls.push("radio")}
+ };
+ new vm.Script(interactionNames.join("\n")+"\nglobalThis.__interactionTarget=interactionTarget;globalThis.__interact=interact;").runInNewContext(context);
+ return{context,calls};
+}
+assert(source.includes("$('gather').onclick=interact")&&source.includes("if(k==='e')interact()"),"keyboard E and the mobile interaction button share one dispatcher");
+const cycleBuildings=Buildings.generate({W,H,home,ruins,nodes,props,seed:90512});
+for(const building of cycleBuildings){
+ const cycleState={
+  p:{x:building.door.x+56,y:building.door.y},worldBuildings:[building],zombies:[],insideBuildingId:null,
+  dailyTask:{status:"active",type:"medical",x:building.door.x,y:building.door.y},ruins:[],walls:[],buildings:[]
+ };
+ const harness=makeInteractionHarness(cycleState),run=harness.context;
+ assert.equal(run.__interactionTarget()?.kind,"buildingEnter",building.type+" entrance wins over nearby medical task, berry and tree targets at 56px");
+ run.__interact();
+ assert.equal(cycleState.insideBuildingId,building.id,building.type+" enters through the shared interaction dispatcher");
+ assert.equal(Buildings.blocks(cycleState,cycleState.p.x,cycleState.p.y,14,building.id),false,building.type+" interior doorway spawn has collision clearance");
+ for(let y=building.y;y<=building.doorInside.y;y+=6)assert.equal(Buildings.blocks(cycleState,building.x,y,14,building.id),false,building.type+" center exit lane remains walkable");
+ assert.equal(run.__interactionTarget()?.kind,"buildingExit",building.type+" exit wins over the nearby outdoor medical task");
+ run.__interact();
+ assert.equal(cycleState.insideBuildingId,null,building.type+" leaves through the same interaction dispatcher");
+ assert.equal(Buildings.blocks(cycleState,cycleState.p.x,cycleState.p.y,14,null),false,building.type+" outside exit position is collision-free");
+
+ cycleState.p={x:building.door.x+56,y:building.door.y};
+ run.__interact();
+ assert.equal(cycleState.insideBuildingId,building.id,building.type+" can be entered again after leaving");
+ const loot=building.loot.find(item=>!item.claimed);
+ assert(loot,building.type+" retains an unclaimed loot item for the second pass");
+ cycleState.p={x:loot.x,y:loot.y};
+ assert.equal(run.__interactionTarget()?.kind,"buildingLoot",building.type+" loot remains reachable and outranks the farther exit");
+ run.__interact();
+ assert.equal(loot.claimed,true,building.type+" loot interaction completes");
+ cycleState.p={x:building.doorInside.x,y:building.doorInside.y};
+ assert.equal(run.__interactionTarget()?.kind,"buildingExit",building.type+" exit remains available after looting");
+ run.__interact();
+ assert.equal(cycleState.insideBuildingId,null,building.type+" completes the second enter-to-exit cycle");
+}
+const blockedExitBuilding=cycleBuildings[0],blockedExitBase={x:blockedExitBuilding.door.x,y:blockedExitBuilding.door.y+8};
+const blockedExitState={p:{x:blockedExitBuilding.doorInside.x,y:blockedExitBuilding.doorInside.y},worldBuildings:[blockedExitBuilding],zombies:[],insideBuildingId:blockedExitBuilding.id,ruins:[],walls:[{x:blockedExitBase.x,y:blockedExitBase.y}],buildings:[]};
+assert.equal(Buildings.exit(blockedExitState),true,"exit finds a safe adjacent outdoor position when its default landing point is blocked");
+assert(Math.hypot(blockedExitState.p.x-blockedExitBase.x,blockedExitState.p.y-blockedExitBase.y)>=40,"blocked default landing point is not reused");
+
 const b=buildings[0];
 const state={p:{x:b.door.x,y:b.door.y},worldBuildings:buildings,zombies:[],insideBuildingId:null};
 assert.equal(Buildings.blocks(state,b.x,b.y,14,null),true,"building footprint blocks outdoor movement");
