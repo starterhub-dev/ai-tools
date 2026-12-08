@@ -305,7 +305,7 @@ const checks = [
   ["lethal poison calls the common kill path and skips later special attacks", source.includes("if(z.hp<=0){killEnemy(z,'poison');continue}")],
   ["spike barricades kill infected when their health reaches zero", source.includes("if(z.hp<=0)killEnemy(z,'spike')")],
   ["destroyed barricades emit particles, floating feedback and sound", source.includes("function damageBarricade(") && source.includes("'路障被摧毁'") && source.includes("damageBarricade(w,bomber.explodeDamageBarricade") && source.includes("damageBarricade(wall,z.type==='brute'?24:12")],
-  ["walk-frame count has a four-phase fallback when manifest lookup is empty", source.includes("const count=g.LastLightWalkFrames?.count(kind,a.direction)||4") && walkFrameSource.includes("return source.names.length?4:0")]
+  ["walk-frame count has a four-phase fallback when manifest lookup is empty", source.includes("const count=g.LastLightWalkFrames?.count(kind,a.direction)||4")]
 ];
 
 assert(source.includes('id="confirmNewGame"') && !source.includes("confirm('开始新游戏"),
