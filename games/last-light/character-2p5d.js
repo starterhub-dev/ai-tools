@@ -1,6 +1,16 @@
 (function(g){
 'use strict';
-let lastDrawPath='none';
+let lastDrawPath='none',playerBeamCanvas=null;
+function getPlayerBeamCanvas(){
+ if(playerBeamCanvas)return playerBeamCanvas;
+ if(typeof document==='undefined')return null;
+ const canvas=document.createElement('canvas');canvas.width=160;canvas.height=160;
+ const c=canvas.getContext('2d');if(!c)return null;
+ c.beginPath();c.moveTo(8,80);c.arc(8,80,150,-.55,.55);c.closePath();
+ const beam=c.createRadialGradient(8,80,8,8,80,150);
+ beam.addColorStop(0,'rgba(74,145,255,.28)');beam.addColorStop(1,'rgba(74,145,255,0)');
+ c.fillStyle=beam;c.fill();playerBeamCanvas=canvas;return canvas;
+}
 function draw(ctx,o,player,state,anim={}){
  const type=player?'player':o.type||'walker',angle=o.angle||0;
  const dir=anim.direction||((Math.abs(Math.cos(angle))>Math.abs(Math.sin(angle)))?(Math.cos(angle)>=0?'right':'left'):(Math.sin(angle)>=0?'down':'up'));
@@ -15,7 +25,7 @@ function draw(ctx,o,player,state,anim={}){
  if((anim.moving||anim.dead)&&g.LastLightWalkFrames){drawn=g.LastLightWalkFrames.draw(ctx,type,dir,anim.walkFrame||0,-28,-56,56,56);if(drawn)lastDrawPath='walk-frames'}
  if(!drawn&&g.LastLightSprites){drawn=g.LastLightSprites.draw(ctx,type+'-'+dir,-28,-56,56,56);if(drawn)lastDrawPath='sprite-atlas'}
  // White flash is owned by JuiceFX around the entire character draw, including this procedural fallback.
- if(player){ctx.save();ctx.rotate(angle);ctx.globalAlpha*=.22;ctx.beginPath();ctx.moveTo(8,0);ctx.arc(8,0,150,-.55,.55);ctx.closePath();const beam=ctx.createRadialGradient(8,0,8,8,0,150);beam.addColorStop(0,'rgba(74,145,255,.28)');beam.addColorStop(1,'rgba(74,145,255,0)');ctx.fillStyle=beam;ctx.fill();ctx.restore();}
+ if(player){const beam=getPlayerBeamCanvas();if(beam){ctx.save();ctx.rotate(angle);ctx.globalAlpha*=.22;ctx.drawImage(beam,0,-80);ctx.restore();}}
  if(!drawn){
   ctx.rotate(angle);
   const el=(x,y,rx,ry,c)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()},ln=(x,y,X,Y,c,w)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke()},circ=(x,y,r,c)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()};
