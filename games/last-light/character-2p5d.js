@@ -25,8 +25,17 @@ function draw(ctx,o,player,state,anim={}){
  ctx.rotate((anim.tilt||0)+(anim.attackTilt||0)-(anim.forwardLean||0)+(anim.dead?death*Math.PI/2:0));
  const squash=anim.squash||0;ctx.scale(scale*(anim.scaleX||1)*(1+.12*squash),scale*(anim.scaleY||1)*(1-.12*squash)*(anim.dead?1-death*.22:1));
  let drawn=false;lastDrawPath='procedural-fallback';
- if((anim.moving||anim.dead)&&g.LastLightWalkFrames){drawn=g.LastLightWalkFrames.draw(ctx,type,dir,anim.walkFrame||0,-28,-56,56,56);if(drawn)lastDrawPath='walk-frames'}
- if(!drawn&&g.LastLightSprites){drawn=g.LastLightSprites.draw(ctx,type+'-'+dir,-28,-56,56,56);if(drawn)lastDrawPath='sprite-atlas'}
+ if((anim.moving||anim.dead)&&g.LastLightWalkFrames){
+  try{drawn=g.LastLightWalkFrames.draw(ctx,type,dir,anim.walkFrame||0,-28,-56,56,56)}
+  catch(e){drawn=false;lastDrawPath='walk-frames-error';try{console.warn('[LastLight] walk frame draw failed; trying static atlas',e)}catch(ignore){}}
+  if(drawn)lastDrawPath='walk-frames';
+ }
+ if(!drawn&&g.LastLightSprites){
+  try{drawn=g.LastLightSprites.draw(ctx,type+'-'+dir,-28,-56,56,56)}
+  catch(e){drawn=false;lastDrawPath='sprite-atlas-error';try{console.warn('[LastLight] static atlas draw failed; using procedural fallback',e)}catch(ignore){}}
+  if(drawn)lastDrawPath='sprite-atlas';
+ }
+ if(!drawn)lastDrawPath='procedural-fallback';
  // White flash is owned by JuiceFX around the entire character draw, including this procedural fallback.
  if(player){const beam=getHeadlampCanvas();if(beam){ctx.save();ctx.rotate(angle);ctx.globalAlpha*=.22;ctx.drawImage(beam,-150,-150,300,300);ctx.restore();}}
  if(!drawn){
