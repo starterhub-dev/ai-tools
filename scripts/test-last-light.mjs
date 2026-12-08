@@ -48,6 +48,15 @@ assert.equal(Buildings.takeLoot(insideState,testBuilding.id,0),null,"claimed int
 assert.equal(Buildings.exit(insideState),true,"player can leave the building");
 assert.equal(insideState.insideBuildingId,null,"exiting restores the outdoor world scope");
 
+const clinic=generatedBuildings.find(b=>b.type==='clinic');
+assert(clinic&&clinic.w===210&&clinic.h===158,"clinic interior is enlarged to a walkable 210×158 footprint");
+const clinicState={p:{x:clinic.doorInside.x,y:clinic.doorInside.y},worldBuildings:[clinic],zombies:[],insideBuildingId:null};
+const clinicEntry=Buildings.enter(clinicState,clinic.id);
+assert.equal(clinicEntry.ok,true,"clinic entry succeeds with enlarged interior");
+assert.equal(Buildings.blocks(clinicState,clinic.doorInside.x,clinic.doorInside.y,13,clinic.id),false,"clinic doorway spawn remains clear");
+for(const infected of clinicEntry.spawn)assert.equal(Buildings.blocks(clinicState,infected.x,infected.y,12,clinic.id),false,"clinic infected spawn is not blocked by side furniture/obstacles");
+assert(clinic.obstacles.every(o=>Math.abs(o.x-clinic.x)>clinic.w*.3),"clinic obstacles are moved to the side walls, leaving a central entry lane");
+
 const emberContext = {};
 new vm.Script(emberSource).runInNewContext(emberContext);
 const Ember = emberContext.EmberSystem;
@@ -1025,6 +1034,36 @@ assert(source.includes("if(k==='shift'&&!paused&&!dead){sprintHeld=true")&&sourc
 assert(source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true")&&source.includes("['pointerup','pointercancel','lostpointercapture']"),"mobile sprint button uses press-and-hold pointer lifecycle");
 assert(source.includes("let sprint=!!sprintHeld&&p.en>8,speed=(sprint?165:110)")&&source.includes("p.en=sprint?Math.max(0,p.en-dt*17)"),"held sprint increases movement speed and drains stamina");
 assert(source.includes("function resetTransient(){")&&source.includes("sprintHeld=false;updateSprintButton()"),"death and return-to-title transient reset clears sprint state");
+
+
+/* P2 regressions: HUD layout, continuous controls, night readability, sound and tutorial. */
+assert(html.includes('id="minimap" width="224" height="168"')&&html.includes('id="mapZoom"'),"minimap backing resolution is increased and a zoom control is present");
+assert(source.includes("miniZoom=miniZoom===1?1.5:miniZoom===1.5?2:1")&&source.includes("worldW=W/zoom,worldH=H/zoom"),"minimap zoom cycles through full-map, 1.5x and 2x player-centered views");
+assert(buildingSource.includes("offsetX=0,offsetY=0")&&buildingSource.includes("(b.x-offsetX)*sx"),"building pins are offset correctly when the minimap is zoomed");
+assert(html.includes("#minimap{width:clamp(124px,28vw,190px)")&&html.includes("@media(min-width:750px)")&&html.includes("#objective{top:calc(236px"),"desktop HUD uses fixed reserved layout and responsive minimap sizing");
+assert(html.includes("@media(max-width:749px)")&&html.includes("width:clamp(116px,34vw,150px)")&&html.includes("#bottomHud{bottom:calc(220px"),"narrow screens enlarge the minimap within available width and keep prompts above action buttons");
+
+assert(source.includes("window.addEventListener('pointermove',e=>{if(e.pointerId===joy)stickMove(e)}")&&source.includes("window.addEventListener('pointerup',releaseStick)")&&source.includes("window.addEventListener('pointercancel',releaseStick)"),"joystick follows pointer movement globally and releases cleanly when touch ends");
+assert(html.includes("#stick{z-index:3;touch-action:none;overscroll-behavior:contain")&&html.includes("#knob{pointer-events:none}"),"mobile joystick owns its touch gesture without knob hit-testing interference");
+assert(source.includes("keys.w||keys.arrowup")&&source.includes("keys.s||keys.arrowdown")&&source.includes("keys.a||keys.arrowleft")&&source.includes("keys.d||keys.arrowright")&&source.includes("shift(p,mx*speed*dt,my*speed*dt"),"holding WASD continuously moves the player using frame delta");
+assert(source.includes("[' ','arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)")&&source.includes("window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();keys[k]=false"),"WASD keydown prevents browser defaults and keyup stops movement");
+
+assert(source.includes("营火材料：木材缺 '+missingWood+' 份 · 石料缺 '+missingStone+' 份"),"camp construction objective shows exact missing wood and stone quantities");
+assert(source.includes("配方固定；开局物资、每日任务与废墟掉落可能随机变化"),"main-menu copy distinguishes fixed recipes from randomized run content");
+assert(source.includes("教学 5/9：按 C 查看配方并制作石斧")&&source.includes("tutorialStep===5")&&source.includes("补足 8 份木材，按 B 建造一堵木围栏")&&source.includes("tutorialStep===7&&s.tutorialRadioAccepted")&&source.includes("tutorialTaskRewarded"),"guided tutorial covers crafting, returning to camp, building a wall, radio task acceptance and automatic rewards");
+assert(source.includes("营火已免费点燃，升级需木材 20 + 石料 10")&&source.includes("state.tutorialLeftCamp"),"tutorial explains the free campfire and its upgrade costs and requires a return-to-camp step");
+assert(source.includes("完成后空投补给自动到账")&&source.includes("任务奖励自动到账"),"radio and tutorial explicitly explain automatic task reward delivery");
+
+assert(source.includes("function drawNightThreats()")&&source.includes("dist(z,light)>145")&&source.includes("dist(z,camp)>190")&&source.includes("drawNightThreats()}"),"night outlines and health bars are restricted to the existing 145px player light or 190px camp light");
+assert(source.includes("ctx.createRadialGradient(cx,cy,8,cx,cy,190)")&&source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)"),"campfire gets a stronger glow without increasing its existing light radius");
+assert(source.includes("ctx.fillRect(o.x-22,o.y-47,44,7)")&&source.includes("42*Math.max(0,o.hp/o.max)"),"infected health bars are larger and higher contrast");
+assert(html.includes('id="damageDirection"')&&source.includes("function showDamageDirection")&&source.includes("showDamageDirection(z.x,z.y)")&&source.includes("showDamageDirection(shot.x,shot.y)"),"melee, acid and explosion hits show the incoming damage direction");
+assert(source.includes("damageDirectionTimer=1.15")&&source.includes("damageDirectionTimer===0)$('damageDirection').classList.remove('show')"),"damage direction indicator expires cleanly");
+
+assert(source.includes("function startMusic()")&&source.includes("setInterval(tick,720)")&&source.includes("function stopMusic()")&&source.includes("function toggleAudio()"),"procedural ambient music can start, loop and stop without audio assets");
+assert(source.includes("id=\"audioToggle\"")&&source.includes("id=\"audioPause\"")&&source.includes("updateAudioButtons()"),"audio toggle is available on the main menu and pause menu");
+assert(source.includes("sound(k==='food'?740:560,.055,'sine')")&&source.includes("sound(185,.24,'sawtooth')")&&source.includes("sound(gun?110:170"),"pickup, night warning and attack events have sound effects");
+assert(source.includes("soundEnabled=true")&&source.includes("if(!soundEnabled)return"),"one audio toggle mutes both music and sound effects");
 
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
