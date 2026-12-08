@@ -418,7 +418,7 @@ function runBeginProbe(probeState){
     Ember,labels:{wood:"木材",stone:"石料",scrap:"废铁",food:"食物",med:"急救包",ammo:"弹药",repairKit:"修理工具"},
     day:()=>1,newDailyTask:()=>({id:"probe"}),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
     normalizeWeapon(){},syncActiveWeapon(){},resetTransient(){},$(){return element;},
-    camera:{x:0,y:0},vw:640,vh:480,updateHud(){},save(){},sound(){}
+    camera:{x:0,y:0},vw:640,vh:480,updateHud(){},save(){},sound(){},startMusic(){}
   };
   new vm.Script(beginFunction+"\nglobalThis.__begin=begin;").runInNewContext(context);
   context.__begin(probeState);
