@@ -760,12 +760,12 @@ const warningFns=["formatCountdown","secondsUntilFirstNight","updateNightWarning
 assert(source.includes("const overlapsPlayer=n.y>p.y&&dist(n,p)<66")&&source.includes("ctx.globalAlpha*=.55"),"foreground resource canopies fade near the player instead of fully occluding the sprite");
 const healLine=source.split("\n").find(line=>line.startsWith("function heal("));
 assert(healLine,"food and medkit recovery action exists");
-const healState={p:{x:10,y:20,hp:50,food:10,en:20},inv:{food:1,med:0},tutorialStep:3};
+const healState={p:{x:10,y:20,hp:50,food:100,en:20},inv:{food:1,med:0},tutorialStep:3};
 const healContext={paused:false,dead:false,state:healState,toast(){},floating(){},sound(){},updateHud(){}};
 new vm.Script(healLine+"\nglobalThis.__heal=heal;").runInNewContext(healContext);
 healContext.__heal();
 assert.equal(healState.p.hp,55,"food restores five health");
-assert.equal(healState.p.food,38,"food restores twenty-eight hunger");
+assert.equal(healState.p.food,100,"food still heals when the hunger meter is already full");
 assert.equal(healState.p.en,40,"food restores twenty stamina");
 assert.equal(healState.inv.food,0,"food is consumed exactly once");
 const medState={p:{x:10,y:20,hp:40,food:10,en:20},inv:{food:1,med:1},tutorialStep:3};
