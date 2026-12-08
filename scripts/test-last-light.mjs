@@ -463,7 +463,7 @@ let atlasReadyEvents=0;
 class AtlasImageMock{constructor(){this.complete=false;this.naturalWidth=0;this.onload=null;this.onerror=null}set src(value){this._src=value;this.complete=true;this.naturalWidth=160;if(this.onload)this.onload()}}
 const atlasContext={window:{dispatchEvent(){atlasReadyEvents++}},Image:AtlasImageMock,Event:class{},fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve({sprites:{}})})};
 new vm.Script(spriteSource).runInNewContext(atlasContext);
-await Promise.resolve();await Promise.resolve();
+await new Promise(resolve=>setImmediate(resolve));
 assert.equal(atlasReadyEvents,1,"sprite atlas emits one ready event after all eight sheets settle");
 assert.equal(atlasContext.window.LastLightSprites.loadState().settled,8,"sprite atlas waits for every sheet before notifying");
 
