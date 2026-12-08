@@ -265,7 +265,7 @@ const checks = [
   ["depleted rocks shrink and darken, bushes lose visible berries, crates fade", environmentSource.includes("let scale=n<=0?.55") && environmentSource.includes("if(n<=0){this.ellipse") && environmentSource.includes("this.spriteSquare(c,'env-crate',x,y,48,n>0?1:.38)")],
   ["repair kits can be crafted and restore half maximum weapon durability", source.includes("name:'修理工具 ×1'") && source.includes("state.inv.repairKit=(state.inv.repairKit||0)+1") && source.includes("const restore=Math.ceil(w.maxDurability*.5)")],
   ["all eight sprite atlases are present as valid WebP binaries", spriteSheets.length===8 && spriteSheets.every(bytes=>isWebP(bytes)&&bytes.length>1000)],
-  ["JuiceFX updates viewport canvas independently from world blood canvas", juice.nightCanvas.width === 640 && juice.nightCanvas.height === 480 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
+  ["JuiceFX updates DPR-scaled viewport canvas independently from world blood canvas", juice.nightCanvas.width === 1280 && juice.nightCanvas.height === 960 && juice.bloodCanvas.width === 2400 && juice.bloodCanvas.height === 1900]
 ];
 
 assert(source.includes('id="confirmNewGame"') && !source.includes("confirm('开始新游戏"),
