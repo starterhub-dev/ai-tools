@@ -1044,6 +1044,12 @@ const openWorldSource = fs.readFileSync(new URL("../games/last-light/open-world-
 const aiContext = { window: {}, Math };
 new vm.Script(openWorldSource).runInNewContext(aiContext);
 const AI = aiContext.window.LastLightOpenWorld;
+const hordeZombie={x:80,y:80,ai:{state:"wander",alert:0,search:0,lastKnown:null,wander:null,wanderTimer:0,seenGrace:0}};
+const hordePlayer={x:260,y:120};
+const hordeAwareness=AI.updateZombie(hordeZombie,hordePlayer,.1,{night:true,hordeActive:true,lineOfSight:()=>false});
+assert.equal(hordeAwareness.state,"chase","active night horde keeps pursuing even when a warehouse blocks line of sight");
+assert.deepEqual(hordeAwareness.target,{x:260,y:120},"horde pursuit refreshes the survivor's current position through occlusion");
+assert(source.includes("hordeActive:firstNightActive()||s.hordeEventActive"),"first-night and active-wave updates enable persistent horde pursuit");
 const wallPath=AI.findPath({x:40,y:120},{x:280,y:120},{width:320,height:240,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>x>=120&&x<=180&&y<180});
 assert(wallPath.length>0,"A* finds a route around a warehouse-like blocking wall");
 assert(wallPath.some(point=>point.y>=180)&&wallPath.every(point=>!(point.x>=120&&point.x<=180&&point.y<180)),"path routes around the wall through the clear southern lane without cutting corners");
