@@ -612,7 +612,7 @@ assert(fallbackFills>0,"procedural fallback emits visible body primitives when s
 const freshLine=source.split("\n").find(line=>line.startsWith("function fresh("));
 assert(freshLine&&freshLine.includes("p:{x:home.x,y:home.y+120"),
   "new-game spawn is moved below the camp pad texture");
-const spawnProbeContext={W:2400,H:1900,home:{x:1200,y:950},seeded:()=>()=>.5};
+const spawnProbeContext={W:2400,H:1900,home:{x:1200,y:950},seeded:()=>()=>.5,window:{LastLightBuildings:{generate:()=>[]}}};
 new vm.Script(freshLine+"\nglobalThis.__fresh=fresh;").runInNewContext(spawnProbeContext);
 const freshState=spawnProbeContext.__fresh();
 assert.equal(freshState.p.y,spawnProbeContext.home.y+120,"new game starts south of the camp pad");
