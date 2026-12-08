@@ -29,8 +29,9 @@ function updateZombie(z,p,dt,options={}){
  const dx=p.x-z.x,dy=p.y-z.y,d=Math.hypot(dx,dy),sight=options.night?CONFIG.sightNight:CONFIG.sightDay;
  const sees=d<=sight&&(!options.lineOfSight||options.lineOfSight(z,p));
  let heard=null;for(const n of noises){const nd=Math.hypot(n.x-z.x,n.y-z.y);if(nd<=n.radius){heard=n;break}}
- if(sees){ai.seenGrace=.35;ai.lastKnown={x:p.x,y:p.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}else ai.seenGrace=Math.max(0,(ai.seenGrace||0)-dt);
- else if(heard){ai.lastKnown={x:heard.x,y:heard.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}
+ if(sees){ai.seenGrace=.35;ai.lastKnown={x:p.x,y:p.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}
+ else if(heard){ai.seenGrace=Math.max(0,(ai.seenGrace||0)-dt);ai.lastKnown={x:heard.x,y:heard.y};ai.alert=Math.min(1,ai.alert+dt/CONFIG.alertSeconds);if(ai.alert>=1)ai.state='chase';else if(ai.state!=='chase')ai.state='alert'}
+ else ai.seenGrace=Math.max(0,(ai.seenGrace||0)-dt);
  if(ai.state==='chase'&&!sees&&!heard&&ai.seenGrace<=0){ai.search=Math.max(0,(ai.search||CONFIG.searchSeconds)-dt);if(ai.search<=0){ai.state='wander';ai.alert=0;ai.wander=null}}
  if(ai.state==='alert'&&!sees&&!heard){ai.alert=Math.max(0,ai.alert-dt*.6);if(ai.alert<=0)ai.state='wander'}
  if(ai.state==='chase'&&(sees||heard))ai.search=CONFIG.searchSeconds;
