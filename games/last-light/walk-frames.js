@@ -1,7 +1,7 @@
 (function(g){
 'use strict';
 let manifest=null,frames={},loading=false,failed=false,playerSheet=null,playerSheetReady=false,playerSheetFailed=false,playerSheetValid=false,playerSheetInspection={valid:false,missing:[],reason:'not-loaded'};
-const PLAYER_SHEET_WIDTH=256,PLAYER_SHEET_HEIGHT=256,PLAYER_FRAME_SIZE=64,PLAYER_FRAME_MIN_ALPHA=24;
+const PLAYER_SHEET_WIDTH=256,PLAYER_SHEET_HEIGHT=256,PLAYER_FRAME_SIZE=64,PLAYER_FRAME_MIN_ALPHA=180;
 const playerDirections=['down','left','right','up'];
 const zombieTypes=['walker','runner','suicide','crawler','acid','brute'],zombieSheets=Object.create(null),zombieSheetStatus=Object.create(null);
 const directionRows={down:0,left:1,right:2,up:3};
@@ -91,7 +91,7 @@ function count(type,dir){
  return source.names.length?4:0;
 }
 function draw(ctx,type,dir,index,x,y,w,h){
- load();const phase=((index%4)+4)%4;
+ load();const safeIndex=Number.isFinite(index)?Math.floor(index):0,phase=((safeIndex%4)+4)%4;
  if(type==='player'&&playerSheetReady&&playerSheetValid&&playerRows[dir]!==undefined){
   try{ctx.drawImage(playerSheet,phase*PLAYER_FRAME_SIZE,playerRows[dir]*PLAYER_FRAME_SIZE,PLAYER_FRAME_SIZE,PLAYER_FRAME_SIZE,x,y,w,h);return true}
   catch(e){playerSheetValid=false;playerSheetFailed=true;try{console.warn('[LastLight] player walk-v3 frame draw failed; using walk-v2 fallback',e)}catch(ignore){}}
