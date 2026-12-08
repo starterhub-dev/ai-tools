@@ -10,6 +10,8 @@ on:
       - ".github/workflows/pages.yml"
       - "seo-url-aliases.json"
       - "sitemap.xml"
+      - "sitemap-tools.xml"
+      - "sitemap-base.xml"
       - ".github/workflows/seo-sitemap-check.yml"
   push:
     branches: ["main", "chore/second-batch-seo-links-domain"]

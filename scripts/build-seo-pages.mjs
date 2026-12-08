@@ -82,11 +82,14 @@ const outRoot=path.join(ROOT,"tools");
 fs.rmSync(outRoot,{recursive:true,force:true});
 fs.mkdirSync(outRoot,{recursive:true});
 const used=new Set();
-const sitemap=[];
-sitemap.push({loc:SITE,lastmod:BUILD_DATE});
-sitemap.push({loc:SITE+"tutorials/",lastmod:BUILD_DATE});
-sitemap.push({loc:SITE+"ai-lab/",lastmod:BUILD_DATE});
-sitemap.push({loc:SITE+"news/",lastmod:BUILD_DATE});
+// Keep the legacy sitemap.xml as an untouched control. Generate two independent
+// sitemaps: tool detail pages + the tutorial directory, and base landing pages.
+const sitemapTools=[{loc:SITE+"tutorials/",lastmod:BUILD_DATE}];
+const sitemapBase=[
+  {loc:SITE,lastmod:BUILD_DATE},
+  {loc:SITE+"ai-lab/",lastmod:BUILD_DATE},
+  {loc:SITE+"news/",lastmod:BUILD_DATE}
+];
 
 for(const tool of tools){
   const [title,icon,cat,desc,free,url,publisher]=tool;
@@ -147,11 +150,23 @@ for(const tool of tools){
   const dir=path.join(outRoot,slug);
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,"index.html"),html);
-  sitemap.push({loc:canonical,lastmod:BUILD_DATE});
+  sitemapTools.push({loc:canonical,lastmod:BUILD_DATE});
 }
 
-const sitemapXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-  sitemap.map(x=>'  <url><loc>'+esc(x.loc)+'</loc><lastmod>'+x.lastmod+'</lastmod></url>').join("\n")+
-  '\n</urlset>\n';
-fs.writeFileSync(path.join(ROOT,"sitemap.xml"),sitemapXml);
-console.log(JSON.stringify({tools:tools.length,profiles:Object.keys(profiles).length,staticPages:tools.length,sitemapUrls:sitemap.length},null,2));
+function renderSitemap(items){
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+    items.map(x=>'  <url><loc>'+esc(x.loc)+'</loc><lastmod>'+x.lastmod+'</lastmod></url>').join("\n")+
+    '\n</urlset>\n';
+}
+fs.writeFileSync(path.join(ROOT,"sitemap-tools.xml"),renderSitemap(sitemapTools));
+fs.writeFileSync(path.join(ROOT,"sitemap-base.xml"),renderSitemap(sitemapBase));
+// Intentionally do not write sitemap.xml: it remains the original GSC control.
+console.log(JSON.stringify({
+  tools:tools.length,
+  profiles:Object.keys(profiles).length,
+  staticPages:tools.length,
+  legacySitemapPreserved:true,
+  sitemapToolsUrls:sitemapTools.length,
+  sitemapBaseUrls:sitemapBase.length,
+  splitTotal:sitemapTools.length+sitemapBase.length
+},null,2));

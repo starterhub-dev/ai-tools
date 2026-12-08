@@ -42,23 +42,45 @@ for(const [name,record] of Object.entries(lifecycle)){
 const toolsDir=path.join(ROOT,"tools");
 const detailSlugs=fs.existsSync(toolsDir)?fs.readdirSync(toolsDir).filter(s=>fs.existsSync(path.join(toolsDir,s,"index.html"))):[];
 assert.deepEqual([...detailSlugs].sort(),[...slugMap.keys()].sort(),"Generated detail-page set differs from valid catalog set");
-const xml=fs.readFileSync(path.join(ROOT,"sitemap.xml"),"utf8");
-const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-const expected=[SITE,SITE+"tutorials/",SITE+"ai-lab/",SITE+"news/",...([...slugMap.keys()].map(s=>SITE+"tools/"+s+"/"))].sort();
-assert.deepEqual([...urls].sort(),expected,"Sitemap URL set differs from static pages + generated tool details");
-assert.equal(new Set(urls).size,urls.length,"Sitemap contains duplicate URLs");
-assert(urls.every(u=>u.startsWith(SITE)),"Sitemap contains non-canonical domain");
+const legacyXml=fs.readFileSync(path.join(ROOT,"sitemap.xml"),"utf8");
+const toolsXml=fs.readFileSync(path.join(ROOT,"sitemap-tools.xml"),"utf8");
+const baseXml=fs.readFileSync(path.join(ROOT,"sitemap-base.xml"),"utf8");
+function readSitemap(xml,label){
+  assert(/^<\?xml\s+version=["']1\.0["']\s+encoding=["']UTF-8["']\s*\?>/i.test(xml),label+" XML declaration/UTF-8 mismatch");
+  assert(/<urlset\b[^>]*xmlns=["']http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']/.test(xml),label+" root namespace mismatch");
+  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  assert(urls.length>0,label+" must not be empty");
+  assert.equal(new Set(urls).size,urls.length,label+" contains duplicate URLs");
+  assert(urls.every(u=>u.startsWith(SITE)),label+" contains non-canonical domain");
+  return urls;
+}
+const legacyUrls=readSitemap(legacyXml,"Legacy sitemap.xml");
+const toolsUrls=readSitemap(toolsXml,"sitemap-tools.xml");
+const baseUrls=readSitemap(baseXml,"sitemap-base.xml");
+const toolDetails=[...slugMap.keys()].map(s=>SITE+"tools/"+s+"/");
+const expectedLegacy=[SITE,SITE+"tutorials/",SITE+"ai-lab/",SITE+"news/",...toolDetails].sort();
+const expectedTools=[SITE+"tutorials/",...toolDetails].sort();
+const expectedBase=[SITE,SITE+"ai-lab/",SITE+"news/"].sort();
+assert.deepEqual([...legacyUrls].sort(),expectedLegacy,"Legacy control sitemap URL set differs from the existing full set");
+assert.deepEqual([...toolsUrls].sort(),expectedTools,"sitemap-tools.xml must contain the tutorial directory and all tool detail pages only");
+assert.deepEqual([...baseUrls].sort(),expectedBase,"sitemap-base.xml must contain homepage and base pages only");
+assert.equal(toolsUrls.filter(u=>baseUrls.includes(u)).length,0,"Split sitemaps must be disjoint");
+assert.deepEqual([...toolsUrls,...baseUrls].sort(),expectedLegacy,"Split sitemap union must equal the legacy control sitemap URL set");
 for(const slug of slugMap.keys()){
  const html=fs.readFileSync(path.join(toolsDir,slug,"index.html"),"utf8");
  assert(html.includes('<link rel="canonical" href="'+SITE+"tools/"+slug+'/">'),"Canonical mismatch: "+slug);
 }
 const index=fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
 assert(index.includes('<link rel="canonical" href="'+SITE+'">'),"Homepage canonical mismatch");
-console.log("Sitemap consistency passed:",tools.length,"catalog tools,",detailSlugs.length,"detail pages,",urls.length,"URLs; domain",new URL(SITE).host);
+console.log("Sitemap isolation passed:",tools.length,"catalog tools,",detailSlugs.length,"detail pages; legacy control",legacyUrls.length,"URLs; tools/tutorial",toolsUrls.length,"URLs; base",baseUrls.length,"URLs; domain",new URL(SITE).host);
 if(process.argv.includes("--self-test")){
- const corrupted=xml.replace(SITE+"tools/"+[...slugMap.keys()][0]+"/",SITE+"tools/__intentional-mismatch__/");
- assert.notEqual(corrupted,xml,"Self-test mutation failed");
- const corruptedUrls=[...corrupted.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
- assert.notDeepEqual(corruptedUrls,expected,"CI checker must reject a mismatched sitemap");
- console.log("Negative self-test passed: intentional sitemap URL mismatch was rejected.");
+ const corruptedTools=toolsXml.replace(SITE+"tools/"+[...slugMap.keys()][0]+"/",SITE+"tools/__intentional-mismatch__/");
+ assert.notEqual(corruptedTools,toolsXml,"Split sitemap self-test mutation failed");
+ const corruptedToolUrls=[...corruptedTools.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
+ assert.notDeepEqual(corruptedToolUrls,expectedTools,"CI checker must reject a mismatched tools sitemap");
+ const corruptedBase=baseXml.replace(SITE,SITE+"__intentional-mismatch__/");
+ assert.notEqual(corruptedBase,baseXml,"Base sitemap self-test mutation failed");
+ const corruptedBaseUrls=[...corruptedBase.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
+ assert.notDeepEqual(corruptedBaseUrls,expectedBase,"CI checker must reject a mismatched base sitemap");
+ console.log("Negative self-test passed: both split sitemap URL mismatches were rejected.");
 }
