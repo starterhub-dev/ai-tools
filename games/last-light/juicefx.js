@@ -242,9 +242,14 @@ class JuiceFX {
     /** 3) 命中闪白绘制辅助函数 (timer 单位 ms) */
     drawWithFlash(ctx, drawFn, timer) {
         ctx.save();
-        if (timer > 0) ctx.filter = 'brightness(0) invert(1)';
-        drawFn(ctx);
-        ctx.restore();
+        const oldFilter = ctx.filter || 'none';
+        try {
+            if (timer > 0) ctx.filter = 'brightness(0) invert(1)';
+            drawFn(ctx);
+        } finally {
+            ctx.filter = oldFilter;
+            ctx.restore();
+        }
     }
 
     /** 绘制地面持久血痕 */
