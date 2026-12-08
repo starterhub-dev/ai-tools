@@ -47,5 +47,5 @@ function updateZombie(z,p,dt,options={}){
  return{state:ai.state,target,playerDistance:d,alert:ai.alert,search:ai.search};
 }
 function updateFrame(dt){tickNoises(dt)}
-g.LastLightOpenWorld={CONFIG,emitNoise,randomSpawnPoint,chooseSpecial,updateZombie,updateFrame,markAttacked,bandForDistance};
+g.LastLightOpenWorld={CONFIG,emitNoise,randomSpawnPoint,chooseSpecial,updateZombie,updateFrame,markAttacked,bandForDistance,getNoises:()=>noises.map(n=>({...n}))};
 })(window);
