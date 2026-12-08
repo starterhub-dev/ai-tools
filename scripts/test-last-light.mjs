@@ -1037,6 +1037,9 @@ assert(source.includes("function resetTransient(){")&&source.includes("sprintHel
 
 
 
+assert(fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("PLAYER_FRAME_MIN_ALPHA=180"),"walk-v3 player frames with nearly transparent cells are rejected before rendering");
+assert(fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("Number.isFinite(index)?Math.floor(index):0"),"non-finite walk-frame indices fall back to frame zero rather than passing NaN to drawImage");
+assert(source.includes("function character(o,player)")&&source.includes("LastLightCharacter.draw(ctx,o,player,state"),"player rendering continues through the guarded character renderer with procedural fallback");
 // Round-two P0 regressions: locked recipes, food healing, passive regeneration, damage, death cause and obstacle escape.
 assert(source.includes("cost:{wood:4,stone:2}"),"stone axe recipe is wood 4 + stone 2");
 assert(source.includes("cost:{wood:5,stone:3}"),"campfire recipe is wood 5 + stone 3");
