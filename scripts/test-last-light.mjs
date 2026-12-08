@@ -707,6 +707,80 @@ assert(/<div id="bottomHud"><div id="near"><\/div><div id="healhelp">[^<]*<\/div
 assert(html.includes("flex-direction:column;align-items:center;gap:8px")&&html.includes("#bottomHud #near,#bottomHud #healhelp,#bottomHud #resources{position:static"),"HUD flow reserves spacing even for wrapped resources");
 
 
+/* P0 regression coverage: first-night warning and safety, food loop, berry gathering, wave HUD and score. */
+const berryFns=["nearestBerryBush","nearestNode","gather"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+assert(berryFns.every(Boolean),"berry targeting and gathering functions must exist");
+const berryState={insideBuildingId:null,p:{x:195,y:100,en:100},nodes:[{x:110,y:100,type:"tree",stock:2},{x:105,y:100,type:"bush",stock:3}],inv:{food:0},gathers:0};
+const berryContext={state:berryState,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),paused:false,dead:false,window:{},gatherAnim:0,gatherTarget:null,
+  consumeDurability(){},toast(){},burst(){},sound(){},updateHud(){},labels:{food:"食物"},kinds:{bush:{name:"野生浆果",res:"food"},tree:{name:"枯木",res:"wood"}},Math};
+new vm.Script(berryFns.join("\n")+"\nglobalThis.__berryTarget=nearestNode;globalThis.__berryGather=gather;").runInNewContext(berryContext);
+assert.equal(berryContext.__berryTarget().type,"bush","nearby edible berry bushes outrank generic nodes and remain reachable within 100px");
+berryContext.__berryGather();
+assert.equal(berryState.inv.food,2,"one berry harvest grants two food");
+assert.equal(berryState.nodes[1].stock,2,"berry stock decreases after a successful harvest");
+assert.equal(berryState.gathers,1,"berry harvest counts as a gather action");
+assert(source.includes("红色浆果丛 · 可采摘 +2 食物 · 按 E 采摘")&&source.includes("可采摘 +2食物"),"berry bushes are explicitly labeled as harvestable in interaction HUD and on-map labels");
+assert(source.includes("type:'bush',stock:3,max:3"),"new saves place guaranteed berry bushes near the spawn camp");
+assert(source.includes("cost:{food:1,wood:1}"),"medkit recipe uses one food and one wood instead of two food");
+
+const warningFns=["formatCountdown","secondsUntilFirstNight","updateNightWarning"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+assert(warningFns.every(Boolean),"first-night warning helpers must exist");
+const warningElement={hidden:true,textContent:""},warningToasts=[];
+const warningContext={state:{minutes:1020,firstNightStarted:false,firstNightWarning:false},day:()=>1,night:()=>false,
+  $:id=>id==="nightAlert"?warningElement:{},toast:msg=>warningToasts.push(msg),Math};
+new vm.Script(warningFns.join("\n")+"\nglobalThis.__updateNightWarning=updateNightWarning;globalThis.__untilNight=secondsUntilFirstNight;").runInNewContext(warningContext);
+assert(warningContext.__untilNight()>0&&warningContext.__untilNight()<=60,"night warning begins within the final sixty seconds before 19:00");
+warningContext.__updateNightWarning();
+assert.equal(warningElement.hidden,false,"the night warning becomes visible before the first night");
+assert(warningElement.textContent.includes("回营地")&&warningElement.textContent.includes("免费营火"),"night warning tells new players to return to the free campfire");
+warningContext.__updateNightWarning();
+assert.equal(warningToasts.length,1,"the warning toast is not spammed every frame");
+warningContext.night=()=>true;
+warningContext.__updateNightWarning();
+assert.equal(warningElement.hidden,true,"the pre-night warning closes when night begins");
+
+const waveFns=["firstNightActive","formatCountdown","secondsUntilDawn","waveConfig","remainingWaveEnemies","waveHudText"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+assert(waveFns.every(Boolean),"wave state and HUD helpers must exist");
+const waveState={minutes:1140,firstNightStarted:true,firstNightComplete:false,hordeEventActive:true,elapsed:20,
+  waveState:{wave:1,queue:[{type:"normal"}],spawnedTotal:2,nextAt:45},zombies:[{type:"walker"}]};
+const waveContext={state:waveState,day:()=>1,night:()=>true,activeZombies:()=>waveState.zombies,Math};
+new vm.Script(waveFns.join("\n")+"\nglobalThis.__waveConfig=waveConfig;globalThis.__remaining=remainingWaveEnemies;globalThis.__waveHud=waveHudText;globalThis.__dawn=secondsUntilDawn;").runInNewContext(waveContext);
+assert.deepEqual(JSON.parse(JSON.stringify(waveContext.__waveConfig())),{waves:2,cap:2,total:3},"first night has two waves, three total enemies and at most two active at once");
+assert.equal(waveContext.__remaining(),3,"remaining enemy count includes active, queued and not-yet-queued wave enemies");
+assert.equal(waveContext.__dawn(),360,"first night lasts six real minutes from 19:00 to dawn");
+let waveHud=waveContext.__waveHud();
+assert(waveHud.includes("第 1/2 波")&&waveHud.includes("剩余感染者 3")&&waveHud.includes("撑到黎明"),"wave HUD exposes wave number, remaining enemy count and dawn countdown");
+waveState.minutes=1440;
+waveContext.day=()=>2;
+assert.equal(waveContext.__waveConfig().total,3,"first-night wave config stays pinned after midnight");
+assert(waveContext.__waveHud().includes("首夜"),"first-night HUD identity remains stable after midnight");
+waveState.waveState={wave:2,queue:[],spawnedTotal:3,nextAt:45};
+waveState.zombies=[];
+waveHud=waveContext.__waveHud();
+assert(waveHud.includes("感染者已清除")&&waveHud.includes("撑到黎明"),"HUD reports when all waves are cleared but the player must still survive until dawn");
+waveState.firstNightComplete=true;
+assert.equal(waveContext.__waveConfig().total,24,"later nights return to their normal wave configuration after the first dawn");
+
+const scoreFn=source.split("\n").find(line=>line.startsWith("function scoreBreakdown("));
+assert(scoreFn,"score breakdown function must exist");
+const scoreContext={day:s=>Math.floor(s.minutes/1440)+1};
+new vm.Script(scoreFn+"\nglobalThis.__scoreBreakdown=scoreBreakdown;").runInNewContext(scoreContext);
+const score=scoreContext.__scoreBreakdown({minutes:1440,kills:2,gathers:3,builds:4,crafts:5,worldBuildings:[{looted:true},{looted:false},{looted:true}]});
+assert.deepEqual(JSON.parse(JSON.stringify(score)),{survival:200,kills:30,gathers:24,builds:80,crafts:50,exploration:40,total:424},"score formula separately awards survival, kills, gathering, building, crafting and looted buildings");
+assert(source.includes("state.builds=(state.builds||0)+1")&&source.includes("state.crafts=(state.crafts||0)+1"),"successful building and crafting actions increment their own score counters");
+assert(source.includes("积分构成")&&source.includes("15/只")&&source.includes("8/次")&&source.includes("20/件")&&source.includes("10/次"),"death report explains the exact score rates for kills, gathering, building and crafting");
+
+const dayOneRoamerContext={state:{spawn:39.99,elapsed:100,zombies:[],insideBuildingId:null},activeZombies:()=>[],day:()=>1,night:()=>false,spawn(){daySpawnCalls++}};
+new vm.Script(dayRoamerFunction+"\nglobalThis.__updateDayRoamers=updateDayRoamers;").runInNewContext(dayOneRoamerContext);
+const beforeDayOneSpawn=daySpawnCalls;
+dayOneRoamerContext.__updateDayRoamers(1);
+assert.equal(daySpawnCalls,beforeDayOneSpawn,"day-one daytime roamers do not stack on top of the reduced first-night horde");
+const nightRoamerContext={state:{spawn:39.99,elapsed:100,zombies:[],insideBuildingId:null},activeZombies:()=>[],day:()=>2,night:()=>true,spawn(){daySpawnCalls++}};
+new vm.Script(dayRoamerFunction+"\nglobalThis.__updateDayRoamers=updateDayRoamers;").runInNewContext(nightRoamerContext);
+const beforeNightSpawn=daySpawnCalls;
+nightRoamerContext.__updateDayRoamers(1);
+assert.equal(daySpawnCalls,beforeNightSpawn,"random daytime roamer scheduler never adds enemies during a night wave");
+
 /* Round 6 action-state regression coverage. */
 const animationSource = fs.readFileSync("games/last-light/animation-system.js", "utf8");
 const walkFrameSource = fs.readFileSync("games/last-light/walk-frames.js", "utf8");
