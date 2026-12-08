@@ -429,6 +429,49 @@ assert(environmentSource.includes("shadow(c,x,y,rx,ry){this.ellipse(c,x,y,rx,ry"
   !environmentSource.includes("x+3,y+4"),
   "environment shadows must not be offset south of the foot anchor");
 
+let groundPatternCalls=0,groundAtlasDrawCalls=0,groundOffscreenBuilds=0,groundOffscreenDraws=0;
+const groundTileContext={drawImage(){groundOffscreenDraws++}};
+class GroundImageMock{constructor(){this.complete=false;this.naturalWidth=0;this.onload=null;this.onerror=null}set src(value){this._src=value;this.complete=true;this.naturalWidth=128;if(this.onload)this.onload()}}
+const groundEnvContext={
+  window:{LastLightSprites:{manifest(){return {}},draw(){groundAtlasDrawCalls++;return true}}},
+  Image:GroundImageMock,
+  document:{createElement(){groundOffscreenBuilds++;return {width:0,height:0,getContext(){return groundTileContext}}}}
+};
+new vm.Script(environmentSource).runInNewContext(groundEnvContext);
+const groundMainContext={save(){},restore(){},beginPath(){},rect(){},clip(){},fillRect(){},createPattern(){groundPatternCalls++;return {}}};
+const GroundEnv=groundEnvContext.window.LastLightEnvironment;
+GroundEnv.ground(groundMainContext,{x:0,y:0},640,480);
+const groundFirstFrame=GroundEnv.getGroundRenderStats();
+GroundEnv.ground(groundMainContext,{x:20,y:20},640,480);
+const groundSecondFrame=GroundEnv.getGroundRenderStats();
+assert(groundFirstFrame.patternFills>=9&&groundSecondFrame.patternFills>=9,
+  "high-detail ground uses clipped CanvasPattern fills instead of per-tile blits");
+assert.equal(groundAtlasDrawCalls,0,"loaded high-detail ground textures bypass the old sprite-atlas tile loop");
+assert.equal(groundOffscreenBuilds,4,"four ground textures are prepared once");
+assert.equal(groundOffscreenDraws,4,"ground atlas crops are drawn only once, not every frame");
+assert.equal(groundSecondFrame.tileBuilds,4,"ground tile canvases remain cached across frames");
+
+let atlasReadyEvents=0;
+class AtlasImageMock{constructor(){this.complete=false;this.naturalWidth=0;this.onload=null;this.onerror=null}set src(value){this._src=value;this.complete=true;this.naturalWidth=160;if(this.onload)this.onload()}}
+const atlasContext={window:{dispatchEvent(){atlasReadyEvents++}},Image:AtlasImageMock,Event:class{},fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve({sprites:{}})})};
+new vm.Script(spriteSource).runInNewContext(atlasContext);
+await Promise.resolve();await Promise.resolve();
+assert.equal(atlasReadyEvents,1,"sprite atlas emits one ready event after all eight sheets settle");
+assert.equal(atlasContext.window.LastLightSprites.loadState().settled,8,"sprite atlas waits for every sheet before notifying");
+
+let headlampGradientCalls=0,headlampDrawCalls=0;
+const headlampOffscreenContext={createRadialGradient(){headlampGradientCalls++;return {addColorStop(){}}},beginPath(){},moveTo(){},arc(){},closePath(){},fill(){}};
+const headlampContext={window:{LastLightSprites:{draw(){return true}}},document:{createElement(){return {width:0,height:0,getContext(){return headlampOffscreenContext}}}}};
+new vm.Script(characterSource).runInNewContext(headlampContext);
+const headlampMainCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(){},fill(){},translate(){},rotate(){},scale(){},drawImage(){headlampDrawCalls++},arc(){},moveTo(){},lineTo(){},stroke(){}};
+for(let frame=0;frame<60;frame++){
+  headlampContext.window.LastLightCharacter.draw(headlampMainCanvas,{x:400,y:400,angle:0,type:"player"},true,{});
+  for(let zombie=0;zombie<100;zombie++)headlampContext.window.LastLightCharacter.draw(headlampMainCanvas,{x:300+zombie,y:500,type:"walker",angle:0},false,{});
+}
+assert.equal(headlampGradientCalls,1,"100-zombie render loop reuses one cached player headlamp gradient");
+assert(headlampDrawCalls>=60&&headlampContext.window.LastLightCharacter.headlampCacheReady(),
+  "player headlamp cache is reused throughout 60 frames with 100 infected actors");
+
 const characterProbeContext = { window: { LastLightSprites: { draw() { return true; } } } };
 new vm.Script(characterSource).runInNewContext(characterProbeContext);
 const characterDrawEvents = [], characterShadowCalls = [];
