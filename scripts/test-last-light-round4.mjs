@@ -28,7 +28,7 @@ const checks=[
 ["wave queues have 25 second inter-wave timing",source.includes("w.nextAt=state.elapsed+25")],
 ["wave composition uses 60/25/15",source.includes("q<.60?'walker':q<.85?'runner':'crawler'")],
 ["final wave includes one elite",source.includes("elite:w.wave===cfg.waves&&i===count-1")],
-["day roamers capped at two every 40 seconds",source.includes("state.spawn<40")&&source.includes("updateDayRoamers(dt)")],
+["day roamers use configurable interval and shared 100-population cap",source.includes("state.spawn<(ow?ow.CONFIG.spawnEvery:40)")&&source.includes("state.zombies.length>=(ow?ow.CONFIG.maxZombies:100)")&&source.includes("updateDayRoamers(dt)")],
 ["all seven rare item definitions exist",["barrel","mag","sight","grip","toxic","core","moon"].every(k=>source.includes(k+":{name:"))],
 ["rarity rates are white 65 blue 28 purple 7",source.includes("v<.65?0:v<.93?1:2")],
 ["elite loot is guaranteed blue or purple",source.includes("elite?(Math.random()<.15?2:1)")],
