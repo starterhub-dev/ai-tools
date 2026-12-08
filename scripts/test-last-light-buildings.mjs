@@ -106,7 +106,7 @@ const beginContext={
  W,H,home,vw:800,vh:600,camera:{x:0,y:0},
  day:()=>1,newDailyTask:()=>({day:1,type:"scrap",goal:4,progress:0,status:"active"}),
  clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),normalizeWeapon(){},syncActiveWeapon(){},resetTransient(){},
- $(){return element;},updateHud(){},save(){},sound(){}
+ $(){return element;},updateHud(){},save(){},sound(){},startMusic(){}
 };
 new vm.Script(beginFunction+"\nglobalThis.__begin=begin;").runInNewContext(beginContext);
 beginContext.__begin(legacyState);
