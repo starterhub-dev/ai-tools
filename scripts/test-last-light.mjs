@@ -481,12 +481,12 @@ assert(source.includes("recoil:player?(anim.recoil||-gunRecoil):0") && source.in
 assert(characterSource.includes("anim.attackTilt") && characterSource.includes("anim.deathProgress") && !characterSource.includes("ctx.filter"), "character renderer leaves hit flash to the single JuiceFX boundary");
 assert(source.includes("function drawSpitCharge(c,o)") && source.includes("drawSpitCharge(ctx,o)"), "acid spitter renders a charge outline during spit windup");
 const chargeStart=source.indexOf("function drawSpitCharge(c,o){");
-const chargeEnd=source.indexOf("\\nfunction character",chargeStart);
+const chargeEnd=source.indexOf("\nfunction character",chargeStart);
 const spitChargeFunction=chargeStart>=0&&chargeEnd>chargeStart?source.slice(chargeStart,chargeEnd):"";
 assert(spitChargeFunction,"acid charge outline function can be isolated for visual timing test");
 const chargeCalls=[];
 const chargeContext={window:{LastLightAnimation:{config:{acid:{spitWindup:.18}}}},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),Math};
-new vm.Script(spitChargeFunction+"\\nglobalThis.__drawSpitCharge=drawSpitCharge;").runInNewContext(chargeContext);
+new vm.Script(spitChargeFunction+"\nglobalThis.__drawSpitCharge=drawSpitCharge;").runInNewContext(chargeContext);
 const chargeCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(...args){chargeCalls.push(["ellipse",...args]);},arc(...args){chargeCalls.push(["arc",...args]);},stroke(){}};
 assert.equal(chargeContext.__drawSpitCharge(chargeCanvas,{type:"acid",x:10,y:20,spitWindup:.09}),true,"acid windup draws its outline while charging");
 assert(chargeCalls.some(c=>c[0]==="ellipse")&&chargeCalls.some(c=>c[0]==="arc"),"acid charge draws both a body ring and a filling progress arc");
