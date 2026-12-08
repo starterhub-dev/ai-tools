@@ -5,10 +5,11 @@ function draw(ctx,o,player,state,anim={}){
  const dir=anim.direction||((Math.abs(Math.cos(angle))>Math.abs(Math.sin(angle)))?(Math.cos(angle)>=0?'right':'left'):(Math.sin(angle)>=0?'down':'up'));
  const scale=type==='brute'?1.28:type==='crawler'?.9:type==='runner'?.88:1,bob=anim.dead?0:(anim.bob||0),toolSwing=(anim.gather||0)>0?Math.sin((.3-anim.gather)*Math.PI*20)*.61:0,lunge=anim.dead?0:(anim.lunge||0),death=anim.deathProgress||0;
  ctx.save();ctx.globalAlpha*=anim.dead?(anim.deathAlpha??1):1;
+ ctx.fillStyle='#080d0d66';ctx.beginPath();ctx.ellipse(o.x,o.y+1,15*scale,6*scale,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ ctx.save();ctx.globalAlpha*=anim.dead?(anim.deathAlpha??1):1;
  ctx.translate(o.x+Math.cos(angle)*lunge+(anim.recoil||0)*Math.cos(angle),o.y+Math.sin(angle)*lunge-bob+(anim.dead?death*8:0)+(anim.recoil||0)*Math.sin(angle));
  ctx.rotate((anim.tilt||0)+(anim.attackTilt||0)+(anim.dead?death*Math.PI/2:0));
  const squash=anim.squash||0;ctx.scale(scale*(1+.12*squash),scale*(anim.scaleY||1)*(1-.12*squash)*(anim.dead?1-death*.22:1));
- ctx.fillStyle='#080d0d66';ctx.beginPath();ctx.ellipse(-2,7,15*(1-Math.abs(bob)*.012),7*(1-Math.abs(bob)*.035),0,0,Math.PI*2);ctx.fill();
  let drawn=false;const oldFilter=ctx.filter;if(anim.hitFlash>0||o.flash>0)ctx.filter='brightness(0) invert(1)';
  if((anim.moving||anim.dead)&&g.LastLightWalkFrames)drawn=g.LastLightWalkFrames.draw(ctx,type,dir,anim.walkFrame||0,-28,-56,56,56);
  if(!drawn&&g.LastLightSprites)drawn=g.LastLightSprites.draw(ctx,type+'-'+dir,-28,-56,56,56);
