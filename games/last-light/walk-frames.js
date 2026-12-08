@@ -1,9 +1,49 @@
 (function(g){
 'use strict';
-let manifest=null,frames={},loading=false,failed=false,playerSheet=null,playerSheetReady=false,playerSheetFailed=false;
+let manifest=null,frames={},loading=false,failed=false,playerSheet=null,playerSheetReady=false,playerSheetFailed=false,playerSheetValid=false,playerSheetInspection={valid:false,missing:[],reason:'not-loaded'};
+const PLAYER_SHEET_WIDTH=256,PLAYER_SHEET_HEIGHT=256,PLAYER_FRAME_SIZE=64,PLAYER_FRAME_MIN_ALPHA=24;
+const playerDirections=['down','left','right','up'];
 const zombieTypes=['walker','runner','suicide','crawler','acid','brute'],zombieSheets=Object.create(null),zombieSheetStatus=Object.create(null);
 const directionRows={down:0,left:1,right:2,up:3};
 const playerRows={down:0,left:1,right:2,up:3},opposite={left:'right',right:'left'};
+function emptyPlayerFrameList(){
+ const missing=[];
+ for(const direction of playerDirections)for(let phase=0;phase<4;phase++)missing.push({direction,phase,opaquePixels:0});
+ return missing;
+}
+function inspectPlayerFrames(width,height,pixels){
+ if(width!==PLAYER_SHEET_WIDTH||height!==PLAYER_SHEET_HEIGHT||!pixels||pixels.length!==width*height*4){
+  return {valid:false,missing:emptyPlayerFrameList(),reason:'expected-256x256-rgba'};
+ }
+ const missing=[];
+ for(let row=0;row<4;row++)for(let col=0;col<4;col++){
+  let opaquePixels=0;
+  const y0=row*PLAYER_FRAME_SIZE,x0=col*PLAYER_FRAME_SIZE;
+  for(let y=y0;y<y0+PLAYER_FRAME_SIZE;y++)for(let x=x0;x<x0+PLAYER_FRAME_SIZE;x++){
+   if(pixels[(y*width+x)*4+3]>8)opaquePixels++;
+  }
+  if(opaquePixels<PLAYER_FRAME_MIN_ALPHA)missing.push({direction:playerDirections[row],phase:col,opaquePixels});
+ }
+ return {valid:missing.length===0,missing,reason:missing.length?'empty-or-transparent-frames':null};
+}
+function validatePlayerSheet(img){
+ if(!img||img.naturalWidth!==PLAYER_SHEET_WIDTH||img.naturalHeight!==PLAYER_SHEET_HEIGHT){
+  return {valid:false,missing:emptyPlayerFrameList(),reason:'invalid-sheet-dimensions'};
+ }
+ try{
+  if(typeof document==='undefined')return {valid:false,missing:emptyPlayerFrameList(),reason:'canvas-unavailable'};
+  const canvas=document.createElement('canvas');
+  canvas.width=PLAYER_SHEET_WIDTH;canvas.height=PLAYER_SHEET_HEIGHT;
+  const c=canvas.getContext('2d',{willReadFrequently:true});
+  if(!c||typeof c.getImageData!=='function')return {valid:false,missing:emptyPlayerFrameList(),reason:'pixel-readback-unavailable'};
+  c.clearRect(0,0,PLAYER_SHEET_WIDTH,PLAYER_SHEET_HEIGHT);
+  c.drawImage(img,0,0);
+  const pixels=c.getImageData(0,0,PLAYER_SHEET_WIDTH,PLAYER_SHEET_HEIGHT).data;
+  return inspectPlayerFrames(PLAYER_SHEET_WIDTH,PLAYER_SHEET_HEIGHT,pixels);
+ }catch(e){
+  return {valid:false,missing:emptyPlayerFrameList(),reason:'pixel-readback-failed'};
+ }
+}
 function load(){
  if(loading||manifest)return;
  loading=true;
@@ -14,7 +54,16 @@ function load(){
   img.src='./assets/walk-v3/zombies/'+type+'.svg';
  }
  playerSheet=new Image();
- playerSheet.onload=()=>{playerSheetReady=true};
+ playerSheet.onload=()=>{
+  playerSheetReady=true;
+  playerSheetInspection=validatePlayerSheet(playerSheet);
+  playerSheetValid=playerSheetInspection.valid;
+  if(!playerSheetValid){
+   playerSheetFailed=true;
+   const missing=playerSheetInspection.missing.map(frame=>frame.direction+':'+frame.phase).join(', ');
+   try{console.error('[LastLight] player walk-v3 sheet rejected ('+playerSheetInspection.reason+'); invalid cells: '+missing+'; using legacy walk-v2 fallback')}catch(e){}
+  }
+ };
  playerSheet.onerror=()=>{playerSheetFailed=true;try{console.warn('[LastLight] player walk-v3 sheet failed; using walk-v2 fallback')}catch(e){}};
  playerSheet.src='./assets/walk-v3/player-sheet.webp';
  fetch('./assets/walk-v2/manifest.json').then(r=>{if(!r.ok)throw Error('walk manifest '+r.status);return r.json()}).then(m=>{
@@ -43,25 +92,37 @@ function count(type,dir){
 }
 function draw(ctx,type,dir,index,x,y,w,h){
  load();const phase=((index%4)+4)%4;
+ if(type==='player'&&playerSheetReady&&playerSheetValid&&playerRows[dir]!==undefined){
+  try{ctx.drawImage(playerSheet,phase*PLAYER_FRAME_SIZE,playerRows[dir]*PLAYER_FRAME_SIZE,PLAYER_FRAME_SIZE,PLAYER_FRAME_SIZE,x,y,w,h);return true}
+  catch(e){playerSheetValid=false;playerSheetFailed=true;try{console.warn('[LastLight] player walk-v3 frame draw failed; using walk-v2 fallback',e)}catch(ignore){}}
+ }
  if(zombieTypes.includes(type)){
   const sheet=zombieSheets[type],row=directionRows[dir];
-  if(sheet&&sheet.complete&&sheet.naturalWidth&&row!==undefined){ctx.drawImage(sheet,phase*64,row*64,64,64,x,y,w,h);return true;}
- }
- if(type==='player'&&playerSheetReady&&playerRows[dir]!==undefined){
-  ctx.drawImage(playerSheet,(phase)*64,playerRows[dir]*64,64,64,x,y,w,h);return true;
+  if(sheet&&sheet.complete&&sheet.naturalWidth&&row!==undefined){
+   try{ctx.drawImage(sheet,phase*64,row*64,64,64,x,y,w,h);return true}
+   catch(e){try{console.warn('[LastLight] '+type+' walk-v3 frame draw failed; using legacy fallback',e)}catch(ignore){}}
+  }
  }
  const source=resolve(type,dir),names=source.names;
  if(!names.length)return false;
  const indices=phaseIndices(names.length),name=names[indices[phase]],img=frames[name];
  if(!img||!img.complete||!img.naturalWidth)return false;
- ctx.save();
- const lean=names.length<4?[-.035,0,.035,0][phase]:0;
- const stretch=names.length<4?[-.018,.025,-.018,.025][phase]:0;
- ctx.translate(x+w/2,y+h);ctx.rotate(lean);ctx.scale(1-stretch,1+stretch);
- if(source.mirrored)ctx.scale(-1,1);
- ctx.drawImage(img,-w/2,-h,w,h);
- ctx.restore();return true;
+ let saved=false;
+ try{
+  ctx.save();saved=true;
+  const lean=names.length<4?[-.035,0,.035,0][phase]:0;
+  const stretch=names.length<4?[-.018,.025,-.018,.025][phase]:0;
+  ctx.translate(x+w/2,y+h);ctx.rotate(lean);ctx.scale(1-stretch,1+stretch);
+  if(source.mirrored)ctx.scale(-1,1);
+  ctx.drawImage(img,-w/2,-h,w,h);
+  return true;
+ }catch(e){
+  try{console.warn('[LastLight] legacy walk frame draw failed; static atlas fallback active',e)}catch(ignore){}
+  return false;
+ }finally{
+  if(saved)ctx.restore();
+ }
 }
-g.LastLightWalkFrames={load,draw,count,phaseIndices,ready:()=>!!manifest&&!failed,failed:()=>failed||playerSheetFailed,manifest:()=>manifest,playerSheetReady:()=>playerSheetReady,zombieSheetStatus:()=>({...zombieSheetStatus}),zombieTypes:()=>zombieTypes.slice()};
+g.LastLightWalkFrames={load,draw,count,phaseIndices,inspectPlayerFrames,ready:()=>!!manifest&&!failed&&!playerSheetFailed,failed:()=>failed||playerSheetFailed,manifest:()=>manifest,playerSheetReady:()=>playerSheetReady&&playerSheetValid,playerSheetStatus:()=>({loaded:playerSheetReady,valid:playerSheetValid,failed:playerSheetFailed,reason:playerSheetInspection.reason,missing:playerSheetInspection.missing.map(frame=>({...frame}))}),zombieSheetStatus:()=>({...zombieSheetStatus}),zombieTypes:()=>zombieTypes.slice()};
 load();
 })(window);

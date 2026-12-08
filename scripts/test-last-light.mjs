@@ -734,9 +734,65 @@ assert.equal(chargeContext.__drawSpitCharge(chargeCanvas,{type:"acid",x:10,y:20,
 assert(walkFrameSource.includes("assets/walk-v2/manifest.json") && walkFrameSource.includes("player-sheet.webp") && walkFrameSource.includes("ctx.scale(-1,1)"),
   "walk-v3 player sheet, legacy manifest and mirrored side fallback remain wired");
 assert(isWebP(playerWalkSheet), "player walk-v3 sheet is a valid WebP asset");
+function readWebpDimensions(bytes){
+ let offset=12;
+ while(offset+8<=bytes.length){
+  const type=bytes.toString("ascii",offset,offset+4),size=bytes.readUInt32LE(offset+4),data=offset+8;
+  if(type==="VP8L"&&bytes[data]===0x2f){
+   const bits=bytes.readUInt32LE(data+1);
+   return {width:(bits&0x3fff)+1,height:((bits>>>14)&0x3fff)+1,alpha:!!((bits>>>28)&1)};
+  }
+  if(type==="VP8X"){
+   return {width:1+bytes[data+4]+(bytes[data+5]<<8)+(bytes[data+6]<<16),height:1+bytes[data+7]+(bytes[data+8]<<8)+(bytes[data+9]<<16),alpha:!!(bytes[data]&16)};
+  }
+  offset=data+size+(size%2);
+ }
+ return null;
+}
+assert.deepEqual(readWebpDimensions(playerWalkSheet),{width:256,height:256,alpha:true},"player walk-v3 sheet is a transparent 4x4 grid of 64px cells");
 const walkContext = { window: {}, Image:function(){this.complete=false;this.naturalWidth=0;}, fetch:()=>new Promise(()=>{}), console:{warn(){},error(){}} };
 new vm.Script(walkFrameSource).runInNewContext(walkContext);
 const WalkFrames = walkContext.window.LastLightWalkFrames;
+const partialPlayerPixels=new Uint8ClampedArray(256*256*4);
+for(let y=0;y<64;y++)for(let x=0;x<64;x++)partialPlayerPixels[(y*256+x)*4+3]=255;
+const partialPlayerCoverage=WalkFrames.inspectPlayerFrames(256,256,partialPlayerPixels);
+assert.equal(partialPlayerCoverage.valid,false,"a sheet with transparent player phases is rejected");
+assert.equal(partialPlayerCoverage.missing.length,15,"all fifteen empty cells are reported instead of treated as successful draws");
+assert.equal(partialPlayerCoverage.missing[0].direction,"down");
+assert.equal(partialPlayerCoverage.missing[0].phase,1);
+const completePlayerPixels=new Uint8ClampedArray(256*256*4);
+for(let row=0;row<4;row++)for(let col=0;col<4;col++)for(let i=0;i<32;i++){
+ const x=col*64+(i%64),y=row*64+Math.floor(i/64);
+ completePlayerPixels[(y*256+x)*4+3]=255;
+}
+const completePlayerCoverage=WalkFrames.inspectPlayerFrames(256,256,completePlayerPixels);
+assert.equal(completePlayerCoverage.valid,true,"all sixteen non-empty player cells pass coverage validation");
+assert.equal(completePlayerCoverage.missing.length,0);
+assert.equal(WalkFrames.count("player","down"),4,"player walkFrame uses exactly four phases per direction");
+const atlasFallbackCalls=[];
+const characterFallbackContext={
+ window:{
+  devicePixelRatio:1,
+  LastLightWalkFrames:{draw(){return false}},
+  LastLightSprites:{draw(_ctx,name){atlasFallbackCalls.push(name);return true}}
+ },
+ document:{createElement(){return {width:0,height:0,getContext(){return {
+  setTransform(){},createRadialGradient(){return {addColorStop(){}}},beginPath(){},moveTo(){},arc(){},closePath(){},fill(){}
+ }}}}}
+};
+new vm.Script(characterSource).runInNewContext(characterFallbackContext);
+const spriteFallbackCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(){},fill(){},translate(){},rotate(){},scale(){},drawImage(){},moveTo(){},lineTo(){},stroke(){},arc(){}};
+const fallbackCharacter=characterFallbackContext.window.LastLightCharacter;
+fallbackCharacter.draw(spriteFallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:3,direction:"down"});
+assert.deepEqual(atlasFallbackCalls,["player-down"],"a failed walk frame falls back to the static player atlas");
+assert.equal(fallbackCharacter.getLastDrawPath(),"sprite-atlas","static atlas fallback is recorded as the active draw path");
+characterFallbackContext.window.LastLightWalkFrames.draw=()=>{throw new Error("invalid walk frame")};
+fallbackCharacter.draw(spriteFallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:2,direction:"down"});
+assert.deepEqual(atlasFallbackCalls,["player-down","player-down"],"a thrown walk-frame draw also falls back to the static atlas");
+assert.equal(fallbackCharacter.getLastDrawPath(),"sprite-atlas");
+characterFallbackContext.window.LastLightSprites.draw=()=>false;
+fallbackCharacter.draw(spriteFallbackCanvas,{x:0,y:0,angle:0},true,{weapon:0},{moving:true,walkFrame:1,direction:"down"});
+assert.equal(fallbackCharacter.getLastDrawPath(),"procedural-fallback","procedural player rendering remains the final non-empty fallback");
 assert.deepEqual(Array.from(WalkFrames.zombieTypes()),["walker","runner","suicide","crawler","acid","brute"],"all six infected classes load dedicated sprite sheets");
 for(const type of WalkFrames.zombieTypes())for(const dir of ["down","left","right","up"])assert.equal(WalkFrames.count(type,dir),4, type+"/"+dir+" has four real sprite phases");
 const gaitRoles = ["player","walker","runner","crawler","suicide","acid","brute"];
