@@ -418,6 +418,26 @@ assert.deepEqual(characterShadowCalls[0].slice(0,4), [123,457,15,6],
   "actor shadow must remain at the world-space foot anchor while the body bobs");
 assert(characterDrawEvents.indexOf("shadow") < characterDrawEvents.indexOf("body-transform"),
   "actor shadow must be drawn before bob, tilt and squash transforms");
+assert.equal(characterProbeContext.window.LastLightCharacter.getLastDrawPath(),"sprite-atlas",
+  "renderer exposes when the player or infected sprite atlas is the active draw path");
+const fallbackProbeContext={window:{}};
+new vm.Script(characterSource).runInNewContext(fallbackProbeContext);
+let fallbackFills=0;
+const fallbackCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(){},fill(){fallbackFills++},translate(){},rotate(){},scale(){},moveTo(){},lineTo(){},stroke(){},arc(){},fillRect(){},fillText(){}};
+fallbackProbeContext.window.LastLightCharacter.draw(fallbackCanvas,{x:100,y:120,type:"walker",angle:0},false,{});
+assert.equal(fallbackProbeContext.window.LastLightCharacter.getLastDrawPath(),"procedural-fallback",
+  "missing sprite assets resolve to the procedural character fallback instead of a blank draw");
+assert(fallbackFills>0,"procedural fallback emits visible body primitives when sprite loaders are unavailable");
+const freshLine=source.split("\n").find(line=>line.startsWith("function fresh("));
+assert(freshLine&&freshLine.includes("p:{x:home.x,y:home.y+120"),
+  "new-game spawn is moved below the camp pad texture");
+const spawnContext={W:2400,H:1900,home:{x:1200,y:950},seeded:()=>()=>.5};
+new vm.Script(freshLine+"\nglobalThis.__fresh=fresh;").runInNewContext(spawnContext);
+const freshState=spawnContext.__fresh();
+assert.equal(freshState.p.y,spawnContext.home.y+120,"new game starts south of the camp pad");
+assert(freshState.p.y-56>spawnContext.home.y+54,"the full player sprite clears the camp pad's bottom edge");
+assert(source.includes("actors.push({footY:n.y")&&source.includes("actors.push({footY:b.y")&&source.includes("actors.push({footY:prop.y")&&source.includes("actors.push({footY:c.y")&&source.includes("actors.push({footY:z.y")&&source.includes("actors.push({footY:p.y")&&source.includes("actors.sort((a,b)=>a.footY-b.footY)"),
+  "resources, barriers, structures, props, corpses, infected and player sort by their ground-foot anchors");
 assert(source.includes("ctx.ellipse(p.x,p.y+2,26,8") &&
   !source.includes("ctx.ellipse(p.x,p.y,18,25"),
   "player indicator must be a flattened ground ellipse rather than an upright body ring");
