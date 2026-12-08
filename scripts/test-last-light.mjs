@@ -345,21 +345,41 @@ assert.equal(safePrepContext.__safePrepActive(), false, "completed safe prep mus
 safePrepContext.state = { minutes: 1440, elapsed: 20, safePrepDone: false };
 assert.equal(safePrepContext.__safePrepActive(), false, "safe prep must not reappear after day one");
 const envSpriteCalls = [];
-const envProbeContext = { window: { LastLightSprites: { draw(_ctx, name) { envSpriteCalls.push(name); return true; } } } };
+const envDrawRects = [];
+const envProbeContext = { window: { LastLightSprites: { draw(_ctx, name, x, y, w, h) { envSpriteCalls.push(name); envDrawRects.push({name,x,y,w,h}); return true; } } } };
 new vm.Script(environmentSource).runInNewContext(envProbeContext);
 const envProbe = envProbeContext.window.LastLightEnvironment;
 let envFallbackPolygons = 0;
 envProbe.poly = () => { envFallbackPolygons++; };
-const envCanvas = { save() {}, restore() {}, beginPath() {}, ellipse() {}, fill() {} };
+const envCanvas = {
+  save() {}, restore() {}, beginPath() {}, ellipse() {}, fill() {}, translate() {}, rotate() {},
+  fillRect() {}, moveTo() {}, lineTo() {}, stroke() {}
+};
+envProbe.tree(envCanvas, 0, 0, 2);
+envProbe.rock(envCanvas, 0, 0, 3);
+envProbe.bush(envCanvas, 0, 0, 3);
+envProbe.crate(envCanvas, 0, 0, 1);
 envProbe.tent(envCanvas, 0, 0);
 envProbe.camp(envCanvas, 0, 0, 1, 1);
+envProbe.ruin(envCanvas, {x:120,y:80,w:140,h:100});
+envProbe.structure(envCanvas, {x:0,y:0,type:"tower"});
+envProbe.prop(envCanvas, {x:0,y:0,type:"car-wreck"});
+envProbe.barricade(envCanvas, 0, 0, 90, 90);
 assert(envSpriteCalls.includes("env-tent") && envSpriteCalls.includes("env-campfire"),
   "tent and campfire must request their supplied sprite atlas entries");
-assert.equal(envFallbackPolygons, 0, "loaded tent and campfire sprites must not be covered by procedural base polygons");
+assert.equal(envFallbackPolygons, 0, "loaded environment sprites must not be covered by procedural base polygons");
+assert(envDrawRects.length >= 12 && envDrawRects.every(r => r.w === r.h),
+  "all environment sprite destinations must preserve the source aspect ratio");
+const rubbleRects = envDrawRects.filter(r => r.name === "env-ruin-wall");
+assert(rubbleRects.length >= 2 && rubbleRects.every(r => r.w === r.h),
+  "rubble must render as multiple uniformly scaled pieces instead of one stretched rectangle");
 assert(source.includes("LastLightEnvironment.tent(ctx,-30,-30)") && source.includes("LastLightEnvironment.camp(ctx,27,8"),
   "camp sprites must be drawn in local coordinates after the camp transform");
 assert(!source.includes("ellipse(27,8,15,12") && !source.includes("poly([[-59,4]"),
   "old procedural tent and campfire icon overlays must be removed");
+assert(source.includes("for(let i=0;i<2000;i++)ground.push") &&
+  source.includes("for(let i=0;i<84;i++)") && source.includes("Math.hypot(x-home.x,y-home.y)>220"),
+  "static ground decals are reduced and road debris is kept clear of the spawn area");
 
 
 /* P0: execute the same interaction selector used by the HUD and both input routes. */
