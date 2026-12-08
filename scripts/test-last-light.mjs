@@ -170,7 +170,7 @@ const checks = [
   ["player damage vignette is 0.35 red and fades in 0.25 seconds", source.includes("juice.triggerDamageVignette()") && juiceSource.includes("vignetteMaxDuration = 0.25") && juiceSource.includes("* 0.35")],
   ["camp fire breathes with the specified 180px radial gradient", source.includes("juice.drawCampfireLight(ctx,cx,cy,state.elapsed)") && juiceSource.includes("180 + Math.sin(t * 8) * 8") && juiceSource.includes("#ffaa33")],
   ["night mask cuts camp and headlamp holes then restores source-over", source.includes("juice.drawNightMask(ctx,vw,vh,holes,dark)") && juiceSource.includes("destination-out") && juiceSource.includes("source-over")],
-  ["2.5D actor renderer uses projected shadow and squash response", characterSource.includes("ctx.ellipse(-2,7,15") && characterSource.includes("1+.12*squash") && source.includes("squash:Math.max(anim.squash||0,clamp(hitSquashValues.get(o)||0,0,1))")],
+  ["2.5D actor renderer anchors an independent foot shadow and keeps squash response", characterSource.includes("ctx.ellipse(o.x,o.y+1,15*scale,6*scale") && characterSource.indexOf("ctx.ellipse(o.x,o.y+1") < characterSource.indexOf("ctx.translate(") && characterSource.includes("1+.12*squash") && source.includes("squash:Math.max(anim.squash||0,clamp(hitSquashValues.get(o)||0,0,1))")],
   ["grass dirt and stone use cached low-noise patterns", source.includes("materialPatterns={grass:makePattern") && source.includes("dirt:makePattern") && source.includes("stone:makePattern")],
   ["footstep particles vary by grass dirt and stone surface", source.includes("function stepParticle(p)") && source.includes("road?'#aab5b0':dirt?'#a58b69':'#9aa77c'")],
   ["player headlamp has a blue beam and blue night pool", characterSource.includes("rgba(74,145,255,.28)") && source.includes("rgba(93,166,255,.24)")],
@@ -380,6 +380,34 @@ assert(!source.includes("ellipse(27,8,15,12") && !source.includes("poly([[-59,4]
 assert(source.includes("for(let i=0;i<2000;i++)ground.push") &&
   source.includes("for(let i=0;i<84;i++)") && source.includes("Math.hypot(x-home.x,y-home.y)>220"),
   "static ground decals are reduced and road debris is kept clear of the spawn area");
+const envShadowCalls = [];
+const envShadowCanvas = { beginPath() {}, ellipse(...args) { envShadowCalls.push(args); }, fill() {} };
+envProbe.shadow(envShadowCanvas, 120, 240, 10, 5);
+assert.deepEqual(envShadowCalls[0].slice(0,4), [120,240,10,5],
+  "environment object shadows must be centered on the object's foot anchor");
+assert(environmentSource.includes("shadow(c,x,y,rx,ry){this.ellipse(c,x,y,rx,ry") &&
+  !environmentSource.includes("x+3,y+4"),
+  "environment shadows must not be offset south of the foot anchor");
+
+const characterProbeContext = { window: { LastLightSprites: { draw() { return true; } } } };
+new vm.Script(characterSource).runInNewContext(characterProbeContext);
+const characterDrawEvents = [], characterShadowCalls = [];
+const characterCanvas = {
+  globalAlpha: 1, filter: "none",
+  save() {}, restore() {}, beginPath() {},
+  ellipse(...args) { characterShadowCalls.push(args); characterDrawEvents.push("shadow"); },
+  fill() {}, translate() { characterDrawEvents.push("body-transform"); }, rotate() {}, scale() {}
+};
+characterProbeContext.window.LastLightCharacter.draw(
+  characterCanvas, {x:123,y:456,type:"walker",angle:0}, false, {}
+);
+assert.deepEqual(characterShadowCalls[0].slice(0,4), [123,457,15,6],
+  "actor shadow must remain at the world-space foot anchor while the body bobs");
+assert(characterDrawEvents.indexOf("shadow") < characterDrawEvents.indexOf("body-transform"),
+  "actor shadow must be drawn before bob, tilt and squash transforms");
+assert(source.includes("ctx.ellipse(p.x,p.y+2,26,8") &&
+  !source.includes("ctx.ellipse(p.x,p.y,18,25"),
+  "player indicator must be a flattened ground ellipse rather than an upright body ring");
 
 
 /* P0: execute the same interaction selector used by the HUD and both input routes. */
