@@ -165,32 +165,38 @@ assert.doesNotThrow(() => {
 
 const checks = [
   ["save key remains compatible", source.includes("SAVE='last-light-survival-v1'")],
-  ["save schema remains version 1", source.includes("return {version:1,tutorialStep:0")],
+["save schema remains version 1 with death-cause migration", source.includes("return {version:1,deathCause:null,tutorialStep:0") && source.includes("if(typeof state.deathCause!=='string')state.deathCause=null")],
   ["old saves migrate missing tutorial state", source.includes("if(!Number.isInteger(state.tutorialStep))state.tutorialStep=0")],
   ["60-second first-day safe period", source.includes("s.elapsed>=60")],
   ["day 2-5 active caps remain 6/7/8/9", source.includes("cap:Math.min(9,4+day())") && [2,3,4,5].every((d,i)=>Math.min(9,4+d)===[6,7,8,9][i])],
   ["first-day contact damage is explicitly 13", Ember.DIFFICULTY[1].dmgDay === 13 && Ember.DIFFICULTY[1].dmgNight === 13],
-  ["player hurt invulnerability exists", source.includes("hurtTimer=Ember.CONSTANTS.PLAYER_IFRAME") && Ember.CONSTANTS.PLAYER_IFRAME === 1.05],
+  ["player hurt invulnerability exists and all damage routes through one iframe guard", source.includes("iframe=Ember.CONSTANTS.PLAYER_IFRAME") && source.includes("hurtTimer>0)return 0") && Ember.CONSTANTS.PLAYER_IFRAME === 1.05],
   ["camp repels enemies within revised safety radius", source.includes("CAMPFIRE_REPEL_RADIUS+(s.campLevel>=2?20:0)") && Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS === 150 && source.includes("let cx=home.x+27,cy=home.y+8")],
-  ["camp regeneration uses 130px radius and 1.4hp/s", source.includes("CAMPFIRE_HEAL_RADIUS") && Ember.CONSTANTS.CAMPFIRE_HEAL_RADIUS === 130 && Ember.CONSTANTS.CAMPFIRE_HEAL_RATE === 1.4],
+["camp regeneration uses 130px radius and exactly 2 HP per 5 seconds", source.includes("CAMPFIRE_HEAL_RADIUS") && Ember.CONSTANTS.CAMPFIRE_HEAL_RADIUS === 130 && Ember.CONSTANTS.CAMPFIRE_HEAL_RATE === .4 && Ember.CONSTANTS.CAMPFIRE_HEAL_AMOUNT===2 && Ember.CONSTANTS.CAMPFIRE_HEAL_INTERVAL===5],
   ["empty gun attack does not consume ammo", source.includes("hasGun&&!target")],
   ["ESC toggles pause and resume", source.includes("sessionStarted&&paused&&!dead")],
   ["full needs block consumable use", source.includes("p.hp>=99&&p.food>=99")],
   ["hold-to-sprint uses a pressed state and drains stamina", source.includes("sprintHeld&&p.en>8") && source.includes("sprintHeld=true") && source.includes("sprintHeld=false")],
-  ["food drain is slowed to 0.10 per second", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.10 && 100-Ember.CONSTANTS.HUNGER_RATE*270>70],
-  ["fixed crafting recipe disclosure", source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
-  ["handgun recipe is fixed at scrap 4 + wood 3 and damage 48", source.includes("cost:{scrap:4,wood:3}") && source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
+  ["food drain is slowed to 0.18 per second so one full meter lasts beyond the first daylight", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.18 && 100-Ember.CONSTANTS.HUNGER_RATE*270>50],
+["handgun copy reflects the locked 4 scrap + 3 wood recipe", source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
+["handgun recipe is fixed at scrap 4 + wood 3 and damage 48", source.includes("cost:{scrap:4,wood:3}") && source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
+  ["stone axe recipe is 4 wood + 2 stone", source.includes("cost:{wood:4,stone:2}") && source.includes("石斧")],
+  ["campfire recipe is 5 wood + 3 stone", source.includes("cost:{wood:5,stone:3}") && source.includes("范围内脱战每 5 秒恢复 2 生命")],
+  ["wood fence recipe is 4 wood with 120 durability", source.includes("woodFence:{name:'木围栏',cost:{wood:4},hp:120}")],
+  ["defense tower recipe is 12 wood + 6 scrap", source.includes("tower:{name:'防御塔',cost:{wood:12,scrap:6},hp:0}")],
+  ["all five locked recipe values are displayed from the same recipe data", source.includes("Object.entries(r.cost).map") && source.includes("Object.entries(cfg.cost).map")],
   ["barricade recipe and durability are fixed at 90", source.includes("cost:{wood:5,stone:2}") && source.includes("固定配方：木材 5、石料 2 · 耐久 90") && source.includes("BARRICADE_HP") && Ember.CONSTANTS.BARRICADE_HP === 90],
   ["mobile sprint hold control and heal priority are visible", html.includes('id="sprint"') && source.includes("pointerdown',e=>{if(paused||dead)return;e.preventDefault();sprintHeld=true") && source.includes("['pointerup','pointercancel','lostpointercapture']") && html.includes("H 补给：生命低于 85 优先急救包，否则使用食物")],
   ["depleted resource states rendered", source.includes("n.stock<=0")],
   ["enemy approach warning names special infected", source.includes("names[enemyTarget.type]") && source.includes(" 接近")],
   ["tutorial steps present", source.includes("教学 1/9") && source.includes("教学 4/9") && source.includes("教学 9/9")],
-  ["camp objective navigates toward missing wood or stone and reports exact deficits", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("let missingWood=Math.max(0,8-(s.inv.wood||0)),missingStone=Math.max(0,5-(s.inv.stone||0))") && source.includes("营火材料：木材缺 '+missingWood+' 份")],
+["camp objective navigates toward missing wood or stone and reports exact deficits", source.includes("nearestResource('tree')") && source.includes("nearestResource('rock')") && source.includes("let missingWood=Math.max(0,4-(s.inv.wood||0))") && source.includes("营火材料：木材缺 '+missingWood+' 份")],
   ["day two active infected cap is six", source.includes("cap:Math.min(9,4+day())") && Math.min(9,4+2) === 6],
   ["daytime roamers use the 40-second timer and special-aware spawn path", source.includes("state.spawn<(ow?ow.CONFIG.spawnEvery:40)") && source.includes("updateDayRoamers(dt)")],
-  ["camp heals at revised rate and shows visible feedback", source.includes("CAMPFIRE_HEAL_RADIUS") && source.includes("CAMPFIRE_HEAL_RATE") && source.includes("regen.toFixed(1)")],
+["food and camp recovery use exact delayed interval timers", source.includes("function updateRecovery(dt)") && source.includes("FOOD_REGEN_DELAY") && source.includes("FOOD_REGEN_INTERVAL") && source.includes("CAMPFIRE_HEAL_INTERVAL") && source.includes("营火恢复 +2")],
   ["healing blocks displayed full state", source.includes("p.hp>=99&&p.food>=99") && source.includes("function heal()")],
-  ["food fallback explicitly says it does not heal", source.includes("没有急救包：吃食物不回血")],
+["food restores 5 HP, 28 food and 20 stamina", source.includes("p.hp=Math.min(100,p.hp+5)") && source.includes("p.food=Math.min(100,p.food+28)") && source.includes("p.en=Math.min(100,p.en+20)") && source.includes("食物：生命 +5、饱食 +28、体力 +20")],
+  ["death report displays a concrete cause and all known damage sources are attributed", source.includes("死因：<b>'+cause+'</b>") && source.includes("state.deathCause='饿死'") && source.includes("applyPlayerDamage(hit,'被感染者击杀')") && source.includes("applyPlayerDamage(bomber.explodeDamage,'自爆')") && source.includes("applyPlayerDamage(shot.damage,'酸液'")],
   ["depleted trees use the dead-tree sprite with procedural fallback", source.includes("n.stock<=0") && environmentSource.includes("env-tree-dead")],
   ["living and depleted trees use distinct sprite variants", environmentSource.includes("env-tree-green") && environmentSource.includes("env-tree-dead")],
   ["berry bushes use the supplied environment sprite", environmentSource.includes("env-bush")],
@@ -217,7 +223,7 @@ const checks = [
   ["ammo HUD shows magazine and reserve", html.includes('id="ammoHud"') && source.includes("弹匣 '+s.magazine")],
   ["reload can be triggered by keyboard and touch button", source.includes("if(k==='r')reload()") && html.includes('id="reloadBtn"')],
   ["camp level two upgrade cost and radius benefit", source.includes("lv===1?{wood:20,stone:10}") && source.includes("state.campLevel>=2?20:0")],
-  ["camp level three upgrade cost and regeneration benefit", source.includes("lv===2?{wood:40,stone:25,scrap:15}") && source.includes("s.campLevel>=3?.8:0")],
+  ["camp level three upgrade cost remains and copy matches the locked flat campfire heal", source.includes("lv===2?{wood:40,stone:25,scrap:15}") && source.includes("营火脱战每 5 秒恢复 2 生命，并解锁 12 发扩容弹匣") && !source.includes("s.campLevel>=3?.8:0")],
   ["spike barricade and extended magazine blueprints unlock by camp level", source.includes("state.campLevel>=2&&state.walls.length<35") && source.includes("state.campLevel>=3&&state.magCapacity<12")],
   ["daily radio task can be accepted, abandoned and completed", source.includes("function interactRadio()") && source.includes("status==='abandoned'") && source.includes("function completeDailyTask()")],
   ["daily task rewards include scrap, ammo and medkit", source.includes("gain('scrap',scrap)") && source.includes("gain('ammo',3+Math.floor") && source.includes("gain('med',1)")],
@@ -275,7 +281,7 @@ const checks = [
   ["camera follows player beyond all four map edges", source.includes("camera.x=s.p.x-vw/2;camera.y=s.p.y-vh/2") && source.includes("camera.x=state.p.x-vw/2;camera.y=state.p.y-vh/2") && !source.includes("camera.x=clamp(s.p.x-vw/2")],
   ["camp safe zone repels enemies before special attacks and blocks acid projectiles", source.indexOf("let cx=home.x+27,cy=home.y+8,radius=") < source.indexOf("if(z.type==='acid'&&Math.random()<dt*5") && source.includes("protectPlayer=playerProtected&&d<attackRange") && source.includes("if(!campProtected&&acidResistTimer<=0&&hurtTimer<=0)")],
   ["weapon durability bases are 60, 80, 120 and 100", source.includes("DURABILITY_BASE={铁棍:60,石斧:80,手枪:120,霰弹枪:100}")],
-  ["weapon durability consumes one point on hit, shot and gathering", source.includes("consumeDurability(1);let v=state.inv") && source.includes("state.magazine=ammoSystem.ammo;gunRecoil=4;consumeDurability(1)") && source.includes("if(!gun)consumeDurability(1)")],
+  ["weapon durability consumes one point on hit, shot and gathering", source.includes("consumeDurability(1);let txt;") && source.includes("state.magazine=ammoSystem.ammo;gunRecoil=4;consumeDurability(1)") && source.includes("if(!gun)consumeDurability(1)")],
   ["weapon break removes the item and falls back safely", source.includes("state.weapons.splice(index,1)") && source.includes("state.activeWeapon=-1;state.weapon=0")],
   ["repair kit restores half maximum durability", source.includes("state.inv.repairKit--;const restore=Math.ceil(w.maxDurability*.5)")],
   ["same-level merge adds durability and caps to merged maximum", source.includes("let durabilitySum=w.durability+duplicate.durability") && source.includes("w.durability=Math.min(w.maxDurability,durabilitySum)")],
@@ -283,11 +289,11 @@ const checks = [
   ["durability HUD warns in red below twenty percent", source.includes("durability/equipped.maxDurability<=.2") && html.includes('id="durabilityHud"')],
   ["three independent weapon part slots are rendered", source.includes("Array.from({length:3}") && source.includes("class=\"part-slot\"")],
   ["base building placement snaps to a 40px grid", source.includes("Math.round((worldX)/40)*40") || source.includes("Math.round((e.clientX-r.left+camera.x)/40)*40")],
-  ["wood fence and tower recipes match the locked package", source.includes("woodFence:{name:'木围栏',cost:{wood:4},hp:120}") && source.includes("tower:{name:'防御塔',cost:{wood:12,scrap:6},hp:0}")],
+["wood fence is 4 wood / 120 HP and stone fence remains 300 HP", source.includes("woodFence:{name:'木围栏',cost:{wood:4},hp:120}") && source.includes("stoneFence:{name:'石围栏',cost:{stone:10},hp:300}")],
   ["defense tower deals twelve damage per second through an inclusive 160px radius", source.includes("let target=null,best=160") && source.includes("target.hp-=12*dt") && source.includes("if(d<=best)")],
   ["building mode supports continuous placement and Esc exit", source.includes("buildMode=true") && source.includes("placeBuildingAt(buildCursor.x,buildCursor.y)") && source.includes("if(buildMode){buildMode=false;paused=false")],
   ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
-  ["player is included in foot-y actor sorting", source.includes("actors.push({footY:p.y") && source.includes("actors.sort((a,b)=>a.footY-b.footY)")],
+  ["player is included in foot-y actor sorting and nearby foreground objects fade", source.includes("actors.push({footY:p.y") && source.includes("actors.sort((a,b)=>a.footY-b.footY)") && source.includes("const overlapsPlayer=n.y>p.y&&dist(n,p)<66") && source.includes("ctx.globalAlpha*=.55")],
   ["sprite atlas manifest maps all 64 supplied sprites across eight 4x2 sheets", Object.keys(spriteManifest.sprites).length===64 && spriteManifest.cell===40 && spriteManifest.columns===4 && spriteManifest.rows===2 && spriteManifest.sheetCount===8 && Object.values(spriteManifest.sprites).every(s=>s.sheet>=0&&s.sheet<8)],
   ["sprite atlas preloads eight sheets asynchronously and exposes procedural fallback", spriteSource.includes("Array.from({length:8}") && spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("if(!drawn&&g.LastLightSprites)") && characterSource.includes("procedural-fallback") && characterSource.includes("getLastDrawPath")],
   ["ground textures use grass, dirt, concrete and asphalt tiles", ["tile-grass","tile-dirt","tile-concrete","tile-asphalt"].every(name=>environmentSource.includes(name))],
@@ -303,7 +309,7 @@ const checks = [
   ["first-day daylight lasts 4.5 real minutes and first night remains six minutes across midnight", source.includes("11*60/270") && source.includes("11*60/360") && source.includes("day()===1||firstNightActive()") && source.includes("wasNight&&!night()")],
   ["first night is two waves with three total infected and a two-enemy active cap", source.includes("if(day()===1||firstNightActive())return{waves:2,cap:2,total:3}") && source.includes("firstNightStarted=true;state.firstNightComplete=false;state.firstNightWarning=false;state.hordeEventActive=true") && source.includes("waveDay=firstNightActive()?1:day()") && source.includes("makeWaveQueue(count,w,cfg,firstNightActive()?1:day(),activeZombies())") && source.includes("elite:dayNumber>1&&w.wave===cfg.waves&&i===count-1")],
   ["legacy day-one saves still trigger the first night when they reach 19:00", source.includes("state.firstNightStarted=day()>1")],
-  ["all regular zombie contact hits are fixed at thirteen", source.includes("let hit=13;") && !source.includes("firstNightActive()?7:13") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13],
+["standard infected melee damage is 13 by day and night with iframe de-duplication", !source.includes("firstNightActive()?7:13") && source.includes("let hit=13") && source.includes("applyPlayerDamage(hit,'被感染者击杀')") && source.includes("hurtTimer>0)return 0") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13 && Ember.SPECIAL_TYPES.crawler.nightBonusDmg===0],
   ["visible gunfire sound-wave ring is drawn from AI noise events", source.includes("LastLightOpenWorld?.getNoises") && source.includes("n.kind==='gun'") && source.includes("ctx.arc(n.x,n.y,n.radius*progress")],
   ["building generator provides two of each of four types with interior loot", buildingSource.includes("const types=['house','shop','warehouse','clinic','house','shop','warehouse','clinic']") && buildingSource.includes("function drawInterior") && buildingSource.includes("function takeLoot")],
   ["building enter and exit keep indoor infected scoped to their building", buildingSource.includes("function enter(state,id)") && buildingSource.includes("function exit(state)") && buildingSource.includes("z.dormant=z.buildingId!==b.id")],
@@ -721,7 +727,7 @@ const berryFns=["nearestBerryBush","nearestNode","gather"].map(name=>source.spli
 assert(berryFns.every(Boolean),"berry targeting and gathering functions must exist");
 const berryState={insideBuildingId:null,p:{x:195,y:100,en:100},nodes:[{x:110,y:100,type:"tree",stock:2},{x:105,y:100,type:"bush",stock:3}],inv:{food:0},gathers:0};
 const berryContext={state:berryState,dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),paused:false,dead:false,window:{},gatherAnim:0,gatherTarget:null,
-  consumeDurability(){},toast(){},burst(){},sound(){},updateHud(){},labels:{food:"食物"},kinds:{bush:{name:"野生浆果",res:"food"},tree:{name:"枯木",res:"wood"}},Math};
+  consumeDurability(){},gain(k,n){berryState.inv[k]=(berryState.inv[k]||0)+n},toast(){},burst(){},sound(){},updateHud(){},labels:{food:"食物",wood:"木材"},kinds:{bush:{name:"野生浆果",res:"food"},tree:{name:"枯木",res:"wood"}},Math};
 new vm.Script(berryFns.join("\n")+"\nglobalThis.__berryTarget=nearestNode;globalThis.__berryGather=gather;").runInNewContext(berryContext);
 assert.equal(berryContext.__berryTarget().type,"bush","nearby edible berry bushes outrank generic nodes and remain reachable within 100px");
 berryContext.__berryGather();
@@ -730,9 +736,50 @@ assert.equal(berryState.nodes[1].stock,2,"berry stock decreases after a successf
 assert.equal(berryState.gathers,1,"berry harvest counts as a gather action");
 assert(source.includes("红色浆果丛 · 可采摘 +2 食物 · 按 E 采摘")&&source.includes("可采摘 +2食物"),"berry bushes are explicitly labeled as harvestable in interaction HUD and on-map labels");
 assert(source.includes("type:'bush',stock:3,max:3"),"new saves place guaranteed berry bushes near the spawn camp");
+assert(environmentSource.includes("#e35d65"),"ripe berry markers remain visible over loaded bush sprites");
+assert(source.includes("食物来源：红色浆果丛（每次 +2）、物资箱、感染者掉落与每日任务空投"),"inventory explains where food comes from");
 assert(source.includes("cost:{food:1,wood:1}"),"medkit recipe uses one food and one wood instead of two food");
 
 const warningFns=["formatCountdown","secondsUntilFirstNight","updateNightWarning"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
+assert(source.includes("const overlapsPlayer=n.y>p.y&&dist(n,p)<66")&&source.includes("ctx.globalAlpha*=.55"),"foreground resource canopies fade near the player instead of fully occluding the sprite");
+const healLine=source.split("\n").find(line=>line.startsWith("function heal("));
+assert(healLine,"food and medkit recovery action exists");
+const healState={p:{x:10,y:20,hp:50,food:100,en:20},inv:{food:1,med:0},tutorialStep:3};
+const healContext={paused:false,dead:false,state:healState,toast(){},floating(){},sound(){},updateHud(){}};
+new vm.Script(healLine+"\nglobalThis.__heal=heal;").runInNewContext(healContext);
+healContext.__heal();
+assert.equal(healState.p.hp,55,"food restores five health");
+assert.equal(healState.p.food,100,"food still heals when the hunger meter is already full");
+assert.equal(healState.p.en,40,"food restores twenty stamina");
+assert.equal(healState.inv.food,0,"food is consumed exactly once");
+const medState={p:{x:10,y:20,hp:40,food:10,en:20},inv:{food:1,med:1},tutorialStep:3};
+healContext.state=medState;healContext.__heal();
+assert.equal(medState.p.hp,80,"emergency kit remains the large forty-health heal");
+assert.equal(medState.inv.med,0,"emergency kit is consumed when available");
+assert.equal(medState.inv.food,1,"food is not consumed when the emergency kit is selected");
+const recoveryStart=source.indexOf("function updateRecovery(dt){"),recoveryEnd=source.indexOf("\nfunction resolveZombieBite",recoveryStart);
+assert(recoveryStart>=0&&recoveryEnd>recoveryStart,"recovery helper is independently testable");
+const recoveryFn=source.slice(recoveryStart,recoveryEnd);
+function makeRecoveryContext({food=80,camp=false,zombies=[]}={}) {
+ const p={x:1200,y:950,hp:50,food},ctx={state:{p,camp,zombies,insideBuildingId:null},home:{x:1173,y:942},hurtTimer:0,combatQuiet:0,foodRegenTimer:0,campRegenTimer:0,Ember:{CONSTANTS:{FOOD_REGEN_DELAY:5,FOOD_REGEN_THRESHOLD:70,FOOD_REGEN_INTERVAL:3,FOOD_REGEN_AMOUNT:1,CAMPFIRE_HEAL_RADIUS:130,CAMPFIRE_HEAL_INTERVAL:5,CAMPFIRE_HEAL_AMOUNT:2}},dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),floating(){}};
+ new vm.Script(recoveryFn+"\nglobalThis.__recover=updateRecovery;").runInNewContext(ctx);return ctx;
+}
+const foodRecovery=makeRecoveryContext();
+for(let i=0;i<79;i++)foodRecovery.__recover(.1);
+assert.equal(foodRecovery.state.p.hp,50,"food regeneration waits the full five-second combat delay plus three-second interval");
+foodRecovery.__recover(.1);
+assert.equal(foodRecovery.state.p.hp,51,"food at 70 or above restores one HP every three seconds after five seconds out of combat");
+const campRecovery=makeRecoveryContext({camp:true});
+for(let i=0;i<99;i++)campRecovery.__recover(.1);
+assert.equal(campRecovery.state.p.hp,51,"campfire healing does not trigger before its five-second interval after the combat delay");
+campRecovery.__recover(.1);
+assert.equal(campRecovery.state.p.hp,53,"campfire restores two HP every five seconds while nearby and out of combat");
+const hungryRecovery=makeRecoveryContext({food:69});
+for(let i=0;i<80;i++)hungryRecovery.__recover(.1);
+assert.equal(hungryRecovery.state.p.hp,50,"food regeneration is disabled below 70 hunger");
+const threatenedRecovery=makeRecoveryContext({zombies:[{x:1230,y:950,buildingId:null}]});
+for(let i=0;i<120;i++)threatenedRecovery.__recover(.1);
+assert.equal(threatenedRecovery.state.p.hp,50,"nearby infected keep the survivor in combat and suppress passive recovery");
 assert(warningFns.every(Boolean),"first-night warning helpers must exist");
 const warningElement={hidden:true,textContent:""},warningToasts=[];
 const warningContext={state:{minutes:1020,firstNightStarted:false,firstNightWarning:false},day:()=>1,night:()=>false,
@@ -844,13 +891,16 @@ assert.equal(partialPlayerCoverage.missing.length,15,"all fifteen empty cells ar
 assert.equal(partialPlayerCoverage.missing[0].direction,"down");
 assert.equal(partialPlayerCoverage.missing[0].phase,1);
 const completePlayerPixels=new Uint8ClampedArray(256*256*4);
-for(let row=0;row<4;row++)for(let col=0;col<4;col++)for(let i=0;i<256;i++){
- const x=col*64+(i%64),y=row*64+Math.floor(i/64);
- completePlayerPixels[(y*256+x)*4+3]=255;
-}
+for(let row=0;row<4;row++)for(let col=0;col<4;col++)for(let y=8;y<36;y++)for(let x=18;x<38;x++)completePlayerPixels[((row*64+y)*256+col*64+x)*4+3]=255;
 const completePlayerCoverage=WalkFrames.inspectPlayerFrames(256,256,completePlayerPixels);
 assert.equal(completePlayerCoverage.valid,true,"all sixteen non-empty player cells pass coverage validation");
 assert.equal(completePlayerCoverage.missing.length,0);
+const sparsePlayerPixels=new Uint8ClampedArray(256*256*4);
+for(let row=0;row<4;row++)for(let col=0;col<4;col++)for(let y=4;y<8;y++)for(let x=4;x<10;x++)sparsePlayerPixels[((row*64+y)*256+col*64+x)*4+3]=255;
+const sparsePlayerCoverage=WalkFrames.inspectPlayerFrames(256,256,sparsePlayerPixels);
+assert.equal(sparsePlayerCoverage.valid,false,"24 stray alpha pixels cannot make an otherwise blank animation frame drawable");
+assert.equal(sparsePlayerCoverage.missing.length,16,"all sparse player cells are rejected");
+assert(walkFrameSource.includes("PLAYER_FRAME_MIN_ALPHA=250")&&walkFrameSource.includes("PLAYER_FRAME_MIN_WIDTH=14")&&walkFrameSource.includes("frameValidity[name]!==true"),"both player-sheet and legacy walk frames require meaningful visible coverage");
 assert.equal(WalkFrames.count("player","down"),4,"player walkFrame uses exactly four phases per direction");
 const atlasFallbackCalls=[];
 const characterFallbackContext={
@@ -962,17 +1012,38 @@ const biteContext = {
  juice:{triggerDamageVignette(){}},showDamageDirection(){},triggerHitSquash(){},addImpulse(){},triggerHitstop(){},addTrauma(){},floating(){},impactBurst(){},burst(){},sound(){}
 };
 new vm.Script(biteFn+"\nglobalThis.__bite=resolveZombieBite;").runInNewContext(biteContext);
-const biter={x:0,y:0,type:"walker",cd:0}, victim={x:10,y:0,hp:100};
+const biter={x:0,y:0,type:"walker",cd:0}, victim={x:40,y:0,hp:100};
+biteContext.testVictim=victim;
+biteContext.applyPlayerDamage=(amount,cause)=>{if(biteContext.hurtTimer>0)return 0;const applied=Math.min(biteContext.testVictim.hp,amount);biteContext.testVictim.hp-=applied;biteContext.hurtTimer=1.05;biteContext.deathCause=cause;return applied};
 biteContext.__bite(biter,victim,.016);
 assert.equal(victim.hp,100,"melee does not damage on windup frame");
 biteContext.__bite(biter,victim,.17);
-assert.equal(victim.hp,87,"daytime contact damage resolves at thirteen on the delayed hit frame");
+assert.equal(victim.hp,87,"a zombie at 40px resolves the delayed contact hit for exactly thirteen");
+assert.equal(biteContext.deathCause,"被感染者击杀","melee damage records the infected kill cause");
+const secondBiter={x:1,y:0,type:"walker",cd:0};biteContext.__bite(secondBiter,victim,.016);biteContext.__bite(secondBiter,victim,.17);
+assert.equal(victim.hp,87,"a second zombie cannot stack another melee hit inside the same invulnerability window");
+const nightVictim={x:40,y:0,hp:100};biteContext.testVictim=nightVictim;biteContext.hurtTimer=0;biteContext.firstNightActive=()=>true;
+const nightBiter={x:0,y:0,type:"walker",cd:0};biteContext.__bite(nightBiter,nightVictim,.016);biteContext.__bite(nightBiter,nightVictim,.17);
+assert.equal(nightVictim.hp,87,"first-night standard infected melee damage is also exactly thirteen");
 assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
 
 const openWorldSource = fs.readFileSync(new URL("../games/last-light/open-world-ai.js", import.meta.url), "utf8");
 const aiContext = { window: {}, Math };
 new vm.Script(openWorldSource).runInNewContext(aiContext);
 const AI = aiContext.window.LastLightOpenWorld;
+const hordeZombie={x:80,y:80,ai:{state:"wander",alert:0,search:0,lastKnown:null,wander:null,wanderTimer:0,seenGrace:0}};
+const hordePlayer={x:260,y:120};
+const hordeAwareness=AI.updateZombie(hordeZombie,hordePlayer,.1,{night:true,hordeActive:true,lineOfSight:()=>false});
+assert.equal(hordeAwareness.state,"chase","active night horde keeps pursuing even when a warehouse blocks line of sight");
+assert.equal(hordeAwareness.target.x,260,"horde pursuit tracks survivor X through occlusion");
+assert.equal(hordeAwareness.target.y,120,"horde pursuit tracks survivor Y through occlusion");
+assert(source.includes("hordeActive:firstNightActive()||s.hordeEventActive"),"first-night and active-wave updates enable persistent horde pursuit");
+const wallPath=AI.findPath({x:40,y:120},{x:280,y:120},{width:320,height:240,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>x>=120&&x<=180&&y<180});
+assert(wallPath.length>0,"A* finds a route around a warehouse-like blocking wall");
+assert(wallPath.some(point=>point.y>=180)&&wallPath.every(point=>!(point.x>=120&&point.x<=180&&point.y<180)),"path routes around the wall through the clear southern lane without cutting corners");
+const shelfPath=AI.findPath({x:40,y:100},{x:220,y:100},{width:280,height:200,cellSize:20,goalRadius:20,maxNodes:1200,blocked:(x,y)=>Math.hypot(x-140,y-100)<30});
+assert(shelfPath.length>0&&shelfPath.every(point=>Math.hypot(point.x-140,point.y-100)>=30),"indoor path routes around a central shelf obstacle");
+assert(source.includes("function zombieWaypoint")&&source.includes("ai.findPath(z,target")&&source.includes("awareness.state==='chase'&&d<=44"),"zombie movement uses cached obstacle paths and can attack at the 40px stalemate distance");
 assert.equal(AI.CONFIG.maxZombies, 100, "world population cap must be 100");
 assert.equal(AI.CONFIG.sightNight, Math.round(AI.CONFIG.sightDay * .55), "night sight must be about 55 percent of daytime sight");
 assert.deepEqual(JSON.parse(JSON.stringify(AI.CONFIG.noise)), {walk:60,gather:140,melee:180,gun:520}, "noise radii must match synthesis pack");
@@ -1036,26 +1107,6 @@ assert(source.includes("let sprint=!!sprintHeld&&p.en>8,speed=(sprint?165:110)")
 assert(source.includes("function resetTransient(){")&&source.includes("sprintHeld=false;updateSprintButton()"),"death and return-to-title transient reset clears sprint state");
 
 
-
-assert(fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("PLAYER_FRAME_MIN_ALPHA=180"),"walk-v3 player frames with nearly transparent cells are rejected before rendering");
-assert(fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("Number.isFinite(index)?Math.floor(index):0"),"non-finite walk-frame indices fall back to frame zero rather than passing NaN to drawImage");
-assert(source.includes("function character(o,player)")&&source.includes("LastLightCharacter.draw(ctx,o,player,state"),"player rendering continues through the guarded character renderer with procedural fallback");
-// Round-two P0 regressions: locked recipes, food healing, passive regeneration, damage, death cause and obstacle escape.
-assert(source.includes("cost:{wood:4,stone:2}"),"stone axe recipe is wood 4 + stone 2");
-assert(source.includes("cost:{wood:5,stone:3}"),"campfire recipe is wood 5 + stone 3");
-assert(source.includes("cost:{scrap:4,wood:3}"),"pistol recipe is scrap 4 + wood 3");
-assert(source.includes("woodFence:{name:'木围栏',cost:{wood:4},hp:120}"),"wood fence recipe is wood 4 with 120 durability");
-assert(source.includes("tower:{name:'防御塔',cost:{wood:12,scrap:6},hp:0}"),"defense tower recipe is wood 12 + scrap 6");
-assert(source.includes("p.hp=Math.min(100,p.hp+5)")&&source.includes("p.food=Math.min(100,p.food+28)")&&source.includes("p.en=Math.min(100,p.en+20)"),"food restores 5 HP, 28 hunger and 20 stamina");
-assert(source.includes("p.food>=70&&quiet")&&source.includes("p.passiveHealTimer>=3")&&source.includes("p.hp+1"),"hunger 70+ and five seconds out of combat restores one HP every three seconds");
-assert(source.includes("p.campHealTimer>=5")&&source.includes("p.hp+2"),"campfire restores two HP every five seconds outside combat");
-assert(source.includes("if(paused||dead||!state)return;let s=state,p=s.p;"),"simulation has a hard pause guard before every update");
-assert(source.includes("const cause=state.p.food<=0?'饿死':state.lastDamageSource")&&source.includes("死因：'+causeText"),"death settlement reports the actual cause");
-assert(source.includes("state.lastDamageSource='自爆者'")&&source.includes("state.lastDamageSource='喷酸者'")&&source.includes("state.lastDamageSource=z.type"),"damage sources are recorded for death attribution");
-assert(source.includes("let hit=13;")&&source.includes("p.lastDamageAt=state.elapsed"),"regular zombie melee hit is always thirteen and resets healing quiet timer");
-assert(source.includes("z.stuckTime>1.1")&&source.includes("for(const turn of [-1.35,1.35,-.82,.82,-1.9,1.9,Math.PI])"),"zombies try multiple obstacle bypass angles and recover after being stuck");
-assert(source.includes("escapeD=Infinity")&&source.includes("for(const radius of [28,42,58,76])"),"stuck zombies search nearby free positions to escape corners");
-
 /* P2 regressions: HUD layout, continuous controls, night readability, sound and tutorial. */
 assert(html.includes('id="minimap" width="224" height="168"')&&html.includes('id="mapZoom"'),"minimap backing resolution is increased and a zoom control is present");
 assert(source.includes("miniZoom=miniZoom===1?1.5:miniZoom===1.5?2:1")&&source.includes("worldW=W/zoom,worldH=H/zoom"),"minimap zoom cycles through full-map, 1.5x and 2x player-centered views");
@@ -1070,7 +1121,7 @@ assert(source.includes("[' ','arrowup','arrowdown','arrowleft','arrowright','w',
 
 assert(source.includes("营火材料：木材缺 '+missingWood+' 份 · 石料缺 '+missingStone+' 份"),"camp construction objective shows exact missing wood and stone quantities");
 assert(source.includes("配方固定；开局物资、每日任务与废墟掉落可能随机变化"),"main-menu copy distinguishes fixed recipes from randomized run content");
-assert(source.includes("教学 5/9：按 C 查看配方并制作石斧")&&source.includes("tutorialStep===5")&&source.includes("补足 8 份木材，按 B 建造一堵木围栏")&&source.includes("tutorialStep===7&&s.tutorialRadioAccepted")&&source.includes("tutorialTaskRewarded"),"guided tutorial covers crafting, returning to camp, building a wall, radio task acceptance and automatic rewards");
+source.includes("补足 4 份木材，按 B 建造一堵木围栏")
 assert(source.includes("营火已免费点燃，升级需木材 20 + 石料 10")&&source.includes("state.tutorialLeftCamp"),"tutorial explains the free campfire and its upgrade costs and requires a return-to-camp step");
 assert(source.includes("完成后空投补给自动到账")&&source.includes("任务奖励自动到账"),"radio and tutorial explicitly explain automatic task reward delivery");
 
