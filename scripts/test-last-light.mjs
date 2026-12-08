@@ -82,6 +82,47 @@ juice.drawWithFlash(flashCanvas, c=>{flashFilterSeen=c.filter;}, 100);
 assert.equal(flashFilterSeen,"brightness(0) invert(1)","JuiceFX flash filter stays active for the entire draw callback, including procedural fallback");
 assert.equal(flashCanvas.filter,"none","JuiceFX restores the caller's canvas filter after flashing");
 
+juice.vignetteTimer=.2;
+const gradientsBeforeCache=radialGradientCalls;
+const renderCachedFx=()=>{
+  juice.drawNightMask(flashCanvas,640,480,[{x:320,y:240,r:145}],.85);
+  juice.drawLightBeam(flashCanvas,320,240,145,1);
+  juice.drawCampfireLight(flashCanvas,320,240,.4);
+  juice.drawVignette(flashCanvas,640,480);
+  juice.drawScreenVignette(flashCanvas,640,480);
+};
+renderCachedFx();
+const gradientsAfterWarmup=radialGradientCalls;
+assert(gradientsAfterWarmup>gradientsBeforeCache,"radial light textures are generated on first use");
+renderCachedFx();
+assert.equal(radialGradientCalls,gradientsAfterWarmup,"repeated frame rendering reuses cached radial textures without new gradients");
+
+const envImage = class { set src(value) { this._src=value;this.complete=true;this.naturalWidth=128;this.onload?.(); } };
+const envContext={window:{},Image:envImage,document:{createElement(){return {width:0,height:0,getContext(){return {drawImage(){}}}}}}};
+new vm.Script(environmentSource).runInNewContext(envContext);
+const groundRenderer=envContext.window.LastLightEnvironment;
+let patternBuildCalls=0;
+const patternContext={createPattern(){patternBuildCalls++;return {}},save(){},restore(){},beginPath(){},rect(){},clip(){},fillRect(){}};
+groundRenderer.ground(patternContext,{x:0,y:0},640,480);
+groundRenderer.ground(patternContext,{x:0,y:0},640,480);
+assert.equal(patternBuildCalls,4,"ground renderer builds one repeating canvas pattern per material, not per tile or frame");
+assert.equal(groundRenderer.getGroundRenderStats().patternBuilds,4,"ground pattern cache reports four unique material patterns");
+
+let resolveAtlasReady;
+const atlasReady=new Promise(resolve=>{resolveAtlasReady=resolve});
+const atlasEvents=[];
+const atlasContext={
+  window:{dispatchEvent(event){atlasEvents.push(event.type);resolveAtlasReady();}},
+  Image:class{set src(value){this._src=value;this.complete=true;this.naturalWidth=128;Promise.resolve().then(()=>this.onload?.());}},
+  fetch:async()=>({ok:true,json:async()=>spriteManifest}),
+  Event:class{constructor(type){this.type=type;}}
+};
+new vm.Script(spriteSource).runInNewContext(atlasContext);
+await atlasReady;
+assert.equal(atlasEvents.length,1,"sprite atlas emits one ready event after all sheets settle");
+assert.equal(atlasContext.window.LastLightSprites.ready(),true,"sprite atlas is ready only after all eight sheets load");
+assert.equal(atlasContext.window.LastLightSprites.loadState().settled,8,"all eight sprite sheets settle before the one ready event");
+
 const ammoProbe = new Ember.AmmoSystem();
 const sevenShotsFire = Array.from({ length: 7 }, () => ammoProbe.fire()).every(Boolean);
 const eighthShotBlocked = !ammoProbe.fire();
