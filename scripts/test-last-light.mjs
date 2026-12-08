@@ -226,9 +226,9 @@ const checks = [
   ["defense tower deals twelve damage per second through an inclusive 160px radius", source.includes("let target=null,best=160") && source.includes("target.hp-=12*dt") && source.includes("if(d<=best)")],
   ["building mode supports continuous placement and Esc exit", source.includes("buildMode=true") && source.includes("placeBuildingAt(buildCursor.x,buildCursor.y)") && source.includes("if(buildMode){buildMode=false;paused=false")],
   ["new buildings participate in enemy targeting and bomber damage", source.includes("[...s.walls,...(s.buildings||[]).filter(b=>b.type!=='tower')]") && source.includes("bomber.explodeDamageBarricade")],
-  ["player is included in foot-y actor sorting", source.includes("actors.push({y:p.y") && source.includes("actors.sort((a,b)=>a.y-b.y)")],
+  ["player is included in foot-y actor sorting", source.includes("actors.push({footY:p.y") && source.includes("actors.sort((a,b)=>a.footY-b.footY)")],
   ["sprite atlas manifest maps all 64 supplied sprites across eight 4x2 sheets", Object.keys(spriteManifest.sprites).length===64 && spriteManifest.cell===40 && spriteManifest.columns===4 && spriteManifest.rows===2 && spriteManifest.sheetCount===8 && Object.values(spriteManifest.sprites).every(s=>s.sheet>=0&&s.sheet<8)],
-  ["sprite atlas preloads eight sheets asynchronously and exposes procedural fallback", spriteSource.includes("Array.from({length:8}") && spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("g.LastLightSprites)drawn=g.LastLightSprites.draw")],
+  ["sprite atlas preloads eight sheets asynchronously and exposes procedural fallback", spriteSource.includes("Array.from({length:8}") && spriteSource.includes("img.onerror") && spriteSource.includes("g.LastLightSprites") && characterSource.includes("if(!drawn&&g.LastLightSprites)") && characterSource.includes("procedural-fallback") && characterSource.includes("getLastDrawPath")],
   ["ground textures use grass, dirt, concrete and asphalt tiles", ["tile-grass","tile-dirt","tile-concrete","tile-asphalt"].every(name=>environmentSource.includes(name))],
   ["inventory and crafting panels render sprite icons", source.includes("function itemIcon(name,size=22)") && source.includes("renderItemIcons($('resources'))") && source.includes("item-part-barrel")],
   ["barrels, car wrecks and workbench use their supplied sprites", ["env-barrel","env-car-wreck","env-workbench"].every(name=>environmentSource.includes(name)) && source.includes("LastLightEnvironment.prop(ctx,prop)")],
@@ -418,6 +418,26 @@ assert.deepEqual(characterShadowCalls[0].slice(0,4), [123,457,15,6],
   "actor shadow must remain at the world-space foot anchor while the body bobs");
 assert(characterDrawEvents.indexOf("shadow") < characterDrawEvents.indexOf("body-transform"),
   "actor shadow must be drawn before bob, tilt and squash transforms");
+assert.equal(characterProbeContext.window.LastLightCharacter.getLastDrawPath(),"sprite-atlas",
+  "renderer exposes when the player or infected sprite atlas is the active draw path");
+const fallbackProbeContext={window:{}};
+new vm.Script(characterSource).runInNewContext(fallbackProbeContext);
+let fallbackFills=0;
+const fallbackCanvas={globalAlpha:1,save(){},restore(){},beginPath(){},ellipse(){},fill(){fallbackFills++},translate(){},rotate(){},scale(){},moveTo(){},lineTo(){},stroke(){},arc(){},fillRect(){},fillText(){}};
+fallbackProbeContext.window.LastLightCharacter.draw(fallbackCanvas,{x:100,y:120,type:"walker",angle:0},false,{});
+assert.equal(fallbackProbeContext.window.LastLightCharacter.getLastDrawPath(),"procedural-fallback",
+  "missing sprite assets resolve to the procedural character fallback instead of a blank draw");
+assert(fallbackFills>0,"procedural fallback emits visible body primitives when sprite loaders are unavailable");
+const freshLine=source.split("\n").find(line=>line.startsWith("function fresh("));
+assert(freshLine&&freshLine.includes("p:{x:home.x,y:home.y+120"),
+  "new-game spawn is moved below the camp pad texture");
+const spawnProbeContext={W:2400,H:1900,home:{x:1200,y:950},seeded:()=>()=>.5};
+new vm.Script(freshLine+"\nglobalThis.__fresh=fresh;").runInNewContext(spawnProbeContext);
+const freshState=spawnProbeContext.__fresh();
+assert.equal(freshState.p.y,spawnProbeContext.home.y+120,"new game starts south of the camp pad");
+assert(freshState.p.y-56>spawnProbeContext.home.y+54,"the full player sprite clears the camp pad's bottom edge");
+assert(source.includes("actors.push({footY:n.y")&&source.includes("actors.push({footY:b.y")&&source.includes("actors.push({footY:prop.y")&&source.includes("actors.push({footY:c.y")&&source.includes("actors.push({footY:z.y")&&source.includes("actors.push({footY:p.y")&&source.includes("actors.sort((a,b)=>a.footY-b.footY)"),
+  "resources, barriers, structures, props, corpses, infected and player sort by their ground-foot anchors");
 assert(source.includes("ctx.ellipse(p.x,p.y+2,26,8") &&
   !source.includes("ctx.ellipse(p.x,p.y,18,25"),
   "player indicator must be a flattened ground ellipse rather than an upright body ring");
