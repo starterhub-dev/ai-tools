@@ -170,6 +170,8 @@ const checks = [
   ["60-second first-day safe period", source.includes("s.elapsed>=60")],
   ["day 2-5 active caps remain 6/7/8/9", source.includes("cap:Math.min(9,4+day())") && [2,3,4,5].every((d,i)=>Math.min(9,4+d)===[6,7,8,9][i])],
   ["first-day contact damage is explicitly 13", Ember.DIFFICULTY[1].dmgDay === 13 && Ember.DIFFICULTY[1].dmgNight === 13],
+  ["first-night contact damage is 7 while daytime and later nights remain 13", source.includes("let hit=firstNightActive()?7:13;") && Ember.DIFFICULTY[1].dmgDay===13 && Ember.DIFFICULTY[1].dmgNight===13 && Ember.DIFFICULTY[5].dmgDay===13 && Ember.DIFFICULTY[5].dmgNight===13],
+  ["legacy 16-point tutorial override and crawler night bonus are removed", !source.includes("z.tutorial&&!z.tutorialHit?16") && Ember.SPECIAL_TYPES.crawler.nightBonusDmg===0 && source.includes("hurtTimer>0)return 0")],
   ["player hurt invulnerability exists and all damage routes through one iframe guard", source.includes("iframe=Ember.CONSTANTS.PLAYER_IFRAME") && source.includes("hurtTimer>0)return 0") && Ember.CONSTANTS.PLAYER_IFRAME === 1.05],
   ["camp repels enemies within revised safety radius", source.includes("CAMPFIRE_REPEL_RADIUS+(s.campLevel>=2?20:0)") && Ember.CONSTANTS.CAMPFIRE_REPEL_RADIUS === 150 && source.includes("let cx=home.x+27,cy=home.y+8")],
 ["camp regeneration uses 130px radius and exactly 2 HP per 5 seconds", source.includes("CAMPFIRE_HEAL_RADIUS") && Ember.CONSTANTS.CAMPFIRE_HEAL_RADIUS === 130 && Ember.CONSTANTS.CAMPFIRE_HEAL_RATE === .4 && Ember.CONSTANTS.CAMPFIRE_HEAL_AMOUNT===2 && Ember.CONSTANTS.CAMPFIRE_HEAL_INTERVAL===5],
@@ -177,7 +179,7 @@ const checks = [
   ["ESC toggles pause and resume", source.includes("sessionStarted&&paused&&!dead")],
   ["full needs block consumable use", source.includes("p.hp>=99&&p.food>=99")],
   ["hold-to-sprint uses a pressed state and drains stamina", source.includes("sprintHeld&&p.en>8") && source.includes("sprintHeld=true") && source.includes("sprintHeld=false")],
-  ["food drain is slowed to 0.18 per second so one full meter lasts beyond the first daylight", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.18 && 100-Ember.CONSTANTS.HUNGER_RATE*270>50],
+  ["food drain is slowed to 0.10 per second so one full meter lasts beyond the first daylight", source.includes("Ember.CONSTANTS.HUNGER_RATE") && Ember.CONSTANTS.HUNGER_RATE === 0.10 && 100-Ember.CONSTANTS.HUNGER_RATE*270>70],
 ["handgun copy reflects the locked 4 scrap + 3 wood recipe", source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
 ["handgun recipe is fixed at scrap 4 + wood 3 and damage 48", source.includes("cost:{scrap:4,wood:3}") && source.includes("固定配方：废铁 4、木材 3 · 伤害 48")],
   ["stone axe recipe is 4 wood + 2 stone", source.includes("cost:{wood:4,stone:2}") && source.includes("石斧")],
@@ -902,6 +904,7 @@ assert.equal(sparsePlayerCoverage.valid,false,"24 stray alpha pixels cannot make
 assert.equal(sparsePlayerCoverage.missing.length,16,"all sparse player cells are rejected");
 assert(walkFrameSource.includes("PLAYER_FRAME_MIN_ALPHA=250")&&walkFrameSource.includes("PLAYER_FRAME_MIN_WIDTH=14")&&walkFrameSource.includes("frameValidity[name]!==true"),"both player-sheet and legacy walk frames require meaningful visible coverage");
 assert.equal(WalkFrames.count("player","down"),4,"player walkFrame uses exactly four phases per direction");
+assert(fs.readFileSync("games/last-light/walk-frames.js","utf8").includes("Number.isFinite(index)?Math.floor(index):0"),"invalid animation frame indices fall back to phase zero instead of suppressing the player sprite");
 const atlasFallbackCalls=[];
 const characterFallbackContext={
  window:{
@@ -1024,7 +1027,15 @@ const secondBiter={x:1,y:0,type:"walker",cd:0};biteContext.__bite(secondBiter,vi
 assert.equal(victim.hp,87,"a second zombie cannot stack another melee hit inside the same invulnerability window");
 const nightVictim={x:40,y:0,hp:100};biteContext.testVictim=nightVictim;biteContext.hurtTimer=0;biteContext.firstNightActive=()=>true;
 const nightBiter={x:0,y:0,type:"walker",cd:0};biteContext.__bite(nightBiter,nightVictim,.016);biteContext.__bite(nightBiter,nightVictim,.17);
-assert.equal(nightVictim.hp,87,"first-night standard infected melee damage is also exactly thirteen");
+assert.equal(nightVictim.hp,93,"first-night standard infected melee damage is exactly seven");
+const secondFirstNightBiter={x:1,y:0,type:"walker",cd:0};biteContext.__bite(secondFirstNightBiter,nightVictim,.016);biteContext.__bite(secondFirstNightBiter,nightVictim,.17);
+assert.equal(nightVictim.hp,93,"a second first-night infected cannot stack damage inside the same iframe");
+const laterNightVictim={x:40,y:0,hp:100};biteContext.testVictim=laterNightVictim;biteContext.hurtTimer=0;biteContext.firstNightActive=()=>false;biteContext.night=()=>true;
+const laterNightBiter={x:0,y:0,type:"walker",cd:0};biteContext.__bite(laterNightBiter,laterNightVictim,.016);biteContext.__bite(laterNightBiter,laterNightVictim,.17);
+assert.equal(laterNightVictim.hp,87,"second-night and later infected melee damage stays thirteen");
+const tutorialVictim={x:40,y:0,hp:100};biteContext.testVictim=tutorialVictim;biteContext.hurtTimer=0;biteContext.night=()=>false;
+const tutorialBiter={x:0,y:0,type:"walker",cd:0,tutorial:true};biteContext.__bite(tutorialBiter,tutorialVictim,.016);biteContext.__bite(tutorialBiter,tutorialVictim,.17);
+assert.equal(tutorialVictim.hp,87,"tutorial infected first hit is thirteen; no special sixteen-point override remains");
 assert(biter.events.some(e=>e[0]==="attack"),"bite action event is emitted");
 
 const openWorldSource = fs.readFileSync(new URL("../games/last-light/open-world-ai.js", import.meta.url), "utf8");
@@ -1136,5 +1147,12 @@ assert(source.includes("id=\"audioToggle\"")&&source.includes("id=\"audioPause\"
 assert(source.includes("sound(k==='food'?740:560,.055,'sine')")&&source.includes("sound(185,.24,'sawtooth')")&&source.includes("sound(gun?110:170"),"pickup, night warning and attack events have sound effects");
 assert(source.includes("soundEnabled=true")&&source.includes("if(!soundEnabled)return"),"one audio toggle mutes both music and sound effects");
 
+assert(source.includes("function update(dt){if(paused||dead||!state)return;let s=state,p=s.p;"),"game simulation cannot advance through a direct update call while a modal is open");
+assert(html.includes("#controls{z-index:3}")&&html.includes("#keyhelp{z-index:4;bottom:calc(148px")&&html.includes("min-height:32px;min-width:104px"),"operation help toggle is raised above touch controls with a usable hit target");
+assert(source.includes("document.body.classList.toggle('south-edge'")&&html.includes(".south-edge #bottomHud{bottom:calc(270px") ,"resource HUD shifts upward only when the camera is clamped at the southern world edge");
+
 for (const [name, ok] of checks) assert.equal(ok, true, name);
 console.log("Last Light checks passed:", checks.length, "assertions; inline JavaScript syntax valid; save key/schema preserved.");
+
+
+assert(source.includes("function update(dt){let s=state,p=s.p;")===false || source.includes("if(paused||dead||!state)return;"),"simulation update is guarded against paused and dead states");
