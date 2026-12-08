@@ -757,12 +757,12 @@ assert(source.includes("食物来源：红色浆果丛（每次 +2）、物资�
 assert(source.includes("cost:{food:1,wood:1}"),"medkit recipe uses one food and one wood instead of two food");
 
 const warningFns=["formatCountdown","secondsUntilFirstNight","updateNightWarning"].map(name=>source.split("\n").find(line=>line.startsWith("function "+name+"(")));
-const recoveryStart=source.indexOf("function updateRecovery(dt){"),recoveryEnd=source.indexOf("\\nfunction resolveZombieBite",recoveryStart);
+const recoveryStart=source.indexOf("function updateRecovery(dt){"),recoveryEnd=source.indexOf("\nfunction resolveZombieBite",recoveryStart);
 assert(recoveryStart>=0&&recoveryEnd>recoveryStart,"recovery helper is independently testable");
 const recoveryFn=source.slice(recoveryStart,recoveryEnd);
 function makeRecoveryContext({food=80,camp=false,zombies=[]}={}) {
  const p={x:1200,y:950,hp:50,food},ctx={state:{p,camp,zombies,insideBuildingId:null},home:{x:1173,y:942},hurtTimer:0,combatQuiet:0,foodRegenTimer:0,campRegenTimer:0,Ember:{CONSTANTS:{FOOD_REGEN_DELAY:5,FOOD_REGEN_THRESHOLD:70,FOOD_REGEN_INTERVAL:3,FOOD_REGEN_AMOUNT:1,CAMPFIRE_HEAL_RADIUS:130,CAMPFIRE_HEAL_INTERVAL:5,CAMPFIRE_HEAL_AMOUNT:2}},dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),floating(){}};
- new vm.Script(recoveryFn+"\\nglobalThis.__recover=updateRecovery;").runInNewContext(ctx);return ctx;
+ new vm.Script(recoveryFn+"\nglobalThis.__recover=updateRecovery;").runInNewContext(ctx);return ctx;
 }
 const foodRecovery=makeRecoveryContext();
 for(let i=0;i<79;i++)foodRecovery.__recover(.1);
