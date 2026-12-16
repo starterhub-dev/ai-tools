@@ -140,8 +140,12 @@
         display: block; width: 100%; height: 100%;
         object-fit: cover; object-position: center;
       }
-      .ad-card-kiosk img { object-fit: contain; object-position: center 38%; }
+      .ad-card-kiosk img {
+        width: 160%; max-width: none; margin-left: -30%;
+        object-fit: contain; object-position: center 38%;
+      }
       .ad-card-hermes img { object-position: center 42%; }
+      .ad-card-hermes .ad-tag { left: auto; right: 8px; }
       .ad-card .ad-tag { position: absolute; top: 8px; left: 8px; z-index: 2; }
       .ad-card-label {
         position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2;
