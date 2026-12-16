@@ -123,6 +123,40 @@
       .ad-banner-img:hover { border-color: var(--accent); }
       .ad-banner-img img { display: block; width: 100%; height: auto; }
       .ad-banner-img .ad-tag { position: absolute; top: 8px; left: 8px; z-index: 1; }
+      .ad-row {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        margin-top: 18px;
+      }
+      .ad-card {
+        display: block; position: relative; overflow: hidden;
+        height: clamp(108px, 24vw, 248px);
+        background: #000; border: 1px solid var(--line); border-radius: 14px;
+        color: #fff; text-decoration: none;
+        transition: border-color .18s ease, transform .18s ease;
+      }
+      .ad-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+      .ad-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .ad-card img {
+        display: block; width: 100%; height: 100%;
+        object-fit: cover; object-position: center;
+      }
+      .ad-card-kiosk img { object-fit: contain; object-position: center 38%; }
+      .ad-card-hermes img { object-position: center 42%; }
+      .ad-card .ad-tag { position: absolute; top: 8px; left: 8px; z-index: 2; }
+      .ad-card-label {
+        position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2;
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 7px 10px; border-radius: 9px;
+        background: rgba(3, 10, 18, .62); color: #fff;
+        font-size: 13px; font-weight: 700; line-height: 1.25;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+      .ad-card-label .ad-arrow { flex: none; font-size: 16px; }
+      @media (max-width: 560px) {
+        .ad-row { gap: 8px; }
+        .ad-card { border-radius: 11px; }
+        .ad-card-label { left: 7px; right: 7px; bottom: 7px; padding: 6px 8px; font-size: 12px; }
+      }
       .ad-tag {
         flex: none; font-size: 11px; font-weight: 700; letter-spacing: .08em;
         color: var(--amber); background: var(--amber-soft);
@@ -331,10 +365,18 @@
         <p class="sync-line" id="syncLine">正在加载账号数据…</p>
       </header>
 
-      <a class="ad-banner-img" href="https://huing.faka24.com/" target="_blank" rel="noopener">
-        <span class="ad-tag">广告</span>
-        <img src="ad-banner.jpg" alt="24H自助卡仓 · 站长小店 24 小时自动发货" />
-      </a>
+      <div class="ad-row" aria-label="广告">
+        <a class="ad-card ad-card-kiosk" href="https://huing.faka24.com/" target="_blank" rel="noopener sponsored" aria-label="广告：24H自助卡仓，点击打开">
+          <span class="ad-tag">广告</span>
+          <img src="ad-banner.jpg" alt="24H自助卡仓 · 站长小店 24 小时自动发货" loading="lazy" />
+          <span class="ad-card-label"><span>24H自助卡仓</span><span class="ad-arrow" aria-hidden="true">›</span></span>
+        </a>
+        <a class="ad-card ad-card-hermes" href="https://huing.beemioai.com" target="_blank" rel="noopener sponsored" aria-label="广告：Hermes Agent 云电脑，点击打开">
+          <span class="ad-tag">广告</span>
+          <img src="hermes-agent-ad.jpg" alt="Hermes Agent 让 AI 在云端干活，定时执行任务，不用自己搭服务器" loading="lazy" />
+          <span class="ad-card-label"><span>Hermes Agent 云电脑</span><span class="ad-arrow" aria-hidden="true">›</span></span>
+        </a>
+      </div>
 
       <div class="notice">
         <b>使用须知：</b>共享账号只在 <b>App Store</b> 里登录，<b>千万不要登录 iCloud</b>，也不要改密码、不要绑自己的手机号。用完即退，账号被锁或被找回属于正常情况，换一个继续用就好。本站不会要求你升级或关闭任何账户安全设置；如登录时被要求开启双重认证或绑定你的信息，请停止使用该账号。
