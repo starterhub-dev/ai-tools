@@ -404,3 +404,24 @@ button:active,.open:active,.learn:active,.favorite-button:active,.cat:active,.au
 .brand-initials{font-size:clamp(8px,1.5vw,13px);font-weight:800;line-height:1;color:#52647e;overflow-wrap:anywhere}
 .brand-icon[data-broken="1"] .brand-initials{width:100%;height:100%;place-items:center}
 .suggest-chip .brand-initials{font-size:6px}
+
+
+/* Hermes Agent sponsor — same row, responsive, full-card link */
+.starter-head-actions{grid-template-columns:minmax(165px,.8fr) minmax(220px,1fr) minmax(245px,1.08fr);gap:10px}
+.starter-head-actions>.starter-guide,.starter-head-actions>.spcx-ad-card{min-width:0;width:100%;height:76px;min-height:76px;box-sizing:border-box}
+.hermes-ad-card{position:relative;display:flex;align-items:center;box-sizing:border-box;width:100%;min-width:0;height:76px;min-height:76px;padding:7px 10px;overflow:hidden;isolation:isolate;border:1px solid #335b5e;border-radius:11px;color:#fff;text-decoration:none;background:radial-gradient(ellipse at 90% 70%,#205658,#0b2026 55%,#101b20 85%);box-shadow:0 7px 20px #0b13260f,inset 0 1px 0 #ffffff12;transition:transform .18s,border-color .18s,box-shadow .18s}
+.hermes-ad-art{position:absolute;right:0;top:0;width:40%;height:100%;object-fit:cover;object-position:center 54%;z-index:-2}
+.hermes-ad-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101d22 0%,#10262b 48%,#10262bf0 60%,#10262b00 88%);pointer-events:none}
+.hermes-ad-copy{display:flex;flex-direction:column;min-width:0;max-width:80%;gap:1px;line-height:1.18;text-shadow:0 1px 5px #08181c}
+.hermes-ad-copy strong{font-size:14px;letter-spacing:.01em;color:#f7fbfc}
+.hermes-ad-headline{font-size:11.5px;font-weight:800;color:#ffcb86}
+.hermes-ad-detail{font-size:9px;color:#d0e2e2;line-height:1.3}
+.hermes-ad-paid,.hermes-ad-label{position:absolute;right:5px;border-radius:4px;font-size:7px;font-weight:700;line-height:1.2;padding:2px 4px;background:#11242de6}
+.hermes-ad-paid{bottom:5px;color:#ffcf8a;border:1px solid #bd955e}
+.hermes-ad-label{top:5px;color:#cfdfdf;border:1px solid #668184}
+.hermes-ad-card:hover{transform:translateY(-1px);border-color:#70a6a5;box-shadow:0 10px 24px #0b13261a}
+.hermes-ad-card:focus-visible{outline:2px solid #297e81;outline-offset:3px}
+@media(max-width:1080px){.starter>.sectionhead{align-items:stretch;flex-direction:column;gap:12px}.starter-head-actions{width:100%;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.08fr)}}
+@media(max-width:760px){.starter-head-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.starter-head-actions>.starter-guide{grid-column:1/-1;height:58px;min-height:58px}.starter-head-actions>.spcx-ad-card,.hermes-ad-card{height:78px;min-height:78px}.hermes-ad-copy{max-width:85%}.hermes-ad-copy strong{font-size:12px}.hermes-ad-headline{font-size:10px}.hermes-ad-detail{font-size:8px}.hermes-ad-card{padding:7px 7px}.hermes-ad-art{width:43%}.hermes-ad-paid,.hermes-ad-label{font-size:6.5px;right:4px}}
+@media(max-width:380px){.starter-head-actions{grid-template-columns:minmax(0,1fr)}.starter-head-actions>.spcx-ad-card,.hermes-ad-card{height:72px;min-height:72px}.hermes-ad-copy strong{font-size:14px}.hermes-ad-headline{font-size:11.5px}.hermes-ad-detail{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.hermes-ad-card{transition:none}.hermes-ad-card:hover{transform:none}}
