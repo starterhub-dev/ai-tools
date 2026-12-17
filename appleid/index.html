@@ -2,11 +2,16 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <!-- 缓存控制：页面每 15 分钟更新数据、广告位会换图，禁止浏览器拿旧缓存页面 -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="page-version" content="2026-12-17.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <link rel="canonical" href="https://id-share.xyz/appleid/" />
-    <link rel="manifest" href="manifest.json" />
+    <link rel="manifest" href="manifest.json?v=20261217" />
     <meta name="theme-color" content="#0066cc" />
     <title>免费 Apple ID 共享站 | 美区/日区/港区/台区/韩区 Apple ID 免费分享</title>
     <meta name="description" content="免费分享美区、日区、港区、台区、韩区 Apple ID，仅供在 App Store 登录下载应用使用，每 15 分钟自动更新。点开卡片、通过验证即可查看完整账号密码。" />
@@ -372,12 +377,12 @@
       <div class="ad-row" aria-label="广告">
         <a class="ad-card ad-card-kiosk" href="https://huing.faka24.com/" target="_blank" rel="noopener sponsored" aria-label="广告：24H自助卡仓，点击打开">
           <span class="ad-tag">广告</span>
-          <img src="ad-banner.jpg" alt="24H自助卡仓 · 站长小店 24 小时自动发货" loading="lazy" />
+          <img src="ad-banner.jpg?v=20261217" alt="24H自助卡仓 · 站长小店 24 小时自动发货" loading="lazy" />
           <span class="ad-card-label"><span>24H自助卡仓</span><span class="ad-arrow" aria-hidden="true">›</span></span>
         </a>
         <a class="ad-card ad-card-hermes" href="https://huing.beemioai.com" target="_blank" rel="noopener sponsored" aria-label="广告：Hermes Agent 云电脑，点击打开">
           <span class="ad-tag">广告</span>
-          <img src="hermes-agent-ad.jpg" alt="Hermes Agent 让 AI 在云端干活，定时执行任务，不用自己搭服务器" loading="lazy" />
+          <img src="hermes-agent-ad.jpg?v=20261217" alt="Hermes Agent 让 AI 在云端干活，定时执行任务，不用自己搭服务器" loading="lazy" />
           <span class="ad-card-label"><span>Hermes Agent 云电脑</span><span class="ad-arrow" aria-hidden="true">›</span></span>
         </a>
       </div>
@@ -932,7 +937,9 @@
       /* ---------- service worker: shell cache only, data stays live ---------- */
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js").catch(function () {});
+          navigator.serviceWorker.register("sw.js?v=20261217").then(function (reg) {
+            if (reg && reg.update) reg.update().catch(function () {});
+          }).catch(function () {});
         });
         var swRefreshing = false;
         navigator.serviceWorker.addEventListener("controllerchange", function () {
