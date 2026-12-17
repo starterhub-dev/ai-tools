@@ -2,7 +2,7 @@
    策略：页面 HTML 走网络优先（保证拿到最新页面），静态资源走缓存优先；
    账号数据 accounts.json 永不缓存（同源也走网络），跨域请求不拦截。
    缓存版本升级时旧缓存会被整体清理。 */
-var CACHE = "appleid-v4";
+var CACHE = "appleid-v5";
 var CORE = [
   "manifest.json",
   "icons/icon-192.png",
