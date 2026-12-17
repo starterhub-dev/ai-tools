@@ -3,8 +3,6 @@ name: Deploy AI Directory to GitHub Pages
 on:
   push:
     branches: ["main"]
-    paths-ignore:
-      - "appleid/accounts.json"
   workflow_dispatch:
   repository_dispatch:
     types: [site-data-updated]
