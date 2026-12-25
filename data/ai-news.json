@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T20:39:26.469Z",
+  "updatedAt": "2026-12-25T00:48:49.716Z",
   "sourceStatus": {
     "checked": [
       "OpenAI",
@@ -29,21 +29,11 @@
       "Google News · Taiwan",
       "Google News · Europe"
     ],
-    "errors": []
+    "errors": [
+      "Google News · Taiwan: 429 Too Many Requests"
+    ]
   },
   "items": [
-    {
-      "id": "news-8k6oc1",
-      "type": "abstract",
-      "label": "🗿 AI 抽象",
-      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
-      "excerpt": "I&#x27;m a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on our data. I&#x27;ve been using OpenAI and OpenCode for most of my code for some time now. Recent",
-      "source": "Hacker News · AI fails",
-      "url": "https://news.ycombinator.com/item?id=50968353",
-      "publishedAt": "2026-12-19T18:29:30Z",
-      "sourceKind": "community",
-      "region": "Global"
-    },
     {
       "id": "news-ji0tjj",
       "type": "major",
@@ -55,6 +45,18 @@
       "publishedAt": "2026-12-15T00:00:00.000Z",
       "sourceKind": "official",
       "region": "United States"
+    },
+    {
+      "id": "news-113x06s",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "evaluation research policy Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness 23 December 17, 2026",
+      "excerpt": "evaluation research policy Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness 23 December 17, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "sourceKind": "community",
+      "region": "Global"
     },
     {
       "id": "news-1azrs4p",
@@ -93,14 +95,14 @@
       "region": "Europe"
     },
     {
-      "id": "news-16gmle8",
+      "id": "news-19g1ldd",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "Billionaire Bill Ackman Has $4.2 Billion Invested in These 2 No-Brainer Artificial Intelligence (AI) Stocks - The Globe and Mail",
-      "excerpt": "Billionaire Bill Ackman Has $4.2 Billion Invested in These 2 No-Brainer Artificial Intelligence (AI) Stocks The Globe and Mail",
-      "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPVi1yZzU2X1N1SWhNX3pPcTBjVy00N3ZLc3AzRVRuVWdQS1FTQTAteWxySGtrTVVtd3gyMzBJUW9hbzhDNlRrNnU0N3pHNEM4YWsxQmh2ODYzU05yWk9Nb25VaU1hcXo4U3VwRnZfZDJwZWtsV2EyeVM4eEMtUjVzVHVoNWVRS3VkcktQdU1haWtsU0t5aG5oemZaY3lnZUY5SEkzUWNnUlktSEprY0VPNktrQ2tSdm1JMjJlT2dwU1gyTTFZZXVMZnpqY3hiZUE0STBOOXlNdDhlUnZNQnhFVlhid3RuMWNzVlRUNDFmSG9ud1E5YXFxTjNicGVPOWExZ1F0MHFzUDhqSGtRZWlmeWY5TnFiZlk?oc=5",
-      "publishedAt": "2026-12-24T14:22:18.000Z",
+      "title": "Ilya Sutskever's Safe Superintelligence is laying the groundwork for a commercial launch - CTech",
+      "excerpt": "Ilya Sutskever's Safe Superintelligence is laying the groundwork for a commercial launch CTech",
+      "source": "CTech",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9NZjdJQjZMaEJyQ0w0TFphSHB2a0VNLWx6T1hLb3R0MkkxWFdWdExQNW03MVlSa0lTbWZCYVEyVXdzck1TZDFzYjd4LXh1QlN1U2hGM0FoZnItOUhIcjEwYzVKTlRJeFk?oc=5",
+      "publishedAt": "2026-12-24T19:40:00.000Z",
       "sourceKind": "regional",
       "region": "Canada"
     },
@@ -141,52 +143,64 @@
       "region": "Australia"
     },
     {
-      "id": "news-1ra1zpd",
+      "id": "news-po79pf",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "百年京张AI创新带再添新引擎，老厂房蝶变“众智”新高地 - 北京日报",
-      "excerpt": "百年京张AI创新带再添新引擎，老厂房蝶变“众智”新高地 北京日报",
-      "source": "北京日报",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZ09kcXgzQW9hRVBtOHo5QnhOUV81YW9BMWM1ZWdWVEdNUUJON0dYZjFpblJxSFlVWllYNEFqNjNETGx6UUJudjkwTmpET2xDZVNnaFRfQ2dIRlhDS3JDc0QwRnUycVFsaEtNSVhTcDR2TGU3djExTXl3aDRiMzJSVTZ0X19kc2s1NU5ldVNGdkViNjgzRHp4TXV1cDRvRVlwSWE4Qkg2SzhkODUwMXc?oc=5",
-      "publishedAt": "2026-12-24T15:09:15.000Z",
+      "title": "Anthropic限制大模型研究遭质疑 - 新浪网",
+      "excerpt": "Anthropic限制大模型研究遭质疑 新浪网",
+      "source": "新浪网",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1uZ1U2NVRERUpabWtCNmxzcU53Ml9sZDlEYnVmN3VGRjZ4R3pPY21iVWw4ZWNvMVVidG4ySzlmZ2ROdmhoUXpHU0xIR3A0QTBYWmgwUFMxV0VRcjk4LVdfQnJKcV9Ldm9ZRG9MZ3M1ZTZfUkNHd3hyaGRUdl9adw?oc=5",
+      "publishedAt": "2026-12-25T00:08:00.000Z",
       "sourceKind": "regional",
       "region": "China"
     },
     {
-      "id": "news-1m1xi4d",
+      "id": "news-1l9hwy2",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "学校向け生成AIガイドラインの改定素案が提示される：教育とICT Online - 日経BP",
-      "excerpt": "学校向け生成AIガイドラインの改定素案が提示される：教育とICT Online 日経BP",
-      "source": "日経BP",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE40WWEwNVlzWlA0RmxycU5xZHhjRld3X2xBWVdZdHRUMkhBdWF2OVdlNXE3MXhhS1FidDdmVDVJRFpKWHFrN0F6cmxkS3AxNlJiblAwZ1o5cmNkSXBTT3VIeG5EZ3BnLXdxY29qQkVtTEFrUQ?oc=5",
-      "publishedAt": "2026-12-24T14:49:23.000Z",
+      "title": "2023年の1割未満から3年で72.8％へ。企業の生成AI利用が急拡大、市場規模は2027年に2414億円予測 - Yahoo!ニュース",
+      "excerpt": "2023年の1割未満から3年で72.8％へ。企業の生成AI利用が急拡大、市場規模は2027年に2414億円予測 Yahoo!ニュース",
+      "source": "Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE50Qmh3YWU4NUR2eGVlOVVYclpERXo3V2tub0Z6eGFzOHp5WmFVZTVnaVQ0WUZfaVhQTW1xLW5FSnFiSk9oRjJoSENUQ0JnRFFQeXJsbGp3U0QyQzdhQTAxNlNIVzNDNHBCWGxMSW1XY1ZLYWstUW5XREl5TDBhRkE?oc=5",
+      "publishedAt": "2026-12-25T00:00:00.000Z",
       "sourceKind": "regional",
       "region": "Japan"
     },
     {
-      "id": "news-1im3irw",
+      "id": "news-1bzttz7",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "‘This is an urgent moment’: OpenAI chief Sam Altman calls for greater AI oversight - The Guardian",
-      "excerpt": "‘This is an urgent moment’: OpenAI chief Sam Altman calls for greater AI oversight The Guardian",
-      "source": "The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oeGx6NklWdFhQWVVVSVdMRDVIY0dnZTFFMHZPeG5QdVpDNDVJQXYtRDdpRGs2QlgtUWpfUmlQRlRtWE9vcjB4em9zRlVScDNhVFpsQjJqMVY4aG1Obk5ZZGlXUVRGUHdIT2tTTGFiSWtMYTJFN3ZxcGJSRQ?oc=5",
-      "publishedAt": "2026-12-24T18:55:00.000Z",
+      "title": "[씨초의눈] AI 시대의 새로운 위협, 인공지능 보안사고 - 우리는 어떻게 대비해야 하는가 - 유스연합",
+      "excerpt": "[씨초의눈] AI 시대의 새로운 위협, 인공지능 보안사고 - 우리는 어떻게 대비해야 하는가 유스연합",
+      "source": "유스연합",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9MYlRCbmFPY00wV05KaUwzTFdyZlJKamN5cHBZczhlMzM4UkQ1X1RpRnd5cDBJdWRFbXl4SGdYVFY5MXFTMmJxYmdzMlJwbmRXbUhF?oc=5",
+      "publishedAt": "2026-12-25T00:36:56.000Z",
+      "sourceKind": "regional",
+      "region": "South Korea"
+    },
+    {
+      "id": "news-7xwb8d",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "Treacle in the machine – new guidance on AI in the Employment Tribunals - Lewis Silkin",
+      "excerpt": "Treacle in the machine – new guidance on AI in the Employment Tribunals Lewis Silkin",
+      "source": "Lewis Silkin",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR3BnSVBMTF9qNUV0a08tM2pJM0FNZmJUMDltZ3hxWFkzaW9rTk1iZWUzRTQyS0VHV2YwRVJMalo3OUstX3pVaDJwYTlvRzFqbEc1VkNyM2s3RGh1ekxZREV0M051WWtqV1BGRE9Mc0UzUlFyd0lfR180M0wtS0w3cF9wRDJPeDFpVmlLcGNiMXN5WElLeDlmNkxsbVZ0eW93enpITWIzVDRNdHU1ajdJN3Z4SQ?oc=5",
+      "publishedAt": "2026-12-24T23:36:13.000Z",
       "sourceKind": "regional",
       "region": "United Kingdom"
     },
     {
-      "id": "news-1p1na5n",
+      "id": "news-1y3k0wp",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "생각의 창｜AI가 AI를 만드는 시대, 인간은 무엇을 통제하는가 - OBC 뉴스",
-      "excerpt": "생각의 창｜AI가 AI를 만드는 시대, 인간은 무엇을 통제하는가 OBC 뉴스",
-      "source": "OBC 뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9LamFmV3lUcHk5Z2YxNlZBd3ExX2NVZlNCQTFtNlZfMzhXVmgyWE5ZZndoSy00UkI1cFppZHRSdUcwZFEyUENCZl82MEF1OUlueTBtVVF6UVZHdnh5YXJCYndyUTFpSTFBNlE?oc=5",
-      "publishedAt": "2026-12-24T16:10:41.000Z",
+      "title": "Surge em Guarulhos o \"AlugaAI\", marketplace imobiliário com inteligência artificial e anúncios gratuitos - Click Guarulhos",
+      "excerpt": "Surge em Guarulhos o \"AlugaAI\", marketplace imobiliário com inteligência artificial e anúncios gratuitos Click Guarulhos",
+      "source": "Click Guarulhos",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPYzJkTjMxWDlqNGt3MHFPMzB2SnpTWF81elZVekFja2JjVnlVVjBjOUw3TGsyeDZ4c0ZUX09yWEpMd2ZJUW1fZGNIX2JJOEx6ajdId1FTaTRIcWZWaUcyMndTSElfS0s4SG9NUXYtbVF0UnJsNVM0bmNjRUp2WVZwSTBrRXZTeVNTVjNNaDFwemZZQ3RlcWlpd2tWdFNsN05OWkc1N2V1TUM5MWRST3BLQ3B4YndnVm1YR2FWdTFPbGdTWUxZOUxlSmN2VGRoSjlSS2dNSTFZbm5EakREZFZxSQ?oc=5",
+      "publishedAt": "2026-12-24T23:29:17.000Z",
       "sourceKind": "regional",
-      "region": "South Korea"
+      "region": "Brazil"
     },
     {
       "id": "news-u5vss",
@@ -201,30 +215,6 @@
       "region": "Taiwan"
     },
     {
-      "id": "news-19gnzeg",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "IA e processo penal: os riscos da falsa neutralidade algorítmica - Consultor Jurídico",
-      "excerpt": "IA e processo penal: os riscos da falsa neutralidade algorítmica Consultor Jurídico",
-      "source": "Consultor Jurídico",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdElzZnVjRjZBdXBHNGtabm9kNTZIZUlZbHpuYWJ1eW5IaEJ2Y3o3SlRwTFRqcDJFR3JpRWMwMmljTXpaT0FGLXRaZXR3eU16cVIzYlduQnNoNnZXTVBIeERmQUhVVV81SkJMck5nc0FfTTFJdUFjakphck1KLW11Ukp4dUI2bWRVekJBazhUb3FtcEVQdENFWGt4aHl4b3ZOQjVvXzRlSWpXdlBRaS1wdEI2X2tOZ1NYaUk0?oc=5",
-      "publishedAt": "2026-12-24T20:24:44.000Z",
-      "sourceKind": "regional",
-      "region": "Brazil"
-    },
-    {
-      "id": "news-113x06s",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "evaluation research policy Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness 23 December 17, 2026",
-      "excerpt": "evaluation research policy Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness 23 December 17, 2026。来自 Hugging Face 的公开更新，点击查看原文。",
-      "source": "Hugging Face",
-      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-      "publishedAt": "2026-12-17T00:00:00.000Z",
-      "sourceKind": "community",
-      "region": "Global"
-    },
-    {
       "id": "news-sadt3h",
       "type": "major",
       "label": "🔴 AI 大事",
@@ -235,6 +225,18 @@
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "sourceKind": "official",
       "region": "United States"
+    },
+    {
+      "id": "news-1l0yh4m",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+      "excerpt": "Hacker News 社区讨论：Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+      "source": "Hacker News",
+      "url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf",
+      "publishedAt": "2026-12-24T22:16:21Z",
+      "sourceKind": "community",
+      "region": "Global"
     },
     {
       "id": "news-1xry89w",
@@ -249,14 +251,14 @@
       "region": "India"
     },
     {
-      "id": "news-1b8l74x",
+      "id": "news-k979b1",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "Les prédictions 2027 autour de l’intelligence artificielle semblent délirantes, mais il faut les prendre très au sérieux - Le Temps",
-      "excerpt": "Les prédictions 2027 autour de l’intelligence artificielle semblent délirantes, mais il faut les prendre très au sérieux Le Temps",
-      "source": "Le Temps",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPUmhQbnVRTkFRTzNrYnVRMENkMDNiZEhIdnVObUk5MHFqamIxalNXWGo4UVY3TGI5SGdib25sWGlSU1FtU0hfMVM0bmpVN2J5NVpBVW91ZUUtLWxmNUhBblhiaU5veVZ3RnlyRWhaQVFZb05pdVFjOUpWZU80eGdMTHZhOF93RDd5WXJwVTZFSVd5cjFOMVZzakI0eHNDTkduQ3NyUl9oNWN3em9nRFZUOXhScHFBMmVxZlFSYzB5RUlHenpxNk54ZW9jRU1sUVJVVktmQm1yc2JSVmFIVzNNR3F0QV83eEExUDUzMlV5R1lwN3hUOF9HWWhNbmVjajZQelM3ag?oc=5",
-      "publishedAt": "2026-12-24T19:14:48.000Z",
+      "title": "Quand l’intelligence artificielle menace la croissance qu’elle promet - Planete Business",
+      "excerpt": "Quand l’intelligence artificielle menace la croissance qu’elle promet Planete Business",
+      "source": "Planete Business",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQb204SXhSVWJxTFUxV3dRbDJPSFlGaVhMYm90Q0drQmhXVHZFSHBKYU43U1B4UFBKSXBPNGVkdmF6ZFFNN2RremMzUkVFMjZ2eHUySXB5aE9GdlhxSVVWVC1rX2pNNmpjMVpDRjVmVXBCNktZTVBrUXNjT2NzeE5TdUpPLWs1T2k4V0RUdkd0c0t0ZlE?oc=5",
+      "publishedAt": "2026-12-24T22:06:47.000Z",
       "sourceKind": "regional",
       "region": "France"
     },
@@ -273,38 +275,38 @@
       "region": "Europe"
     },
     {
-      "id": "news-1o76sgq",
+      "id": "news-1aick1g",
       "type": "major",
       "label": "🔴 AI 大事",
-      "title": "Amazon Made One of the Year’s Buzziest Movies—Then Refused to Release It - WSJ",
-      "excerpt": "Amazon Made One of the Year’s Buzziest Movies—Then Refused to Release It WSJ",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTWVHb1NrSDZZd1NMa3hBVEFrYW80MmkycXAxeXJqSDhjUnpSWU1hdkVQczlCSzRCcFdBWmJMczU3amRSTkZ5ZnZUTTV3TGR5eVhzZmo0OFd2R0ZUWDNSbkI0WC1MUEMwMWJkajd6azBMUk5XcGNoLXNtSVEwQmJKanlodTVjNzB4Y3VVSUtDQnlDMWpnWVhac2xSOA?oc=5",
-      "publishedAt": "2026-12-24T01:00:00.000Z",
+      "title": "Billionaire Bill Ackman Has $4.2 Billion Invested in These 2 No-Brainer Artificial Intelligence (AI) Stocks - The Globe and Mail",
+      "excerpt": "Billionaire Bill Ackman Has $4.2 Billion Invested in These 2 No-Brainer Artificial Intelligence (AI) Stocks The Globe and Mail",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPakpEbmFPdllQQmNXdy1PTi1hbG1hV1JVLUJjVGxBbFRZbkVTbFIwT0RydDZ5MmVQM2dVU1NSUU5xRUpPRFlZbVpVTDNhM1pNRHFIQld2T0NjeXg5cUJMMFoxVFR4bXpadGJYUVRYOEJUY3pubXN2T0V4WE9vUG1HN212NlpsVEgxVG9XSTBCMzJBR1BOZkxHdXJCNGkxRDNxaXZUWkI2d21iVnlteTJoTEV6WEJuT25xZHBVcldQNWZVZVdTRUQwNUo4dUJCZk03cTNKZ0FTenpQd1E3cFZnd0VxbkJsWlJFa18wRjJXcHNkaHFVS3NnN2ZRYm5ERHh6bl9mbEd3ZDhaRkNuWGc2OQ?oc=5",
+      "publishedAt": "2026-12-24T14:34:37.000Z",
       "sourceKind": "regional",
       "region": "Canada"
     },
     {
-      "id": "news-1vt0v1y",
+      "id": "news-1mtj6z9",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "ByteDance AI Chief Set to Leave 2 Weeks After CEO Takes Over Division - PYMNTS.com",
-      "excerpt": "ByteDance AI Chief Set to Leave 2 Weeks After CEO Takes Over Division PYMNTS.com",
-      "source": "PYMNTS.com",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSFYxTXZWaHdwb2tYcEtaTUdCWWxnUGIyOWp2TERCbVZUZ1pOSHhRNnNTRFh5STZOUEVSbUdWajdETVZLTjk5ZTd2M1BhTjNXY1FTQ1dMYW5KQk9VcGFpaEVVYVdSUlBabENsVTVxOE1IODg4MmdKbFhaZk45VDJpeWxYcng2VWNITVM5NUlrMUI3QnBUZHpWbjJWejR1MGVkbjUtaG9WcWtsYjN2d250Tmc4R1dJOEpFOTVTbg?oc=5",
-      "publishedAt": "2026-12-24T17:43:28.000Z",
+      "title": "COMMENT | 'Indispensable' ministers, principles and a little artificial intelligence - Malaysiakini",
+      "excerpt": "COMMENT | 'Indispensable' ministers, principles and a little artificial intelligence Malaysiakini",
+      "source": "Malaysiakini",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZU54VVFGM1NDM3JmekhmVV96U1ZXMlhsNEpMUkJEMWVlVGNMWVlzZXV3M2hkOHd5NTF3NGZ4cGtxdldrZHFBSVhLeW5CVzJHcUl3eEx4VExKQkFwTkhaalV1UWROTjlnc242WkdERTFhZGFTeHJ5MU1jWldIREVDYkhWWXlKVTNzaDRWS3VQdDFFNjFQd3JoZmNfc29xVXhsSlU5MzRmX3BrSUItaDJIWGdwVEZhYU1HN3BRWU8xdms?oc=5",
+      "publishedAt": "2026-12-24T23:00:00.000Z",
       "sourceKind": "regional",
       "region": "Singapore"
     },
     {
-      "id": "news-1og6613",
+      "id": "news-w97et4",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "AI Fluency für Studenten auf Deutsch, der Anthropic-Kurs zum Lernen mit KI - Pasquale Pillitteri",
-      "excerpt": "AI Fluency für Studenten auf Deutsch, der Anthropic-Kurs zum Lernen mit KI Pasquale Pillitteri",
-      "source": "Pasquale Pillitteri",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWUNYY0FtRnhuZi12TXZ1UGx3VF82SUJVam5DUlN2UHU0d01nUWRrYTJab1BFR2VjcERWSHFfQ0pmRlU1MnVxM0lxLUhUdEpscENUS2pzYmlHbnFXVmtDZzFBN21uTEcwZ1dtbmV5bVZnempkVmNSTEVkSURKT1M3M0RZV21RZlJuTGltaDdBakNrUnZpR2xaYk9NX0NFOUU?oc=5",
-      "publishedAt": "2026-12-24T16:29:22.000Z",
+      "title": "Bezirksgericht Amsterdam ordnet sofortigen Verkaufsstopp für Meta-AI-Brillen an - Unite.AI",
+      "excerpt": "Bezirksgericht Amsterdam ordnet sofortigen Verkaufsstopp für Meta-AI-Brillen an Unite.AI",
+      "source": "Unite.AI",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNczFZYzFOYXFZZlY1RzdsbmplaWFfbFBzVkIwS3dOZGdPTEc3bl9taHRTLW1CZnNGOW5uNXF6RWowV2NsM3VUc3lzV3JQcHQ3NnNzQjY0a0swQ3JmTXN1dm85dUNOR3YxbUhPVnlvNXpBclZRbFZIYlFhX3hnT21VeGtPNUhBenRXMGJfZDNabVNQa2FDdm03WFlXNjc?oc=5",
+      "publishedAt": "2026-12-24T21:33:02.000Z",
       "sourceKind": "regional",
       "region": "Germany"
     },
@@ -321,28 +323,40 @@
       "region": "Australia"
     },
     {
-      "id": "news-s2m6gy",
+      "id": "news-lxlxa",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "《中国新赛道研究报告2026》在京发布 - 中国科技网",
-      "excerpt": "《中国新赛道研究报告2026》在京发布 中国科技网",
-      "source": "中国科技网",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE54Wmw0ejB2Rzd5b3BtbUFnR2YwRl9hSEp6VFdhcnlWSWMtZjl3cDRzSFVaZGhjLWQwRVQzcllDbkRyazZQbEZaWjdUMTBYenFCZXZGM1R5dlIxVWxFSnUzU2JFM1BLblJEZU9VQUdlOEk?oc=5",
-      "publishedAt": "2026-12-24T14:29:29.000Z",
+      "title": "字节核心大模型团队Seed持续人才变阵：原“一号位”吴永辉将离职，返回硅谷 - ThePaper.cn",
+      "excerpt": "字节核心大模型团队Seed持续人才变阵：原“一号位”吴永辉将离职，返回硅谷 ThePaper.cn",
+      "source": "ThePaper.cn",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0teGE4TDhxWnlTRmFocUlWT2trbTBHZUNmamg4bjVqdGZzOGk5NWVCV1pqWkhOV3FOT1JlN0lYTWI2Zm1vSElMeU5oY3NkZ0xMdzY3d3YwVDBGcWFMeHJ0LQ?oc=5",
+      "publishedAt": "2026-12-25T00:01:32.000Z",
       "sourceKind": "regional",
       "region": "China"
     },
     {
-      "id": "news-1f453b4",
+      "id": "news-1xmhcxu",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "生成ＡＩ、仕事より詩や歌の「創作」に熱中？…オープンＡＩ「能力高まるにつれ想定外の複雑な行動増える」 - 読売新聞",
-      "excerpt": "生成ＡＩ、仕事より詩や歌の「創作」に熱中？…オープンＡＩ「能力高まるにつれ想定外の複雑な行動増える」 読売新聞",
-      "source": "読売新聞",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ub1loRWV4aDlfSGYtRjM1djlfekFfRGRpRENxRTFTR1VrU25vOGpfUWdhNm5PQU5DY1ozNmFQVlVCVFhBZ3lfQkFBdlhSdUNXb0I0VjdkQlc4Q19hLXZqWTQxVEQ?oc=5",
-      "publishedAt": "2026-12-24T11:30:00.000Z",
+      "title": "7割超「むしろ生成AIで成果物の品質が向上」 最も使った開発／運用工程は？ 点検のポイントは？：約6割が時短も実感 - ITmedia",
+      "excerpt": "7割超「むしろ生成AIで成果物の品質が向上」 最も使った開発／運用工程は？ 点検のポイントは？：約6割が時短も実感 ITmedia",
+      "source": "ITmedia",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0ta1M2ZkJpNklPTHZHbnRaNTZIdnhIektYSnYyMmlySmM5VjNFSXhZN1YxSjhyM01tdTd2cXdSamtGZU0yVFo0UnQtTHJaUzdhMENwNFdoVE1BM1pValB3TVFtQ1FpLS01WVBlYTYyUlU0dw?oc=5",
+      "publishedAt": "2026-12-24T23:00:00.000Z",
       "sourceKind": "regional",
       "region": "Japan"
+    },
+    {
+      "id": "news-czgt57",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "AI가 바꾼 개발 생태계, 침체 벗어난 PC·콘솔 시장…K-게임 반등 기대 - 지디넷코리아",
+      "excerpt": "AI가 바꾼 개발 생태계, 침체 벗어난 PC·콘솔 시장…K-게임 반등 기대 지디넷코리아",
+      "source": "지디넷코리아",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41WkpfSWpDdGNzZ3pmaFEyaUhOS28zcDNXWENGeFlQY3BrT1pHSWlVZ1g1Zkt2Zi1XeUdCRzNCNFduN1BKZ19PeVdIcmU5NXh6UGM5Umdn?oc=5",
+      "publishedAt": "2026-12-25T00:04:37.000Z",
+      "sourceKind": "regional",
+      "region": "South Korea"
     },
     {
       "id": "news-s5xumg",
@@ -357,16 +371,16 @@
       "region": "United Kingdom"
     },
     {
-      "id": "news-ccbc9x",
+      "id": "news-gmmdii",
       "type": "update",
       "label": "🟣 AI 动态",
-      "title": "광양교육지원청, AI로 상상하고, 예술로 표현하며, 마음으로 연결되다! > 뉴스 - 더코리아",
-      "excerpt": "광양교육지원청, AI로 상상하고, 예술로 표현하며, 마음으로 연결되다! > 뉴스 더코리아",
-      "source": "더코리아",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBsQzlzWkRnZGh0VVhMNzFMSTRCNzFxNzRoR1pYNk9KdnRoZWpCM3ZZZ0htdUFlZFhzaV9NR1djNmNUUTFsZFFYcDdwZw?oc=5",
-      "publishedAt": "2026-12-24T15:35:48.000Z",
+      "title": "A inteligência artificial ajudou a descobrir um mundo oculto em nosso Sistema Solar. E isso pode ser apenas o começo - CNN Brasil",
+      "excerpt": "A inteligência artificial ajudou a descobrir um mundo oculto em nosso Sistema Solar. E isso pode ser apenas o começo CNN Brasil",
+      "source": "CNN Brasil",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPRVJEeWtRS3A2LWxDZG1GRTRTNVRFUUo0VTVNb1VUVTNEYzNzRWlRZGhzaEYzdGxmNm9ZS1ZCaThBWWdKRFJ6THliYVFUYWVGUkNDcXFKa0k1SV9sQlVUWUFZM2pVQ2NsSnUwUkd4TGNYLUk3YnIyQVJtUWZIOWtDRTIwXzRuZEU2QVd6Y1pZRmVQS0xxUG00dFFBTzNSZ1J2LVk0YkUtd2VSeW0ySUduaXRJLVBTX0Ytbmd5NmpDeThGdkhScWtTd0d5WThXMHZJbl93TjljdEFsSkF0aXJXS3RHamIzYkI0?oc=5",
+      "publishedAt": "2026-12-24T22:41:30.000Z",
       "sourceKind": "regional",
-      "region": "South Korea"
+      "region": "Brazil"
     },
     {
       "id": "news-1d9qr5p",
@@ -381,18 +395,6 @@
       "region": "Taiwan"
     },
     {
-      "id": "news-gvqa2n",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "Novo comandante dos Bombeiros de Goiás quer ampliar uso de inteligência artificial para antecipar riscos - Jornal Opção",
-      "excerpt": "Novo comandante dos Bombeiros de Goiás quer ampliar uso de inteligência artificial para antecipar riscos Jornal Opção",
-      "source": "Jornal Opção",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOemJoWXZhZFluTVp4dE9LUlN0Z1FScy10MmppZTFncEptWUt4cGIzdXh3SHllUHVyY2FuUzNGOXhuT2NES2NvOER6TlJpUjAzbk9UZmVsQ0VnbFh5VXlKN19ka0RFZWtYVTJkYU8zYVYwVnF4dFFWYldBRHMyZ3dwT0RCQ0xZdnJ5UmRQNEpwUm8xOFpDb2p0SE5DQ3VoM256cTB6aTJEMm5pZ0dBZFpNWGF2WUpxb1pWa2ZjN2pmMFRLdHBDOXdYdW9NOUpkc1BrN0kwR0NGdHFYU21qYUFPVk00Q2ltcS0yaUVjUTVCb3Judw?oc=5",
-      "publishedAt": "2026-12-24T20:21:00.000Z",
-      "sourceKind": "regional",
-      "region": "Brazil"
-    },
-    {
       "id": "news-1r178am",
       "type": "abstract",
       "label": "🗿 AI 抽象",
@@ -405,26 +407,38 @@
       "region": "United States"
     },
     {
-      "id": "news-10nsr3",
+      "id": "news-c02ayg",
       "type": "abstract",
       "label": "🗿 AI 抽象",
-      "title": "Meta Has Created a Circular Dead Internet of AI Advertising Hell",
-      "excerpt": "Hacker News 社区讨论：Meta Has Created a Circular Dead Internet of AI Advertising Hell",
+      "title": "Show HN: Hoover Dam – using spare Tokens for public good",
+      "excerpt": "Hello, I was thinking how I can spend spare AI tokens that I know I won&#x27;t use until the next weekly token reset. Because I live in Las Vegas, I started to build an interactive 3D Hoover Dam. I started it with Fable 5.2 and later switched to Astra 6.3. I&#",
       "source": "Hacker News",
-      "url": "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
-      "publishedAt": "2026-12-24T17:17:48Z",
+      "url": "https://hooverdamusa.com/",
+      "publishedAt": "2026-12-25T00:12:21Z",
       "sourceKind": "community",
       "region": "Global"
     },
     {
-      "id": "news-avv2af",
+      "id": "news-yf7a60",
       "type": "abstract",
       "label": "🗿 AI 抽象",
-      "title": "Ask HN: What AI provider lets you do security work?",
-      "excerpt": "I&#x27;ve written a (soon to be open source) library and I want to review some critical parts using AI. Neither Astra&#x2F;Fable will accept the work. I can skirt around their refusal to some extent with dumb tricks like asking them things like, “implement a v",
-      "source": "Hacker News",
-      "url": "https://news.ycombinator.com/item?id=51042375",
-      "publishedAt": "2026-12-24T20:26:45Z",
+      "title": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
+      "excerpt": "My college try at making a single resource to track the pace of the frontier and the strain on social fabric ++ have a single portal for understanding changes during this period of rapid change. Pulling from 170+ sources every 15 minutes + broader search with ",
+      "source": "Hacker News · AI fails",
+      "url": "https://singularityrecord.com/",
+      "publishedAt": "2026-12-23T17:11:26Z",
+      "sourceKind": "community",
+      "region": "Global"
+    },
+    {
+      "id": "news-b6lq4z",
+      "type": "abstract",
+      "label": "🗿 AI 抽象",
+      "title": "Tell HN: I'm done with AI Providers",
+      "excerpt": "I can&#x27;t use OpenAI, they will steal my work. I can&#x27;t use Anthropic anymore, they will sabotage my work. I used to pay for Anthropic but the variability in quality of outputs put me off of paying them. I&#x27;m trying to use Gemini and it&#x27;s incap",
+      "source": "Hacker News · AI fails",
+      "url": "https://news.ycombinator.com/item?id=51014101",
+      "publishedAt": "2026-12-22T21:38:35Z",
       "sourceKind": "community",
       "region": "Global"
     },
@@ -801,39 +815,15 @@
       "region": "United States"
     },
     {
-      "id": "news-2o43cw",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-      "excerpt": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-      "publishedAt": "2026-12-14T00:00:00.000Z",
-      "sourceKind": "official",
-      "region": "United States"
-    },
-    {
-      "id": "news-bwqdql",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-      "excerpt": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-      "publishedAt": "2026-12-14T00:00:00.000Z",
-      "sourceKind": "official",
-      "region": "United States"
-    },
-    {
-      "id": "news-1lyuetb",
-      "type": "update",
-      "label": "🟣 AI 动态",
-      "title": "How teams across MIXI build software with Codex",
-      "excerpt": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/mixi-codex",
-      "publishedAt": "2026-12-14T00:00:00.000Z",
-      "sourceKind": "official",
+      "id": "news-1lcqcfq",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "Nvidia Just Flagged a New Risk for the AI Boom. Here's Where I'd Invest Instead in 2027. - The Motley Fool",
+      "excerpt": "Nvidia Just Flagged a New Risk for the AI Boom. Here's Where I'd Invest Instead in 2027. The Motley Fool",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYVhXS0E1WXBYbldrQVIzZEhidUZfVHpHTFM5cEkzQVJhemhIU1I0M3Nia192SFh5cThjNGZ4ZFRPS3RrU3NqMmZOS0VwTF9Rb1VNVVBsOHVJZllZREY3SUw3VDlLMS1oVWdVN194elA3S3dmMUpDZGlnLWxuUEZCZkRKbDFEVjN6c0ZCel90Y3lIamJfZk1CNF9tcnJxU2h5UlZ0V2ZhY3BtenNXWkgw?oc=5",
+      "publishedAt": "2026-12-24T22:00:02.000Z",
+      "sourceKind": "regional",
       "region": "United States"
     },
     {
@@ -933,6 +923,18 @@
       "region": "United States"
     },
     {
+      "id": "news-1u4lrxm",
+      "type": "update",
+      "label": "🟣 AI 动态",
+      "title": "Tell HN: Merry Christmas",
+      "excerpt": "If you&#x27;re in some parts of the world like me, Christmas is here! If there was ever a time to \"touch grass\" (or perhaps even a real Christmas tree), now is it. What a crazy year it has been. Regardless of our individual stances on AI, I think we&#x27;ve al",
+      "source": "Hacker News",
+      "url": "https://news.ycombinator.com/item?id=51042923",
+      "publishedAt": "2026-12-24T21:21:53Z",
+      "sourceKind": "community",
+      "region": "Global"
+    },
+    {
       "id": "news-1g1ykdx",
       "type": "major",
       "label": "🔴 AI 大事",
@@ -957,18 +959,6 @@
       "region": "India"
     },
     {
-      "id": "news-1lgaf9e",
-      "type": "major",
-      "label": "🔴 AI 大事",
-      "title": "AI infrastructure deals set to accelerate in 2027 despite higher funding costs: Morgan Stanley - ANI News",
-      "excerpt": "AI infrastructure deals set to accelerate in 2027 despite higher funding costs: Morgan Stanley ANI News",
-      "source": "ANI News",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPbHNsTlYyaGJBLUswY2lDb0cxX2Y4VUdSOGhheHNXTjZXTWlXZzFOeFBxTGNfSWZzRTJFQ1hjNzdhci1rYWxHMXl1SXRQX3drNGlEU1p4cDVyR0pTZTFDLVdTcVBhYjdJc0JaNFVrX0oxRUFRSllocU84X3d0UWhoY3VlUkR2Ny0xNFcwMlpSQjA5ZEYwZWNhU3dTam00cW0zTWVEUEV4VDJUOWE5RGpFTjh5b0p0V2N2SlhlVDlVdFpxUTBCTFZGTURHa005ektRNHZDellMNGdzMEdyb2c?oc=5",
-      "publishedAt": "2026-12-24T06:56:00.000Z",
-      "sourceKind": "regional",
-      "region": "India"
-    },
-    {
       "id": "news-yj7yfb",
       "type": "major",
       "label": "🔴 AI 大事",
@@ -977,6 +967,18 @@
       "source": "ANI News",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUGZXc3FER0ZwWTNfeHdwNFJ4THdWbHVaWHdnZWxOdDNRLWN6WURpMUZDUlJiY1M5Y0g0Zl9XT0ZMOHlNcUxmUUxXWVhYd2ZLSWRCRGlpQjJCVzVUZmxUVXlvU1lhMWVOUkltRm80dlAtS0wxTzBJTlBqRnc2VFEyLV9mYm94b09xb2xOM1dadVJCR20zenowUnRBUnktYV82czBhR1F2SU1IWE1XVW9yZTBGcFRobEkyb2std29LbW9FWE1fT3dYcE1sOA?oc=5",
       "publishedAt": "2026-12-24T06:07:00.000Z",
+      "sourceKind": "regional",
+      "region": "India"
+    },
+    {
+      "id": "news-16kktpi",
+      "type": "major",
+      "label": "🔴 AI 大事",
+      "title": "India's exports of AI-enabling input materials & parts double to $8.8 billion in Apr-Sept - The Economic Times",
+      "excerpt": "India's exports of AI-enabling input materials & parts double to $8.8 billion in Apr-Sept The Economic Times",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRXRyZnFTSHd4Rm1lYXQxZnVybHo3RU9XeTJCNjRDVlpmMjloQUdNWEljc1hzOERENGl1a2pGNDY0cnFoNnpJTzB4NnNLd3g3eTFWRjdVSzk1Y0FoT1VCLWZtUWdNRDRvT1BEOEs5Wk0zeWdvTktTeG1jV2JWcktwVHRfS2VyZWI5dnh2T2RBSDJNQXloQ0tiNnc1Umc3b01yVzlXUk54b1FKYlFlMEg5ZVdJY281NkpEY3pkOWxISmRRdG1MMl9vZGpuR0FNQWJURmFkUVFkYTlWSVVERlJXY2szajlUQlFlbDdKVDZiSG1rZlh4WDJBNXR30gH_AUFVX3lxTE9pYkFQYkhzbnhyWXFEZ1JZWWx5ZU5ReWs3amJ5WlVpeDB2N19OblFlbmhmX3lpRlItVzZtM2xFcnhKcjRZNGNCQmM5VEJpZ2Rrb1dJQmRoQkpWSS1xaUdOc01uMkc0RExMRF9aVlo2a2h2WXpYS3gwYVlBbVFEbkNqUmE1ZVE3V1dZQnZrMUVDODdIUkFBUjJZRmQxbWNoLUNCSkxFNkF4YTFNcktqS3JGSDVHbTJSejZWb0swOFBQS1JFR2Uya2ZXZVNGNURUVzRrTFROVmFDS2Zjd3JrbHlBYUltNFRBdUtrcXpWenJ6SWdqY3pKQW12TnVjaTJzTQ?oc=5",
+      "publishedAt": "2026-12-24T00:00:00.000Z",
       "sourceKind": "regional",
       "region": "India"
     },
