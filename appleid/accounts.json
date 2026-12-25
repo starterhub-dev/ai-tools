@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T11:45:23+00:00",
+ "fetched_at": "2026-12-25T11:46:24+00:00",
  "sources": [
   "starcoreid",
   "jichangba",
@@ -20,7 +20,7 @@
    "password": "5msfJCABDuww",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -30,7 +30,7 @@
    "password": "3fX3TE7wFn8p",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -40,7 +40,7 @@
    "password": "EVXz8dgS8szN",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -50,7 +50,7 @@
    "password": "PCMwAnKycyz3",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -60,7 +60,7 @@
    "password": "t3MNVNkNMYCY",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -70,7 +70,7 @@
    "password": "WshhD3qB32YF",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -80,7 +80,7 @@
    "password": "eeApK7kvytdN",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -90,7 +90,7 @@
    "password": "CBsku9Y1WCen",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -100,7 +100,7 @@
    "password": "aq4pzBz7bBma",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -110,7 +110,7 @@
    "password": "T7v6ybDYC8Jy",
    "software": "已购 Shadowrocket",
    "status": "正常",
-   "checked_at": "2026-12-25 19:45:20",
+   "checked_at": "2026-12-25 19:46:21",
    "source": "starcoreid"
   },
   {
@@ -520,7 +520,7 @@
    "password": "1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-25 19:44:22",
+   "checked_at": "2026-12-25 19:46:22",
    "source": "chuhao"
   },
   {
@@ -530,7 +530,7 @@
    "password": "1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-25 19:44:22",
+   "checked_at": "2026-12-25 19:46:22",
    "source": "chuhao"
   },
   {
@@ -540,7 +540,7 @@
    "password": "1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-25 19:44:22",
+   "checked_at": "2026-12-25 19:46:22",
    "source": "chuhao"
   },
   {
@@ -550,7 +550,7 @@
    "password": "1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-25 19:44:22",
+   "checked_at": "2026-12-25 19:46:22",
    "source": "chuhao"
   },
   {
@@ -560,7 +560,7 @@
    "password": "1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-25 19:44:22",
+   "checked_at": "2026-12-25 19:46:22",
    "source": "chuhao"
   },
   {
@@ -570,7 +570,7 @@
    "password": "1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-25 19:44:22",
+   "checked_at": "2026-12-25 19:46:22",
    "source": "chuhao"
   },
   {
@@ -580,18 +580,8 @@
    "password": "1",
    "software": "",
    "status": "可用",
-   "checked_at": "2026-12-25 19:44:22",
+   "checked_at": "2026-12-25 19:46:22",
    "source": "chuhao"
-  },
-  {
-   "region": "us",
-   "region_label": "美区",
-   "account": "charles.gonzalez6853@icloud.com",
-   "password": "1",
-   "software": "",
-   "status": "可用",
-   "checked_at": "2026-12-25 19:43:24",
-   "source": "yuantou"
   },
   {
    "region": "us",
