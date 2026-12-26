@@ -16,8 +16,9 @@
   }
   function fromUrl(url) {
     const normalized = normalizeUrl(url);
-    // Preserve existing favorites/recent records across the Windsurf -> Devin Desktop rename.
-    const stableUrl = normalized === "https://devin.ai/desktop" ? "https://windsurf.com" : normalized;
+    // Preserve existing URL-derived favorites/recent IDs across known product migrations.
+    const stableUrls = {"https://devin.ai/desktop":"https://windsurf.com","https://www.canva.com/features/background-remover":"https://www.remove.bg","https://www.tricentis.com/products":"https://www.tabnine.com","https://www.magnific.com":"https://magnific.ai","https://www.magnific.com/ai":"https://www.freepik.com/ai","https://www.ycombinator.com/companies/phind":"https://www.phind.com"};
+    const stableUrl = stableUrls[normalized] || normalized;
     return stableUrl ? PREFIX + hash(stableUrl) : "";
   }
   window.ASHToolId = { fromUrl };

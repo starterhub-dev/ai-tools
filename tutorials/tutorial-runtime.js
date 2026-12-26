@@ -4,10 +4,13 @@ const base=window.ASH_TUTORIAL_BASE||"../";const guideHome=base+"tutorials/";
 const params=new URLSearchParams(location.search),name=window.ASH_TUTORIAL_TOOL_NAME||params.get("tool");
 const internationalNames={"豆包":"Doubao","通义千问":"Qwen","文心助手":"ERNIE Assistant","腾讯元宝":"Yuanbao","智谱清言":"ChatGLM","秘塔AI搜索":"Metaso","即梦AI":"Jimeng AI","通义灵码":"Qoder CN"};
 const slugify=name=>{const seed=internationalNames[name]||name;let slug=String(seed).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return slug||"tool-"+encodeURIComponent(name).replace(/%/g,"").toLowerCase()};
-const appText=await fetch(base+"app.js?v=20261203-lifecycle-1").then(r=>r.text());
+const appText=await fetch(base+"app.js?v=20261226-b3-1").then(r=>r.text());
 const body=appText.match(/const tools=\[(.*?)\n\];/s)?.[1];
 const tools=body?Function("return ["+body+"]")():[];
 const tool=tools.find(x=>x[0]===name);
+// Use the same canonical lifecycle data as the homepage and static detail pages.
+const recordsBody=appText.match(/const lifecycleRecords=\{([\s\S]*?)\n\};/)?.[1];
+const lifecycle=recordsBody?(Function('"use strict";return ({'+recordsBody+'})')()[name]||{}):{};
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 if(!tool){
  document.title=TI.t("detailNotFound");
@@ -127,9 +130,13 @@ function render(){
  const heroLead=L==="en"?desc:I18N.toTraditional?((L==="zh-TW"?I18N.toTraditional(desc):desc)):desc;
  const heroSmall=L==="en"?p.learn:(L==="zh-TW"?I18N.toTraditional(p.learn):p.learn);
  const videoHtml=renderVideos(p.videos,title);
+ const linkLabel=lifecycle.referenceOnly?"查看状态参考 / Status reference ↗":TI.t("openOfficial");
+ const lifecycleHtml=(lifecycle.note||lifecycle.lastVerified)?'<section class="section" id="lifecycle"><h2>使用状态 / Service status</h2>'+(lifecycle.note?'<p class="lead"><strong>'+esc(lifecycle.status||"Active")+'</strong> · '+esc(lifecycle.note)+'</p>':"")+(lifecycle.lastVerified?'<p><strong>最后核验时间 / Link check:</strong> '+esc(lifecycle.lastVerified)+(lifecycle.linkCheck?" · "+esc(lifecycle.linkCheck):"")+"</p>":"")+(lifecycle.referenceOnly?'<div class="actions"><a class="btn primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(linkLabel)+'</a><a class="btn secondary" href="'+guideHome+'">'+esc(TI.t("backGuides"))+'</a></div>':"")+"</section>":"";
  const toc=TI.t("toc"), firstTask=TI.t("firstTask");
+ if(lifecycle.referenceOnly){document.querySelector("#app").innerHTML='<header class="hero"><div class="wrap"><h1>'+esc(title)+'</h1><p>'+esc(heroLead)+'</p></div></header>'+lifecycleHtml;TI.bindPicker();TI.bindSync(()=>location.reload());return;}
  document.querySelector("#app").innerHTML=
  '<header class="hero"><div class="wrap"><div class="eyebrow">'+esc(originalTitle).toUpperCase()+' · '+esc(TI.t("detailEyebrow"))+'</div><h1>'+ASHIcons.brand(originalTitle,url)+' '+esc(heroTitle)+'</h1><p>'+esc(heroLead)+'</p><small>'+esc(heroSmall)+'</small><div class="tool-badges"><span class="pill">'+esc(cat)+'</span><span class="pill">'+esc(free)+'</span><span class="pill">'+esc(publisher)+'</span></div><div class="hero-task"><b>'+ASHIcons.svg("target")+' '+esc(firstTask)+'</b><span>'+esc(p.task)+'</span><small>'+(L==="en"?esc(p.taskEn||""):L==="zh-TW"?esc(I18N.toTraditional(p.taskEn||"")):esc(p.taskEn||""))+'</small></div></div></header>'+
+ lifecycleHtml+
  '<nav class="toc"><strong>'+esc(toc)+'</strong><a href="#start">① '+esc(TI.t("understand"))+'</a>'+(p.videos?.length?'<a href="#video">② '+esc(TI.t("watch"))+'</a>':"")+'<a href="#do">③ '+esc(TI.t("practice"))+'</a><a href="#task">④ '+esc(TI.t("task"))+'</a><a href="#notes">⑤ '+esc(TI.t("notes"))+'</a></nav>'+
  '<section class="section" id="start"><h2>'+esc(TI.t("understandTitle"))+' <span>'+esc(TI.t("understandSpan"))+'</span></h2><p class="lead">'+esc(p.learn)+'</p><div class="step"><h3>'+esc(TI.t("step1"))+' <span>'+esc(TI.t("step1En"))+'</span></h3><p>'+esc(TI.t("officialIntro"))+' '+esc(publisher)+' '+esc(TI.t("officialIntro2"))+'</p><div class="actions"><a class="btn primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(TI.t("openOfficial"))+'</a></div></div><div class="visual"><div class="visual-head">'+esc(visualLabel(v.title))+'</div>'+v.html+'</div><div class="visual-note">'+ASHIcons.svg("image")+' '+esc(TI.t("visualNote"))+'</div></section>'+videoHtml+
  '<section class="section" id="do"><h2>'+esc(TI.t("practiceTitle"))+' <span>'+esc(TI.t("practiceSpan"))+'</span></h2><div class="step"><h3>'+esc(TI.t("step2"))+' <span>'+esc(TI.t("step2En"))+'</span></h3><p>'+esc(p.learn)+esc(TI.t("step2Lead"))+'</p><div class="visual"><div class="visual-head">① '+(L==="en"?"Input":L==="zh-TW"?"輸入":"Input / 输入")+'</div><div class="mock"><div class="browser"><div class="browser-body"><div class="message-box">'+esc(p.prompt)+'</div></div></div></div></div></div><div class="step"><h3>'+esc(TI.t("step3"))+' <span>'+esc(TI.t("step3En"))+'</span></h3><p>'+esc(TI.t("step3Lead"))+'</p><div class="tip"><strong>'+esc(TI.t("followupTitle"))+'</strong><br>'+esc(TI.t("followups")).replace(/\n/g,"<br>")+'</div></div></section>'+
