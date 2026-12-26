@@ -19,7 +19,21 @@ assert(start>=0&&assign>=0&&end>=0,"Lifecycle metadata missing");
 vm.runInNewContext(app.slice(start,end+1),sandbox,{timeout:5000});
 const lifecycle=sandbox.window.ASHLifecycle.records||{};
 const hiddenDefaults=Object.entries(lifecycle).filter(([,record])=>record.defaultRecommended===false).map(([name])=>name).sort();
-assert.deepEqual(hiddenDefaults,["Continue","Gemini Code Assist","Roo Code","Tabnine"].sort(),"The four historical/non-default recommendations must remain hidden from homepage defaults");
+assert.deepEqual(hiddenDefaults,["Continue","Gemini Code Assist","Roo Code","Tabnine","Remove.bg","Phind"].sort(),"Historical/non-default recommendations must remain hidden from homepage defaults");
+// B3: preserve catalog names/slugs, distinguish link observations from free-plan tests.
+const b3Names=["Remove.bg","Tabnine","Magnific AI","Freepik AI","Mistral Le Chat","Phind","Claude","Leonardo AI","Canva","Gamma","Poe","QuillBot","Tensor.Art","Craiyon","TTSMaker","Pi","Genspark","Midjourney","Lovable","Replit","Gemini","Meta AI"];
+const b3Urls={"Remove.bg":"https://www.canva.com/features/background-remover/","Tabnine":"https://www.tricentis.com/products","Magnific AI":"https://www.magnific.com/","Freepik AI":"https://www.magnific.com/ai","Phind":"https://www.ycombinator.com/companies/phind","Mistral Le Chat":"https://chat.mistral.ai/"};
+for(const name of b3Names){
+  assert.equal(lifecycle[name]?.lastVerified,"2026-12-26",name+" B3 check date");
+  assert.ok(lifecycle[name]?.linkCheck,name+" missing link observation");
+}
+for(const [name,url] of Object.entries(b3Urls)) assert.equal(tools.find(row=>row[0]===name)?.[5],url,name+" B3 URL");
+for(const name of ["Tabnine","Phind"]) assert.equal(lifecycle[name].referenceOnly,true,name+" must be a status reference");
+for(const name of ["QuillBot","Replit","Pi","Genspark","Gemini","Meta AI"]) assert.equal(lifecycle[name].defaultRecommended,true,name+" must not be disabled because of access checks");
+const idSandbox={window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(ROOT,"tool-id.js"),"utf8"),idSandbox);
+const oldUrls={"Remove.bg":"https://www.remove.bg/","Tabnine":"https://www.tabnine.com/","Magnific AI":"https://magnific.ai/","Freepik AI":"https://www.freepik.com/ai","Phind":"https://www.phind.com/"};
+for(const [name,oldUrl] of Object.entries(oldUrls)) assert.equal(idSandbox.window.ASHToolId.fromUrl(b3Urls[name]),idSandbox.window.ASHToolId.fromUrl(oldUrl),name+" must preserve URL-derived ID");
 const profilesSandbox={window:{}};
 vm.runInNewContext(data,profilesSandbox,{timeout:5000});
 const profiles=profilesSandbox.window.tutorialProfiles||{};
@@ -87,6 +101,7 @@ for(const slug of slugMap.keys()){
  const html=fs.readFileSync(path.join(toolsDir,slug,"index.html"),"utf8");
  assert(html.includes('<link rel="canonical" href="'+SITE+"tools/"+slug+'/">'),"Canonical mismatch: "+slug);
 }
+for(const name of b3Names){const detail=fs.readFileSync(path.join(toolsDir,slug(name),"index.html"),"utf8");assert(detail.includes("2026-12-26"),name+" detail missing check date");if(lifecycle[name].referenceOnly)assert(detail.includes("Status reference"),name+" detail missing reference-only link");}
 const index=fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
 assert(index.includes('<link rel="canonical" href="'+SITE+'">'),"Homepage canonical mismatch");
 console.log("Active sitemap consistency passed:",tools.length,"catalog tools,",detailSlugs.length,"detail pages; tools/tutorial",toolsUrls.length,"URLs; base",baseUrls.length,"URLs; total",expectedAll.length,"URLs; domain",new URL(SITE).host);

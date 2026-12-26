@@ -45,7 +45,7 @@ const tools=[
 ["秘塔AI搜索","🔍","搜索 / 研究","中文 AI 搜索与研究工具，适合查资料和整理信息。","免费使用","https://metaso.cn/","Metaso"],
 ["Poe","🧩","聊天 / 综合","多模型 AI 聊天平台，可体验不同模型与机器人。","免费额度","https://poe.com/","Quora"],
 ["HuggingChat","🤗","模型 / 开源","Hugging Face 的开放式 AI 聊天入口，可体验开源模型。","免费使用","https://huggingface.co/chat/","Hugging Face"],
-["Mistral Le Chat","🌬️","聊天 / 综合","Mistral 的多功能 AI 助手，支持写作、研究和代码。","免费入口","https://chat.mistral.ai/","Mistral AI"],
+["Mistral Le Chat","🌬️","聊天 / 综合","现名 Mistral Vibe，原 Le Chat 的账号和对话延续，支持聊天、工作代理和代码。","免费入口","https://chat.mistral.ai/","Mistral AI"],
 ["Google AI Studio","🧪","开发 / 模型","直接体验 Gemini 模型并制作 AI 原型。","免费额度","https://aistudio.google.com/welcome","Google"],
 ["Groq","⚡","开发 / 模型","高速运行多种开源模型的 AI 平台。","免费额度","https://groq.com/","Groq"],
 ["Grammarly","✏️","写作 / 办公","英文语法检查、拼写校正与英文写作建议工具。","免费入口","https://www.grammarly.com/","Grammarly"],
@@ -60,7 +60,7 @@ const tools=[
 ["Playground","🛝","图片 / 设计","AI 图像生成与编辑平台，提供免费使用额度。","免费额度","https://playgroundai.com/","Playground"],
 ["Clipdrop","✂️","图片 / 设计","背景移除、清理、放大和生成等图像工具集合。","免费额度","https://clipdrop.co/","Stability AI"],
 ["Cleanup.pictures","🧽","图片","用 AI 删除照片中的人物、物体和瑕疵。","免费入口","https://cleanup.pictures/","Cleanup"],
-["Remove.bg","🪄","图片 / 抠图","自动移除图片背景，适合证件照和商品图。","免费入口","https://www.remove.bg/","Canva"],
+["Remove.bg","🪄","图片 / 抠图","原独立抠图服务已于 2026-12-01 迁移至 Canva；可从 Canva 背景移除入口继续使用。","免费额度","https://www.canva.com/features/background-remover/","Canva"],
 ["OpusClip","🎞️","视频","把长视频自动切成适合短视频平台的片段。","免费额度","https://www.opus.pro/","OpusClip"],
 ["VEED","🎬","视频","在线 AI 视频编辑、字幕、配音和短视频制作。","免费入口","https://www.veed.io/","VEED"],
 ["InVideo AI","📹","视频","用文字快速生成视频脚本、素材和成片。","免费额度","https://invideo.io/","InVideo"],
@@ -81,7 +81,7 @@ const tools=[
 ["通义灵码","🪄","编程","阿里 AI 编程助手，提供 IDE 代码补全和问答。","免费使用","https://lingma.aliyun.com/lingma","Alibaba"],
 ["Blackbox AI","🖤","编程","AI 编程助手，支持代码生成、解释与开发辅助。","免费额度","https://www.blackbox.ai/","Blackbox AI"],
 ["Replit","🧑‍💻","编程","在线编程环境，内置 AI 开发辅助功能。","免费入口","https://replit.com/","Replit"],
-["Phind","🔎","编程 / 搜索","面向开发者的 AI 搜索与编程助手。","免费入口","https://www.phind.com/","Phind"],
+["Phind","🔎","编程 / 搜索","原开发者 AI 搜索与编程助手；原官网当前返回 404，YC 公司档案标记为 Inactive。","入口不可用","https://www.ycombinator.com/companies/phind","Phind"],
 ["Symbolab","🧮","学习 / 研究","数学题求解与步骤讲解工具，适合学习。","免费入口","https://www.symbolab.com/","Symbolab"],
 ["Grok","🤖","聊天 / 助手","xAI 的通用 AI 助手，适合问答、研究、图片理解与创作。","免费入口","https://grok.com/","xAI"],
 ["Meta AI","🦙","聊天 / 助手","Meta 的 AI 助手，适合日常问答、研究、写作和图片创作。","免费入口","https://www.meta.ai/","Meta"],
@@ -112,11 +112,11 @@ const tools=[
 ["Midjourney","🌀","图片 / 设计","高质量 AI 图像生成平台，适合概念设计、视觉创作与风格探索。","付费为主","https://www.midjourney.com/","Midjourney"],
 ["Krea","🎨","图片 / 设计","实时 AI 图像创作与增强平台，适合快速视觉迭代。","免费额度","https://www.krea.ai/","Krea"],
 ["Recraft","🖌️","图片 / 设计","AI 视觉设计工具，适合图标、海报、矢量和品牌视觉。","免费额度","https://www.recraft.ai/","Recraft"],
-["Freepik AI","🧰","图片 / 设计","Freepik 的 AI 创作工具集合，覆盖图片生成、编辑和设计。","免费额度","https://www.freepik.com/ai","Freepik"],
+["Freepik AI","🧰","图片 / 设计","Freepik AI 已更名为 Magnific；此条目保留原名，指向综合 AI 创作工具入口。","免费额度","https://www.magnific.com/ai","Magnific"],
 ["OpenArt","🖼️","图片 / 设计","AI 图像生成和创作平台，提供多种模型与工作流。","免费额度","https://openart.ai/","OpenArt"],
 ["Pixlr AI","✂️","图片 / 设计","在线图片编辑与 AI 生成工具，适合快速修图和设计。","免费入口","https://pixlr.com/","Pixlr"],
 ["getimg.ai","🧠","图片 / 设计","AI 图像生成与编辑平台，提供多种模型和图像工具。","免费额度","https://getimg.ai/","getimg.ai"],
-["Magnific AI","🔍","图片 / 设计","AI 图像放大与细节增强工具，适合提升图片清晰度和细节。","免费试用","https://magnific.ai/","Magnific"],
+["Magnific AI","🔍","图片 / 设计","AI 图像放大与细节增强工具，已并入 Magnific 创作平台；新用户使用新域名。","免费试用","https://www.magnific.com/","Magnific"],
 ["Dzine","🧩","图片 / 设计","AI 设计与图像编辑平台，适合产品图、风格转换和视觉创作。","免费额度","https://www.dzine.ai/","Dzine"],
 ["Hedra","🎥","视频 / 音频","AI 视频创作平台，支持文字、图片和角色视频，并可在多模型工作区中制作短视频。","免费入口","https://www.hedra.com/","Hedra"],
 ["Synthesia","🧑‍🏫","视频 / 音频","AI 数字人视频平台，适合培训、演示和企业内容制作。","免费试用","https://www.synthesia.io/","Synthesia"],
@@ -132,7 +132,7 @@ const tools=[
 ["Lovable","💜","编程 / 开发","用自然语言快速构建 Web 应用和原型的 AI 开发平台。","免费额度","https://lovable.dev/","Lovable"],
 ["v0","🟣","编程 / 开发","Vercel 的 AI 界面与应用生成工具，适合快速制作 Web UI。","免费额度","https://v0.app/","Vercel"],
 ["Amazon Q Developer","☁️","编程 / 开发","AWS 面向开发者的 AI 助手，支持代码、调试和 AWS 工作流。","免费入口","https://aws.amazon.com/q/developer/","Amazon"],
-["Tabnine","⌨️","编程 / 开发","AI 代码补全与开发助手。Tabnine 已被 Tricentis 收购，产品后续安排需以官方公告为准。","需核验","https://www.tabnine.com/","Tabnine"],
+["Tabnine","⌨️","编程 / 开发","Tabnine 已被 Tricentis 收购，旧官网转向收购方产品页；保留历史条目。","需核验","https://www.tricentis.com/products","Tabnine"],
 ["Continue","🧩","编程 / 开发","Continue 团队已加入 Cursor；原开源代码仍可查阅，本站保留历史条目，不再作为新手默认推荐。","历史条目","https://www.continue.dev/","Continue"],
 ["Cline","🤖","编程 / 开发","VS Code 中的开源 AI Coding Agent，可读写项目并执行开发任务。","免费 / 开源","https://cline.bot/","Cline"],
 ["Roo Code","🦘","编程 / 开发","Roo Code 扩展、Cloud 与 Router 已于 2026 年 5 月 15 日停止服务，原 GitHub 仓库已归档；保留历史条目。","已停止服务","https://github.com/RooCodeInc/Roo-Code","Roo Code"],
@@ -157,15 +157,35 @@ const tools=[
 ["Pinokio","📦","本地 AI","本地 AI 应用启动器，可安装和管理多种开源 AI 工具。","免费 / 开源","https://pinokio.co/","Pinokio"]
 ];
 // Tool lifecycle metadata. Unlisted tools inherit Active defaults; lastVerified stays blank until individually checked.
-const lifecycleDefaults={status:"Active",lastVerified:"",officialEvidence:[],formerNames:[],alternatives:[],defaultRecommended:true,note:""};
+const lifecycleDefaults={status:"Active",lastVerified:"",officialEvidence:[],formerNames:[],alternatives:[],defaultRecommended:true,note:"",linkCheck:"",referenceOnly:false};
 const lifecycleRecords={
 "Gemini Code Assist":{status:"Deprecated",lastVerified:"2026-12-03",officialEvidence:["https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en","https://docs.cloud.google.com/gemini/docs/codeassist/release-notes"],formerNames:[],alternatives:["GitHub Copilot","Cursor","通义灵码"],defaultRecommended:false,note:"个人版及 Google AI Pro/Ultra 用户的 IDE 扩展与 Gemini CLI 自 2026-06-18 起停止服务；企业版新订阅也已停止销售。请查看官方迁移说明。"},
 "Roo Code":{status:"Discontinued",lastVerified:"2026-12-03",officialEvidence:["https://github.com/RooCodeInc/Roo-Code","https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md"],formerNames:[],alternatives:["Roomote","Cline","OpenHands"],defaultRecommended:false,note:"扩展、Cloud 与 Router 已于 2026-05-15 停止服务，GitHub 仓库归档为只读；保留历史条目，不再推荐。"},
 "Roomote":{status:"Active",lastVerified:"2026-12-03",officialEvidence:["https://roomote.dev/","https://github.com/RooCodeInc/Roomote"],formerNames:[],alternatives:["OpenHands","Devin Desktop"],defaultRecommended:true,note:"自托管最多 10 名注册用户免费；服务器、沙箱及模型推理费用由使用者承担。"},
 "Continue":{status:"Deprecated",lastVerified:"2026-12-03",officialEvidence:["https://continue.dev/"],formerNames:[],alternatives:["Cursor","GitHub Copilot","Cline"],defaultRecommended:false,note:"Continue 官方宣布团队已加入 Cursor；原开源代码仍可访问，作为历史条目保留。"},
-"Tabnine":{status:"Acquired",lastVerified:"2026-12-03",officialEvidence:["https://www.tabnine.com/platform/","https://www.tabnine.com/blog/category/product-news/"],formerNames:[],alternatives:["GitHub Copilot","Cursor","通义灵码"],defaultRecommended:false,note:"Tabnine 官方网站已公告被 Tricentis 收购；保留 Tabnine 原名，不改名为 Tricentis，暂停新用户默认推荐。"},
+"Tabnine":{"status":"Acquired","lastVerified":"2026-12-26","officialEvidence":["https://www.tricentis.com/news/tricentis-acquires-tabnine","https://www.tricentis.com/products"],"formerNames":[],"alternatives":["GitHub Copilot","Cursor","通义灵码"],"defaultRecommended":false,"note":"Tricentis 于 2026-07-30 公告收购 Tabnine；旧官网已跳转至 Tricentis 产品页，不是独立 Tabnine 新用户入口。未确认面向个人的新注册或免费计划，继续暂停默认推荐；既有企业客户请联系官方。","linkCheck":"旧址跳转收购方产品页，非独立使用入口。","referenceOnly":true},
 "Devin Desktop":{status:"Renamed",lastVerified:"2026-12-03",officialEvidence:["https://devin.ai/desktop","https://docs.devin.ai/desktop/devin-desktop-faq"],formerNames:["Windsurf","Codeium"],alternatives:["Cursor","GitHub Copilot"],defaultRecommended:true,note:"Windsurf 已更名为 Devin Desktop；原 IDE 能力及设置延续，旧名称保留为搜索别名。"},
-"TTSMaker":{status:"Active",lastVerified:"2026-12-03",officialEvidence:["https://ttsmaker.com/"],formerNames:[],alternatives:[],defaultRecommended:true,note:"2026-12-03 人工实测：免费版无需注册、无需付费；中文文本使用 204 号中文女声生成成功，播放内容与输入一致，MP3 下载成功。免费额度：每周 20,000 字符（标注“无限制”的音色不限量）；单次最多 1,000 字；每天 10 次快速转换，超出后进入慢速排队；生成文件须在 30 分钟内下载。"}
+"TTSMaker":{status:"Active",lastVerified:"2026-12-26",officialEvidence:["https://ttsmaker.com/"],formerNames:[],alternatives:[],defaultRecommended:true,note:"2026-12-03 人工实测：免费版无需注册、无需付费；中文文本使用 204 号中文女声生成成功，播放内容与输入一致，MP3 下载成功。免费额度：每周 20,000 字符（标注“无限制”的音色不限量）；单次最多 1,000 字；每天 10 次快速转换，超出后进入慢速排队；生成文件须在 30 分钟内下载。",linkCheck:"官方文字转语音页面可达；本次未重新生成或下载。"},
+"Remove.bg":{"status":"Discontinued","lastVerified":"2026-12-26","officialEvidence":["https://www.canva.com/help/removebg-migrated-to-canva/","https://www.canva.com/features/background-remover/"],"formerNames":[],"alternatives":["Canva","PhotoRoom","Clipdrop"],"defaultRecommended":false,"note":"独立 remove.bg 网站已关停，功能迁移至 Canva Background Remover；免费高清下载次数有限，原自助 API 已停止，API 迁移至 Leonardo.Ai。保留历史条目，不再默认推荐。","linkCheck":"原址已跳转至 Canva，官方确认迁移。"},
+"Magnific AI":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://www.magnific.com/magnific-ai","https://www.magnific.com/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"原 Magnific.ai 放大工具已并入 Magnific 平台，新用户及新订阅走 magnific.com；原有用户可按官方迁移说明继续访问旧服务。新入口可用不代表旧版试用或额度不变。","linkCheck":"旧域名跳转至新官网。"},
+"Freepik AI":{"status":"Renamed","lastVerified":"2026-12-26","officialEvidence":["https://www.magnific.com/freepik","https://www.magnific.com/ai"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"Freepik AI 已更名为 Magnific，原账号、计划及点数按官方说明承接；保留原目录名和教程地址，避免旧搜索与收藏失效。与 Magnific AI 同平台，此入口侧重综合 AI 工具。","linkCheck":"原 AI 入口正常跳转 Magnific AI 工具页。"},
+"Mistral Le Chat":{"status":"Renamed","lastVerified":"2026-12-26","officialEvidence":["https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe","https://mistral.ai/products/vibe/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"官方已将 Le Chat 更名为 Vibe；原账号、订阅和对话延续，chat.mistral.ai 仍是入口。保留旧目录名及教程地址。","linkCheck":"原入口正常进入 Vibe Work。"},
+"Phind":{"status":"Unavailable","lastVerified":"2026-12-26","officialEvidence":["https://www.ycombinator.com/companies/phind"],"formerNames":[],"alternatives":["Perplexity","GitHub Copilot","Cursor"],"defaultRecommended":false,"note":"2026-12-26 实际浏览器访问原站 https://www.phind.com/ 返回 404 DEPLOYMENT_NOT_FOUND；Y Combinator 公司档案显示 Inactive。未找到可核实的独立替代入口或官方停服日期，保留历史条目，链接改为 YC 状态参考（非使用入口），暂停默认推荐。","linkCheck":"原站实际 404，YC 状态档案可达。","referenceOnly":true},
+"Claude":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://claude.ai/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"正常到达官方登录页，未登录测试。"},
+"Leonardo AI":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://leonardo.ai/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"官方产品页可达。"},
+"Canva":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://www.canva.com/ai/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"正常到达官方登录页，未登录测试。"},
+"Gamma":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://gamma.app/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"官方产品页可达。"},
+"Poe":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://poe.com/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"正常到达官方登录页，未登录测试。"},
+"QuillBot":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://quillbot.com/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"云浏览器出现 Cloudflare 安全验证，未确认功能可用；暂保留。"},
+"Tensor.Art":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://tensor.art/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"官方产品页可达。"},
+"Craiyon":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://www.craiyon.com/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"官方页面可达，自动进入语言路径。"},
+"Pi":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://pi.ai/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"跳转至 /redirect 后未渲染实际内容，待其他网络或人工复核；暂保留。"},
+"Genspark":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://www.genspark.ai/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"云浏览器导航受浏览器 URL 安全策略限制，未确认内容；暂保留。"},
+"Midjourney":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://www.midjourney.com/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"官方首页可达，未登录测试。"},
+"Lovable":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://lovable.dev/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"官方产品页可达。"},
+"Replit":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://replit.com/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"云浏览器出现 Cloudflare 安全验证，未确认功能可用；暂保留。"},
+"Gemini":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://gemini.google.com/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"云浏览器实际显示对话入口；未登录测试，地区可用性另核。"},
+"Meta AI":{"status":"Active","lastVerified":"2026-12-26","officialEvidence":["https://www.meta.ai/"],"formerNames":[],"alternatives":[],"defaultRecommended":true,"note":"","linkCheck":"云浏览器实际显示对话入口；未登录测试，地区可用性另核。"}
 };
 function lifecycleFor(name){return {...lifecycleDefaults,...(lifecycleRecords[name]||{})};}
 window.ASHLifecycle={defaults:lifecycleDefaults,records:lifecycleRecords,get:lifecycleFor};
@@ -309,7 +329,7 @@ function render({animate=false}={}){
     const status=window.ASHI18n?.status(x[4])||x[4];
     const lifecycle=lifecycleFor(x[0]);
     const intl=window.ASHI18n?.current()==="zh"&&internationalNames[x[0]]?`<small class="intl-name">${esc(internationalNames[x[0]])}</small>`:"";
-    return `<article class="card" data-name="${esc(x[0])}" data-heat="${score}" data-lifecycle="${esc(lifecycle.status)}" data-default-recommended="${lifecycle.defaultRecommended}">
+    return `<article class="card" data-name="${esc(x[0])}" data-heat="${score}" data-lifecycle="${esc(lifecycle.status)}" data-default-recommended="${lifecycle.defaultRecommended}" data-last-verified="${esc(lifecycle.lastVerified)}">
       <div class="top"><span class="icon">${ASHIcons.brand(x[0],x[5])}</span>
         <div class="card-top-actions">
           <span class="badge">${esc(status)}</span>${lifecycle.status!=="Active"?`<span class="badge lifecycle-badge" title="${esc(lifecycle.note)}">${esc(lifecycle.status)}</span>`:""}
@@ -322,6 +342,7 @@ function render({animate=false}={}){
       </div>
       <h2>${esc(displayName)}${intl}</h2>
       <div class="desc">${esc(desc)}</div>${lifecycle.note?`<div class="access-note"><strong>${lifecycle.status==="Active"?"使用说明":"生命周期状态"}</strong> ${esc(lifecycle.note)}${lifecycle.alternatives.length?`<br><strong>替代工具：</strong>${esc(lifecycle.alternatives.join("、"))}`:""}</div>`:""}
+      ${lifecycle.lastVerified?`<div class="access-note"><strong>最后核验时间 / Link check:</strong> ${esc(lifecycle.lastVerified)}${lifecycle.linkCheck?` · ${esc(lifecycle.linkCheck)}`:""}</div>`:""}
       ${accessNotes[x[0]]?`<div class="access-note"><strong>账号提示</strong> ${esc(accessNotes[x[0]])}</div>`:""}
       <div class="meta"><span class="tag">${esc(category)}</span><span class="tag">${esc(x[6])}</span></div>
       <div class="card-signal">
@@ -329,7 +350,7 @@ function render({animate=false}={}){
         <span class="signal-note">${window.ASHI18n?.t("signalNote")||"站内参考指数"}</span>
       </div>
       <div class="card-actions guide-ready">
-        <a class="open" href="${x[5]}" target="_blank" rel="noopener noreferrer">${esc(window.ASHI18n?.t("open")||"打开官网 ↗")}</a>
+        <a class="open" href="${x[5]}" target="_blank" rel="noopener noreferrer">${esc(lifecycle.referenceOnly?"查看状态参考 / Status reference ↗":(window.ASHI18n?.t("open")||"打开官网 ↗"))}</a>
         <a class="learn" href="tools/${toolSlug(x[0])}/"><span class="link-icon">${ASHIcons.svg("book")}</span> ${esc(window.ASHI18n?.t("guide")||"新手教程 / Guide")}</a>
       </div>
     </article>`;
