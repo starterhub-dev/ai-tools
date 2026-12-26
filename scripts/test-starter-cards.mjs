@@ -127,14 +127,15 @@ const harness = [
 ].join("\n");
 vm.runInContext(harness, sandbox);
 
+// B3: the confirmed unavailable Remove.bg and Phind entries leave the default image/code lists.
 const expectedCounts = {
   "聊天": 20,
   "学习": 13,
   "写作": 19,
   "工作总结润色": 27,
-  "图片": 24,
+  "图片": 23,
   "视频": 26,
-  "编程": 19
+  "编程": 18
 };
 const observedCounts = {};
 for (const card of cardsForClick) {
@@ -167,7 +168,7 @@ sandbox.__setActive("写作 / 办公");
 imageCard.onclick();
 assert.equal(input.value, "", "clicking Images after a writing search must clear the old query");
 assert.equal(sandbox.__getState().active, "图片 / 设计");
-assert.equal(sandbox.lastRenderedCount, 24);
+assert.equal(sandbox.lastRenderedCount, 23);
 videoCard.onclick();
 assert.equal(input.value, "", "clicking Video immediately after Images must keep the query cleared");
 assert.equal(sandbox.__getState().active, "视频 / 音频");
